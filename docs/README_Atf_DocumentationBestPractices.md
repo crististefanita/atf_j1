@@ -70,7 +70,7 @@ they materially improve label legibility:
 `documentationLanguage` field in `config/atf-governance-policy.json` declares
 the branch language and is read by documentation governance.
 
-- the 56 Markdown paths have matching counterparts in both editions;
+- governed Markdown paths have matching counterparts in both editions;
 - translate visible prose, headings, and diagram labels, while keeping API
   identifiers, commands, code blocks, and link destinations the same;
 - module READMEs use `## At a glance` on `main` and `## Pe scurt` on
