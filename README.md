@@ -1,6 +1,6 @@
 # ATF J1
 
-ATF J1 is a Java/Maven project for testing two sample applications: Practice Shop and Automation Exercise (AutoEx). It exercises API flows and browser behavior, with application-owned expectations, verdicts and report evidence.
+ATF J1 is a Java/Maven project for testing API flows and browser behavior in Practice Shop and Automation Exercise (AutoEx). JUnit 5 runs the tests, Playwright drives the browser, and report-producing suites retain application-owned verdicts and auditable assertions in Extent HTML.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -89,6 +89,24 @@ sequenceDiagram
 - Run ownership controls session closure and file publication. Launch metadata identifies the real selection; it does not turn an unexecuted test into evidence.
 - Audited component assertions are grouped under **Component assertions**. Application steps and failure evidence retain their own scenario structure.
 - Report acceptance checks the generated artifact and rendered behavior, including nested disclosure controls. See the [testing guide](docs/ATF_Testing_Guide.md) for the required layer.
+
+</details>
+
+<details>
+<summary>Technology stack — roles and integration</summary>
+
+| Responsibility | Technology | How J1 uses it |
+|---|---|---|
+| Runtime and build | Java 21 · Maven | Compiles the five local modules; Maven Surefire runs the selected tests. |
+| Tests and suites | JUnit 5 · JUnit Platform | Declares test cases and selects suites and individual tests. |
+| Browser automation | Playwright for Java | Owns browser sessions, UI actions, traffic observations and viewport captures. |
+| API transport | ATF Core · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
+| Configuration and data | Jackson · JSON/YAML | Loads configuration and maps request, response and evidence data. |
+| Audited assertions | ATF Test Kit | Classifies tests, captures launch context and records component assertions. |
+| Report rendering | ExtentReports through ATF Reporting | Renders scenario evidence and auditable assertions in Extent HTML. |
+| Documentation | Markdown · Mermaid | Maintains guides, diagrams and matching EN/RO editions. |
+
+Selected versions and scopes are defined by the [root POM](pom.xml) and module POMs.
 
 </details>
 
