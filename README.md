@@ -1,6 +1,6 @@
 # ATF J1
 
-ATF J1 este un proiect Java/Maven pentru testarea automată a două aplicații demonstrative: Practice Shop și Automation Exercise (AutoEx). Acoperă fluxuri API și comportamentul în browser, cu rezultate așteptate, verdicte și dovezi de raport deținute de fiecare aplicație.
+ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Practice Shop și Automation Exercise (AutoEx), acoperind fluxuri API și comportamentul în browser. JUnit 5 rulează testele, Playwright controlează browserul, iar suitele cu raportare păstrează verdictele aplicației și aserțiunile auditabile în rapoarte HTML Extent.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -89,6 +89,24 @@ sequenceDiagram
 - Responsabilitatea rulării controlează închiderea sesiunii și publicarea fișierului. Metadatele de lansare identifică selecția reală; nu transformă un test neexecutat în dovadă.
 - Aserțiunile auditate de componentă sunt grupate sub **Component assertions**. Pașii aplicației și dovezile de eșec își păstrează structura scenariului.
 - Acceptanța raportului verifică artefactul generat și comportamentul randat, inclusiv controalele imbricate de expandare. [Ghidul de testare](docs/ATF_Testing_Guide.md) precizează nivelul necesar.
+
+</details>
+
+<details>
+<summary>Tehnologii — roluri și integrare</summary>
+
+| Responsabilitate | Tehnologie | Utilizare în J1 |
+|---|---|---|
+| Execuție și build | Java 21 · Maven | Compilează cele cinci module locale; Maven Surefire rulează testele selectate. |
+| Teste și suite | JUnit 5 · JUnit Platform | Declară cazurile de test și selectează suite și teste individuale. |
+| Automatizarea browserului | Playwright pentru Java | Deține sesiunile de browser, acțiunile UI, observațiile traficului și capturile viewport-ului. |
+| Transport API | ATF Core · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
+| Configurație și date | Jackson · JSON/YAML | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
+| Aserțiuni auditate | ATF Test Kit | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
+| Randarea rapoartelor | ExtentReports prin ATF Reporting | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
+| Documentație | Markdown · Mermaid | Menține ghidurile, diagramele și edițiile EN/RO echivalente. |
+
+Versiunile și scope-urile selectate sunt definite de [POM-ul rădăcină](pom.xml) și de POM-urile modulelor.
 
 </details>
 
