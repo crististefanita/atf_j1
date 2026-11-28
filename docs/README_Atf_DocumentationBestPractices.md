@@ -70,7 +70,7 @@ motorului atunci când îmbunătățesc vizibil lizibilitatea etichetelor:
 `documentationLanguage` din `config/atf-governance-policy.json` declară limba
 ramurii și este citit de guvernanța documentației.
 
-- cele 56 de căi Markdown au aceiași corespondenți în ambele ediții;
+- căile Markdown guvernate au corespondenți la aceleași căi în ambele ediții;
 - proza vizibilă, titlurile și etichetele diagramelor se traduc, în timp ce
   identificatorii API, comenzile, blocurile de cod și destinațiile linkurilor
   rămân aceleași;

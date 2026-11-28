@@ -1,1 +1,2 @@
-/lib/*.pom -text whitespace=cr-at-eol
+# Preserve producer POM bytes, including terminal blank lines.
+/lib/*.pom -text whitespace=-blank-at-eof,cr-at-eol
