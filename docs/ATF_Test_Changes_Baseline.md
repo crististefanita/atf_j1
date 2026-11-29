@@ -5113,3 +5113,31 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary>Orientare și tehnologii — controale ale schimbării</summary>
+
+```yaml
+testChanges:
+  - id: J1-ROOT-SECTIONS-EN-20261129
+    status: VERIFIED
+    base: a267e8f6f75fc33a66c52a715a41a97fdfe5795a
+    expires: 2026-12-29
+    reason: Protejează orientarea vizibilă, blocul tehnologic închis, responsabilii selectați și controalele invalide/corectate, fără eliminarea sau relaxarea regresiilor existente.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=a267e8f6f75fc33a66c52a715a41a97fdfe5795a" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+  - id: J1-ROOT-SECTIONS-RO-20261129
+    status: VERIFIED
+    base: be821588d8c2358526b05eb03bb5709d9c8c3004
+    expires: 2026-12-29
+    reason: Protejează orientarea vizibilă, blocul tehnologic închis, responsabilii selectați și controalele invalide/corectate, fără eliminarea sau relaxarea regresiilor existente.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=be821588d8c2358526b05eb03bb5709d9c8c3004" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+```
+
+</details>

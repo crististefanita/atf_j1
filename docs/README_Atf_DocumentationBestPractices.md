@@ -259,7 +259,7 @@ de compoziție pentru ca documentul să poată fi parcurs natural:
 5. **Aprofundare** — contracte, excepții și referințe, colapsate sau legate;
 6. **Criteriu de verificare** — test, guard sau procedură reproductibilă.
 
-README-ul principal păstrează Pe scurt ca prim H2 vizibil (At a glance în engleză).
+README-ul principal păstrează `Pe scurt` ca prim H2 vizibil (`At a glance` în engleză).
 Harta modulelor locale precedă un singur bloc tehnologic închis, înaintea
 secțiunii cu fluxul dovezilor. Păstrează ținta technology-stack și titlul aldin
 Technology stack — runtime, reporting and verification, tradus în română.
