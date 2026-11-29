@@ -258,6 +258,16 @@ composition rule that makes the document easy to scan:
 5. **Further detail** — contracts, exceptions, and references, collapsed or linked;
 6. **Verification criterion** — test, guard, or reproducible procedure.
 
+The root README keeps At a glance as its first visible H2 (Pe scurt in Romanian).
+Its local module map precedes one closed technology disclosure, before the
+evidence-flow section. Preserve the technology-stack target and the bold summary
+Technology stack — runtime, reporting and verification, translated in Romanian.
+Use three concise columns, actual technology roles and declared POM/tool owners;
+keep Debug UI binary inspection and standalone Node.js maintenance explicit.
+Comments, fenced examples and hidden copies do not satisfy either surface.
+RootReadmeGovernanceTest protects placement, disclosure, rows and owner routes
+with invalid controls and real repairs; meaning and rendering need review.
+
 Spacing and readability rules:
 
 - do not place two primary tables back to back;

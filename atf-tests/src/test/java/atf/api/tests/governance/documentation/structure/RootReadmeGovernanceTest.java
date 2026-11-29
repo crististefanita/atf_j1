@@ -45,8 +45,91 @@ public class RootReadmeGovernanceTest {
         Path root = locateProjectRoot();
         String readme = Files.readString(root.resolve("README.md"));
         List<DocumentationGovernanceSupport.Violation> violations =
-                inspect(root, readme, DocumentationLanguagePolicy.read(root), modules(root));
+                new ArrayList<>(inspect(root, readme, DocumentationLanguagePolicy.read(root), modules(root)));
+        violations.addAll(RootReadmeSections.inspect(root, readme, sectionContract(DocumentationLanguagePolicy.read(root), modules(root))));
         DocumentationGovernanceSupport.assertNoViolations("root README governance", violations);
+    }
+
+    @Test
+    void rootOverviewRejectsInvisibleOrDuplicatedOrientationAndRepairsTheRealSource() throws Exception {
+        Path root = locateProjectRoot();
+        String original = Files.readString(root.resolve("README.md")).replace("\r\n", "\n");
+        String language = DocumentationLanguagePolicy.read(root);
+        var contract = sectionContract(language, modules(root));
+        String heading = "## " + contract.overview();
+        int begin = original.indexOf(heading), end = original.indexOf("<a id=\"local-modules\"></a>");
+        assertTrue(begin >= 0 && end > begin);
+        String overview = original.substring(begin, end);
+        for (String broken : List.of(original.replace(heading, "## Project details"),
+                original.replace("<a id=\"at-a-glance\"></a>", ""),
+                original.replace(heading, "## Earlier detail\n\n" + heading),
+                original.replace(overview, overview + "\n" + overview),
+                original.replace(overview, "<!--\n" + overview + "\n-->\n"),
+                original.replace(overview, "~~~markdown\n" + overview + "\n~~~\n"),
+                original.replace(overview, "<details>\n<summary>Hidden overview</summary>\n" + overview + "\n</details>\n"),
+                original.replace(overview, heading + "\n<details>\n<summary>Hidden terms</summary>\n"
+                        + overview.substring(heading.length()) + "\n</details>\n"))) {
+            assertSectionFailureAndRepair(root, original, broken, contract, "DOC-ROOT-ORIENTATION");
+        }
+        assertEquals(List.of(), RootReadmeSections.inspect(root,
+                original + "\n<!--\n" + overview + "\n-->\n\n~~~markdown\n" + overview + "\n~~~\n", contract));
+    }
+
+    @Test
+    void technologyDisclosureRejectsWrongPlacementShapeAndSelectedOwnersAndRepairsTheSource() throws Exception {
+        Path root = locateProjectRoot();
+        String original = Files.readString(root.resolve("README.md")).replace("\r\n", "\n");
+        String language = DocumentationLanguagePolicy.read(root);
+        var contract = sectionContract(language, modules(root));
+        int begin = original.indexOf("<a id=\"technology-stack\"></a>");
+        int end = original.indexOf("</details>", begin) + "</details>".length();
+        assertTrue(begin >= 0 && end > begin);
+        String block = original.substring(begin, end);
+        String core = block.lines().filter(line -> line.contains("[ATF Core]")).findFirst().orElseThrow();
+        String debug = block.lines().filter(line -> line.contains("[ATF Debug UI]")).findFirst().orElseThrow();
+        String node = block.lines().filter(line -> line.contains("Node.js")).findFirst().orElseThrow();
+        for (String broken : List.of(original.replace(block, ""),
+                block + "\n" + original.replace(block, ""), original.replace(block, "") + "\n" + block,
+                original.replace(block, block + "\n" + block),
+                original.replace(block, "<!--\n" + block + "\n-->"),
+                original.replace(block, "~~~markdown\n" + block + "\n~~~"),
+                original.replace(block, "<details>\n<summary>Outer</summary>\n" + block + "\n</details>"),
+                original.replace(block, block.replace("<details>", "<details open>")),
+                original.replace(block, block.replace("<strong>", "").replace("</strong>", "")),
+                original.replace(block, block.replace(contract.summary(), "<summary>Dependencies</summary>")),
+                original.replace(block, block.replace("|---|---|---|", "")),
+                original.replace(debug, ""), original.replace(node, node + "\n" + node),
+                original.replace("ExtentReports", "Allure"),
+                original.replace(core, core.replaceAll("lib/atf-core-[^)]+\\.pom", "pom.xml")),
+                original.replace(node, node.replace("atf-tests/tools/documentation-editions.mjs", "pom.xml")),
+                original.replace("| atf-ui |", "| invented-ui |"))) {
+            assertSectionFailureAndRepair(root, original, broken, contract,
+                    broken.contains("invented-ui") ? "DOC-ROOT-ORIENTATION" : "DOC-ROOT-TECHNOLOGY");
+        }
+        assertEquals(List.of(), RootReadmeSections.inspect(root,
+                original + "\n<!--\n" + block + "\n-->\n\n~~~markdown\n" + block + "\n~~~\n", contract));
+    }
+
+    private static void assertSectionFailureAndRepair(Path root, String original, String broken,
+                                                      RootReadmeSections.Contract contract, String code) throws IOException {
+        assertTrue(!broken.equals(original), "A negative control must actually change the source");
+        var findings = RootReadmeSections.inspect(root, broken, contract);
+        assertTrue(findings.stream().anyMatch(finding -> finding.code().equals(code)), findings.toString());
+        assertTrue(findings.stream().allMatch(finding -> !finding.fix().isBlank() && !finding.rule().isBlank()), findings.toString());
+        assertEquals(List.of(), RootReadmeSections.inspect(root, original, contract),
+                "Restoring the actual source must clear the finding");
+    }
+
+    private static RootReadmeSections.Contract sectionContract(String language, Set<String> moduleNames) {
+        boolean romanian = language.equals("ro");
+        List<String> terms = romanian
+                ? List.of("Shop", "AutoEx", "HTML Extent", "Component assertions", "colapsabil", "testele unitare nu publică rapoarte Extent")
+                : List.of("Shop", "AutoEx", "Extent HTML", "Component assertions", "collapsible", "unit tests do not publish Extent reports");
+        String summary = romanian
+                ? "<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>"
+                : "<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>";
+        return new RootReadmeSections.Contract(headings(language).get(0), headings(language).get(1),
+                headings(language).get(2), summary, terms, moduleNames);
     }
 
     @Test
