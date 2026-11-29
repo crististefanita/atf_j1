@@ -97,16 +97,17 @@ sequenceDiagram
 
 | Responsibility | Technology | How J1 uses it |
 |---|---|---|
-| Runtime and build | Java 21 · Maven | Compiles the five local modules; Maven Surefire runs the selected tests. |
-| Tests and suites | JUnit 5 · JUnit Platform | Declares test cases and selects suites and individual tests. |
-| Browser automation | Playwright for Java | Owns browser sessions, UI actions, traffic observations and viewport captures. |
-| API transport | ATF Core · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
-| Configuration and data | Jackson · JSON/YAML | Loads configuration and maps request, response and evidence data. |
-| Audited assertions | ATF Test Kit | Classifies tests, captures launch context and records component assertions. |
-| Report rendering | ExtentReports through ATF Reporting | Renders scenario evidence and auditable assertions in Extent HTML. |
-| Documentation | Markdown · Mermaid | Maintains guides, diagrams and matching EN/RO editions. |
+| Runtime and build | [Java 21 · Maven](pom.xml) | Compiles the five local modules; Maven Surefire runs the selected tests. |
+| Tests and suites | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declares test cases and selects suites and individual tests. |
+| Browser automation | [Playwright for Java](atf-ui/pom.xml) | Owns browser sessions, UI actions, traffic observations and viewport captures. |
+| API transport | [ATF Core](lib/atf-core-1.0.0-c4.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
+| Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c4.pom) | Loads configuration and maps request, response and evidence data. |
+| Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k5.pom) | Classifies tests, captures launch context and records component assertions. |
+| Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j26.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
+| Documentation | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Maintains guides and architecture diagrams. |
+| Documentation maintenance | Node.js · [edition tools](atf-tests/tools/documentation-editions.mjs) | Runs standalone EN/RO parity checks and their [regression tests](atf-tests/tools/documentation-editions.test.mjs). |
 
-Selected versions and scopes are defined by the [root POM](pom.xml) and module POMs.
+The linked POMs own dependency versions and scopes. Node.js runs the standalone documentation tools.
 
 </details>
 
