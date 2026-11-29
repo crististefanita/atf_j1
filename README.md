@@ -26,6 +26,28 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 | atf-test-auto-ex | [Scenarii și dovezi Automation Exercise](atf-test-auto-ex/README.md) | AutoEx deține adaptoarele sale API/UI și scenariile E2E activate explicit. |
 | atf-tests | [Guvernanța reactorului](atf-tests/README.md) | Verifică arhitectura, artefactele, codul, testele și ghidurile. |
 
+<a id="technology-stack"></a>
+<a id="tehnologii-folosite"></a>
+<details>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
+
+| Responsabilitate | Tehnologie | Utilizare în J1 |
+|---|---|---|
+| Execuție și build | [Java 21 · Maven](pom.xml) | Compilează cele cinci module locale; Maven Surefire rulează testele selectate. |
+| Teste și suite | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declară cazurile de test și selectează suite și teste individuale. |
+| Automatizarea browserului | [Playwright pentru Java](atf-ui/pom.xml) | Deține sesiunile de browser, acțiunile UI, observațiile traficului și capturile viewport-ului. |
+| Transport API | [ATF Core](lib/atf-core-1.0.0-c4.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
+| Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c4.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
+| Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k5.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
+| Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/atf-reporting-1.0.0-j26.pom) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
+| Inspectarea rapoartelor | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d1.pom) | Servește HTML-ul generat în mod read-only; verdictele și acceptanța randării rămân separate. |
+| Documentație | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
+| Întreținerea documentației | Node.js · [instrumentele edițiilor](atf-tests/tools/documentation-editions.mjs) | Rulează separat verificările parității EN/RO și [testele lor de regresie](atf-tests/tools/documentation-editions.test.mjs). |
+
+POM-urile indicate dețin versiunile și scope-urile dependențelor. Node.js rulează instrumentele independente de întreținere a documentației.
+
+</details>
+
 <a id="local-evidence-flow"></a>
 <a id="fluxul-dovezilor"></a>
 
@@ -92,24 +114,6 @@ sequenceDiagram
 
 </details>
 
-<details>
-<summary>Tehnologii — roluri și integrare</summary>
-
-| Responsabilitate | Tehnologie | Utilizare în J1 |
-|---|---|---|
-| Execuție și build | [Java 21 · Maven](pom.xml) | Compilează cele cinci module locale; Maven Surefire rulează testele selectate. |
-| Teste și suite | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declară cazurile de test și selectează suite și teste individuale. |
-| Automatizarea browserului | [Playwright pentru Java](atf-ui/pom.xml) | Deține sesiunile de browser, acțiunile UI, observațiile traficului și capturile viewport-ului. |
-| Transport API | [ATF Core](lib/atf-core-1.0.0-c4.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
-| Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c4.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
-| Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k5.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
-| Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/atf-reporting-1.0.0-j26.pom) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
-| Documentație | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
-| Întreținerea documentației | Node.js · [instrumentele edițiilor](atf-tests/tools/documentation-editions.mjs) | Rulează separat verificările parității EN/RO și [testele lor de regresie](atf-tests/tools/documentation-editions.test.mjs). |
-
-POM-urile indicate dețin versiunile și scope-urile dependențelor. Node.js rulează instrumentele independente de întreținere a documentației.
-
-</details>
 
 <a id="test-layers"></a>
 <a id="niveluri-de-testare"></a>
