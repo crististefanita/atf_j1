@@ -5105,3 +5105,31 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary>Root orientation and technology — owned change controls</summary>
+
+```yaml
+testChanges:
+  - id: J1-ROOT-SECTIONS-EN-20261129
+    status: VERIFIED
+    base: a267e8f6f75fc33a66c52a715a41a97fdfe5795a
+    expires: 2026-12-29
+    reason: Protect visible root orientation, a closed technology disclosure, current selected owners and invalid/repaired controls without deleting or relaxing existing regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=a267e8f6f75fc33a66c52a715a41a97fdfe5795a" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+  - id: J1-ROOT-SECTIONS-RO-20261129
+    status: VERIFIED
+    base: be821588d8c2358526b05eb03bb5709d9c8c3004
+    expires: 2026-12-29
+    reason: Protect visible root orientation, a closed technology disclosure, current selected owners and invalid/repaired controls without deleting or relaxing existing regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=be821588d8c2358526b05eb03bb5709d9c8c3004" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+```
+
+</details>
