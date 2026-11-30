@@ -5147,6 +5147,7 @@ testChanges:
     reason: Move workspace rules into governed documentation and provenance beside libraries; preserve existing regressions, update readers and add missing, misplaced and duplicate rejection with real repairs.
     proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=d46e7f0b68011d574577a2093e95ce40a166b062" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
@@ -5166,6 +5167,7 @@ testChanges:
     reason: Move workspace rules into governed documentation and provenance beside libraries; preserve existing regressions, update readers and add missing, misplaced and duplicate rejection with real repairs.
     proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=a3cad08f31f6598e6d192d132440984d074d7995" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
