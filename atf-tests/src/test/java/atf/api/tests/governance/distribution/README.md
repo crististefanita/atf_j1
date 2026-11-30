@@ -17,7 +17,7 @@ fișierele artifactelor și proveniența din acest checkout.
 | Test Kit | `atf.api:atf-test-kit:1.0.0-k4` | `lib/atf-test-kit-1.0.0-k4.jar` + POM |
 | Debug UI | `atf.api:atf-debug-ui:1.0.0-d1` | `lib/atf-debug-ui-1.0.0-d1.jar` + POM; inspector doar în scope-ul `test`, nu produce rapoarte |
 
-POM-ul rădăcină selectează versiunile. `library-provenance.json` identifică
+POM-ul rădăcină selectează versiunile. `lib/library-provenance.json` identifică
 hash-urile binar/POM și dovezile păstrate despre împachetare.
 
 ## Suprafața verificărilor

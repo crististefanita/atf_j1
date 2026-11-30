@@ -120,6 +120,8 @@ Documentația stabilă și feedback-ul au ritmuri diferite. README-ul ownerului
 descrie contractul validat; feedback-ul se schimbă dinamic pe măsură ce apar
 dovezi, se închid TODO-uri sau se modifică limita rămasă.
 
+[Regulile workspace-ului](ATF_Workspace_Rules.md) aparțin documentației din `docs` și sunt legate din index; rădăcina nu păstrează o copie `AGENTS.md`. Manifestul [provenienței bibliotecilor](../lib/library-provenance.json) aparține directorului `lib`, lângă perechile JAR/POM; mutarea lui păstrează octeții și sensul căilor înregistrate. Actualizează împreună cititorii, fixture-urile și linkurile, fără copii de compatibilitate în rădăcină sau în `docs`.
+
 ### Precedența baseline-ului aprobat
 
 - root README-ul aprobat este baseline-ul editorial și vizual al proiectului;

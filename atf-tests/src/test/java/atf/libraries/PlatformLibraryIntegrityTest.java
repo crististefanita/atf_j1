@@ -36,7 +36,7 @@ class PlatformLibraryIntegrityTest {
 
     @Test void rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated() throws Exception {
         prepare("mock"); var surface = new PlatformLibrarySurface(root, "mock");
-        var mapper = new ObjectMapper(); Path file = root.resolve("library-provenance.json");
+        var mapper = new ObjectMapper(); Path file = atf.libraries.PlatformLibrarySurface.provenance(root);
         var metadata = mapper.readTree(file.toFile());
         var library = (com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraries").path("mock");
         ((com.fasterxml.jackson.databind.node.ObjectNode) library.path("producerInputs"))
@@ -47,6 +47,29 @@ class PlatformLibraryIntegrityTest {
         metadata = mapper.readTree(file.toFile()); library = (com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraries").path("mock");
         library.put("binarySha256", PlatformLibrarySurface.hash(surface.jar())); mapper.writeValue(file.toFile(), metadata);
         assertEquals("LIB-EMBEDDED-POM", assertThrows(IllegalStateException.class, surface::inspect).getMessage());
+    }
+
+    @Test void provenanceIsRequiredBesideBinariesAndRejectsMisplacedOrDuplicateCopies() throws Exception {
+        prepare("mock");
+        Path canonical = PlatformLibrarySurface.provenance(root);
+        byte[] original = Files.readAllBytes(canonical);
+        PlatformLibrarySurface.assertFlatLayout(root);
+        for (String misplaced : List.of("library-provenance.json", "docs/library-provenance.json", "docs/platform/library-provenance.json")) {
+            Path duplicate = root.resolve(misplaced); Files.createDirectories(duplicate.getParent());
+            Files.copy(canonical, duplicate); Files.delete(canonical);
+            assertEquals("LIB-PROVENANCE-MISSING", assertThrows(IllegalStateException.class,
+                    () -> PlatformLibrarySurface.assertFlatLayout(root)).getMessage());
+            Files.write(canonical, original);
+            assertTrue(assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertFlatLayout(root))
+                    .getMessage().startsWith("LIB-PROVENANCE-DUPLICATE:"));
+            Files.delete(duplicate); PlatformLibrarySurface.assertFlatLayout(root);
+            assertArrayEquals(original, Files.readAllBytes(canonical));
+        }
+        Files.delete(canonical); Files.createDirectory(canonical);
+        assertEquals("LIB-PROVENANCE-MISSING", assertThrows(IllegalStateException.class,
+                () -> PlatformLibrarySurface.assertFlatLayout(root)).getMessage());
+        Files.delete(canonical); Files.write(canonical, original);
+        new PlatformLibrarySurface(root, "mock").inspect();
     }
 
     private void prepare(String artifact) throws Exception {
@@ -72,7 +95,7 @@ class PlatformLibraryIntegrityTest {
         if (artifact.equals("debug-ui")) library.putObject("maintenanceReference")
                 .put("sourceOwner", "atf_j0").put("feedbackOwner", "atf_j0")
                 .put("feedbackRegistry", "atf_j0/docs/feedback/README.md");
-        refreshInputsDigest(library); mapper.writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        refreshInputsDigest(library); mapper.writeValue(atf.libraries.PlatformLibrarySurface.provenance(root).toFile(), metadata);
     }
     private void pack(String artifact, String pom) throws Exception {
         try (var archive = new JarOutputStream(Files.newOutputStream(root.resolve("lib/atf-" + artifact + "-fixture.jar")))) {

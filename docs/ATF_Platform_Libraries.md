@@ -37,7 +37,7 @@ flowchart LR
     Pair -->|validate instalează| Maven["Repository Maven local"]
     Maven -->|rezolvarea dependențelor| Consumer["Module J1"]
     Consumer -->|scenarii locale| Acceptance["Dovezi component și integrare"]
-    Provenance["library-provenance.json"] -. hash-uri și origine .-> Pair
+    Provenance["lib/library-provenance.json"] -. hash-uri și origine .-> Pair
     Governance["Guvernanța J1"] -. verifică .-> Pair
 ~~~
 
@@ -77,7 +77,7 @@ când investighezi conflicte de classpath.
 
 - `lib` conține șase perechi JAR/POM curente, un index și câte un ghid per
   bibliotecă. Nu conține repository imbricat, arbore de surse sau perechi vechi.
-- `library-provenance.json` înregistrează coordonate, hash-urile binar/POM și
+- `lib/library-provenance.json` înregistrează coordonate, hash-urile binar/POM și
   dovezi despre inputul pachetului. Intrările istorice rămân disponibile pentru audit.
 - POM-ul Maven încorporat trebuie să fie identic octet cu octet cu POM-ul
   publicat alăturat. Guvernanța verifică artifactele fizice, refuzul sursei

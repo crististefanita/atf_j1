@@ -109,8 +109,7 @@ public class DocumentationLanguageGovernanceTest {
 
     private static boolean isEditionDocument(Path path, Path root) {
         return path.getFileName().toString().toLowerCase().endsWith(".md")
-                && (DocumentationGovernanceSupport.isGovernedMarkdown(root, path)
-                || path.toAbsolutePath().normalize().equals(root.resolve("AGENTS.md").toAbsolutePath().normalize()));
+                && (DocumentationGovernanceSupport.isGovernedMarkdown(root, path));
     }
 
     private static void validateLanguage(Path path, Path root, String language,

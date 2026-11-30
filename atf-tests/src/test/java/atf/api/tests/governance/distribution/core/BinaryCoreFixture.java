@@ -46,7 +46,7 @@ final class BinaryCoreFixture {
         core.put("publishedPomSha256", ReportingGovernanceSurface.hash(pom));
         var inputs = core.putObject("producerInputs"); inputs.put("files", 1); inputs.put("sha256", "a".repeat(64));
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/NativeTest.java").put("sha256", "b".repeat(64));
-        core.put("producerInputsSha256", digest(inputs)); mapper.writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        core.put("producerInputsSha256", digest(inputs)); mapper.writeValue(atf.libraries.PlatformLibrarySurface.provenance(root).toFile(), metadata);
     }
     static String digest(ObjectNode node) throws Exception {
         return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")

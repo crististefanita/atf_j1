@@ -140,9 +140,14 @@ public record PlatformLibrarySurface(Path root, String artifact) {
                 .anyMatch(namespace -> line.matches(".*->\\s+" + java.util.regex.Pattern.quote(namespace) + "[.$].*"))).toList();
     }
 
+    public static Path provenance(Path root) { return root.resolve("lib/library-provenance.json"); }
+
     public static void assertFlatLayout(Path root) throws Exception {
+        require(Files.isRegularFile(provenance(root)), "LIB-PROVENANCE-MISSING");
+        for (String misplaced : List.of("library-provenance.json", "docs/library-provenance.json", "docs/platform/library-provenance.json"))
+            require(!Files.exists(root.resolve(misplaced)), "LIB-PROVENANCE-DUPLICATE: " + misplaced);
         var expected = new java.util.HashSet<String>();
-        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md"));
+        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "library-provenance.json"));
         for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "debug-ui")) {
             String version = version(root, artifact);
             if (!version.isBlank()) for (String extension : List.of("jar", "pom")) expected.add("atf-" + artifact + "-" + version + "." + extension);
@@ -161,7 +166,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         return value;
     }
     private JsonNode metadata() throws Exception {
-        return new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraries").path(artifact);
+        return new ObjectMapper().readTree(provenance(root).toFile()).path("platformLibraries").path(artifact);
     }
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }

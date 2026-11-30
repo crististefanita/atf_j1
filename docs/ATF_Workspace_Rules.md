@@ -1,12 +1,20 @@
 # Reguli pentru workspace-ul ATF J1
 
+Aceste reguli se aplică întreținerii întregului reactor J1. Citește-le explicit înainte de modificări; fișierul este documentație de proiect și nu un fișier de instrucțiuni încărcat automat din rădăcină.
+
+## Pe scurt
+
+Checkout-ul live deține sursele și criteriile de acceptanță; build-urile rulează în staging separat. Păstrează proprietatea locală, identitatea bibliotecilor și documentația EN/RO aliniată.
+
+## Reguli de lucru
+
 - Tratează acest checkout drept sursa de adevăr pentru reactor, configurație,
   scenariile Shop/AutoEx, adaptoarele consumerului și criteriile de acceptanță.
-- Citește `docs/ATF_Workspace_Synchronization.md` și
-  `docs/ATF_Build_And_Execution_Safety.md` înainte de modificarea sau livrarea codului.
-- Consumă Core, Reporting, Console, Mock și Test Kit prin perechile JAR/POM
+- Citește [ATF_Workspace_Synchronization.md](ATF_Workspace_Synchronization.md) și
+  [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) înainte de modificarea sau livrarea codului.
+- Consumă Core, Reporting, Console, Mock, Test Kit și Debug UI prin perechile JAR/POM
   versionate din `lib`. Folosește POM-ul rădăcină pentru versiunile selectate și
-  `library-provenance.json` pentru coordonate, hash-uri și proveniența înregistrată
+  [lib/library-provenance.json](../lib/library-provenance.json) pentru coordonate, hash-uri și proveniența înregistrată
   a pachetelor. Nu copia sursa bibliotecilor în acest reactor.
 - Păstrează local fiecare adaptor J1, așteptare de domeniu, configurație și test
   de integrare. Descrie dependențele comune după numele bibliotecii, coordonata
@@ -46,3 +54,7 @@
   Păstrează versiunea consumată și acceptanța locale; această excepție de navigare
   nu permite cataloage de workspace-uri sau referințe la alte proiecte în alte documente.
 - Scrie în engleză identificatorii, comentariile, Javadocs/docstrings, numele testelor și mesajele tehnice create de dezvoltatori. Folosește scannerul din JAR-ul Test Kit selectat; nu-i copia și nu-i bifurca implementarea. Textele localizate ale produsului și valorile intenționat localizate din fixture-uri rămân date.
+
+## Verificare
+
+[Guvernanța](../atf-tests/README.md) verifică amplasarea unică a acestui ghid, navigarea din index și manifestul de proveniență din `lib`. Pentru stil, linkuri și edițiile EN/RO urmează [practicile documentației](README_Atf_DocumentationBestPractices.md); pentru execuție și promovare urmează procedurile de mai sus.

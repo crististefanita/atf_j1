@@ -46,6 +46,8 @@ POM-ul rădăcină este sursa normativă pentru reactor și versiunile dependen�
 
 ## Regula de lucru pentru modificări
 
+Aplică [regulile workspace-ului](ATF_Workspace_Rules.md) întregului reactor; procedurile detaliate rămân la ownerii lor.
+
 ~~~text
 inspectează codul live și feedback-ul → pregătește cea mai mică modificare în staging → rulează verificările relevante de guvernanță și comportament → inspectează dovezile generate → reconciliază EN/RO → sincronizează selectiv
 ~~~

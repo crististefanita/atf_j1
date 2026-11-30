@@ -74,7 +74,8 @@ public class DocumentationContextArtifactGovernanceTest {
                 "# JSON and Core C2 / Reporting J9 Libraries — Acceptance\n");
         Files.writeString(docs.resolve("ATF_Component_Verification.md"), "# Component verification\n");
         Files.writeString(docs.resolve("evidence.md"), "# Acceptance record\n");
-        Files.writeString(root.resolve("library-provenance.json"),
+        Files.createDirectories(root.resolve("lib"));
+        Files.writeString(atf.libraries.PlatformLibrarySurface.provenance(root),
                 "{\"evidence\": \"docs/ATF_Reporting_J13_Verification.md\"}\n");
 
         List<DocumentationGovernanceSupport.Violation> violations = inspect(root);
@@ -113,6 +114,84 @@ public class DocumentationContextArtifactGovernanceTest {
                 + "## Current owners\n\n[Library contract](../../lib/README.md)\n\n"
                 + "~~~markdown\n## Delivered consumer evidence\n~~~\n");
         assertEquals(List.of(), inspect(root));
+    }
+
+    @Test
+    void workspaceRulesHaveOneGovernedOwnerReachableFromTheDocumentationIndex() throws Exception {
+        DocumentationGovernanceSupport.assertNoViolations("workspace rule ownership", inspectLayout(locateProjectRoot()));
+    }
+
+    @Test
+    void relocatedRulesRejectMissingOwnersLegacyCopiesAndInvisibleNavigationAndAcceptRepairs(@TempDir Path root)
+            throws Exception {
+        Path docs = Files.createDirectories(root.resolve("docs"));
+        Path guide = docs.resolve("ATF_Workspace_Rules.md"), index = docs.resolve("README.md");
+        String content = "# Workspace rules\n\n[Sync](ATF_Workspace_Synchronization.md)\n"
+                + "[Safety](ATF_Build_And_Execution_Safety.md)\n[Provenance](../lib/library-provenance.json)\n";
+        String navigation = "# Documentation\n\n[Workspace rules](ATF_Workspace_Rules.md)\n";
+        Files.writeString(guide, content); Files.writeString(index, navigation);
+        assertEquals(List.of(), inspectLayout(root));
+        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md")) {
+            Path file = root.resolve(misplaced); Files.writeString(file, content);
+            assertLayoutFinding(root, "DOC-WORKSPACE-RULES-LOCATION");
+            Files.delete(file); assertEquals(List.of(), inspectLayout(root));
+        }
+        Files.delete(guide); assertLayoutFinding(root, "DOC-WORKSPACE-RULES-OWNER");
+        Files.createDirectory(guide); assertLayoutFinding(root, "DOC-WORKSPACE-RULES-OWNER");
+        Files.delete(guide); Files.writeString(guide, content); assertEquals(List.of(), inspectLayout(root));
+        for (String invisible : List.of("", "<!--\n" + navigation + "-->\n", "~~~markdown\n" + navigation + "~~~\n")) {
+            Files.writeString(index, invisible); assertLayoutFinding(root, "DOC-WORKSPACE-RULES-LINK");
+            Files.writeString(index, navigation); assertEquals(List.of(), inspectLayout(root));
+        }
+        for (String owner : RULE_OWNERS) {
+            Files.writeString(guide, content.replace("](" + owner + ")", "](missing.md)"));
+            assertLayoutFinding(root, "DOC-WORKSPACE-RULES-LINK");
+            Files.writeString(guide, content); assertEquals(List.of(), inspectLayout(root));
+        }
+    }
+
+    private static final List<String> RULE_OWNERS = List.of("ATF_Workspace_Synchronization.md",
+            "ATF_Build_And_Execution_Safety.md", "../lib/library-provenance.json");
+
+    private static List<DocumentationGovernanceSupport.Violation> inspectLayout(Path root) throws IOException {
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md")) {
+            Path file = root.resolve(misplaced);
+            if (Files.exists(file)) add(violations, "DOC-WORKSPACE-RULES-LOCATION", root, file, 1,
+                    "workspace instructions remain at " + misplaced,
+                    "one governed workspace-rule guide owns repository-wide maintenance instructions",
+                    "reconcile the rules into docs/ATF_Workspace_Rules.md and remove the duplicate");
+        }
+        Path guide = root.resolve("docs/ATF_Workspace_Rules.md"), index = root.resolve("docs/README.md");
+        if (!Files.isRegularFile(guide)) {
+            add(violations, "DOC-WORKSPACE-RULES-OWNER", root, guide, 1,
+                    "the workspace-rule owner is missing or is not a regular document",
+                    "maintenance instructions remain a governed document under docs",
+                    "restore docs/ATF_Workspace_Rules.md with current rules and owner links");
+        } else for (String owner : RULE_OWNERS) {
+            if (!hasVisibleLink(guide, owner)) add(violations, "DOC-WORKSPACE-RULES-LINK", root, guide, 1,
+                    "workspace rules do not link to " + owner,
+                    "workspace rules navigate to the synchronization, execution and library owners",
+                    "restore the relative owner link outside comments and fenced examples");
+        }
+        if (!Files.isRegularFile(index) || !hasVisibleLink(index, "ATF_Workspace_Rules.md"))
+            add(violations, "DOC-WORKSPACE-RULES-LINK", root, index, 1,
+                    "the documentation index does not expose the workspace rules",
+                    "repository-wide instructions are explicitly discoverable from docs/README.md",
+                    "link ATF_Workspace_Rules.md outside comments and fenced examples");
+        return List.copyOf(violations);
+    }
+
+    private static boolean hasVisibleLink(Path file, String target) throws IOException {
+        String source = Files.readString(file).replaceAll("(?s)<!--.*?(?:-->|\\z)", "");
+        String visible = String.join("\n", MarkdownAnchorIndex.withoutFences(source.lines().toList()));
+        return Pattern.compile("\\]\\(" + Pattern.quote(target) + "(?:#[^)]*)?\\)").matcher(visible).find();
+    }
+
+    private static void assertLayoutFinding(Path root, String code) throws IOException {
+        var findings = inspectLayout(root);
+        assertTrue(findings.stream().anyMatch(finding -> finding.code().equals(code)), findings::toString);
+        assertTrue(findings.stream().allMatch(finding -> !finding.rule().isBlank() && !finding.fix().isBlank()));
     }
 
     private static List<DocumentationGovernanceSupport.Violation> inspect(Path root) throws IOException {
@@ -198,7 +277,7 @@ public class DocumentationContextArtifactGovernanceTest {
     private static void inspectProvenance(Path root,
                                           List<DocumentationGovernanceSupport.Violation> violations)
             throws IOException {
-        Path file = root.resolve("library-provenance.json");
+        Path file = atf.libraries.PlatformLibrarySurface.provenance(root);
         if (!Files.isRegularFile(file)) return;
         String content = Files.readString(file);
         Matcher matcher = PROVENANCE_SNAPSHOT_REFERENCE.matcher(content);

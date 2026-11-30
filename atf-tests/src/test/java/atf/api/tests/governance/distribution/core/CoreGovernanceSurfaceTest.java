@@ -40,7 +40,7 @@ public class CoreGovernanceSurfaceTest {
     void rejectsAlteredPublicationBytes(String part) throws Exception {
         var fixture = new BinaryCoreFixture(root);
         if (part.equals("inputs")) {
-            Path metadata = root.resolve("library-provenance.json");
+            Path metadata = atf.libraries.PlatformLibrarySurface.provenance(root);
             Files.writeString(metadata, Files.readString(metadata).replace("NativeTest.java", "AlteredTest.java"));
         } else Files.write(part.equals("jar") ? fixture.jar : fixture.pom, new byte[]{1}, java.nio.file.StandardOpenOption.APPEND);
         String reason = switch (part) { case "jar" -> "GOV-CORE-HASH"; case "pom" -> "GOV-CORE-POM-HASH"; default -> "GOV-CORE-INPUTS-HASH"; };
@@ -72,7 +72,7 @@ public class CoreGovernanceSurfaceTest {
         assertEquals("GOV-CORE-CODESOURCE", assertThrows(IllegalStateException.class, surface::assertBinaryLayout).getMessage());
     }
     @Test void rehashingAnEmptyNativeCatalogCannotAuthorizeIt() throws Exception {
-        new BinaryCoreFixture(root); var mapper = new ObjectMapper(); var file = root.resolve("library-provenance.json");
+        new BinaryCoreFixture(root); var mapper = new ObjectMapper(); var file = atf.libraries.PlatformLibrarySurface.provenance(root);
         var metadata = (ObjectNode) mapper.readTree(file.toFile()); var core = (ObjectNode) metadata.path("coreLibrary");
         var inputs = (ObjectNode) core.path("producerInputs"); inputs.remove("nativeTests");
         core.put("producerInputsSha256", BinaryCoreFixture.digest(inputs)); mapper.writeValue(file.toFile(), metadata);

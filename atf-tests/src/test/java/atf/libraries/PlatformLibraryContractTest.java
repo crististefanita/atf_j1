@@ -24,7 +24,7 @@ class PlatformLibraryContractTest {
                 case "debug-ui" -> AtfDebugUiLauncher.class;
                 default -> atf.testkit.assertions.RecordedAssertions.class;
             });
-            if (Files.exists(root.resolve("library-provenance.json"))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
+            if (Files.exists(atf.libraries.PlatformLibrarySurface.provenance(root))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
         }
     }
 
@@ -32,6 +32,7 @@ class PlatformLibraryContractTest {
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.console.version>fixture</atf.console.version>"
                 + "<atf.mock.version>fixture</atf.mock.version></properties></project>");
         Path lib = Files.createDirectory(root.resolve("lib"));
+        Files.writeString(PlatformLibrarySurface.provenance(root), "{}\n");
         for (String guide : List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md")) Files.writeString(lib.resolve(guide), "# Library usage\n");
         for (String artifact : List.of("console", "mock")) for (String extension : List.of("jar", "pom"))
             Files.writeString(lib.resolve("atf-" + artifact + "-fixture." + extension), "fixture");
@@ -47,6 +48,7 @@ class PlatformLibraryContractTest {
     @Test void theDedicatedGuidesAreRequiredAndDoNotPermitOtherDocumentation(@TempDir Path root) throws Exception {
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.mock.version>fixture</atf.mock.version></properties></project>");
         Path lib = Files.createDirectory(root.resolve("lib"));
+        Files.writeString(PlatformLibrarySurface.provenance(root), "{}\n");
         for (String extension : List.of("jar", "pom")) Files.writeString(lib.resolve("atf-mock-fixture." + extension), "fixture");
         assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertFlatLayout(root), "The usage guides are required");
         var guides = List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md");

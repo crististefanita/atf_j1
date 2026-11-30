@@ -1,7 +1,7 @@
 # Reporting ca bibliotecă — atlasul integrării consumerului
 
 Coordonatele curente, hash-urile și acceptanța consumerului sunt înregistrate în
-[proveniența bibliotecii](../library-provenance.json). Atlasul descrie contractul
+[proveniența bibliotecii](../lib/library-provenance.json). Atlasul descrie contractul
 Reporting exercitat de J1 și limitele sale observabile de integrare.
 
 ## Pe scurt
@@ -20,7 +20,7 @@ sursa bibliotecii face parte din reactorul J1.
 ## Identitatea bibliotecii
 
 Versiunea este declarată în [POM-ul J1](../pom.xml); [lib](../lib) conține
-perechile Core și Reporting JAR/POM, direct în folder. [Proveniența](../library-provenance.json) păstrează
+perechile Core și Reporting JAR/POM, direct în folder. [Proveniența](../lib/library-provenance.json) păstrează
 hash-urile binarului/POM-ului, amprenta intrărilor și catalogul probelor native.
 
 Amprenta identifică inputurile pachetului fără a transporta sursa bibliotecii
@@ -250,6 +250,6 @@ sursa bibliotecii și fișierele din JAR nu se repară în `lib`.
 
 [Ghidul bibliotecii Reporting](../lib/README.Reporting.md) separă intenția
 callerului de inspecția artefactului; apelul legacy rămâne Extent/HTTP.
-[Proveniența curentă a bibliotecii](../library-provenance.json) identifică
+[Proveniența curentă a bibliotecii](../lib/library-provenance.json) identifică
 binarul selectat și acceptanța consumerului; acest reactor descrie contractul
 bibliotecii și verifică folosirea octeților selectați.

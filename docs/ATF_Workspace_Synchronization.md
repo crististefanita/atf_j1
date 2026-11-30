@@ -9,7 +9,7 @@ dependențele sunt identificate prin coordonate Maven și octeții artifactelor.
 POM-ul rădăcină fixează versiunea fiecărei biblioteci, iar `lib` păstrează
 perechea JAR/POM corespunzătoare. `mvn validate` instalează acele fișiere în
 repository-ul Maven selectat, iar modulele consumer compilează și rulează cu
-ele. `library-provenance.json` înregistrează hash-urile artefactelor și
+ele. `lib/library-provenance.json` înregistrează hash-urile artefactelor și
 proveniența pachetelor.
 
 <a id="consumed-library-catalog"></a>
@@ -32,13 +32,14 @@ dependențelor sunt descrise în [indexul local al bibliotecilor](../lib/README.
 ## Fluxul artefactelor
 
 ~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    POM["POM rădăcină<br/>coordonate selectate"] -->|fixează| Pair["lib/<br/>JAR + POM versionate"]
-    Pair -->|mvn validate instalează| Repo["Repository Maven selectat"]
-    Repo -->|rezolvă pentru| Modules["Module J1"]
-    Modules -->|verificări component și integrare| Evidence["Acceptanță consumer"]
-    Pair -. hash-uri și origine .-> Provenance["library-provenance.json"]
-    Governance["Guvernanță artefact"] -. verifică octeți și limite .-> Pair
+    POM["POM root"] -->|fixează| Pair["JAR/POM lib"]
+    Pair -->|instalează| Repo["Cache Maven"]
+    Repo -->|rezolvă| Modules["Module J1"]
+    Modules -->|verifică| Evidence["Acceptanță"]
+    Pair -. identifică .-> Provenance["Proveniență"]
+    Governance["Integritate"] -. verifică .-> Pair
 ~~~
 
 <details>

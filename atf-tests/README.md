@@ -188,7 +188,7 @@ fiecare consumer păstrează responsabilitatea scenariilor proprii:
   păstrând identificatorii, comenzile și exemplele de cod;
 - `governance.documentation.relationship.DocumentationDirectRelationshipGovernanceTest` —
   verifică toate liniile Markdown curente, exemplele delimitate, baseline-ul și
-  `AGENTS.md` pentru referințe în afara contractului local al bibliotecilor. Este
+  [regulile workspace-ului](../docs/ATF_Workspace_Rules.md) pentru referințe în afara contractului local al bibliotecilor. Este
   permisă doar nota marcată cu sursa canonică din fiecare ghid direct din `lib`;
   rutele greșite, textul suplimentar despre alte proiecte și notele din alte locuri sunt respinse;
 - `governance.documentation.DocumentationStyleGovernanceTest` — stil semantic ATF:
@@ -341,6 +341,8 @@ refuză hărțile generale ale proiectului, snapshot-urile de verificare/accepta
 datate ori legate de versiunile bibliotecilor și pointerii provenance către
 rapoarte de rulare comise în repository. Fixture-ul negativ scrie numai în
 directorul temporar JUnit.
+
+Același gate cere un singur [ghid al regulilor workspace-ului](../docs/ATF_Workspace_Rules.md), accesibil din index, și respinge copiile `AGENTS.md` din rădăcină sau din `docs`. `PlatformLibraryIntegrityTest` cere manifestul de proveniență numai în `lib`; probele negative acoperă absența, copiile mutate/duplicate și repararea lor.
 
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compară modulele și scope-ul Kit cu POM-urile reale.

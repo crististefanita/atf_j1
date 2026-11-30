@@ -23,7 +23,7 @@ inspectează separat urmele recovered/exhausted, redactarea și verdictul.
 README-urile [Shop](../../atf-test-practice-shop/README.md) și
 [AutoEx](../../atf-test-auto-ex/README.md) documentează acceptanța opt-in a raportului
 real. Căile istorice ale artefactelor și identitatea pachetului rămân în
-[proveniență](../../library-provenance.json).
+[proveniență](../../lib/library-provenance.json).
 
 <a id="j1-recovery-ide-report-parity-2026-11-22"></a>
 ## J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22 — paritatea raportului IntelliJ

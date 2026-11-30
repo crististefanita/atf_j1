@@ -40,7 +40,7 @@ Folosește scope-ul `compile` pentru suport în `src/main` și `test` numai în
 
 - O singură pereche JAR/POM per bibliotecă, indexul și șase ghiduri, direct
   în `lib`.
-- POM-ul rădăcină `pom.xml` selectează versiunile; `library-provenance.json`
+- POM-ul rădăcină `pom.xml` selectează versiunile; [library-provenance.json](library-provenance.json)
   înregistrează coordonatele, hash-urile și proveniența pachetelor.
 - Guvernanța și acceptanța rulează în TMP; fiecare consumer își verifică profilul
   de dependențe și classpath-ul propriu.
