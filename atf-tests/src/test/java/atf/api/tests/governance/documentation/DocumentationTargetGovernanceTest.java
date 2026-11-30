@@ -36,6 +36,7 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("docs/ATF_Testing_Guide.md")
 @DocumentationTarget("docs/ATF_Test_Changes_Baseline.md")
 @DocumentationTarget("docs/ATF_Workspace_Synchronization.md")
+@DocumentationTarget("docs/ATF_Workspace_Rules.md")
 @DocumentationTarget("docs/ATF_Test_Infrastructure_Annotations.md")
 @DocumentationTarget("docs/README_Atf_BestPractices.md")
 @DocumentationTarget("docs/README_Atf_CodeBestPractices.md")

@@ -17,7 +17,7 @@ POM, artifact files, and provenance.
 | Test Kit | `atf.api:atf-test-kit:1.0.0-k5` | `lib/atf-test-kit-1.0.0-k5.jar` + POM |
 | Debug UI | `atf.api:atf-debug-ui:1.0.0-d1` | `lib/atf-debug-ui-1.0.0-d1.jar` + POM; test-scoped inspector, not a report producer |
 
-The root POM selects the versions. `library-provenance.json` identifies the
+The root POM selects the versions. `lib/library-provenance.json` identifies the
 binary/POM hashes and retained package evidence.
 
 ## Verification surfaces

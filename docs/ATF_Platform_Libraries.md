@@ -36,7 +36,7 @@ flowchart LR
     Pair -->|validate installs| Maven["Maven local repository"]
     Maven -->|dependency resolution| Consumer["J1 modules"]
     Consumer -->|local scenarios| Acceptance["Component and integration evidence"]
-    Provenance["library-provenance.json"] -. hashes and origin .-> Pair
+    Provenance["lib/library-provenance.json"] -. hashes and origin .-> Pair
     Governance["J1 governance"] -. checks .-> Pair
 ~~~
 
@@ -76,7 +76,7 @@ when diagnosing classpath conflicts.
 
 - `lib` contains six current JAR/POM pairs, an index, and one usage guide per
   library. It has no nested repository, source tree, or stale version pair.
-- `library-provenance.json` records coordinates, binary/POM hashes, and
+- `lib/library-provenance.json` records coordinates, binary/POM hashes, and
   package-input evidence. Historical entries remain available for audit.
 - The embedded Maven POM must match the adjacent published POM byte for byte.
   Governance checks the physical artifacts, source-shadow rejection,

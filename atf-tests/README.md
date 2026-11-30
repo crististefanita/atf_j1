@@ -198,7 +198,7 @@ keeps ownership of its application scenarios:
   of visible Markdown prose and Mermaid labels across all documents, while
   preserving identifiers, commands, and code examples;
 - `governance.documentation.relationship.DocumentationDirectRelationshipGovernanceTest` — checks
-  every current Markdown line, fenced example, baseline and `AGENTS.md` for
+  every current Markdown line, fenced example, baseline and [workspace rules](../docs/ATF_Workspace_Rules.md) for
   references outside the local library contract. Only the marked canonical source
   note in each direct `lib` guide is allowed; wrong routes, extra project text
   and source notes elsewhere remain rejected;
@@ -358,6 +358,8 @@ meaning of its label.
 rejects general project maps, dated or library-versioned verification/acceptance
 snapshots, and provenance pointers to committed run reports. Its negative fixture
 writes only under JUnit temporary storage.
+
+The same gate requires one [workspace-rule guide](../docs/ATF_Workspace_Rules.md), reachable from the index, and rejects root or docs `AGENTS.md` copies. `PlatformLibraryIntegrityTest` requires the provenance manifest only under `lib`; negative controls cover absence, misplaced/duplicate copies and repairs.
 
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compares the modules and Kit scope with the actual POMs.

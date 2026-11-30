@@ -5133,3 +5133,51 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary>Workspace rules and provenance — owned change controls</summary>
+
+```yaml
+testChanges:
+  - id: J1-WORKSPACE-LAYOUT-EN-20261130
+    status: VERIFIED
+    base: d46e7f0b68011d574577a2093e95ce40a166b062
+    expires: 2026-12-30
+    reason: Move workspace rules into governed documentation and provenance beside libraries; preserve existing regressions, update readers and add missing, misplaced and duplicate rejection with real repairs.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=d46e7f0b68011d574577a2093e95ce40a166b062" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+  - id: J1-WORKSPACE-LAYOUT-RO-20261130
+    status: VERIFIED
+    base: a3cad08f31f6598e6d192d132440984d074d7995
+    expires: 2026-12-30
+    reason: Move workspace rules into governed documentation and provenance beside libraries; preserve existing regressions, update readers and add missing, misplaced and duplicate rejection with real repairs.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=a3cad08f31f6598e6d192d132440984d074d7995" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+```
+
+</details>

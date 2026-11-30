@@ -1,12 +1,20 @@
 # ATF J1 workspace rules
 
+These rules apply to maintenance across the J1 reactor. Read them explicitly before changing the project; this guide is project documentation rather than an automatically loaded root instruction file.
+
+## At a glance
+
+The live checkout owns sources and acceptance criteria; builds run in separate staging. Preserve local ownership, library identity and aligned EN/RO documentation.
+
+## Working rules
+
 - Treat this checkout as the source of truth for its reactor, configuration,
   Shop/AutoEx scenarios, consumer adapters, and acceptance criteria.
-- Read `docs/ATF_Workspace_Synchronization.md` and
-  `docs/ATF_Build_And_Execution_Safety.md` before changing or delivering code.
-- Consume Core, Reporting, Console, Mock, and Test Kit through the versioned
+- Read [ATF_Workspace_Synchronization.md](ATF_Workspace_Synchronization.md) and
+  [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) before changing or delivering code.
+- Consume Core, Reporting, Console, Mock, Test Kit, and Debug UI through the versioned
   JAR/POM pairs in `lib`. Use the root POM for selected versions and
-  `library-provenance.json` for coordinates, hashes, and recorded package origin.
+  [lib/library-provenance.json](../lib/library-provenance.json) for coordinates, hashes, and recorded package origin.
   Do not copy library source into this reactor.
 - Keep each J1 consumer adapter, domain expectation, configuration, and
   integration test local. Describe shared dependencies by library name,
@@ -45,3 +53,7 @@
   and technical diagnostics use English. Use the scanner shipped in the selected
   versioned Test Kit JAR; do not copy or fork its implementation.
   Localized product strings and deliberate fixture/payload values remain data.
+
+## Verification
+
+[Governance](../atf-tests/README.md) checks the single location of this guide, index navigation and the provenance manifest under `lib`. Follow [documentation practices](README_Atf_DocumentationBestPractices.md) for style, links and EN/RO editions; follow the procedures above for execution and promotion.

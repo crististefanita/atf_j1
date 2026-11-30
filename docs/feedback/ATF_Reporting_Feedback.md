@@ -23,7 +23,7 @@ independently inspect the recovered and exhausted traces, redaction and verdict.
 The [Shop](../../atf-test-practice-shop/README.md) and
 [AutoEx](../../atf-test-auto-ex/README.md) READMEs document the opt-in actual-report
 acceptance. Historical artifact paths and package identity remain in
-[provenance](../../library-provenance.json).
+[provenance](../../lib/library-provenance.json).
 
 <a id="j1-recovery-ide-report-parity-2026-11-22"></a>
 ## J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22 — IntelliJ report parity

@@ -8,7 +8,7 @@ checkout; dependencies are identified by Maven coordinates and artifact bytes.
 
 The root POM pins each library version, and `lib` stores its matching JAR/POM
 pair. `mvn validate` installs those exact files into the selected Maven
-repository for consumer modules to compile and run against. `library-provenance.json`
+repository for consumer modules to compile and run against. `lib/library-provenance.json`
 records artifact hashes and package origin.
 
 <a id="consumed-library-catalog"></a>
@@ -31,13 +31,14 @@ The versions above must match the root POM properties and the filenames in
 ## Artifact flow
 
 ~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    POM["Root POM<br/>selected coordinates"] -->|pins| Pair["lib/<br/>versioned JAR + POM"]
-    Pair -->|mvn validate installs| Repo["Selected Maven repository"]
-    Repo -->|resolves for| Modules["J1 modules"]
-    Modules -->|component and integration checks| Evidence["Consumer acceptance"]
-    Pair -. hashes and origin .-> Provenance["library-provenance.json"]
-    Governance["Artifact governance"] -. verifies bytes and boundaries .-> Pair
+    POM["Root POM"] -->|pins| Pair["lib JAR/POM"]
+    Pair -->|installs| Repo["Maven cache"]
+    Repo -->|resolves| Modules["J1 modules"]
+    Modules -->|verify| Evidence["Acceptance"]
+    Pair -. identifies .-> Provenance["Provenance"]
+    Governance["Integrity"] -. verifies .-> Pair
 ~~~
 
 <details>

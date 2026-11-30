@@ -1,6 +1,6 @@
 # Reporting as a library — consumer integration atlas
 
-Current coordinates, hashes, and consumer acceptance are recorded in [library provenance](../library-provenance.json). This guide describes the Reporting contract exercised by J1 and its observable integration boundaries.
+Current coordinates, hashes, and consumer acceptance are recorded in [library provenance](../lib/library-provenance.json). This guide describes the Reporting contract exercised by J1 and its observable integration boundaries.
 
 ## At a glance
 
@@ -18,7 +18,7 @@ assume library source is part of the J1 reactor.
 ## Library identity
 
 The version is declared in the [J1 POM](../pom.xml); [lib](../lib) contains
-the Core and Reporting JAR/POM pairs directly in the folder. [Provenance](../library-provenance.json) records
+the Core and Reporting JAR/POM pairs directly in the folder. [Provenance](../lib/library-provenance.json) records
 the binary/POM hashes, input fingerprint, and catalog of native checks.
 
 The fingerprint identifies the packaged inputs without carrying library source
@@ -247,6 +247,6 @@ do not patch library source or JAR contents in `lib`.
 ## Explicit profile and temporal sources
 
 [Reporting library contract](../lib/README.Reporting.md) separates caller intent from artifact inspection; the legacy call remains Extent/HTTP.
-The [current library provenance](../library-provenance.json) identifies the
+The [current library provenance](../lib/library-provenance.json) identifies the
 delivered binary and consumer acceptance; this reactor documents the library
 contract and verifies its own use of the selected bytes.

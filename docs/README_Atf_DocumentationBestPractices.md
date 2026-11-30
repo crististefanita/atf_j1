@@ -119,6 +119,8 @@ Stable documentation and feedback have different cadences. The owner's README
 describes the validated contract; feedback changes dynamically as evidence
 appears, TODOs close, or the remaining boundary changes.
 
+[Workspace rules](ATF_Workspace_Rules.md) belong under `docs` and are linked from its index; the root retains no `AGENTS.md` copy. The [library provenance](../lib/library-provenance.json) manifest belongs in `lib`, beside its JAR/POM pairs; moving it preserves its bytes and the meaning of recorded paths. Update readers, fixtures and links together, with no compatibility copies at the root or under `docs`.
+
 ### Approved baseline takes precedence
 
 - the approved root README is the project's editorial and visual baseline;

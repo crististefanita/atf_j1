@@ -48,6 +48,8 @@ those dependencies are used and how local behavior is verified.
 
 ## Working rule for changes
 
+Apply the [workspace rules](ATF_Workspace_Rules.md) across the reactor; detailed procedures remain with their owners.
+
 ~~~text
 inspect live code and feedback → stage the smallest change → run the relevant governance and behavior checks → inspect generated evidence → reconcile EN/RO → selectively synchronize
 ~~~
