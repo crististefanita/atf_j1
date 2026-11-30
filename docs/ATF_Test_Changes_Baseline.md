@@ -5194,9 +5194,11 @@ testChanges:
     status: VERIFIED
     base: 4f55d135177902be7d5a8e445c48b6538f5c07fe
     expires: 2026-12-30
-    reason: Adopt config-folder configuration through selected binaries, preserve project bases and path boundaries, verify direct launches and remove fixed versions from catalog negative controls without deleting or weakening regressions.
-    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
+    reason: Adopt the selected binaries and config-folder configuration, preserve project bases and path boundaries; align the finite standalone inventory with ReportConfigurationLayoutTest in the selected artifact while retaining exact-set validation and existing regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
@@ -5204,9 +5206,11 @@ testChanges:
     status: VERIFIED
     base: fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9
     expires: 2026-12-30
-    reason: Adopt config-folder configuration through selected binaries, preserve project bases and path boundaries, verify direct launches and remove fixed versions from catalog negative controls without deleting or weakening regressions.
-    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
+    reason: Adopt the selected binaries and config-folder configuration, preserve project bases and path boundaries; align the finite standalone inventory with ReportConfigurationLayoutTest in the selected artifact while retaining exact-set validation and existing regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
