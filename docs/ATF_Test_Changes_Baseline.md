@@ -5202,9 +5202,11 @@ testChanges:
     status: VERIFIED
     base: 4f55d135177902be7d5a8e445c48b6538f5c07fe
     expires: 2026-12-30
-    reason: Adoptă configurația din config prin binarele selectate, păstrează bazele proiectului și limitele căilor, verifică lansările directe și elimină versiunile fixe din probele negative ale catalogului fără a șterge sau relaxa regresii.
-    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
+    reason: Adoptă binarele și configurația din config, păstrează bazele proiectului și limitele căilor; aliniază inventarul autonom finit cu ReportConfigurationLayoutTest din artefactul selectat și menține verificarea setului exact, fără ștergerea regresiilor.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
@@ -5212,9 +5214,11 @@ testChanges:
     status: VERIFIED
     base: fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9
     expires: 2026-12-30
-    reason: Adoptă configurația din config prin binarele selectate, păstrează bazele proiectului și limitele căilor, verifică lansările directe și elimină versiunile fixe din probele negative ale catalogului fără a șterge sau relaxa regresii.
-    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
+    reason: Adoptă binarele și configurația din config, păstrează bazele proiectului și limitele căilor; aliniază inventarul autonom finit cu ReportConfigurationLayoutTest din artefactul selectat și menține verificarea setului exact, fără ștergerea regresiilor.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
     paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java

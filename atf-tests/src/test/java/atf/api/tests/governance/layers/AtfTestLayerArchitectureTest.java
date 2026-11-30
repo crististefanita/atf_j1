@@ -46,6 +46,7 @@ public class AtfTestLayerArchitectureTest {
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
             "ReportingStandaloneEnvironmentSnapshotTest.java",
+            "ReportConfigurationLayoutTest.java",
             "ReportingStandaloneInspectionResultTest.java",
             "ReportingStandaloneArtifactProfileTest.java",
             "ReportingStandaloneTransportTimingTest.java",
