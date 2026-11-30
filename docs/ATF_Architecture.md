@@ -33,12 +33,12 @@ Cele două module ale aplicațiilor păstrează Test Kit în scopul de test. Dep
 
 | Bibliotecă | Coordonată selectată | Utilizare în J1 |
 |---|---|---|
-| Core | atf.api:atf-core:1.0.0-c4 | Contracte API pentru cereri, răspunsuri, execuție și configurare |
-| Reporting | atf.api:atf-reporting:1.0.0-j26 | Modelul Extent și publicarea rapoartelor HTML consumate de testele locale |
-| Console | atf.api:atf-console:1.0.0-c2 | Ieșire diagnostică structurată |
-| Mock | atf.api:atf-mock:1.0.0-m2 | Transport fals determinist în guvernanță și scenarii de test |
-| Test Kit | atf.api:atf-test-kit:1.0.0-k5 | Adnotări pentru teste, resolvere, suport și guvernanța limbii sursei |
-| Debug UI | atf.api:atf-debug-ui:1.0.0-d1 | Inspectarea read-only a rapoartelor existente, numai din scope-ul de test al `atf-tests` |
+| Core | atf.api:atf-core:1.0.0-c5 | Contracte API pentru cereri, răspunsuri, execuție și configurare |
+| Reporting | atf.api:atf-reporting:1.0.0-j27 | Modelul Extent și publicarea rapoartelor HTML consumate de testele locale |
+| Console | atf.api:atf-console:1.0.0-c3 | Ieșire diagnostică structurată |
+| Mock | atf.api:atf-mock:1.0.0-m3 | Transport fals determinist în guvernanță și scenarii de test |
+| Test Kit | atf.api:atf-test-kit:1.0.0-k6 | Adnotări pentru teste, resolvere, suport și guvernanța limbii sursei |
+| Debug UI | atf.api:atf-debug-ui:1.0.0-d2 | Inspectarea read-only a rapoartelor existente, numai din scope-ul de test al `atf-tests` |
 
 J1 verifică exact octeții JAR/POM selectați și integrările exercitate de propriile teste. Ghidurile bibliotecilor descriu contractele disponibile; acceptanța locală nu pretinde că rulează suita independentă de teste a unei biblioteci.
 

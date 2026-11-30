@@ -7,7 +7,7 @@
 | Aspect | Contractul J1 |
 |---|---|
 | Ownerul producerului și feedback-ului | Producerul deține modulul sursă, testele native, pachetul, contractul API și feedback-ul comun. |
-| Artifact selectat | `atf.api:atf-debug-ui:1.0.0-d1`; POM-ul rădăcină, POM-ul alăturat, proveniența și hash-urile trebuie să coincidă. |
+| Artifact selectat | `atf.api:atf-debug-ui:1.0.0-d2`; POM-ul rădăcină, POM-ul alăturat, proveniența și hash-urile trebuie să coincidă. |
 | Scope J1 | Numai classpath-ul de test `atf-tests`; modulele aplicației nu depind de inspector. |
 | Dependență runtime | POM-ul publicat aduce proiecția Console; Core este tranzitiv prin Console. |
 | Ownership-ul raportului | Shop și AutoEx își păstrează contractele, aserțiunile și acceptanța rapoartelor proprii. |

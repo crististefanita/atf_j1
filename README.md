@@ -36,11 +36,11 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 | Execuție și build | [Java 21 · Maven](pom.xml) | Compilează cele cinci module locale; Maven Surefire rulează testele selectate. |
 | Teste și suite | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declară cazurile de test și selectează suite și teste individuale. |
 | Automatizarea browserului | [Playwright pentru Java](atf-ui/pom.xml) | Deține sesiunile de browser, acțiunile UI, observațiile traficului și capturile viewport-ului. |
-| Transport API | [ATF Core](lib/atf-core-1.0.0-c4.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
-| Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c4.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
-| Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k5.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
-| Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/atf-reporting-1.0.0-j26.pom) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
-| Inspectarea rapoartelor | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d1.pom) | Servește HTML-ul generat în mod read-only; verdictele și acceptanța randării rămân separate. |
+| Transport API | [ATF Core](lib/atf-core-1.0.0-c5.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
+| Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c5.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
+| Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
+| Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
+| Inspectarea rapoartelor | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Servește HTML-ul generat în mod read-only; verdictele și acceptanța randării rămân separate. |
 | Documentație | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
 | Întreținerea documentației | Node.js · [instrumentele edițiilor](atf-tests/tools/documentation-editions.mjs) | Rulează separat verificările parității EN/RO și [testele lor de regresie](atf-tests/tools/documentation-editions.test.mjs). |
 
@@ -134,6 +134,8 @@ Alege nivelul minim care observă contractul. Nivelul testului, canalul de execu
 <a id="verificare"></a>
 
 ## Verificare
+
+Configurația comună este [config/atf.yaml](config/atf.yaml); [descoperirea și bazele căilor](docs/ATF_Workspace_Synchronization.md#runtime-configuration) păstrează aceleași ieșiri la lansarea din rădăcină sau dintr-un modul.
 
 Folosește JDK 21 și Maven dintr-o copie izolată, cu directoare de ieșire și cache Maven proprii. Începe cu suita de guvernanță a întregului reactor; comanda include modulele necesare fără a cere aceeași suită modulelor care nu o dețin.
 

@@ -38,6 +38,8 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 - Scope-urile și resursele sunt per invocare; închideți-le și păstrați cauza inițială. Politicile globale nu devin izolate între cititori externi printr-un lock local.
 - Scannerul limbii sursei este folosit numai de testele de guvernanță, nu de aplicație. Fiecare consumer deține inventarul surselor, excepțiile pentru date localizate și testul de adopție.
 
+`AtfTestKitConfigurationLoader` verifică `config` pentru YAML comun sau dedicat. Căile rămân implicit relative la YAML; `testKit.baseDirectory: project` selectează părintele directorului `config` pentru rezolvarea surselor și resurselor în limitele acelei baze.
+
 ---
 
 Înregistrează constatările Test Kit după coordonata Maven, versiune și hash-urile JAR/POM. Păstrează comportamentul de adopție și verificările de păstrare a valorilor în modulul J1 afectat.

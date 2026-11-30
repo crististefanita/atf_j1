@@ -40,6 +40,8 @@ Calea cere opt-in, consolă activă și eveniment cu artifact confirmat; `detail
 
 Console depinde de Core; Kit este opțional pentru legătura JUnit. Proiecția rămâne diagnostică: comparația și verdictul aparțin testului.
 
+Console reutilizează descoperirea Core pentru `atf.yaml/yml`, inclusiv `config/atf.yaml/yml`; căile explicite din proprietăți sau mediu își păstrează prioritatea.
+
 ---
 
 Înregistrează constatările Console după coordonata Maven, versiune și hash-urile JAR/POM. Păstrează constatările despre adaptor lângă modulul J1 afectat.

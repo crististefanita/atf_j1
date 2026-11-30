@@ -39,6 +39,8 @@ var total = body.path("total").decimalValue();
 - Păstrați modelul original pentru comparație; redactarea și preview-ul se aplică la publicarea diagnosticului.
 - Core expune porturi neutre; [Console](README.Console.md), [Mock](README.Mock.md) și [Reporting](README.Reporting.md) au roluri distincte.
 
+Descoperirea Core/API/module verifică directorul cel mai apropiat și subdirectorul `config` înainte de a urca spre părinte; fișierele din rădăcină și căile explicite își păstrează prioritatea.
+
 ---
 
 Înregistrează constatările Core după coordonata Maven, versiune și hash-urile JAR/POM. Ghidul local descrie contractul consumat; proveniența identifică octeții inspectați.

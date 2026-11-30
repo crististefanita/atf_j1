@@ -18,12 +18,12 @@ proveniența pachetelor.
 
 | Bibliotecă | Coordonată Maven | JAR | POM |
 |---|---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c4` | `lib/atf-core-1.0.0-c4.jar` | `lib/atf-core-1.0.0-c4.pom` |
-| Reporting | `atf.api:atf-reporting:1.0.0-j26` | `lib/atf-reporting-1.0.0-j26.jar` | `lib/atf-reporting-1.0.0-j26.pom` |
-| Console | `atf.api:atf-console:1.0.0-c2` | `lib/atf-console-1.0.0-c2.jar` | `lib/atf-console-1.0.0-c2.pom` |
-| Mock | `atf.api:atf-mock:1.0.0-m2` | `lib/atf-mock-1.0.0-m2.jar` | `lib/atf-mock-1.0.0-m2.pom` |
-| Test Kit | `atf.api:atf-test-kit:1.0.0-k5` | `lib/atf-test-kit-1.0.0-k5.jar` | `lib/atf-test-kit-1.0.0-k5.pom` |
-| Debug UI | `atf.api:atf-debug-ui:1.0.0-d1` | `lib/atf-debug-ui-1.0.0-d1.jar` | `lib/atf-debug-ui-1.0.0-d1.pom` |
+| Core | `atf.api:atf-core:1.0.0-c5` | `lib/atf-core-1.0.0-c5.jar` | `lib/atf-core-1.0.0-c5.pom` |
+| Reporting | `atf.api:atf-reporting:1.0.0-j27` | `lib/atf-reporting-1.0.0-j27.jar` | `lib/atf-reporting-1.0.0-j27.pom` |
+| Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` | `lib/atf-console-1.0.0-c3.pom` |
+| Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` | `lib/atf-mock-1.0.0-m3.pom` |
+| Test Kit | `atf.api:atf-test-kit:1.0.0-k6` | `lib/atf-test-kit-1.0.0-k6.jar` | `lib/atf-test-kit-1.0.0-k6.pom` |
+| Debug UI | `atf.api:atf-debug-ui:1.0.0-d2` | `lib/atf-debug-ui-1.0.0-d2.jar` | `lib/atf-debug-ui-1.0.0-d2.pom` |
 
 Versiunile de mai sus trebuie să corespundă proprietăților din POM-ul rădăcină
 și numelor de fișier din `lib`. Utilizarea bibliotecilor și limitele
@@ -73,6 +73,38 @@ fișier de setări și repository local. Nu adăuga modulele-sursă ale bibliote
 Debug UI este selectat numai în scope-ul `test` al `atf-tests`. Producătorul
 deține sursa și feedback-ul comun; J1 deține dependența selectată și acceptanța
 artifactului fizic. Shop și AutoEx nu depind de inspector.
+
+<a id="runtime-configuration"></a>
+<a id="configuratia-de-executie"></a>
+
+## Configurația de execuție
+
+[config/atf.yaml](../config/atf.yaml) este configurația comună a proiectului. Core, Reporting, Console și Test Kit o descoperă din rădăcină sau dintr-un modul, inclusiv la lansarea directă din IntelliJ.
+
+~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
+flowchart LR
+  Start["Director lansare"] -->|descoperă| Yaml["config/atf.yaml"]
+  Yaml -->|selectează| Project["Rădăcină proiect"]
+  Project -->|limitează| Report["Rapoarte"]
+  Project -. limitează .-> Kit["Căi Test Kit"]
+~~~
+
+<details>
+<summary><strong>Legendă — descoperire și căi limitate la proiect</strong></summary>
+
+Bibliotecile verifică fiecare director și apoi subdirectorul său `config`, înainte de a urca spre părinte; căile explicite păstrează prioritatea. J1 păstrează un singur YAML comun în `config`, fără copii `atf.yaml` sau `atf.yml` în rădăcină.
+
+| Configurație | Contract J1 |
+|---|---|
+| `reporting.extent.outputDirectoryBase: project` | Rezolvă `artifacts/reports` față de rădăcina proiectului, independent de directorul lansării. |
+| `testKit.baseDirectory: project` | Păstrează căile surselor și resurselor relative la proiect. |
+| Limitele căilor | Ieșirile prin `..` rămân respinse; nu muta rapoartele sub `config` pentru a ocoli validarea. |
+| Configurații explicite | Proprietățile și variabilele de mediu ale loaderului păstrează precedența; implicit, căile rămân relative la YAML. |
+
+`ConsoleDefaultsGovernanceTest` verifică fișierul efectiv descoperit din fiecare modul, baza rapoartelor și a Test Kit, copiile greșite și reparările. Verificările folosesc perechile binare selectate de POM, fără surse paralele ale bibliotecilor.
+
+</details>
 
 ## Modificări și păstrarea dovezilor
 

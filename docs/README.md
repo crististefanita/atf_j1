@@ -46,6 +46,8 @@ POM-ul rădăcină este sursa normativă pentru reactor și versiunile dependen�
 
 ## Regula de lucru pentru modificări
 
+Configurația comună a reactorului este [config/atf.yaml](../config/atf.yaml); [ghidul de sincronizare](ATF_Workspace_Synchronization.md#runtime-configuration) explică descoperirea și căile limitate la proiect.
+
 Aplică [regulile workspace-ului](ATF_Workspace_Rules.md) întregului reactor; procedurile detaliate rămân la ownerii lor.
 
 ~~~text

@@ -77,19 +77,14 @@ flowchart LR
 <details>
 <summary><strong>Legendă — configurație capturată la composition root</strong></summary>
 
-Configurația de raportare este capturată o singură dată, la composition root.
-O cale YAML relativă se rezolvă față de `startDirectory`-ul capturat, iar
-`reporting.extent.outputDirectory` se rezolvă față de directorul YAML. Căile
-care ies prin `..` din acel director sunt respinse înainte de publicare. Astfel
-două rulări IntelliJ cu rădăcini diferite nu pot ajunge accidental la același
-output printr-un `user.dir` schimbat sau printr-un path relativ ambiguu.
+Configurația de raportare este capturată o singură dată, la composition root. O cale YAML relativă se rezolvă față de `startDirectory`-ul capturat, iar ieșirea este limitată la baza selectată: implicit directorul YAML, sau rădăcina proiectului pentru `outputDirectoryBase: project` într-un fișier din `config`. Configurația comună J1 din `config/atf.yaml` selectează baza proiectului, păstrând `artifacts/reports` și respingerea căilor care ies din bază.
 
 Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
-| YAML | atf.yaml · captured once |
-| Baze de căi | startDirectory + YAML directory |
+| YAML | config/atf.yaml · capturat o dată |
+| Baze de căi | startDirectory + baza de ieșire selectată |
 | Validare | validate boundaries · reject .. escape |
 
 </details>
@@ -223,7 +218,7 @@ mvn -o -f "$stage\pom.xml" test
 Pentru execuția Java se păstrează aceeași regulă într-un staging extern
 checkout-ului, de exemplu `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Sursele se
 resynchronizează înainte de build; `target`, rapoartele și dump-urile rămân
-excluse din sync. Testele J1 care generează rapoarte acceptă -Datf.test.reportDirectory=<stage>/artifacts/reports; scenariile configurate pot utiliza și -Datf.report.config=<stage>/atf.yaml. Consultă README-ul modulului pentru proprietățile acceptate și păstrează rapoartele generate în staging-ul selectat, indiferent de working directory-ul IDE sau Maven.
+excluse din sync. Testele J1 care generează rapoarte acceptă -Datf.test.reportDirectory=<stage>/artifacts/reports; scenariile configurate pot utiliza și -Datf.report.config=<stage>/config/atf.yaml. Consultă README-ul modulului pentru proprietățile acceptate și păstrează rapoartele generate în staging-ul selectat, indiferent de working directory-ul IDE sau Maven.
 
 </details>
 

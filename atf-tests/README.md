@@ -428,6 +428,8 @@ indexul `docs/feedback/README.md` se păstrează permanent.
 
 ## Guvernanța detaliilor la consolă
 
+`ConsoleDefaultsGovernanceTest` cere configurația comună în `config/atf.yaml` și verifică descoperirea efectivă din rădăcină și din fiecare modul prin Core, Reporting, Console și Test Kit. Baza proiectului păstrează ieșirea rapoartelor și căile Test Kit; probele negative acoperă copii în rădăcină, absența fișierului, ieșiri prin `..`, override-uri explicite și repararea configurației.
+
 `ConsoleDefaultsGovernanceTest` protejează detaliile implicite și conectarea
 UI/API folosite de modulele consumer. Biblioteca Console selectată furnizează
 formatarea și livrarea evenimentelor; override-ul YAML `false` rămâne suportat.
