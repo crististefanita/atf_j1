@@ -443,6 +443,8 @@ the `docs/feedback/README.md` index is retained permanently.
 
 ## Console detail governance
 
+`ConsoleDefaultsGovernanceTest` requires the shared configuration under `config/atf.yaml` and checks actual discovery from the root and every module through Core, Reporting, Console and Test Kit. The project base preserves report output and Test Kit paths; negative controls cover root copies, missing configuration, parent escapes, explicit overrides and restored configuration.
+
 `ConsoleDefaultsGovernanceTest` protects the local default details and UI/API
 wiring used by consumer modules. The selected Console library supplies event
 formatting and delivery; the YAML `false` override remains supported.

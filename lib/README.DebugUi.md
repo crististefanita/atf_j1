@@ -7,7 +7,7 @@
 | Concern | J1 contract |
 |---|---|
 | Producer and feedback owner | The producer owns the source module, native tests, package, API contract, and shared feedback. |
-| Selected artifact | `atf.api:atf-debug-ui:1.0.0-d1`; the root POM, adjacent POM, provenance, and hashes must agree. |
+| Selected artifact | `atf.api:atf-debug-ui:1.0.0-d2`; the root POM, adjacent POM, provenance, and hashes must agree. |
 | J1 scope | `atf-tests` test classpath only; the application modules do not depend on the inspector. |
 | Runtime dependency | The published POM brings in the Console projection; Core is transitive through Console. |
 | Report ownership | Shop and AutoEx keep their own report contracts, assertions, and acceptance. |

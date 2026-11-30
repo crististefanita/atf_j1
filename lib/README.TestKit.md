@@ -38,6 +38,8 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 - Scopes and resources are per invocation; close them and preserve the original cause. A local lock does not isolate global policies from external readers.
 - The source-language scanner is used by governance tests only; it is not an application dependency. Each consumer owns its source inventory, localized-data exceptions, and adoption test.
 
+`AtfTestKitConfigurationLoader` checks `config` for shared or dedicated YAML. Paths stay YAML-relative by default; `testKit.baseDirectory: project` selects the parent of `config` for bounded source/resource resolution.
+
 ---
 
 Record Test Kit findings against its Maven coordinate, version, and JAR/POM hashes. Keep adoption behavior and value-retention checks with the affected J1 module.

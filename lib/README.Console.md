@@ -40,6 +40,8 @@ The path requires opt-in, an enabled console, and an event with a confirmed arti
 
 Console depends on Core; Kit is optional for JUnit integration. The projection is diagnostic: the comparison and verdict belong to the test.
 
+Console reuses Core discovery for `atf.yaml/yml`, including `config/atf.yaml/yml`, while explicit property/environment paths retain priority.
+
 ---
 
 Record Console findings against its Maven coordinate, version, and JAR/POM hashes. Keep consumer-adapter findings with the affected J1 module.

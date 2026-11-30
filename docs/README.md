@@ -48,6 +48,8 @@ those dependencies are used and how local behavior is verified.
 
 ## Working rule for changes
 
+The shared reactor configuration is [config/atf.yaml](../config/atf.yaml); the [synchronization guide](ATF_Workspace_Synchronization.md#runtime-configuration) explains discovery and project-bounded paths.
+
 Apply the [workspace rules](ATF_Workspace_Rules.md) across the reactor; detailed procedures remain with their owners.
 
 ~~~text

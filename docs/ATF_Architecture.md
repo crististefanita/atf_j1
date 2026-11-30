@@ -33,12 +33,12 @@ The two application modules keep Test Kit in test scope. Their direct ATF depend
 
 | Library | Selected coordinate | J1 use |
 |---|---|---|
-| Core | atf.api:atf-core:1.0.0-c4 | API request, response, execution, and configuration contracts |
-| Reporting | atf.api:atf-reporting:1.0.0-j26 | Extent model and HTML report publication consumed by local tests |
-| Console | atf.api:atf-console:1.0.0-c2 | Structured diagnostic output |
-| Mock | atf.api:atf-mock:1.0.0-m2 | Deterministic fake transport in governance and test scenarios |
-| Test Kit | atf.api:atf-test-kit:1.0.0-k5 | Test-level annotations, resolvers, source-language governance, and test support |
-| Debug UI | atf.api:atf-debug-ui:1.0.0-d1 | Read-only inspection of existing report artifacts from `atf-tests` test scope |
+| Core | atf.api:atf-core:1.0.0-c5 | API request, response, execution, and configuration contracts |
+| Reporting | atf.api:atf-reporting:1.0.0-j27 | Extent model and HTML report publication consumed by local tests |
+| Console | atf.api:atf-console:1.0.0-c3 | Structured diagnostic output |
+| Mock | atf.api:atf-mock:1.0.0-m3 | Deterministic fake transport in governance and test scenarios |
+| Test Kit | atf.api:atf-test-kit:1.0.0-k6 | Test-level annotations, resolvers, source-language governance, and test support |
+| Debug UI | atf.api:atf-debug-ui:1.0.0-d2 | Read-only inspection of existing report artifacts from `atf-tests` test scope |
 
 J1 verifies the exact selected JAR/POM bytes and the integrations exercised by its own tests. The library guides describe the available contract; local acceptance does not claim to execute a library's independent test suite.
 

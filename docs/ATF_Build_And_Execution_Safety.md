@@ -76,19 +76,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — configuration captured at the composition root</strong></summary>
 
-Reporting configuration is captured once at the composition root. A relative
-YAML path resolves against the captured `startDirectory`, while
-`reporting.extent.outputDirectory` resolves against the YAML directory. Paths
-that escape that directory through `..` are rejected before publication. This
-prevents two IntelliJ runs with different roots from accidentally sharing an
-output because `user.dir` changed or a relative path is ambiguous.
+Reporting configuration is captured once at the composition root. A relative YAML path resolves against the captured `startDirectory`, while output is bounded by the selected base: the YAML directory by default, or the project root for `outputDirectoryBase: project` in a file under `config`. The shared J1 `config/atf.yaml` selects the project base, preserving `artifacts/reports` and rejection of paths that escape that base.
 
 The short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|
-| YAML | atf.yaml · captured once |
-| Path bases | startDirectory + YAML directory |
+| YAML | config/atf.yaml · captured once |
+| Path bases | startDirectory + selected output base |
 | Validation | validate boundaries · reject `..` escape |
 
 </details>
@@ -221,7 +216,7 @@ mvn -o -f "$stage\pom.xml" test
 For Java execution, keep the same rule in staging external to the
 checkout, for example `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Resynchronize
 sources before the build; `target`, reports, and dumps remain
-excluded from sync. J1 report-producing tests accept -Datf.test.reportDirectory=<stage>/artifacts/reports; configured scenarios may also use -Datf.report.config=<stage>/atf.yaml. Check the owning module README for supported properties and keep generated reports under the selected stage, independent of the IDE or Maven working directory.
+excluded from sync. J1 report-producing tests accept -Datf.test.reportDirectory=<stage>/artifacts/reports; configured scenarios may also use -Datf.report.config=<stage>/config/atf.yaml. Check the owning module README for supported properties and keep generated reports under the selected stage, independent of the IDE or Maven working directory.
 
 </details>
 

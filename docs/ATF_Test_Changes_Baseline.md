@@ -5183,3 +5183,33 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary>Config-folder configuration — owned change controls</summary>
+
+```yaml
+testChanges:
+  - id: J1-CONFIG-LAYOUT-EN-20261130
+    status: VERIFIED
+    base: 4f55d135177902be7d5a8e445c48b6538f5c07fe
+    expires: 2026-12-30
+    reason: Adopt config-folder configuration through selected binaries, preserve project bases and path boundaries, verify direct launches and remove fixed versions from catalog negative controls without deleting or weakening regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+  - id: J1-CONFIG-LAYOUT-RO-20261130
+    status: VERIFIED
+    base: fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9
+    expires: 2026-12-30
+    reason: Adopt config-folder configuration through selected binaries, preserve project bases and path boundaries, verify direct launches and remove fixed versions from catalog negative controls without deleting or weakening regressions.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=ConsoleDefaultsGovernanceTest,DocumentedLibraryCatalogTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,SourceLanguageGovernanceTest,RootReadmeGovernanceTest,DocumentationTargetGovernanceTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+```
+
+</details>

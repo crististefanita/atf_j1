@@ -36,11 +36,11 @@ The [root POM](pom.xml) declares five local modules. The table describes local o
 | Runtime and build | [Java 21 · Maven](pom.xml) | Compiles the five local modules; Maven Surefire runs the selected tests. |
 | Tests and suites | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declares test cases and selects suites and individual tests. |
 | Browser automation | [Playwright for Java](atf-ui/pom.xml) | Owns browser sessions, UI actions, traffic observations and viewport captures. |
-| API transport | [ATF Core](lib/atf-core-1.0.0-c4.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
-| Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c4.pom) | Loads configuration and maps request, response and evidence data. |
-| Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k5.pom) | Classifies tests, captures launch context and records component assertions. |
-| Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j26.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
-| Report inspection | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d1.pom) | Serves generated HTML read-only; scenario verdicts and rendered acceptance remain separate. |
+| API transport | [ATF Core](lib/atf-core-1.0.0-c5.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
+| Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c5.pom) | Loads configuration and maps request, response and evidence data. |
+| Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Classifies tests, captures launch context and records component assertions. |
+| Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
+| Report inspection | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Serves generated HTML read-only; scenario verdicts and rendered acceptance remain separate. |
 | Documentation | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Maintains guides and architecture diagrams. |
 | Documentation maintenance | Node.js · [edition tools](atf-tests/tools/documentation-editions.mjs) | Runs standalone EN/RO parity checks and their [regression tests](atf-tests/tools/documentation-editions.test.mjs). |
 
@@ -134,6 +134,8 @@ Choose the smallest layer that observes the contract. Test level, execution chan
 <a id="verificare"></a>
 
 ## Verify
+
+Shared configuration is [config/atf.yaml](config/atf.yaml); [discovery and path bases](docs/ATF_Workspace_Synchronization.md#runtime-configuration) keep the same output when launching from the root or a module.
 
 Use JDK 21 and Maven from an isolated copy with its own output directories and Maven cache. Start with the whole-reactor governance suite; this command includes required modules without requesting the same suite from modules that do not own it.
 

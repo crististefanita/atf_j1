@@ -23,23 +23,25 @@ public class DocumentedLibraryCatalogTest {
     void staleVersionInTheCatalogIsRejected() throws Exception {
         Path root = locateProjectRoot();
         String current = catalog(root);
-        String stale = current.replace("atf.api:atf-reporting:1.0.0-j26",
-                "atf.api:atf-reporting:1.0.0-j24");
+        String coordinate = "atf.api:atf-reporting:" + atf.libraries.PlatformLibrarySurface.version(root, "reporting");
+        String stale = current.replace(coordinate, "atf.api:atf-reporting:unselected");
         assertTrue(!current.equals(stale), "the Reporting coordinate must be present in the catalog");
         var failures = inspect(root, stale, libraryIndex(root));
         assertTrue(failures.stream().anyMatch(failure ->
-                failure.contains("atf.api:atf-reporting:1.0.0-j26 rows=0; expected=1")));
+                failure.contains(coordinate + " rows=0; expected=1")));
     }
 
     @Test
     void catalogMustNameTheSelectedPhysicalPair() throws Exception {
         Path root = locateProjectRoot();
         String current = catalog(root);
-        String changed = current.replace("lib/atf-core-1.0.0-c4.jar", "lib/atf-core-1.0.0-c3.jar");
+        String version = atf.libraries.PlatformLibrarySurface.version(root, "core");
+        String jar = "lib/atf-core-" + version + ".jar";
+        String changed = current.replace(jar, "lib/atf-core-unselected.jar");
         assertTrue(!current.equals(changed), "the selected Core JAR must be documented");
         var failures = inspect(root, changed, libraryIndex(root));
         assertTrue(failures.stream().anyMatch(failure ->
-                failure.contains("atf.api:atf-core:1.0.0-c4 must name lib/atf-core-1.0.0-c4.jar")));
+                failure.contains("atf.api:atf-core:" + version + " must name " + jar)));
     }
 
     @Test

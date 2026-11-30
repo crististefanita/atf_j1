@@ -9,7 +9,7 @@ artifact and exercise the J1 integrations that use it.
 | Contract | Current J1 verification |
 |---|---|
 | Runtime | Java 21; dependency versions are fixed in the published POM |
-| Artifact | `atf.api:atf-core:1.0.0-c4`, stored in `lib` |
+| Artifact | `atf.api:atf-core:1.0.0-c5`, stored in `lib` |
 | Distribution | One flat JAR/POM pair; no reactor parent or shadow source |
 | Provenance | `coreLibrary` records coordinates, hashes, inputs, and package evidence |
 | Consumer scope | HTTP, configuration, JSON, and lifecycle used by local modules |

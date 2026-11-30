@@ -17,12 +17,12 @@ records artifact hashes and package origin.
 
 | Library | Maven coordinate | JAR | POM |
 |---|---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c4` | `lib/atf-core-1.0.0-c4.jar` | `lib/atf-core-1.0.0-c4.pom` |
-| Reporting | `atf.api:atf-reporting:1.0.0-j26` | `lib/atf-reporting-1.0.0-j26.jar` | `lib/atf-reporting-1.0.0-j26.pom` |
-| Console | `atf.api:atf-console:1.0.0-c2` | `lib/atf-console-1.0.0-c2.jar` | `lib/atf-console-1.0.0-c2.pom` |
-| Mock | `atf.api:atf-mock:1.0.0-m2` | `lib/atf-mock-1.0.0-m2.jar` | `lib/atf-mock-1.0.0-m2.pom` |
-| Test Kit | `atf.api:atf-test-kit:1.0.0-k5` | `lib/atf-test-kit-1.0.0-k5.jar` | `lib/atf-test-kit-1.0.0-k5.pom` |
-| Debug UI | `atf.api:atf-debug-ui:1.0.0-d1` | `lib/atf-debug-ui-1.0.0-d1.jar` | `lib/atf-debug-ui-1.0.0-d1.pom` |
+| Core | `atf.api:atf-core:1.0.0-c5` | `lib/atf-core-1.0.0-c5.jar` | `lib/atf-core-1.0.0-c5.pom` |
+| Reporting | `atf.api:atf-reporting:1.0.0-j27` | `lib/atf-reporting-1.0.0-j27.jar` | `lib/atf-reporting-1.0.0-j27.pom` |
+| Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` | `lib/atf-console-1.0.0-c3.pom` |
+| Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` | `lib/atf-mock-1.0.0-m3.pom` |
+| Test Kit | `atf.api:atf-test-kit:1.0.0-k6` | `lib/atf-test-kit-1.0.0-k6.jar` | `lib/atf-test-kit-1.0.0-k6.pom` |
+| Debug UI | `atf.api:atf-debug-ui:1.0.0-d2` | `lib/atf-debug-ui-1.0.0-d2.jar` | `lib/atf-debug-ui-1.0.0-d2.pom` |
 
 The versions above must match the root POM properties and the filenames in
 `lib`. Library usage and dependency boundaries are described in the
@@ -72,6 +72,38 @@ imports.
 Debug UI is selected only in `atf-tests` test scope. The producer owns its source and
 shared feedback; J1 owns the selected dependency and its physical-artifact
 acceptance. Shop and AutoEx do not depend on the inspector.
+
+<a id="runtime-configuration"></a>
+<a id="configuratia-de-executie"></a>
+
+## Runtime configuration
+
+[config/atf.yaml](../config/atf.yaml) is the shared project configuration. Core, Reporting, Console and Test Kit discover it from the root or a module, including direct IntelliJ launches.
+
+~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
+flowchart LR
+  Start["Launch dir"] -->|discovers| Yaml["config/atf.yaml"]
+  Yaml -->|selects| Project["Project root"]
+  Project -->|bounds| Report["Reports"]
+  Project -. bounds .-> Kit["Test Kit paths"]
+~~~
+
+<details>
+<summary><strong>Legend — discovery and paths bounded by the project</strong></summary>
+
+The libraries check each directory and then its `config` child before moving to the parent; explicit paths retain priority. J1 keeps one shared YAML under `config`, with no root `atf.yaml` or `atf.yml` copies.
+
+| Setting | J1 contract |
+|---|---|
+| `reporting.extent.outputDirectoryBase: project` | Resolves `artifacts/reports` against the project root, independent of the launch directory. |
+| `testKit.baseDirectory: project` | Keeps source and resource paths relative to the project. |
+| Path boundaries | Parent escapes remain rejected; do not move reports under `config` to bypass validation. |
+| Explicit configuration | Loader properties and environment variables retain precedence; paths remain YAML-relative by default. |
+
+`ConsoleDefaultsGovernanceTest` checks the actual discovered file from every module, Reporting and Test Kit bases, misplaced copies and repairs. These checks consume the POM-selected binary pairs without parallel library source.
+
+</details>
 
 ## Change and evidence handling
 

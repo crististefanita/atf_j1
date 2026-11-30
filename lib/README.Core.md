@@ -39,6 +39,8 @@ var total = body.path("total").decimalValue();
 - Keep the original model for comparison; apply redaction and preview limits when publishing diagnostics.
 - Core exposes neutral ports; [Console](README.Console.md), [Mock](README.Mock.md), and [Reporting](README.Reporting.md) have distinct roles.
 
+Core/API/module discovery checks the nearest directory and its config child before walking upward; root files and explicit overrides retain priority.
+
 ---
 
 Record Core findings against its Maven coordinate, version, and JAR/POM hashes. The local guide describes the consumed contract; provenance identifies the inspected bytes.
