@@ -5451,3 +5451,25 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control verificat — admiterea obligatorie a surselor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SOURCE-SCOPE-ADMISSION-20261201
+    status: VERIFIED
+    base: 3c357c5566aef8620d7b262a6acc5c6e84250baa
+    expires: 2026-12-31
+    reason: Reject unknown project roots and empty mandatory source inventories; retain valid module launches, optional inventories and real invalid/repair controls without weakening existing oracles.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=3c357c5566aef8620d7b262a6acc5c6e84250baa" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>

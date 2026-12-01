@@ -258,10 +258,17 @@ sau ieșirea rapoartelor generate.
 de guvernanța nivelurilor și a lizibilității. Citește aceleași rădăcini pentru
 fiecare POM, inclusiv `src/main` și `src/test` din Shop.
 
+
+`locateProjectRoot` cere un director existent și un strămoș cu `pom.xml`,
+`atf-tests` și `atf-validation`; altfel refuză cu `GOV-ROOT`. Verificările de
+lizibilitate la nivel de proiect folosesc `requireAllSources`, care refuză
+un inventar Java gol cu `SOURCE-INVENTORY-EMPTY`. `allSources` păstrează
+semantica opțională pentru fixture-uri și selecții parțiale.
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Pom["POM + defaults"] -->|determină| Roots["Inventar"]
+    Project["Rădăcină validă"] -->|selectează| Pom["POM + defaults"] -->|determină| Roots["Inventar"]
     Roots -->|alimentează| Scan["Guard-uri"]
     Scan -->|identifică| Result["Diagnostic"]
 ```
@@ -281,9 +288,10 @@ flowchart LR
 - O rădăcină goală, ieșită din modul, nesigură sau cu expresie Maven nerezolvată produce diagnostic.
 - Inventarul citește căile literale din POM; nu înlocuiește effective POM,
   moștenirea ori activarea profilelor Maven. Comentariile XML nu declară rădăcini.
-- Guard-ul expresiilor rămâne limitat la testele locale care folosesc Reporting și păstrează cele
-  trei adaptoare revizuite. Detectează namespace-urile ATF actuale și legacy,
-  constructori și apeluri pe mai multe linii, fără exemplele din comentarii/literale.
+- Guard-ul expresiilor se aplică atunci când sursele compoziției Reporting fac parte
+  din reactorul declarat. Acest consumator binar verifică identitatea artifactelor și
+  respinge namespace-urile Reporting copiate; regula apelurilor din surse își păstrează
+  cele trei adaptoare revizuite.
 
 ### Două inventare cu responsabilități distincte
 
@@ -299,6 +307,15 @@ cere compararea surselor compilabile cu cele efectiv inspectate.
 [Proba inventarului](src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
 compilează independent surse în package-uri `target`/`artifacts` și cere detectarea
 încălcării din fiecare fișier; output-ul modulului rămâne în afara selecției.
+
+
+[Admiterea surselor](src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java)
+păstrează refuzurile pentru lansări invalide și inventare obligatorii goale,
+plus reparațiile și rezolvarea corectă dintr-un modul. Absența surselor locale
+Reporting rămâne o limită explicit opțională a acestui consumator binar. Proba
+permanentă lansează ambele intrări reale Jupiter într-un JVM separat: rădăcina
+necunoscută, inventarul gol și sursa invalidă sunt refuzate; repararea trece.
+Directorul global al suitei nu este modificat, iar procesul propriu are o limită de 120 s.
 
 ## Guvernanța schimbării testelor
 

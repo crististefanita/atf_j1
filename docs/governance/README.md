@@ -25,6 +25,7 @@ Inventarul folosește sursele declarate în POM și documentele deținute de pro
 
 | Limită | Verificare permanentă |
 |---|---|
+| Rădăcină de proiect cunoscută și surse obligatorii prezente | ProjectSourceScopeGovernanceTest; `GOV-ROOT` și `SOURCE-INVENTORY-EMPTY` resping evaluările fără intrări |
 | Maximum opt clase în fiecare pachet de teste | AtfPackageCohesionGovernanceTest; fără derogări de dimensiune în teste |
 | Maximum opt intrări directe în fiecare grup de documentație | DocumentationOrganizationGovernanceTest; documente, index și subgrupuri |
 | Linie goală între metode sau constructori adiacenți | AtfSourceReadabilityGovernanceTest și JavaMethodSpacingTest; analiză sintactică JDK |
