@@ -90,3 +90,30 @@ Cele nouă clase de producție formează o responsabilitate de pachet revizuită
 - Revenirea după achiziție păstrează cauza principală și încearcă fiecare eliberare de resurse deținută.
 
 [Verificările native de pregătire](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java) acoperă memoria cache lipsă, calea explicită invalidă și un browser pregătit cu intrare reală.
+
+## Granița anulării inițializării
+
+API-ul curent din același proces returnează obiecte `Page` deținute de SDK. Metoda publică `Playwright.create()` nu oferă timeout de creare sau identificator de anulare înainte de returnare. Întreruperea poate încheia așteptarea Java, în timp ce Node și firele de transport rămân active; aceasta nu eliberează resursele.
+
+Proiectarea necesară izolării păstrează întreaga sarcină de browser într-un proces de lucru. Aceasta este o constrângere arhitecturală pentru un adaptor viitor, fără a reprezenta un înlocuitor implementat al API-ului din același proces.
+
+~~~mermaid
+flowchart LR
+  Host["Gazdă"] -->|pornește| Worker["JVM de lucru"]
+  Worker -->|deține| Native["SDK + browser"]
+  Worker -->|returnează fapte| Report["Raport la gazdă"]
+  Deadline["Termen inițializare"] -->|anulează grupul| Worker
+~~~
+
+<details>
+<summary>Legendă — izolare, rezultate tipizate și responsabilități</summary>
+
+- Procesul de lucru primește o sarcină cunoscută și configurare explicită; `Page`, locatorii și callback-urile rămân în JVM-ul său. Gazda primește fapte imutabile despre rezultat/eșec și referințe la dovezile deținute, în locul unei oglinzi la distanță a SDK-ului.
+- Gazda deține termenul de inițializare și eșecul pregătirii în Extent. Păstrează faptele originale ale eșecului și bugetele existente de acțiune/navigare; oprirea neașteptată sau anularea forțată a procesului nu trebuie să inventeze o achiziție completă a browserului.
+- Producția necesită un grup atomic de procese al sistemului de operare sau izolare echivalentă, inclusiv copiii creați în timpul anulării, eliberare limitată în timp și refuz verificat al rezultatelor întârziate. Un instantaneu al descendenților JVM-ului nu garantează aceasta.
+- [Fixture-ul nativ](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java) blochează Node selectat de SDK înaintea lansării browserului, demonstrează așteptarea întreruptă și eliberează JVM-ul/Node deținute. Califică numai acea topologie fixă a fixture-ului. [Cohorta browserului pregătit](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java) verifică separat interacțiunea reușită în procesul de lucru și eliberarea normală.
+- Importurile implementării private a SDK-ului sunt respinse de [guvernanța arhitecturii](../../../../../../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java). Preîncărcarea intenționată prin `NODE_OPTIONS` din fixture injectează un eșec controlat; selecția Node din producție rămâne neschimbată.
+
+</details>
+
+[API public de creare](https://playwright.dev/java/docs/api/class-playwright#create) · [Inițializarea SDK-ului selectat](https://github.com/microsoft/playwright-java/blob/v1.49.0/playwright/src/main/java/com/microsoft/playwright/impl/PlaywrightImpl.java)

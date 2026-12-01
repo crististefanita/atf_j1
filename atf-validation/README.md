@@ -25,8 +25,8 @@ flowchart LR
     Response["ApiResponse"] -->|oferă valori| Evaluate["Evaluare"]
     Rules["ResponseContract"] -->|declară reguli| Evaluate
     Evaluate -->|păstrează| Decision["ValidationDecision"]
-    Decision -->|publică prin| Sink["ValidationSink"]
-    Sink -->|adaptează dovezi| Consumer["Adaptorul<br/>aplicației"]
+    Decision -->|furnizează| Reporter["Reporter contract"]
+    Reporter -->|publică| Sink["ValidationSink"]
 ```
 
 <details>
@@ -113,6 +113,17 @@ singură zonă de validation, primește toate rândurile într-un tabel agregat,
 publică statusul calculat și se închide determinist. Consumerul poate adapta
 această evidence către portul reporting pe care îl folosește; `atf-reporting`
 nu importă acest modul și nu primește direct `ValidationDecision`.
+
+### Dovezi desprinse de colecția deciziei
+
+Evaluarea sigilează colecția înaintea producerii deciziei; `finished()` descrie finalizarea colecției, fără a confirma scrierea cu succes într-un sink. `ResponseContractReporter` deține publicarea, finalizarea și închiderea exact o dată.
+
+- Constructorul `ValidationDecision` cu patru argumente păstrează numai valoarea furnizată și nu are tabel de compatibilitate.
+- Constructorul compatibil cu cinci argumente copiază tabelul furnizat într-o vedere separată și sigilată; nu sigilează și nu păstrează colecția apelantului.
+- Accesoriul depreciat `table()` nu permite modificarea sau o nouă decizie asupra vederii.
+- Rândurile FAIL colectate rămân FAIL în vederea compatibilă chiar când decizia le proiectează ca WARNING; limitele previzualizării și comparațiile originale sunt păstrate.
+
+[Regresiile instantaneului](src/test/java/atf/validation/evaluation/ValidationDecisionSnapshotTest.java) resping partajarea colecției și modificarea ulterioară. [Protocolul publicării](src/test/java/atf/validation/protocol/ValidationProtocolTest.java) verifică publicarea unică pentru PASS, WARNING și FAIL fără aruncarea unei excepții, păstrând cauza și gestionarea închiderii.
 
 ### Cauza primară și refuzul înaintea evaluării
 

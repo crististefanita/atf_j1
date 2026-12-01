@@ -21,7 +21,7 @@ final class DefaultValidationOutcomePolicy implements ValidationOutcomePolicy {
         if (table.rows().isEmpty()) {
             table.add("Validation assertions", "at least one assertion", "0 assertions registered", false);
         }
-        table.publish();
+        table.seal();
         if (!table.hasFailures()) {
             return new ValidationDecision(table.rows(), AtfReportStatus.PASS,
                     table.rows().size() + " validations passed.", false, table);

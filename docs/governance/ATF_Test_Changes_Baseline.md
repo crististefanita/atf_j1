@@ -5544,3 +5544,36 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Controale verificate — instantanee de validare și analiza izolării SDK</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-VALIDATION-SNAPSHOT-20261201
+    status: VERIFIED
+    evidenceSha256: 479bccc1a0599b2e19bc9e4b1607aeb73091eb6270fd8552cb471d74953d6c33
+    base: fbb2825ca4caf6c3603b0ca211811681f6e34694
+    expires: 2026-12-31
+    reason: Desprinde dovezile imutabile ale deciziei de starea colecției, păstrează constructorii compatibili și previzualizarea și verifică publicarea unică PASS/WARNING/FAIL, menținând verificările existente pentru cauză și închidere.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-validation,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=ValidationDecisionSnapshotTest,ValidationProtocolTest,ValidationOutcomePolicyTest,ShopE2eFailureReportComponentTest,AutoExRunLifecycleAdapterComponentTest" "-Datf.governance.testChanges.baseRef=fbb2825ca4caf6c3603b0ca211811681f6e34694" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-validation/src/test/java/atf/validation/evaluation/ValidationDecisionSnapshotTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-SDK-ISOLATION-ANALYSIS-20261201
+    status: VERIFIED
+    evidenceSha256: 479bccc1a0599b2e19bc9e4b1607aeb73091eb6270fd8552cb471d74953d6c33
+    base: fbb2825ca4caf6c3603b0ca211811681f6e34694
+    expires: 2026-12-31
+    reason: Caracterizează întreruperea SDK-ului public printr-un fixture nativ deținut, verifică eliberarea procesului izolat și browserul pregătit și respinge dependențele de implementarea privată; păstrează deschisă anularea din producție până la calificarea izolării atomice și a graniței tipizate cu gazda.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,PlaywrightRuntimePreparationComponentTest,PlaywrightInitializationIsolationComponentTest" "-Datf.governance.testChanges.baseRef=fbb2825ca4caf6c3603b0ca211811681f6e34694" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+```
+
+</details>

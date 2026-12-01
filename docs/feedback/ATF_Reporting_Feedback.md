@@ -30,9 +30,10 @@ Păstrați constatarea deschisă până trec ambele artefacte generate de IDE.
 
 ## UI-RUNTIME-PREPARATION — limitarea achiziției SDK-ului nativ
 
-**Stare: Deschis. Prioritate: P1. Responsabil:** granița mediului de execuție atf-ui.
+**Stare: Deschis. Prioritate: P1. Responsabil:** granița execuției atf-ui și compoziția consumerilor.
 
-- `Playwright.create()` poate aștepta înaintea achiziției browserului, în afara bugetelor de acțiune/navigare. Regresia nativă are limite independente pentru faze; achiziția din producție nu are încă un termen propriu de anulare.
-- Închideți printr-o graniță de achiziție/anulare acceptată de SDK, care eliberează fiecare proces achiziționat, păstrează cauza inițială și pasul Extent de pregătire eșuată și menține selecția Node a SDK-ului și bugetele de business existente.
+- `com.microsoft.playwright:playwright:1.49.0` poate lăsa Node și firele de transport active după întreruperea așteptării inițializării; încă nu există o instanță publică pentru `close()`. Contractul curent `Page` din același proces nu poate furniza anularea proceselor.
+- Fixture-ul nativ dovedește că întreruperea este insuficientă și eliberează JVM-ul/Node izolate înaintea lansării browserului. Topologia sa fixă nu califică izolarea atomică pentru producție sau un adaptor de browser la distanță.
+- Închideți după ce procesul de lucru deține întreaga sarcină de browser, un grup atomic include copiii creați în timpul anulării și o graniță tipizată de rezultate/eșecuri permite gazdei să publice faptele originale ale cauzei și eșecul pregătirii în Extent. Verificați blocarea, oprirea neașteptată, rezultatele întârziate și comportamentul reușit Shop/AutoEx, păstrând selecția Node a SDK-ului și bugetele de acțiune/navigare.
 
-[Responsabilul execuției](../../atf-ui/src/main/java/atf/ui/playwright/README.md) · [Regresie nativă](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java)
+[Contractul izolării](../../atf-ui/src/main/java/atf/ui/playwright/README.md#granița-anulării-inițializării) · [Fixture nativ](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java)
