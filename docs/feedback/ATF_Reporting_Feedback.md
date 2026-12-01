@@ -28,11 +28,11 @@ Keep this finding open until both IDE-generated artifacts pass.
 
 Close after page-free invariants, retained browser cases and the complete ShopComponentSuite pass with the original limits, then inspect the verdict and expanded evidence in that exact run’s Extent report. Keep exploratory output in TMP; do not publish an aggregate report as qualified before that proof.
 
-## UI-RUNTIME-PREPARATION — prepared browsers before test execution
+## UI-RUNTIME-PREPARATION — bound native SDK acquisition
 
-**Status: Open. Priority: P1. Owner:** browser runtime composition.
+**Status: Open. Priority: P1. Owner:** the atf-ui runtime boundary.
 
-- SDK creation can enter browser installation before launch even when an external browser is selected; action/navigation budgets do not bound that preparation phase.
-- Close after explicit preparation and bounded preflight precede acquisition, an absent required browser fails diagnostically without installation during the test, and SDK-selected Node, original action budgets, failure causes and report cleanup remain verified. An early refusal must still emit owned Extent failure evidence, with an expandable preparation step and the original cause.
+- `Playwright.create()` can wait before browser acquisition, outside the action/navigation budgets. The native regression has independent phase guards; production acquisition still lacks an owned cancellation deadline.
+- Close through an SDK-supported acquisition/cancellation boundary that releases every acquired process, retains the original cause and the failed Extent preparation step, and preserves SDK Node selection and existing business budgets.
 
-[Runtime](../../atf-ui/src/main/java/atf/ui/playwright/PlaywrightUiSession.java) · [Execution safety](../execution/ATF_Build_And_Execution_Safety.md)
+[Runtime owner](../../atf-ui/src/main/java/atf/ui/playwright/README.md) · [Native regression](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java)

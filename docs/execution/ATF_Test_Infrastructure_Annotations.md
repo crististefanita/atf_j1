@@ -198,8 +198,8 @@ it, and conflicts at the same level are rejected.
 - `AtfUiRecoveryResolverTest` and the `AutoExBackendRecoveryComponentTest` /
   `ShopBackendRecoveryComponentTest` probes protect precedence and YAML binding.
 - Exact keys and passive capture are documented in [UI](../../atf-ui/README.md#backend-recovery-through-passive-observation),
-  [AutoEx](../../atf-test-auto-ex/README.md#catalog-be-policy), and
-  [Shop](../../atf-test-practice-shop/README.md#catalog-be-policy).
+  [AutoEx](../../atf-test-auto-ex/docs/api/README.md#catalog-be-policy), and
+  [Shop](../../atf-test-practice-shop/docs/api/README.md#catalog-be-policy).
 
 </details>
 
@@ -249,7 +249,7 @@ Mapping the annotation is the consumer adapter's responsibility:
 
 - If the annotation is absent, all axes remain at the consumer configuration.
 - Mapping and shared report lifecycle are documented in the
-  [Shop README](../../atf-test-practice-shop/README.md#shared-report--consumer-state).
+  [Shop README](../../atf-test-practice-shop/docs/journeys/README.md#shared-report--consumer-state).
 - `ShopE2eContextEvidenceProfileTest` checks the explicit profile and phase aggregation;
   `ReportEvidenceProfileIntegrationTest` checks generic scenario isolation.
 - Live suite reduction has separate criteria in

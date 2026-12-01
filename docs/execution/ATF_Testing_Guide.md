@@ -123,8 +123,8 @@ the test inventory and change policy remain with
 
 ### Individual and suite business acceptance
 
-The explicit probes for [Shop](../../atf-test-practice-shop/README.md#business-failure-acceptance)
-and [AutoEx](../../atf-test-auto-ex/README.md#business-failure-acceptance)
+The explicit probes for [Shop](../../atf-test-practice-shop/docs/execution/README.md#business-failure-acceptance)
+and [AutoEx](../../atf-test-auto-ex/docs/api/README.md#business-failure-acceptance)
 run the real journeys and lifecycle. The fault changes only the fixture
 observation; the expected result, operation, and application verdict remain independent.
 
@@ -165,7 +165,7 @@ healthy neighbor; Tests/Fails/Overview totals must match the JUnit execution.
   collection; the JUnit launcher and browser remain in the consumer.
 
 - `OTHER` does not become a second AutoEx deletion navigation; two real
-  navigations are rejected. The [delete contract](../../atf-test-auto-ex/README.md#delete-account--interrupted-navigation)
+  navigations are rejected. The [delete contract](../../atf-test-auto-ex/docs/journeys/README.md#delete-account--interrupted-navigation)
   separates the full diagnostic from permission to continue, without inventing server-side effects.
 - The default preview of 240, effective screenshot policy, and timeouts remain
   owned by the relevant module; unit tests do not artificially receive an E2E/component contract.
@@ -220,7 +220,7 @@ Move the invariant, not the fixture or the entire test:
 
 | What the test asserts | Owner | What remains local in the consumer |
 |---|---|---|
-| application rules, UI/API paths, payloads, and data propagation | [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md#boundary-between-shop-tests-and-the-reporting-library) / [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md#suites-and-evidence-variants) | all business probes, including mock-backed ones; the mock isolates transport without changing ownership |
+| application rules, UI/API paths, payloads, and data propagation | [`atf-test-practice-shop`](../../atf-test-practice-shop/docs/api/README.md#boundary-between-shop-tests-and-the-reporting-library) / [`atf-test-auto-ex`](../../atf-test-auto-ex/docs/execution/README.md#suites-and-evidence-variants) | all business probes, including mock-backed ones; the mock isolates transport without changing ownership |
 | translation of the application contract to the public Reporting port | the consumer that owns the adapter | business intent/title, mapping the expectation to the exchange, specific status, and local redaction policy |
 | generic Reporting contract described by the selected library | the guide describes its public contract; J1 verifies only local consumer integrations | consumer scenarios and adapters remain in Shop or AutoEx |
 | reusable, strictly test-only APIs and lifecycles: annotations, resolvers, classification, and generic primitives | [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration) | the application keeps its fixture, lifecycle, business assertions, and report publication |
@@ -364,8 +364,8 @@ instrumentation, Reporting owns the projection, and the Kit receives only neutra
 primitives, without application vocabulary or a generic workflow engine.
 
 Current contracts and probes are in the
-[AutoEx stages](../../atf-test-auto-ex/README.md#purchase-stages-and-ui-adapter) and
-[Shop flow separation](../../atf-test-practice-shop/README.md#flow-separation-baseline).
+[AutoEx stages](../../atf-test-auto-ex/docs/journeys/README.md#purchase-stages-and-ui-adapter) and
+[Shop flow separation](../../atf-test-practice-shop/docs/journeys/README.md#flow-separation-baseline).
 Shared verification criteria are in
 [consumer acceptance](#individual-and-suite-business-acceptance).
 

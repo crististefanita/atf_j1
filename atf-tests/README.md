@@ -316,7 +316,7 @@ flowchart LR
 | `atf.core.files.AtfJavaSourceInventory` | package declarations from an already selected root, for cohesion | does not resolve POMs or demonstrate Maven inventory coverage |
 
 A passing Core grouping test does not close the Maven guard-selection gap.
-The [coverage criterion](README.md#shared-java-source-inventory) requires
+The [coverage criterion](#shared-java-source-inventory) requires
 comparing compilable sources with those actually inspected.
 
 The [inventory test](src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
@@ -506,8 +506,8 @@ mvn -pl atf-tests -am test
 mvn -pl atf-tests -am "-Dtest=ConsumerModuleArchitectureGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-Business commands are in [Shop](../atf-test-practice-shop/README.md#quick-verification)
-and [AutoEx](../atf-test-auto-ex/README.md#run-selection), with their own opt-ins.
+Business commands are in [Shop](../atf-test-practice-shop/docs/api/README.md#quick-verification)
+and [AutoEx](../atf-test-auto-ex/docs/execution/README.md#run-selection), with their own opt-ins.
 
 Builds run in external staging (`${ATF_STAGING_ROOT}/...`), without stopping
 active executions. Synchronize only approved files, after rereading live state
@@ -577,3 +577,7 @@ ReportTagNormalizer, whose implementation is in the semantic owner ReportTags.
 - A tenth class is rejected.
 - Replacing a contract with a different type at the same physical count is rejected.
 - The legacy API remains executable; the bridge does not receive a new tag policy.
+
+## Native quality and executed closure
+
+The optional [quality-review profile](../docs/governance/quality/README.md) compiles both source sets, runs pinned native analyzers and checks compiled ownership and output completeness. New VERIFIED controls bind the proposed source snapshot and original native result bytes to an external execution archive. ACTIVE authorization and historical VERIFIED records do not substitute for that qualification.

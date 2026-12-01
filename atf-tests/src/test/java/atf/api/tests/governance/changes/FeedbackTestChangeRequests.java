@@ -23,7 +23,7 @@ final class FeedbackTestChangeRequests {
             new YAMLFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     private static final Set<String> FIELDS = Set.of(
-            "id", "status", "base", "expires", "reason", "proof", "paths", "allowDelete");
+            "id", "status", "base", "expires", "reason", "proof", "paths", "allowDelete", "evidenceSha256");
 
     private FeedbackTestChangeRequests() { }
 
@@ -110,8 +110,11 @@ final class FeedbackTestChangeRequests {
         if (!deletion.isMissingNode() && !deletion.isBoolean()) {
             throw new IllegalArgumentException("allowDelete must be boolean for " + id);
         }
+        String evidence = row.has("evidenceSha256") ? text(row, "evidenceSha256") : null;
+        if (evidence != null && !evidence.matches("[a-f0-9]{64}"))
+            throw new IllegalArgumentException("evidenceSha256 must be an immutable SHA-256 for " + id);
         return new TestChangeRequest(id, status, base, LocalDate.parse(text(row, "expires")),
-                reason, proof, exactPaths, deletion.asBoolean(false), source);
+                reason, proof, exactPaths, deletion.asBoolean(false), source, evidence);
     }
 
     private static String text(JsonNode row, String field) {

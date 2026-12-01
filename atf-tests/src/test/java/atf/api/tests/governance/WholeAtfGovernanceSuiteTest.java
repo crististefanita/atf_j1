@@ -6,6 +6,8 @@ import atf.api.tests.governance.console.ConsoleDefaultsGovernanceTest;
 import atf.api.tests.governance.source.SourceLanguageGovernanceTest;
 import atf.api.tests.governance.source.JavaMethodSpacingTest;
 import atf.api.tests.governance.source.ProjectSourceScopeGovernanceTest;
+import atf.api.tests.governance.changes.evidence.TestChangeEvidenceTest;
+import atf.api.tests.governance.quality.QualityReportsGovernanceTest;
 import atf.api.tests.governance.documentation.structure.DocumentationOrganizationGovernanceTest;
 
 import atf.testkit.AtfIntegrationTest;
@@ -53,6 +55,8 @@ import org.junit.platform.suite.api.Suite;
         SourceLanguageGovernanceTest.class,
         JavaMethodSpacingTest.class,
         ProjectSourceScopeGovernanceTest.class,
+        TestChangeEvidenceTest.class,
+        QualityReportsGovernanceTest.class,
         DocumentationOrganizationGovernanceTest.class,
         ConstantsOwnershipGovernanceTest.class,
         DynamicPathDocumentationArchitectureTest.class,

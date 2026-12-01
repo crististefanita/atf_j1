@@ -79,3 +79,14 @@ The scope contract is in the [UI README](../../../../../../README.md#observation
 the network inspector keeps its ownership and release order separate.
 
 Continue with the [UI module guide](../../../../../../README.md).
+
+## Cohesion and runtime preparation
+
+The nine production classes are a reviewed, frozen package boundary: public operation types and package-private collaborators stay together. The exact-inventory governance rejects a tenth class or a substituted name. Revisit the exception when a new responsibility has an independent caller contract; a folder move that exposes internal seams is not a cohesion repair.
+
+- Provision the selected browser before execution.
+- The driver disables browser downloads, inherits the SDK-selected Node and validates the selected executable.
+- Existing launch, action and navigation budgets remain unchanged.
+- Acquisition rollback preserves the primary cause and attempts every owned release.
+
+[Native preparation checks](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java) cover missing cache, invalid explicit path and a prepared browser with real input.

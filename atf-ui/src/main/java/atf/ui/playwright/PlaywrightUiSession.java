@@ -17,6 +17,8 @@ import java.time.Duration;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
+import java.util.Map;
+import java.util.Optional;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -52,12 +54,20 @@ public final class PlaywrightUiSession implements AutoCloseable {
     /** Opens a session with an injected diagnostic sink; stdout remains console-owned. */
     public static PlaywrightUiSession open(UiBrowserConfiguration configuration,
                                            AtfConsoleSink console) {
-        return open(configuration, console, Playwright::create);
+        Objects.requireNonNull(configuration, "configuration");
+        Objects.requireNonNull(console, "console");
+        Optional<Path> executable = configuredExecutablePath();
+        return open(configuration, console, () -> preparedDriver(configuration, executable), executable);
     }
 
     /** Package-local acquisition seam; production always creates the native driver. */
     static PlaywrightUiSession open(UiBrowserConfiguration configuration, AtfConsoleSink console,
                                     Supplier<Playwright> driverFactory) {
+        return open(configuration, console, driverFactory, configuredExecutablePath());
+    }
+
+    private static PlaywrightUiSession open(UiBrowserConfiguration configuration, AtfConsoleSink console,
+                                            Supplier<Playwright> driverFactory, Optional<Path> executable) {
         Objects.requireNonNull(configuration, "configuration");
         UiActionTrace trace = UiActionTrace.console(Objects.requireNonNull(console, "console"));
         UiViewportScale geometry = new UiViewportScale(configuration);
@@ -73,7 +83,7 @@ public final class PlaywrightUiSession implements AutoCloseable {
             };
             BrowserType.LaunchOptions launchOptions = new BrowserType.LaunchOptions()
                     .setHeadless(configuration.headless());
-            configuredExecutablePath().ifPresent(launchOptions::setExecutablePath);
+            executable.ifPresent(launchOptions::setExecutablePath);
             Browser browser = type.launch(launchOptions);
             resources.add(browser::close);
             BrowserContext context = browser.newContext(new Browser.NewContextOptions()
@@ -91,6 +101,31 @@ public final class PlaywrightUiSession implements AutoCloseable {
                     configuration.timeout(), configuration.retryPolicy(), networkInspector);
         } catch (RuntimeException | Error primary) {
             resources.release(primary);
+            throw primary;
+        }
+    }
+
+    /** Provision browsers before tests; this driver inherits the SDK-selected Node and never downloads browsers. */
+    private static Playwright preparedDriver(UiBrowserConfiguration configuration, Optional<Path> executable) {
+        var rollback = new OwnedResources();
+        try {
+            Playwright driver = Playwright.create(new Playwright.CreateOptions()
+                    .setEnv(Map.of("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1")));
+            rollback.add(driver::close);
+            BrowserType type = switch (configuration.browser()) {
+                case "chromium" -> driver.chromium();
+                case "firefox" -> driver.firefox();
+                case "webkit" -> driver.webkit();
+                default -> throw new IllegalArgumentException("Unsupported browser: " + configuration.browser());
+            };
+            Path browser = executable.orElseGet(() -> Path.of(type.executablePath()).toAbsolutePath().normalize());
+            if (!Files.isRegularFile(browser)) {
+                throw new IllegalStateException("BROWSER-PREPARATION: provision the selected browser before execution; "
+                        + "executable is missing or unreadable: " + browser);
+            }
+            return driver;
+        } catch (RuntimeException | Error primary) {
+            rollback.release(primary);
             throw primary;
         }
     }

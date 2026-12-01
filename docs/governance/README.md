@@ -27,7 +27,7 @@ The inventory uses POM-declared sources and project-owned documents. A diagnosti
 |---|---|
 | Known project root and mandatory source input | ProjectSourceScopeGovernanceTest; `GOV-ROOT` and `SOURCE-INVENTORY-EMPTY` reject unevaluated reviews |
 | At most eight classes in each test package | AtfPackageCohesionGovernanceTest; no test-package size waivers |
-| At most eight immediate entries in each documentation group | DocumentationOrganizationGovernanceTest; documents, index and child groups |
+| At most eight immediate entries in each documentation group | DocumentationOrganizationGovernanceTest; documents, index and child groups, including module-owned documentation |
 | A blank line between adjacent methods or constructors | AtfSourceReadabilityGovernanceTest and JavaMethodSpacingTest; JDK syntax analysis |
 | Active feedback without closed sections | DocumentationContextArtifactGovernanceTest; stable rules remain with their owner |
 | Rules retained in the standard suite | CodeGovernanceSuiteCoverageTest; deliberate omissions are detected |
@@ -40,3 +40,5 @@ The inventory uses POM-declared sources and project-owned documents. A diagnosti
 - Numeric limits do not replace OOP cohesion or semantic review; do not generate automatic refactorings or acceptance scores.
 
 [Documentation index](../README.md)
+
+[Maintained quality review and executed closure](quality/README.md) — native analyzers, compiled boundaries, complete outputs and original execution archives.

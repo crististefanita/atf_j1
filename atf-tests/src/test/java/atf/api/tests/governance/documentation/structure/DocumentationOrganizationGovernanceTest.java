@@ -64,9 +64,75 @@ public class DocumentationOrganizationGovernanceTest {
         assertEquals(List.of(), inspect(root));
     }
 
+    @Test
+    void moduleGuidesHaveTheSameIndexAndEightEntryContract(@TempDir Path root) throws Exception {
+        Path projectDocs = Files.createDirectories(root.resolve("docs"));
+        Files.writeString(projectDocs.resolve("README.md"), "# Documentation\n");
+        Path module = Files.createDirectories(root.resolve("consumer"));
+        Files.writeString(module.resolve("pom.xml"), "<project/>");
+        Path docs = Files.createDirectory(module.resolve("docs"));
+        for (int i = 0; i < 8; i++) Files.writeString(docs.resolve("Guide" + i + ".md"), "# Contract\n");
+        assertTrue(inspect(root).stream().anyMatch(v -> v.code().equals("DOC-DIRECTORY-INDEX")));
+        Files.writeString(docs.resolve("README.md"), "# Module contracts\n");
+        assertTrue(inspect(root).stream().anyMatch(v -> v.code().equals("DOC-DIRECTORY-SIZE")));
+        Path group = Files.createDirectory(docs.resolve("api"));
+        Files.writeString(group.resolve("README.md"), "# API\n");
+        Files.move(docs.resolve("Guide0.md"), group.resolve("Guide0.md"));
+        Files.move(docs.resolve("Guide1.md"), group.resolve("Guide1.md"));
+        assertEquals(List.of(), inspect(root), "A real responsibility split repairs the same module tree");
+        assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(root, group.resolve("Guide0.md")),
+                "Module contracts remain governed even when their filename is not README.md");
+    }
+
+    @Test
+    void consumerOverviewCannotAbsorbItsOwnedGuidesAgain(@TempDir Path root) throws Exception {
+        Path module = Files.createDirectories(root.resolve("atf-test-practice-shop"));
+        Path overview = module.resolve("README.md");
+        Files.writeString(overview, "# Consumer\n" + "detail\n".repeat(241));
+        assertTrue(inspectConsumerOverview(root, module).stream().anyMatch(v -> v.code().equals("DOC-CONSUMER-ENTRYPOINT")));
+        String links = "# Consumer\n\n";
+        for (String role : List.of("execution", "journeys", "api", "reporting")) {
+            Path guide = Files.createDirectories(module.resolve("docs/" + role)).resolve("README.md");
+            Files.writeString(guide, "# Owned contract\n");
+            links += "[" + role + "](docs/" + role + "/README.md)\n";
+        }
+        Files.writeString(overview, links);
+        assertEquals(List.of(), inspectConsumerOverview(root, module));
+        Files.writeString(overview, links.replace("docs/reporting/README.md", "missing.md"));
+        assertEquals(1, inspectConsumerOverview(root, module).size());
+    }
+
+    private static List<DocumentationGovernanceSupport.Violation> inspectConsumerOverview(Path root, Path module) throws IOException {
+        Path overview = module.resolve("README.md");
+        String content = Files.isRegularFile(overview) ? Files.readString(overview) : "";
+        boolean complete = content.lines().count() <= 240;
+        for (String role : List.of("execution", "journeys", "api", "reporting")) {
+            complete &= content.contains("(docs/" + role + "/README.md)");
+            complete &= Files.isRegularFile(module.resolve("docs/" + role + "/README.md"));
+        }
+        return complete ? List.of() : List.of(DocumentationGovernanceSupport.violation(
+                "DOC-CONSUMER-ENTRYPOINT", root, overview, 1, "consumer overview is oversized or loses a responsibility owner",
+                "consumer orientation has at most 240 lines and links execution, journeys, API and reporting owners",
+                "keep the concise overview and restore the four real guide links; preserve detailed contracts at their owners"));
+    }
+
     static List<DocumentationGovernanceSupport.Violation> inspect(Path root) throws IOException {
+        Path project = root.toAbsolutePath().normalize();
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
-        Path docs = root.toAbsolutePath().normalize().resolve("docs");
+        violations.addAll(inspectGroup(project, project.resolve("docs")));
+        try (var modules = Files.list(project)) {
+            for (Path module : modules.filter(Files::isDirectory)
+                    .filter(path -> Files.isRegularFile(path.resolve("pom.xml"))).toList()) {
+                if (Files.isDirectory(module.resolve("docs"))) violations.addAll(inspectGroup(project, module.resolve("docs")));
+                if (List.of("atf-test-practice-shop", "atf-test-auto-ex").contains(module.getFileName().toString()))
+                    violations.addAll(inspectConsumerOverview(project, module));
+            }
+        }
+        return List.copyOf(violations);
+    }
+
+    private static List<DocumentationGovernanceSupport.Violation> inspectGroup(Path root, Path docs) throws IOException {
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
         Map<Path, TreeSet<String>> entries = new TreeMap<>();
         if (!Files.isDirectory(docs)) throw new IOException("Missing documentation root: " + docs);
         try (var files = Files.walk(docs)) {

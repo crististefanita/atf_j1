@@ -144,7 +144,8 @@ public final class ShopE2eContext implements AutoCloseable {
         AtfConsoleSink console = AtfConsoleTestContext.current() == null
                 ? AtfConsoleReporter.configuredStdout()
                 : AtfConsoleTestContext.configuredSink();
-        var acquired = atf.shop.runtime.ShopBrowserRuntime.open(configuration, console);
+        var acquired = acquireBrowser(evidenceProfile, report, launchMetadata,
+                () -> atf.shop.runtime.ShopBrowserRuntime.open(configuration, console));
         try {
             return new ShopE2eContext(configuration, evidenceProfile, report, acquired.browser(), acquired.captures(),
                     ownsReport, acquired.network(), environment, launchMetadata);
@@ -152,6 +153,35 @@ public final class ShopE2eContext implements AutoCloseable {
             FailureAwareCleanup.closeAfterFailure(primary, acquired.browser());
             throw primary;
         }
+    }
+
+    /** Acquisition diagnostics exist even when no page or test-body phase was created. */
+    static atf.shop.runtime.ShopBrowserRuntime acquireBrowser(ReportEvidenceProfile profile, UiExtentReportSession report, ShopLaunchMetadata launch,
+            java.util.function.Supplier<atf.shop.runtime.ShopBrowserRuntime> factory) {
+        try { return factory.get(); }
+        catch (RuntimeException | Error primary) {
+            FailureAwareCleanup.runAll(primary, () -> publishBrowserPreparationFailure(report, profile, launch, primary));
+            throw primary;
+        }
+    }
+
+    private static void publishBrowserPreparationFailure(UiExtentReportSession report, ReportEvidenceProfile profile,
+                                                          ShopLaunchMetadata launch, Throwable primary) {
+        String identity = launch == null ? "ShopBrowserPreparation" : launch.testClass();
+        String title = identity.substring(identity.lastIndexOf('.') + 1);
+        var scenario = startReportScenario(report, profile, title, "Browser preparation failed before the test body");
+        FailureAwareCleanup.runAll(primary,
+                () -> { if (launch != null) launch.publish(scenario); },
+                () -> {
+                    var phase = scenario.startPhase("Browser preparation");
+                    FailureAwareCleanup.runAll(primary,
+                            () -> phase.setup(AtfGherkinKeyword.GIVEN, "Prepared browser", "browser runtime",
+                                    List.of(new AtfAssertion("Browser acquisition", "a provisioned native browser is acquired",
+                                            "browser acquisition was rejected", false)), AtfReportStatus.FAIL),
+                            () -> phase.failureEvidence("Browser preparation failed", "browser runtime", List.of(), primary, ""),
+                            () -> phase.complete(AtfReportStatus.FAIL));
+                },
+                () -> scenario.complete(AtfReportStatus.FAIL));
     }
 
     /** Shared component seam for setup failures; keeps the real cause on the setup phase. */

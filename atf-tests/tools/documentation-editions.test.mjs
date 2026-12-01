@@ -275,3 +275,13 @@ test('pins a reviewed Romanian commit and detects later English documentation dr
     .includes('Documentation changed since the recorded bilingual review.'),
     'the published Romanian branch must still match the pinned documentation review');
 });
+
+test('allows branch evidence identities only inside typed test-change controls', () => {
+  const first = 'a'.repeat(64), second = 'b'.repeat(64);
+  const control = value => '```yaml\ntestChanges:\n  - id: J1-EVIDENCE\n    evidenceSha256: ' + value + '\n```\n';
+  assert.deepEqual(markdownContract('docs/guide.md', control(first)).structure,
+    markdownContract('docs/guide.md', control(second)).structure);
+  const library = value => '```yaml\nlibrary:\n  evidenceSha256: ' + value + '\n```\n';
+  assert.notDeepEqual(markdownContract('docs/guide.md', library(first)).structure,
+    markdownContract('docs/guide.md', library(second)).structure);
+});

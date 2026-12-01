@@ -20,10 +20,34 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @AtfUnitTest
 class ShopApiAssertionsTest {
+    @Test
+    void missingCatalogExchangesRetainAllSixChecksAsExplicitFailures() {
+        var search = exchange(ShopApiOperation.SEARCH.wireValue(), ShopApiRoutes.PRODUCT_SEARCH,
+                ShopApiHttpStatus.OK, "{\"q\":\"Pliers\"}",
+                "{\"data\":[{\"id\":\"p-1\",\"name\":\"Pliers\"}]}");
+        var detail = exchange(HttpMethod.GET.value(), ShopApiRoutes.product("p-1"),
+                ShopApiHttpStatus.OK, "", "{\"id\":\"p-1\",\"name\":\"Pliers\"}");
+        for (var missing : new ShopApiNetworkJournal.Exchange[][]{{null, detail}, {search, null}, {null, null}}) {
+            var checks = ShopApiAssertions.product(missing[0], missing[1], "Pliers", "p-1");
+            assertEquals(6, checks.size(), "Missing captures retain the product projection shape");
+            assertFalse(checks.get(2).passed(), "Identity correlation requires both real captures");
+            if (missing[0] == null) {
+                assertFalse(checks.get(0).passed());
+                assertFalse(checks.get(1).passed());
+                assertFalse(checks.get(4).passed());
+            }
+            if (missing[1] == null) {
+                assertFalse(checks.get(3).passed());
+                assertFalse(checks.get(5).passed());
+            }
+        }
+    }
+
     @Test
     void nearMissProductIdentityFailsPathAssertions() {
         var search = exchange(ShopApiOperation.SEARCH.wireValue(), ShopApiRoutes.PRODUCT_SEARCH,

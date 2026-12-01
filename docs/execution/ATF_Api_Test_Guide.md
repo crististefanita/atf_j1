@@ -160,8 +160,8 @@ own policies.
 | Launch path | Current gate | Owner |
 |---|---|---|
 | configured generic catalog | `live` profile and transport opt-in | `atf-core` |
-| AutoEx API | independent opt-ins `atf.autoex.api.readonly.live.enabled` and `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/README.md#direct-api-and-the-uiapi-evidence-boundary) |
-| authenticated Shop API | permitted authenticated profile, valid fixture, and API mode `LIVE` | [Shop](../../atf-test-practice-shop/README.md#why-the-api-report-differs-from-the-ui-report) |
+| AutoEx API | independent opt-ins `atf.autoex.api.readonly.live.enabled` and `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/docs/api/README.md#direct-api-and-the-uiapi-evidence-boundary) |
+| authenticated Shop API | permitted authenticated profile, valid fixture, and API mode `LIVE` | [Shop](../../atf-test-practice-shop/docs/api/README.md#why-the-api-report-differs-from-the-ui-report) |
 
 In every case, preserve:
 

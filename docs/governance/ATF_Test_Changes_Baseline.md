@@ -3363,7 +3363,7 @@ testChanges:
 ## Compaction-test ownership control
 
 [UI](../../atf-ui/README.md#network-inspector--generic-responsibility-boundary)
-verifies presentation; [Shop](../../atf-test-practice-shop/README.md#api-test-boundary)
+verifies presentation; [Shop](../../atf-test-practice-shop/docs/api/README.md#api-test-boundary)
 verifies cart data and real activation. The Shop exception in testChanges
 does not replace review or behavioral evidence.
 
@@ -5462,6 +5462,77 @@ testChanges:
       - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Verified controls — executed evidence, quality and consumer guides</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-VERIFIED-NATIVE-EVIDENCE-20261201
+    status: VERIFIED
+    evidenceSha256: c69f6ba8baa9eadfa568af6ae18166517fccfa734a93eb3bed66ed0b467590ac
+    base: 5e47c95a7d381e05363af4e83de3d21382e089cf
+    expires: 2026-12-31
+    reason: Separate authorization from executed qualification; bind the reviewed Git tree and diff, control identity, native selectors, positive/rejection results and original report bytes without changing historical records or relaxing existing oracles.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=5e47c95a7d381e05363af4e83de3d21382e089cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSelections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidence.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-MAINTAINED-QUALITY-PROFILE-20261201
+    status: VERIFIED
+    evidenceSha256: c69f6ba8baa9eadfa568af6ae18166517fccfa734a93eb3bed66ed0b467590ac
+    base: 5e47c95a7d381e05363af4e83de3d21382e089cf
+    expires: 2026-12-31
+    reason: Pin source and bytecode analysis for every local module, retain original native outputs, reject empty or omitted scope and compiled ownership violations, and preserve real invalid/repair controls without treating warning totals as acceptance scores.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=5e47c95a7d381e05363af4e83de3d21382e089cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-CONSUMER-DOCUMENTATION-OWNERS-20261201
+    status: VERIFIED
+    evidenceSha256: c69f6ba8baa9eadfa568af6ae18166517fccfa734a93eb3bed66ed0b467590ac
+    base: 5e47c95a7d381e05363af4e83de3d21382e089cf
+    expires: 2026-12-31
+    reason: Govern consumer-owned documentation groups with the same scope, indexes and eight-entry boundary; preserve facts, anchored contracts, source fixtures and meaningful rejection/repair controls.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=5e47c95a7d381e05363af4e83de3d21382e089cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-PREPARED-BROWSER-EXECUTION-20261201
+    status: VERIFIED
+    evidenceSha256: c69f6ba8baa9eadfa568af6ae18166517fccfa734a93eb3bed66ed0b467590ac
+    base: 5e47c95a7d381e05363af4e83de3d21382e089cf
+    expires: 2026-12-31
+    reason: Prevent browser installation during execution, preserve SDK Node and existing action budgets, and emit owned preparation assertions plus original-cause Extent evidence on acquisition refusal.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=PlaywrightRuntimePreparationComponentTest,PlaywrightUiSessionTest,ShopE2eFailureReportComponentTest,AutoExRunLifecycleAdapterComponentTest,ShopApiAssertionsTest" "-Datf.governance.testChanges.baseRef=5e47c95a7d381e05363af4e83de3d21382e089cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
 ```
 
 </details>

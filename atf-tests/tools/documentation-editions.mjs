@@ -83,6 +83,7 @@ export function markdownContract(path, source) {
   const linkSource = [];
   let fence = null;
   let fenceLanguage = '';
+  let yamlTestChanges = false;
   let yamlReasonIndent = null;
   let inTextBlock = false;
   let listContinuation = false;
@@ -102,6 +103,7 @@ export function markdownContract(path, source) {
       if (!fence) {
         fence = match[1];
         fenceLanguage = match[2].trim().split(/\s+/, 1)[0].toLowerCase();
+        yamlTestChanges = false;
         yamlReasonIndent = null;
         structure.push(['fence-open', fence[0], fence.length, fenceLanguage]);
       } else if (match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim()) {
@@ -120,6 +122,7 @@ export function markdownContract(path, source) {
       if (fenceLanguage === 'mermaid') content = diagramStructure(line);
       else if (fenceLanguage === 'text') content = line.trim() ? '<localized text>' : '';
       else if (fenceLanguage === 'yaml') {
+        if (/^testChanges:\s*$/.test(line)) yamlTestChanges = true;
         const indent = line.match(/^\s*/)[0].length;
         const reason = /^(\s*(?:-\s+)?reason:\s*)(.*)$/.exec(line);
         const blockReason = reason && /^([>|])([+-]?\d*|\d*[+-]?)$/.exec(reason[2]);
@@ -133,6 +136,8 @@ export function markdownContract(path, source) {
               content = reason[1] + reason[2];
               yamlReasonIndent = indent;
             }
+          } else if (yamlTestChanges && /^\s*evidenceSha256:\s*[a-f0-9]{64}\s*$/.test(line)) {
+            content = line.replace(/[a-f0-9]{64}\s*$/, '<executed-evidence>');
           } else if (/^\s*(?:-\s+)?base:\s*[a-f0-9]{40}(?:[a-f0-9]{24})?\s*$/i.test(line)) {
             content = line.replace(/[a-f0-9]{40}(?:[a-f0-9]{24})?\s*$/i, '<branch-commit>');
           } else {
