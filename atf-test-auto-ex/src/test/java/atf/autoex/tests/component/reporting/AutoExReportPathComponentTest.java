@@ -100,6 +100,7 @@ class AutoExReportPathComponentTest {
                     .map(p -> p.toAbsolutePath().normalize()).collect(java.util.stream.Collectors.toCollection(HashSet::new));
         }
     }
+
     private static void restore(String key, String value) {
         if (value == null) System.clearProperty(key); else System.setProperty(key, value);
     }
@@ -107,10 +108,12 @@ class AutoExReportPathComponentTest {
     @AutoExComponentTest
     public abstract static class Case {
         @BeforeEach void setup() { if ("setup".equals(System.getProperty(OUTCOME))) throw new IllegalStateException("controlled setup"); }
+
         @Test void audited() {
             if ("abort".equals(System.getProperty(OUTCOME))) Assumptions.abort("controlled abort");
             assertEquals("expected", "fail".equals(System.getProperty(OUTCOME)) ? "wrong" : "expected");
         }
+
         @AfterEach void teardown() { if ("teardown".equals(System.getProperty(OUTCOME))) throw new IllegalStateException("controlled teardown"); }
     }
     @AutoExComponentTest @AtfReportPath @AtfConsoleMessages(AtfConsoleMessages.Policy.OFF)

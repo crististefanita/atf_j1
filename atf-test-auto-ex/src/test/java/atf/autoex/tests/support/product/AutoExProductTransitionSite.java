@@ -67,6 +67,7 @@ public final class AutoExProductTransitionSite implements AutoCloseable {
         });
         server.start();
     }
+
     /** Fixture rendering is preparation, bounded by the existing 3-second navigation allowance; no pointer preflight. */
     public void openReady(Page page) {
         long started = System.nanoTime();
@@ -77,14 +78,20 @@ public final class AutoExProductTransitionSite implements AutoCloseable {
         page.screenshot(new Page.ScreenshotOptions().setTimeout(preparationRemaining(started)));
         if (activations() != 0 || !requests().isEmpty()) throw new IllegalStateException("Preparation dispatched product input");
     }
+
     private static double preparationRemaining(long started) {
         long remaining = java.time.Duration.ofSeconds(3).toNanos() - (System.nanoTime() - started);
         if (remaining <= 0) throw new IllegalStateException("Product fixture preparation exceeded its original navigation budget");
         return Math.max(1d, remaining / 1_000_000d);
     }
+
     public URI origin() { return origin; }
+
     public int closes() { return closes.get(); }
+
     public int activations() { return activations.get(); }
+
     public List<String> requests() { synchronized (requests) { return List.copyOf(requests); } }
+
     @Override public void close() { server.stop(0); executor.shutdownNow(); }
 }

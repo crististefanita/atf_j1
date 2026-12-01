@@ -30,6 +30,7 @@ import static atf.testkit.assertions.AuditedAssertions.assertTrue;
 class ShopOrderEvidenceSelectionComponentTest {
     private final Map<ShopApiNetworkJournal, atf.ui.network.UiNetworkInspector> captures = new java.util.IdentityHashMap<>();
     @org.junit.jupiter.api.AfterEach void closeCaptures() { captures.values().forEach(atf.ui.network.UiNetworkInspector::close); }
+
     private void capture(ShopApiNetworkJournal journal, ShopApiNetworkJournal.Exchange exchange) {
         var inspector = captures.computeIfAbsent(journal, key -> {
             var value = new atf.ui.network.UiNetworkInspector(atf.ui.config.UiNetworkInspectionConfiguration.forHosts(

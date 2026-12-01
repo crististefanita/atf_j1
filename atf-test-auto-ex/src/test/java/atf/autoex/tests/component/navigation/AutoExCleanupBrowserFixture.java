@@ -53,16 +53,20 @@ final class AutoExCleanupBrowserFixture implements AutoCloseable {
     static AutoExCleanupBrowserFixture accountSetup(boolean apiEnabled, boolean foreignIdentity) throws Exception {
         return new AutoExCleanupBrowserFixture(foreignIdentity, false, apiEnabled, Document.ACCOUNT_SETUP);
     }
+
     AutoExCleanupBrowserFixture(boolean foreignIdentity, boolean busyHome) throws Exception {
         this(foreignIdentity, busyHome, false, Document.BUSY_PAYMENT);
     }
+
     AutoExCleanupBrowserFixture(boolean apiEnabled) throws Exception {
         this(false, false, apiEnabled, Document.REJECTED_ORDER);
     }
+
     static AutoExCleanupBrowserFixture cart(boolean apiEnabled, boolean valid) throws Exception {
         return new AutoExCleanupBrowserFixture(false, false, apiEnabled,
                 valid ? Document.VALID_CART : Document.INVALID_CART);
     }
+
     private AutoExCleanupBrowserFixture(boolean foreignIdentity, boolean busyHome,
                                        boolean apiEnabled, Document document) throws Exception {
         var source = AutoExConfigurationLoader.load();
@@ -132,11 +136,14 @@ final class AutoExCleanupBrowserFixture implements AutoCloseable {
             run.accountLifecycle().creationConfirmed();
         }
     }
+
     void registerAccount() { new AccountPage(run).registerFromStore(account); }
+
     void failAfterAccountSetup(IllegalStateException failure) {
         registerAccount();
         throw failure;
     }
+
     private static String registrationDocument(AutoExConfiguration.Registration profile) {
         var html = new StringBuilder("<form method='post' action='/create_account'><input type='radio' id='id_gender1'>");
         for (String field : List.of("password", "first_name", "last_name", "company", "address", "address2",
@@ -147,21 +154,25 @@ final class AutoExCleanupBrowserFixture implements AutoCloseable {
                 .append(selectDocument("years", profile.birthYear())).append(selectDocument("country", profile.country()));
         return html.append("<button data-qa='create-account'>Create account</button></form>").toString();
     }
+
     private static String selectDocument(String field, String value) {
         String escaped = value.replace("&", "&amp;").replace("<", "&lt;").replace("'", "&#39;");
         return "<select data-qa='" + field + "' name='" + field + "'><option>" + escaped + "</option></select>";
     }
+
     Throwable failPayment() {
         browser.page().locator("#pay").click();
         return assertThrows(AutoExStoreUnavailableException.class,
                 () -> run.text("#not-rendered", "payment page must be available"));
     }
+
     Throwable rejectOrderConfirmation() {
         run.click("#pay", "the configured demo payment is submitted once");
         String observed = browser.page().locator("#confirmation").innerText();
         return assertThrows(UiCheckpointFailure.class, () -> run.checkpoint(
                 AutoExPurchaseTraceStep.ORDER_CONFIRMED, List.of(AutoExStoreAssertions.orderPlaced(observed))));
     }
+
     AutoExCartResult checkoutCart() {
         run.click("#add", "the configured product is added once");
         var product = run.configuration().catalog();
@@ -169,6 +180,7 @@ final class AutoExCleanupBrowserFixture implements AutoCloseable {
                 AutoExCheckoutAssertions.expectedLine(product, product.expectedTotal()),
                 result -> run.checkpoint(AutoExPurchaseTraceStep.CART_VERIFIED, AutoExCheckoutAssertions.cart(result)));
     }
+
     private static String cartDocument(AutoExConfiguration.Catalog product, boolean valid) {
         return """
                 <h1>Controlled cart</h1><table><tbody><tr id='product-%s'>
@@ -178,16 +190,22 @@ final class AutoExCleanupBrowserFixture implements AutoCloseable {
                 """.formatted(product.productId(), product.productName(),
                 valid ? product.unitPrice() : "Rs. 999", product.quantity(), product.expectedTotal());
     }
+
     String failurePng() {
         return UiScreenValidation.capture(browser.page(),
                 UiScreenValidationConfiguration.defaults(), "original failure",
                 List.of(browser.page().locator(AutoExSelectors.SENSITIVE_FIELDS))).base64Png();
     }
+
     void markBrowser() { browser.page().evaluate("localStorage.setItem('failure-owner','failed')"); }
+
     Object browserMarker() { return browser.page().evaluate("localStorage.getItem('failure-owner')"); }
+
     void completeOwnedAccount() {
         new AccountPage(run).accountDeletionResult(account);
     }
+
     String html() throws Exception { reports.close(); return Files.readString(reports.report().reportPath()); }
+
     @Override public void close() { try (reports; browser) { } }
 }

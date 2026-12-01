@@ -64,7 +64,7 @@ within the navigation budget, followed by a pointer at 850 ms. Runtime gets no i
 | Contract | Starting proof |
 |---|---|
 | action vocabulary and recording | [PlaywrightActionSequenceTest](../../../../../test/java/atf/ui/playwright/PlaywrightActionSequenceTest.java) |
-| first-frame preparation and its independent deadline | [clock contracts](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java) / [native pixels and refusals](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java) |
+| first-frame preparation and its independent deadline | [clock contracts](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java) / [native pixels and refusals](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java) |
 | trusted pointer, focus, capture, and refusal at 70% | [PlaywrightPointerGeometryComponentTest](../../../../../test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java) |
 | download, event, and cleanup | [PlaywrightDownloadComponentTest](../../../../../test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java) |
 | select continuity and replay refusal | [PlaywrightSelectContinuityComponentTest](../../../../../test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java) |
@@ -78,4 +78,4 @@ The callback checks `active()` before accessing any request/response/frame.
 The scope contract is in the [UI README](../../../../../../README.md#observation-listener-scope);
 the network inspector keeps its ownership and release order separate.
 
-Continue with the [UI module guide](../../../../../../../atf-ui/README.md).
+Continue with the [UI module guide](../../../../../../README.md).

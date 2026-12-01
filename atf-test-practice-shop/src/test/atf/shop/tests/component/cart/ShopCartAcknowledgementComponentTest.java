@@ -20,6 +20,7 @@ class ShopCartAcknowledgementComponentTest {
                     "The accepted mutation has an auditable acknowledgement distinct from a toast");
         }
     }
+
     @ParameterizedTest @ValueSource(strings = {"rejected", "absent", "foreign", "wrong-product", "wrong-quantity", "old-response", "transport"})
     void staleForeignUnrelatedOrFailedResponsesNeverAcknowledgeTheCurrentAddition(String mode) {
         try (var fixture = new ShopCartAcknowledgementFixture(mode)) {

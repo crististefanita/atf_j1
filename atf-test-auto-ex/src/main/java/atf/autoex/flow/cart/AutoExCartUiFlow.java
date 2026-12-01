@@ -18,5 +18,6 @@ public final class AutoExCartUiFlow implements AutoExCartPort {
     }
 
     @Override public AutoExOrderLine observe() { return page.orderLine(product); }
+
     @Override public void proceedToCheckout() { page.proceedToCheckout(); }
 }

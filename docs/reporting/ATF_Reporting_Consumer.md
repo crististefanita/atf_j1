@@ -8,8 +8,8 @@ J1 selects Reporting from the root POM and consumes its versioned JAR/POM pair
 from `lib`. This guide covers the published contract, local integration, and
 the evidence that J1 can verify against the selected bytes.
 
-**Quick links:** [Reporting library guide](../lib/README.Reporting.md) ·
-[artifact catalog](ATF_Workspace_Synchronization.md#consumed-library-catalog) ·
+**Quick links:** [Reporting library guide](../../lib/README.Reporting.md) ·
+[artifact catalog](../execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) ·
 [component report checks](#component-report-acceptance).
 
 | Concern | J1 rule |
@@ -84,6 +84,6 @@ the exact library coordinate and report path with any reproducible mismatch.
 4. Record the scenario, expected and observed behavior, coordinate, and relevant
    JAR/POM hashes in the local feedback entry.
 
-Use [the Reporting library guide](../lib/README.Reporting.md) for its published
-surface and [artifact synchronization](ATF_Workspace_Synchronization.md) for
+Use [the Reporting library guide](../../lib/README.Reporting.md) for its published
+surface and [artifact synchronization](../execution/ATF_Workspace_Synchronization.md) for
 the local installation and provenance rules.

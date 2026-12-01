@@ -109,6 +109,7 @@ class ShopCheckoutPaymentCorrelationComponentTest {
         private final int status;
         private final String label;
         PaymentCase(int status, String label) { this.status = status; this.label = label; }
+
         @Override public String toString() { return label; }
     }
 
@@ -139,6 +140,7 @@ class ShopCheckoutPaymentCorrelationComponentTest {
         }
 
         String origin() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
+
         @Override public void close() { server.stop(0); }
     }
 }

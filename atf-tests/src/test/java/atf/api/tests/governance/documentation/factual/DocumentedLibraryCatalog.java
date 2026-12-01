@@ -57,12 +57,12 @@ final class DocumentedLibraryCatalog {
 
             List<String> declarations = catalog.lines().filter(line -> line.contains(coordinate)).toList();
             if (declarations.size() != 1) {
-                failures.add("DOC-LIBRARY-FACT docs/ATF_Workspace_Synchronization.md: " + coordinate
+                failures.add("DOC-LIBRARY-FACT docs/execution/ATF_Workspace_Synchronization.md: " + coordinate
                         + " rows=" + declarations.size() + "; expected=1");
             } else {
                 String row = declarations.getFirst();
                 if (!row.contains(jar) || !row.contains(publishedPom)) {
-                    failures.add("DOC-LIBRARY-FACT docs/ATF_Workspace_Synchronization.md: " + coordinate
+                    failures.add("DOC-LIBRARY-FACT docs/execution/ATF_Workspace_Synchronization.md: " + coordinate
                             + " must name " + jar + " and " + publishedPom);
                 }
             }

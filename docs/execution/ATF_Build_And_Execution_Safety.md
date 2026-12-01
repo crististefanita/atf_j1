@@ -189,7 +189,7 @@ that is not a directory, causes the batch to be rejected without live changes.
 Preflight does not create missing parents; directories are created only for the
 file being executed. Execution revalidates every destination; an I/O failure or
 later drift may leave a partially promoted batch. Atomicity remains per file,
-without batch rollback; permanent probes are in [Core library guide](ATF_Core_Consumer.md).
+without batch rollback; permanent probes are in [Core library guide](../architecture/ATF_Core_Consumer.md).
 
 - Verify and reread the actual state after any error; do not interpret
   an exception as proof that no files changed.
@@ -395,7 +395,7 @@ An intentional `PLAYWRIGHT_NODEJS_PATH` override is a separate environment exper
 | Native operation | retain its original deadline, strict actionability, trusted-event and negative oracles |
 | Resource failures | capture, startup and cleanup remain distinct from an unconfirmed business postcondition |
 
-[The UI owner README](../atf-ui/README.md) defines fixture preparation and
+[The UI owner README](../../atf-ui/README.md) defines fixture preparation and
 native input limits. A different runtime's result is not silently substituted
 for SDK-default Maven/IDE acceptance.
 

@@ -41,7 +41,7 @@ The [root POM](pom.xml) declares five local modules. The table describes local o
 | Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Classifies tests, captures launch context and records component assertions. |
 | Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
 | Report inspection | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Serves generated HTML read-only; scenario verdicts and rendered acceptance remain separate. |
-| Documentation | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Maintains guides and architecture diagrams. |
+| Documentation | [Markdown · Mermaid](docs/practices/README_Atf_DocumentationBestPractices.md) | Maintains guides and architecture diagrams. |
 | Documentation maintenance | Node.js · [edition tools](atf-tests/tools/documentation-editions.mjs) | Runs standalone EN/RO parity checks and their [regression tests](atf-tests/tools/documentation-editions.test.mjs). |
 
 The linked POMs own dependency versions and scopes. Node.js runs the standalone documentation tools.
@@ -82,7 +82,7 @@ flowchart LR
 - Shop and AutoEx own the expected HTTP results, page state and business outcome. Their API evidence mappers and report publishers retain that ownership.
 - `atf-ui` returns neutral observations. Screenshots, selected traffic and assertion details follow the scenario's evidence policy.
 - `atf-validation` is a separate reusable module, not an automatic stage in the two consumers' API paths. Its contract is verified independently.
-- The read-only inspector examines the generated HTML; it does not create the report or establish that controls render or expand correctly. [Reporting contract](docs/ATF_Reporting_Contract.md)
+- The read-only inspector examines the generated HTML; it does not create the report or establish that controls render or expand correctly. [Reporting contract](docs/reporting/ATF_Reporting_Contract.md)
 
 </details>
 
@@ -110,7 +110,7 @@ sequenceDiagram
 
 - Run ownership controls session closure and file publication. Launch metadata identifies the real selection; it does not turn an unexecuted test into evidence.
 - Audited component assertions are grouped under **Component assertions**. Application steps and failure evidence retain their own scenario structure.
-- Report acceptance checks the generated artifact and rendered behavior, including nested disclosure controls. See the [testing guide](docs/ATF_Testing_Guide.md) for the required layer.
+- Report acceptance checks the generated artifact and rendered behavior, including nested disclosure controls. See the [testing guide](docs/execution/ATF_Testing_Guide.md) for the required layer.
 
 </details>
 
@@ -135,7 +135,7 @@ Choose the smallest layer that observes the contract. Test level, execution chan
 
 ## Verify
 
-Shared configuration is [config/atf.yaml](config/atf.yaml); [discovery and path bases](docs/ATF_Workspace_Synchronization.md#runtime-configuration) keep the same output when launching from the root or a module.
+Shared configuration is [config/atf.yaml](config/atf.yaml); [discovery and path bases](docs/execution/ATF_Workspace_Synchronization.md#runtime-configuration) keep the same output when launching from the root or a module.
 
 Use JDK 21 and Maven from an isolated copy with its own output directories and Maven cache. Start with the whole-reactor governance suite; this command includes required modules without requesting the same suite from modules that do not own it.
 
@@ -143,7 +143,7 @@ Use JDK 21 and Maven from an isolated copy with its own output directories and M
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
 
-Then select the owning module and the required component, API or browser suite from its guide. Live journeys require their configured endpoints and browser prerequisites; governance success alone does not establish those journeys. [Safe execution](docs/ATF_Build_And_Execution_Safety.md)
+Then select the owning module and the required component, API or browser suite from its guide. Live journeys require their configured endpoints and browser prerequisites; governance success alone does not establish those journeys. [Safe execution](docs/execution/ATF_Build_And_Execution_Safety.md)
 
 ### A governed change
 
@@ -169,7 +169,7 @@ flowchart LR
 
 - Governance protects source boundaries, test conventions, links, local documentation scope and EN/RO parity. It complements behavior tests.
 - A completed fix updates its owning contract where it adds lasting value. Feedback retains actionable gaps rather than completed-run journals.
-- The English and Romanian editions keep the same paths, commands, diagram topology and technical facts. [Documentation standard](docs/README_Atf_DocumentationBestPractices.md)
+- The English and Romanian editions keep the same paths, commands, diagram topology and technical facts. [Documentation standard](docs/practices/README_Atf_DocumentationBestPractices.md)
 
 </details>
 
@@ -180,9 +180,9 @@ flowchart LR
 
 | Question | Owner guide |
 |---|---|
-| How are modules and evidence adapters composed? | [Architecture](docs/ATF_Architecture.md) |
-| Which report and assertion rules apply? | [Reporting contract](docs/ATF_Reporting_Contract.md) · [Testing guide](docs/ATF_Testing_Guide.md) |
-| How should code and guides evolve? | [Code practices](docs/README_Atf_CodeBestPractices.md) · [Documentation practices](docs/README_Atf_DocumentationBestPractices.md) |
+| How are modules and evidence adapters composed? | [Architecture](docs/architecture/ATF_Architecture.md) |
+| Which report and assertion rules apply? | [Reporting contract](docs/reporting/ATF_Reporting_Contract.md) · [Testing guide](docs/execution/ATF_Testing_Guide.md) |
+| How should code and guides evolve? | [Code practices](docs/practices/README_Atf_CodeBestPractices.md) · [Documentation practices](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Where are deeper guides and remaining gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |
 
 ## Consumed library index

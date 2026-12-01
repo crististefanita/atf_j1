@@ -12,6 +12,7 @@ import java.util.*;
 public final class AutoExBackendRecovery {
     public static final String CATALOG_READINESS = atf.autoex.config.recovery.AutoExRecoveryOperation.CATALOG_READINESS.key();
     private AutoExBackendRecovery() { }
+
     public static UiBackendRecovery open(Page page, AutoExConfiguration configuration, PlaywrightActionSequence actions) {
         var policy = configuration.browser().recovery();
         var operation = new UiRecoveryOperation(CATALOG_READINESS, UiRecoveryOperation.Safety.READ_ONLY,

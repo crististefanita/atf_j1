@@ -29,6 +29,7 @@ class AutoExBusinessFaultComponentTest {
             }
         }
     }
+
     @ParameterizedTest
     @org.junit.jupiter.params.provider.CsvSource({
             "http://foreign.local/font?families=a|b, 0",

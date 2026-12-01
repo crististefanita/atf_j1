@@ -68,18 +68,32 @@ public final class SelectContinuityFixture implements AutoCloseable {
             throw failure;
         }
     }
+
     public void select() { owner().evaluate("window.arm()"); actions.selectOption(target, label, "configured choice " + label + " is selected once"); }
+
     private Frame owner() { return frame.equals("top") ? page.mainFrame() : page.frames().stream().filter(f -> f.name().equals("owned-frame")).findFirst().orElseThrow(); }
+
     public String value() { return (String) owner().evaluate("document.querySelector('#target').value"); }
+
     public String url() { return owner().url(); }
+
     public int nativeCalls() { return nativeCalls.get(); }
+
     public int inputs() { page.title(); return inputs.get(); }
+
     public int changes() { page.title(); return changes.get(); }
+
     public int oldActivations() { return old.get(); }
+
     public Double nativeTimeout() { return nativeTimeout; }
+
     public TimeoutError unconfirmed() { return unconfirmed; }
+
     public List<AtfUiActionRecord> records() { return actions.snapshot(); }
+
     public List<AtfConsoleEvent> trace() { return List.copyOf(trace.subList(traceStart, trace.size())); }
+
     public Page page() { return page; }
+
     @Override public void close() { if (page != null) page.close(); }
 }

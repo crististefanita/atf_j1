@@ -127,7 +127,7 @@ neutral primitives into `atf-test-kit` if they can be tested without a browser o
 - do not create a new module to hide an unclear contract.
 
 The neutral boundary for shared infrastructure is documented in the
-[Test Kit README](../lib/README.TestKit.md#scope-and-integration); the source set and concrete
+[Test Kit README](../../lib/README.TestKit.md#scope-and-integration); the source set and concrete
 composition remain in each consumer owner's README.
 
 ### The test expresses intent; main owns the capability
@@ -165,10 +165,10 @@ partial acquisition, scope isolation, or cause preservation.
 Business flow, UI flow, composed actions, and atomic Playwright operations have
 different contracts; validation produces typed results before report projection.
 Target boundaries and probes are in the
-[testing guide](ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations).
+[testing guide](../execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations).
 
-- Reuse follows the ownership and dependency boundaries in [the architecture](ATF_Architecture.md) and the consumer module READMEs.
-- [Consumer business acceptance](ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+- Reuse follows the ownership and dependency boundaries in [the architecture](../architecture/ATF_Architecture.md) and the consumer module READMEs.
+- [Consumer business acceptance](../execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
   describes the proof required before reducing a selection.
 
 ## Protected contracts and controlled changes
@@ -326,7 +326,7 @@ The short labels have the following meanings:
 
 `support` is an auxiliary area, not a fifth test level.
 Selection strategy, the module × layer matrix, and suitable proof for each
-boundary are owned by [ATF_Testing_Guide.md](ATF_Testing_Guide.md); this section
+boundary are owned by [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md); this section
 keeps conventions for test structure and readability.
 
 ```text
@@ -436,7 +436,7 @@ An authenticated test separates the account source from the journey it verifies:
   actions, assertions, and screenshots.
 
 The consumer owns the E2E contract details; the generic evidence shape belongs
-to the [ATF Reporting Contract](ATF_Reporting_Contract.md#internal-context-and-scenario-diagnostics).
+to the [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#internal-context-and-scenario-diagnostics).
 
 ## Configuration and paths
 
@@ -468,7 +468,7 @@ Change module tests, support, and their resources only through a structured
 technical control, except in `atf-test-practice-shop`. Governance checks the
 baseline SHA, exact control, state, expiration, and probe command; this rule
 also applies to the governance tests themselves. The procedure and CI setup are
-in the [atf-tests README](../atf-tests/README.md#test-change-governance).
+in the [atf-tests README](../../atf-tests/README.md#test-change-governance).
 
 The separation rule for console and reporting is:
 
@@ -574,14 +574,14 @@ Required checklist for a test module:
 
 | Rule | Executable owner | Proof limitation |
 |---|---|---|
-| Dependencies and namespaces | [ArchitectureModuleBoundaryTest](../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java) | validates the declared boundary, not the usefulness of every abstraction |
-| Responsibility placement | [ArchitectureOwnershipBoundaryTest](../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java) | exceptions are explicit; the business verdict remains in the consumer |
-| Package cohesion | [AtfPackageCohesionGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) | an inventory limit does not justify mechanically splitting a class |
-| Layer and Java sources | [AtfTestLayerArchitectureTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | includes roots from the POM; does not demonstrate functional coverage |
-| Constants and source readability | [ConstantsOwnershipGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java) and [AtfSourceReadabilityGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java) | protects semantic ownership and readable call sites, not every naming choice |
-| Developer-authored source language | [SourceLanguageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) using the selected Test Kit scanner | checks Java/MJS identifiers, comments, and recognized developer diagnostics; curated lexical guard, not general translation |
-| Consumer source and suite coverage | [ConsumerModuleArchitectureGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) and [ConsumerSuiteCoverageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) | guards source boundaries and declared suite selection, not business completeness |
-| Code-gate enrollment | [CodeGovernanceSuiteCoverageTest](../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | proves required code gates remain selected by the whole-reactor suite |
+| Dependencies and namespaces | [ArchitectureModuleBoundaryTest](../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java) | validates the declared boundary, not the usefulness of every abstraction |
+| Responsibility placement | [ArchitectureOwnershipBoundaryTest](../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java) | exceptions are explicit; the business verdict remains in the consumer |
+| Package cohesion | [AtfPackageCohesionGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) | an inventory limit does not justify mechanically splitting a class |
+| Layer and Java sources | [AtfTestLayerArchitectureTest](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | includes roots from the POM; does not demonstrate functional coverage |
+| Constants and source readability | [ConstantsOwnershipGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java) and [AtfSourceReadabilityGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java) | protects semantic ownership and readable call sites, not every naming choice |
+| Developer-authored source language | [SourceLanguageGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) using the selected Test Kit scanner | checks Java/MJS identifiers, comments, and recognized developer diagnostics; curated lexical guard, not general translation |
+| Consumer source and suite coverage | [ConsumerModuleArchitectureGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) and [ConsumerSuiteCoverageGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) | guards source boundaries and declared suite selection, not business completeness |
+| Code-gate enrollment | [CodeGovernanceSuiteCoverageTest](../../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | proves required code gates remain selected by the whole-reactor suite |
 
 ### Source language
 
@@ -599,7 +599,7 @@ comments, Javadocs/docstrings, test names, and technical diagnostics.
 - Coverage is a curated lexical guard, not a general English classifier. Add
   source roots, syntax, and positive/negative fixtures before claiming coverage.
 
-Run [the whole-ATF command](../atf-tests/README.md#quick-verification) in staging.
+Run [the whole-ATF command](../../atf-tests/README.md#quick-verification) in staging.
 Unit/component probes still verify changed behavior and report audit.
 
 ## Module reassessment rubric
@@ -634,3 +634,10 @@ Reassessment uses live code after synchronization and probes run in staging;
 closing checkboxes does not automatically earn points. The rule for
 [keeping scores in the review channel](README_Atf_DocumentationBestPractices.md#editorial-review-rubric)
 also applies to this evaluation; do not put a dated scorecard in project contracts.
+
+
+### Declaration spacing
+
+Keep at least one blank line between adjacent methods or constructors, before the next declaration’s comments and annotations. AtfSourceReadabilityGovernanceTest uses the JDK syntax tree for every POM-declared Java source; JavaMethodSpacingTest covers interfaces, records, anonymous classes, comments and real repairs. Test packages obey the eight-class limit without package-size waivers.
+
+The Playwright production exception is bounded by the exact nine reviewed classes; adding or replacing a class requires boundary review. Relocated tests require no wider production APIs.

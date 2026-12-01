@@ -10,7 +10,9 @@ record library observations by coordinate, version, hash, and local reproducer.
 
 | Finding | Local owner | Next evidence |
 |---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | AutoEx purchase journey | reproduce the public cart confirmation with a fresh browser |
+| [UI-PLAYWRIGHT-COHESION](ATF_Code_Quality_Feedback.md#ui-playwright-cohesion--nine-classes-at-one-public-boundary) | Playwright adapter | semantic split without a wider API; retain lifecycle and budget tests |
+| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | AutoEx purchase journey | monitor; on recurrence compare the modal and network trace with the focused fresh-browser Extent run |
+| [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Shop test-suite boundary | separate page-free invariants; keep the original 1,100 ms limit and qualify every browser case |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Consumer launch configuration | run both recovery components from IntelliJ and validate those emitted artifacts with the existing browser acceptance |
 
 ## Deferred AI design backlog
@@ -24,9 +26,9 @@ comparator is separate from the proposed ledger, lifecycle and report projection
 | Contract | Owner |
 |---|---|
 | Library identity and local acceptance | [Library catalog](../../lib/README.md) and module tests |
-| Reporting and launch evidence | [Testing guide](../ATF_Testing_Guide.md) and consumer module READMEs |
-| Complete screenshot evidence | [Capture contract](../ATF_Evidence_Capture_Contract.md) |
-| Documentation and language editions | [Documentation standard](../README_Atf_DocumentationBestPractices.md) |
+| Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) and consumer module READMEs |
+| Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
+| Documentation and language editions | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
 
 ## Record a library observation
 
@@ -41,5 +43,5 @@ comparator is separate from the proposed ledger, lifecycle and report projection
 
 Move a stable rule into the relevant README and remove a feedback item only when
 its closure evidence passes. Verified test-change controls and their Git bases
-remain in the [baseline](../ATF_Test_Changes_Baseline.md); do not infer a new run
+remain in the [baseline](../governance/ATF_Test_Changes_Baseline.md); do not infer a new run
 from a copied folder or a renamed artifact.

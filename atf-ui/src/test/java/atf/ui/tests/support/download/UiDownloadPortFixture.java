@@ -19,6 +19,7 @@ public final class UiDownloadPortFixture {
         primary = new IllegalStateException("controlled " + mode);
         cleanup = mode.equals("same") ? primary : new AssertionError("cleanup");
     }
+
     public Download run() {
         Download download = proxy(Download.class, (name, args) -> null);
         Page page = proxy(Page.class, (name, args) -> {
@@ -44,13 +45,21 @@ public final class UiDownloadPortFixture {
             if (mode.equals("readiness") || mode.equals("same") || mode.equals("distinct")) throw (RuntimeException) primary;
         });
     }
+
     public Throwable primary() { return primary; }
+
     public Throwable cleanup() { return cleanup; }
+
     public int clicks() { return clicks; }
+
     public int removals() { return removals; }
+
     public int readiness() { return readiness; }
+
     public boolean detached() { return listener == null; }
+
     public java.util.List<atf.core.ui.AtfUiActionRecord> records() { return actions.snapshot(); }
+
     @SuppressWarnings("unchecked") private static Consumer<Download> callback(Object[] args) { return (Consumer<Download>) args[0]; }
     @FunctionalInterface private interface Invocation { Object invoke(String name, Object[] args) throws Throwable; }
     private static <T> T proxy(Class<T> type, Invocation call) {

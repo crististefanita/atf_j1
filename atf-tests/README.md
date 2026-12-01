@@ -45,7 +45,7 @@ Short labels carry the following meanings:
 | source/package ownership and module placement | `ArchitectureModuleBoundaryTest`, `ArchitectureOwnershipBoundaryTest` | does not own application selectors |
 | relocatable documentation and consistent sources | `governance.documentation.*`, `AtfSourceReadabilityGovernanceTest` | does not validate one consumer's content |
 | developer-authored source language | `SourceLanguageGovernanceTest` via the selected Test Kit binary | Java/MJS identifiers, comments, and recognized technical diagnostics; localized literals remain data |
-| constant ownership and package cohesion | `ConstantsOwnershipGovernanceTest`, `AtfPackageCohesionGovernanceTest` | maximum 8 classes per package in production and test source sets across all reactor modules; exceptions must be explicit |
+| constant ownership and package cohesion | `ConstantsOwnershipGovernanceTest`, `AtfPackageCohesionGovernanceTest` | maximum 8 classes per package across all local modules; no test-package size waivers; production exceptions are explicitly reviewed |
 | Practice Shop purchase journey | `atf-test-practice-shop` | is not copied here |
 | Shop/AutoEx consumer report scenarios and assertions | their own consumer modules | remain with the consumer |
 
@@ -79,7 +79,7 @@ An intact structural gate certifies the rules it implements. A statement's
 accuracy, a report verdict, and an application outcome also require the owning
 proof; YAML `proof` commands are run separately.
 
-For IntelliJ and Maven, use the same [staging with real Git](../docs/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance).
+For IntelliJ and Maven, use the same [staging with real Git](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance).
 The [Java source roots](#shared-java-source-inventory) map explains consumer
 layouts before moving any tests.
 
@@ -170,7 +170,8 @@ keeps ownership of its application scenarios:
   and test source sets in the five local modules declared by the root POM;
   the limit is eight classes maximum, and the diagnostic identifies the module,
   package, and concrete classes for any new hotspot or stale exception;
-- `AtfSourceReadabilityGovernanceTest` — duplicate imports in local Maven main/test sources and the configured reporting-call boundary; comments and literals are lexically excluded;
+- `AtfSourceReadabilityGovernanceTest` — duplicate imports and fully qualified ATF calls in the configured boundary; the JDK syntax tree checks blank lines between adjacent methods and constructors. JavaMethodSpacingTest preserves invalid and repaired cases, including records, interfaces and anonymous classes.
+- `DocumentationOrganizationGovernanceTest` — at most eight immediate entries per docs group, including its index and child groups; verifies real moves and missing indexes. The [improvement workflow](../docs/governance/README.md) explains diagnosis, repair and review.
 - `SourceLanguageGovernanceTest` — applies the shared Test Kit scanner to all declared Java source roots and `atf-tests/tools/*.mjs`, verifies path/line/construct diagnostics, and keeps localized fixture values out of the source-language verdict;
 - `layers.AtfTestLayerArchitectureTest` — inventories `sourceDirectory` and
   `testSourceDirectory` roots from the POM (using Maven defaults), then checks
@@ -193,12 +194,12 @@ keeps ownership of its application scenarios:
 - `governance.documentation.structure.DocumentationReadmeStructureGovernanceTest` — one title,
   an orientation section that matches the policy (`At a glance` on `main`, `Pe scurt`
   on `main_RO`), balanced `<details>` blocks, and resolvable local links in all
-  READMEs and `docs/ATF_Architecture.md`;
+  READMEs and `docs/architecture/ATF_Architecture.md`;
 - `governance.documentation.language.DocumentationLanguageGovernanceTest` — checks the language
   of visible Markdown prose and Mermaid labels across all documents, while
   preserving identifiers, commands, and code examples;
 - `governance.documentation.relationship.DocumentationDirectRelationshipGovernanceTest` — checks
-  every current Markdown line, fenced example, baseline and [workspace rules](../docs/ATF_Workspace_Rules.md) for
+  every current Markdown line, fenced example, baseline and [workspace rules](../docs/execution/ATF_Workspace_Rules.md) for
   references outside the local library contract. Only the marked canonical source
   note in each direct `lib` guide is allowed; wrong routes, extra project text
   and source notes elsewhere remain rejected;
@@ -242,7 +243,7 @@ style, prose, diagrams, relocatability, and artifact names.
 
 The repeatable `DocumentationTarget` declaration belongs to
 `atf.testkit.documentation`; the target list and validators remain here.
-The [annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) explains
+The [annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) explains
 ownership and composition limits.
 
 The suite checks local reactor rules and the consumed library artifacts. It
@@ -359,7 +360,7 @@ rejects general project maps, dated or library-versioned verification/acceptance
 snapshots, and provenance pointers to committed run reports. Its negative fixture
 writes only under JUnit temporary storage.
 
-The same gate requires one [workspace-rule guide](../docs/ATF_Workspace_Rules.md), reachable from the index, and rejects root or docs `AGENTS.md` copies. `PlatformLibraryIntegrityTest` requires the provenance manifest only under `lib`; negative controls cover absence, misplaced/duplicate copies and repairs.
+The same gate requires one [workspace-rule guide](../docs/execution/ATF_Workspace_Rules.md), reachable from the index, and rejects root or docs `AGENTS.md` copies. `PlatformLibraryIntegrityTest` requires the provenance manifest only under `lib`; negative controls cover absence, misplaced/duplicate copies and repairs.
 
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compares the modules and Kit scope with the actual POMs.
@@ -392,11 +393,11 @@ Prose ambiguities and unselected claims remain subject to manual review.
 |---|---|---|
 | Functional requirement | [owner feedback](../docs/feedback/README.md) | observable gap, owner, criterion, and missing evidence |
 | Active technical control | owner's feedback document in [`docs/feedback`](../docs/feedback/README.md) | only `ACTIVE` entries for in-progress diffs, alongside the requirement they authorize |
-| Verified technical control | [verified register](../docs/ATF_Test_Changes_Baseline.md) | business context, roles, lifecycle, and collapsed `VERIFIED` entries |
+| Verified technical control | [verified register](../docs/governance/ATF_Test_Changes_Baseline.md) | business context, roles, lifecycle, and collapsed `VERIFIED` entries |
 | Stable behavior | owner's README or contract | implemented and demonstrated rule |
 
 The parser discovers YAML blocks in all Markdown documents under
-`docs/feedback` and in `docs/ATF_Test_Changes_Baseline.md`. Project procedure
+`docs/feedback` and in `docs/governance/ATF_Test_Changes_Baseline.md`. Project procedure
 keeps `ACTIVE` controls with the owner's feedback and `VERIFIED` controls in
 the baseline; a separate active register is not needed.
 
@@ -427,7 +428,7 @@ the baseline; a separate active register is not needed.
 
 1. Inspect live sources, the functional criterion, and the diff against the review base.
 2. Record the `ACTIVE` control in the owner's feedback, with exact paths, before making the protected change.
-3. Run the relevant proof and gate in [external staging with real Git](../docs/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance); the renderer also requires a rendering check.
+3. Run the relevant proof and gate in [external staging with real Git](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance); the renderer also requires a rendering check.
 4. Promote the demonstrated contract to its owner; remove only the fulfilled criterion from feedback.
 5. Move the control to the `VERIFIED` baseline if the diff still requires it, retaining its ID and removing the `ACTIVE` block from feedback.
 6. Remove the control when the base used by the gate no longer reports the covered changes; recheck the diff-to-control mapping.
@@ -496,7 +497,7 @@ Builds run in external staging (`${ATF_STAGING_ROOT}/...`), without stopping
 active executions. Synchronize only approved files, after rereading live state
 and reconciling parallel changes; do not copy `target`, `artifacts`, or caches
 over live content. The normative procedure is
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md).
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md).
 
 ## Ownership rule
 
@@ -508,7 +509,7 @@ renderer / HTML / CSS / public reporting API → selected Reporting library
 ```
 
 General OOP, locator boundary, and layering rules are in
-[`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md), and
+[`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md), and
 the migration status is in [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 ### README links to sections
@@ -535,7 +536,7 @@ deleted heading still appears in a fenced example. The heading rule follows
 <details>
 <summary><strong>Command for a local check</strong></summary>
 
-Run from the root of [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,DocumentationContextArtifactGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLanguageGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

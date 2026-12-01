@@ -7,5 +7,6 @@ public final class AutoExCheckoutValidationException extends AssertionError {
         super("Checkout requires the owned customer and the expected current cart");
         this.result = java.util.Objects.requireNonNull(result, "result");
     }
+
     public AutoExCheckoutAccess result() { return result; }
 }

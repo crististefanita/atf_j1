@@ -15,11 +15,11 @@ feedback. Each stable rule has a single owner and verifiable evidence.
 | Question | Owning document | Contents |
 |---|---|---|
 | How should I design modules, classes, and tests? | [README_Atf_CodeBestPractices.md](README_Atf_CodeBestPractices.md) | OOP, boundaries, models, constants, CSS/JavaScript, test layers |
-| How should I choose a layer and prove a change? | [ATF_Testing_Guide.md](ATF_Testing_Guide.md) | module × layer matrix, UI/API proof, and test selection |
+| How should I choose a layer and prove a change? | [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md) | module × layer matrix, UI/API proof, and test selection |
 | How should I write and maintain documentation? | [README_Atf_DocumentationBestPractices.md](README_Atf_DocumentationBestPractices.md) | structure, diagrams, tables, naming, feedback, and links |
-| Which gaps are still active? | [feedback/README.md](feedback/README.md) | ToDos, owners, and closure criteria |
-| What is the module architecture? | [ATF_Architecture.md](ATF_Architecture.md) | modules, dependencies, and boundary direction |
-| How are builds and synchronization verified? | [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) | staging, builds, browser gate, and live synchronization |
+| Which gaps are still active? | [feedback/README.md](../feedback/README.md) | ToDos, owners, and closure criteria |
+| What is the module architecture? | [ATF_Architecture.md](../architecture/ATF_Architecture.md) | modules, dependencies, and boundary direction |
+| How are builds and synchronization verified? | [ATF_Build_And_Execution_Safety.md](../execution/ATF_Build_And_Execution_Safety.md) | staging, builds, browser gate, and live synchronization |
 
 ## Shared rule: stable contract, dynamic feedback
 
@@ -66,10 +66,10 @@ This index should remain short and stable.
 
 | What changes | Starting proof | Limitation |
 |---|---|---|
-| Code and boundary | [WholeAtfGovernanceSuiteTest](../atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java) and [code-gate coverage](../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifies the governed rule, not every application behavior |
-| README and legends | [root README gate](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) and [documentation validators](README_Atf_DocumentationBestPractices.md#owner-editorial-review) | valid structure still requires checking against the live source |
-| Protected test | [testChanges policy](../atf-tests/README.md#test-change-governance) | an editorial change does not authorize weakening the test |
+| Code and boundary | [WholeAtfGovernanceSuiteTest](../../atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java) and [code-gate coverage](../../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifies the governed rule, not every application behavior |
+| README and legends | [root README gate](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) and [documentation validators](README_Atf_DocumentationBestPractices.md#owner-editorial-review) | valid structure still requires checking against the live source |
+| Protected test | [testChanges policy](../../atf-tests/README.md#test-change-governance) | an editorial change does not authorize weakening the test |
 
-Run the gate in [TMP](ATF_Build_And_Execution_Safety.md), using the command in
-[ATF Tests](../atf-tests/README.md#quick-verification). Do not copy the checklist
+Run the gate in [TMP](../execution/ATF_Build_And_Execution_Safety.md), using the command in
+[ATF Tests](../../atf-tests/README.md#quick-verification). Do not copy the checklist
 into every module README; document only its concrete application there.

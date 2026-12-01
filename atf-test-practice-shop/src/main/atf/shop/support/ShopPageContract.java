@@ -13,8 +13,11 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ShopPageContract {
     ShopScreen screen();
+
     /** Exact route or a route prefix ending in {@code /*}. */
     String route();
+
     ShopControl[] requiredControls();
+
     String bodyMarker() default "";
 }

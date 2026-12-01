@@ -34,8 +34,8 @@ annotation. `atf-reporting` remains usable independently of Test Kit.
 Do not infer scope from the module name or annotation. For a packaging change,
 check `pom.xml`, imports in `src/main`/`src/test`, and the architecture guard
 together; do not change scope just to make the table look uniform. The
-dependency map is in [ATF Architecture](ATF_Architecture.md), and the Practice
-Shop case is detailed in the [consumer README](../atf-test-practice-shop/README.md).
+dependency map is in [ATF Architecture](../architecture/ATF_Architecture.md), and the Practice
+Shop case is detailed in the [consumer README](../../atf-test-practice-shop/README.md).
 
 Debug UI is a producer-owned library, not a J1 module. The J1 root POM selects its
 JAR/POM pair; `atf-tests` declares it in `test` scope for report inspection and
@@ -197,9 +197,9 @@ it, and conflicts at the same level are rejected.
   tests and suites; components do not receive global retry behavior.
 - `AtfUiRecoveryResolverTest` and the `AutoExBackendRecoveryComponentTest` /
   `ShopBackendRecoveryComponentTest` probes protect precedence and YAML binding.
-- Exact keys and passive capture are documented in [UI](../atf-ui/README.md#backend-recovery-through-passive-observation),
-  [AutoEx](../atf-test-auto-ex/README.md#catalog-be-policy), and
-  [Shop](../atf-test-practice-shop/README.md#catalog-be-policy).
+- Exact keys and passive capture are documented in [UI](../../atf-ui/README.md#backend-recovery-through-passive-observation),
+  [AutoEx](../../atf-test-auto-ex/README.md#catalog-be-policy), and
+  [Shop](../../atf-test-practice-shop/README.md#catalog-be-policy).
 
 </details>
 
@@ -249,7 +249,7 @@ Mapping the annotation is the consumer adapter's responsibility:
 
 - If the annotation is absent, all axes remain at the consumer configuration.
 - Mapping and shared report lifecycle are documented in the
-  [Shop README](../atf-test-practice-shop/README.md#shared-report--consumer-state).
+  [Shop README](../../atf-test-practice-shop/README.md#shared-report--consumer-state).
 - `ShopE2eContextEvidenceProfileTest` checks the explicit profile and phase aggregation;
   `ReportEvidenceProfileIntegrationTest` checks generic scenario isolation.
 - Live suite reduction has separate criteria in
@@ -298,7 +298,7 @@ JUnit ID does not select the scope.
 
 `ScopedTestValue.close()` forgets the value without closing the stored object or
 deleting a borrowed resource. The neutral contract and probes are documented in
-[Test Kit](../lib/README.TestKit.md#scope-and-integration);
+[Test Kit](../../lib/README.TestKit.md#scope-and-integration);
 the consumer retains the resource policy and limits on external mutations.
 `ScopedTestResource.close()` closes the acquired object exactly once; this is
 the appropriate contract for a class/suite-owned report session.
@@ -376,8 +376,8 @@ superclasses, or per-method overrides for them.
 Channel selection is a closed contract: reopen it only for a new consumer or a
 regression. Local consumer tests verify only the report integrations they run;
 the selected Reporting contract describes wider library behavior. Verified Git
-controls are in the [baseline](ATF_Test_Changes_Baseline.md#verified-technical-controls).
+controls are in the [baseline](../governance/ATF_Test_Changes_Baseline.md#verified-technical-controls).
 
 For evidence and layout, the normative contracts remain
-[Reporting](ATF_Reporting_Contract.md), [display/layout](ATF_Reporting_Display_Contract.md)
-and [evidence capture](ATF_Evidence_Capture_Contract.md).
+[Reporting](../reporting/ATF_Reporting_Contract.md), [display/layout](../reporting/ATF_Reporting_Display_Contract.md)
+and [evidence capture](../reporting/ATF_Evidence_Capture_Contract.md).

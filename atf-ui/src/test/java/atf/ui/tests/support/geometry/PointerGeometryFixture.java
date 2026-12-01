@@ -17,7 +17,9 @@ public final class PointerGeometryFixture implements AutoCloseable {
     private final Duration initialResponseDelay, initializationDelay;
     private final ExecutorService workers=Executors.newCachedThreadPool();
     public PointerGeometryFixture() throws Exception { this(Duration.ZERO, Duration.ZERO); }
+
     public PointerGeometryFixture(Duration initializationDelay) throws Exception { this(Duration.ZERO, initializationDelay); }
+
     public PointerGeometryFixture(Duration initialResponseDelay, Duration initializationDelay) throws Exception {
         this.initialResponseDelay = checked(initialResponseDelay);
         this.initializationDelay = checked(initializationDelay);
@@ -44,6 +46,7 @@ public final class PointerGeometryFixture implements AutoCloseable {
         });
         main.setExecutor(workers);other.setExecutor(workers);main.start();other.start();
     }
+
     /** Fixture preparation owns the existing navigation budget; native input keeps its separate 850ms cap. */
     public PreparedPage openReady(Page page) {
         Objects.requireNonNull(page, "page");
@@ -78,6 +81,7 @@ public final class PointerGeometryFixture implements AutoCloseable {
     }
     public record PreparedPage(byte[] screenshot, long elapsedMillis, int documents) {
         public PreparedPage { screenshot = screenshot.clone(); }
+
         @Override public byte[] screenshot() { return screenshot.clone(); }
     }
     private static double remaining(long started) {
@@ -85,18 +89,23 @@ public final class PointerGeometryFixture implements AutoCloseable {
         if (nanos <= 0) throw new IllegalStateException("Geometry fixture navigation budget exhausted");
         return Math.max(1d, nanos / 1_000_000d);
     }
+
     private static Duration checked(Duration value) {
         Objects.requireNonNull(value, "delay");
         if (value.isNegative() || value.compareTo(Duration.ofMillis(Integer.MAX_VALUE))>0)
             throw new IllegalArgumentException("Fixture delay must fit a non-negative browser timer");
         return value;
     }
+
     private void delayInitialResponse() throws java.io.IOException {
         try { Thread.sleep(initialResponseDelay.toMillis()); }
         catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); throw new java.io.IOException("Fixture response interrupted", interrupted); }
     }
+
     public URI home(){return URI.create("http://127.0.0.1:"+main.getAddress().getPort()+"/");}
+
     private URI other(){return URI.create("http://127.0.0.1:"+other.getAddress().getPort()+"/");}
+
     private String document(){
         return """
             <!doctype html><html style='--fixture-owner:keep'><style>
@@ -112,6 +121,7 @@ public final class PointerGeometryFixture implements AutoCloseable {
             </body></html>
             """.formatted(other().resolve("frame"),other().resolve("nested"));
     }
+
     private String controls(){
         return """
             <!doctype html><html><body style='margin:12px'>
@@ -130,5 +140,6 @@ public final class PointerGeometryFixture implements AutoCloseable {
             </script></body></html>
             """.formatted(initializationDelay.toMillis(),initializationDelay.toMillis());
     }
+
     @Override public void close(){try{main.stop(0);}finally{try{other.stop(0);}finally{workers.shutdownNow();}}}
 }

@@ -2,7 +2,7 @@
 
 ## AutoEx search owned response
 
-The [AutoEx search contract](../atf-test-auto-ex/README.md) and its permanent
+The [AutoEx search contract](../../atf-test-auto-ex/README.md) and its permanent
 component tests define owned responses, fresh DOM, terminal queue-full behavior
 and preserved budgets. Existing controls keep their historical bases.
 
@@ -367,7 +367,7 @@ On 2026-11-20, focused local report and governance checks passed in both edition
 
 **J1 context:** copied historical controls retain their original Git bases.
 J1 controls use the consumer review base; eligibility
-is verified by [Git control](../atf-tests/README.md#test-change-governance), without implicitly converting bases.
+is verified by [Git control](../../atf-tests/README.md#test-change-governance), without implicitly converting bases.
 
 ## At a glance
 
@@ -377,10 +377,10 @@ entries with SHA hashes, paths, and commands are collapsed at the end.
 
 | Reader question | Where to find the answer |
 |---|---|
-| What behavior still needs correction? | [Feedback register](feedback/README.md): requirement, gap, criterion, and missing evidence |
-| What test change is still in progress? | ACTIVE blocks in owner feedback, indexed in the [feedback register](feedback/README.md) |
+| What behavior still needs correction? | [Feedback register](../feedback/README.md): requirement, gap, criterion, and missing evidence |
+| What test change is still in progress? | ACTIVE blocks in owner feedback, indexed in the [feedback register](../feedback/README.md) |
 | Which verified difference still needs follow-up through integration? | [Verified technical controls](#verified-technical-controls): only VERIFIED |
-| How does governance verify it? | [ATF Tests README](../atf-tests/README.md#test-change-governance): schema, executable rules, and CI |
+| How does governance verify it? | [ATF Tests README](../../atf-tests/README.md#test-change-governance): schema, executable rules, and CI |
 
 ## Business purpose
 
@@ -395,7 +395,7 @@ The technical control links the change to its requirement and reproducible evide
 
 These objectives provide context for the register. Concrete functional requirements and
 their priority remain with the domain owner and are indexed in the
-[feedback register](feedback/README.md).
+[feedback register](../feedback/README.md).
 
 ## Context and responsibilities
 
@@ -431,7 +431,7 @@ is a proposed reproduction command, not evidence of execution and not
 additional permission.
 
 The field schema and exact file protection are defined once
-in [test change governance](../atf-tests/README.md#test-change-governance).
+in [test change governance](../../atf-tests/README.md#test-change-governance).
 The parser reads testChanges blocks from every Markdown document in
 docs/feedback and this baseline; active controls stay with the owner feedback
 rather than in a separate register.
@@ -3338,7 +3338,7 @@ testChanges:
 
 ## Verified technical control — geometry gate setup
 
-[UI fixture contract](../atf-ui/README.md#geometry-fixture-gate)
+[UI fixture contract](../../atf-ui/README.md#geometry-fixture-gate)
 separates setup from one-time activation; preserves budgets and native oracles.
 
 <details>
@@ -3362,8 +3362,8 @@ testChanges:
 
 ## Compaction-test ownership control
 
-[UI](../atf-ui/README.md#network-inspector--generic-responsibility-boundary)
-verifies presentation; [Shop](../atf-test-practice-shop/README.md#api-test-boundary)
+[UI](../../atf-ui/README.md#network-inspector--generic-responsibility-boundary)
+verifies presentation; [Shop](../../atf-test-practice-shop/README.md#api-test-boundary)
 verifies cart data and real activation. The Shop exception in testChanges
 does not replace review or behavioral evidence.
 
@@ -4828,7 +4828,7 @@ testChanges:
       - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
 ```
 
-The [UI owner contract](../atf-ui/README.md) and permanent tests retain the
+The [UI owner contract](../../atf-ui/README.md) and permanent tests retain the
 independent pixel, native-event and deadline oracles. AutoEx fixture edits keep the existing
 `AUTOEX-SEARCH-LIVE-BASE-143` control at its original base; this control covers UI paths only.
 
@@ -4849,7 +4849,7 @@ testChanges:
       - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
 ```
 
-The [capture contract](../atf-ui/README.md) and permanent tests retain
+The [capture contract](../../atf-ui/README.md) and permanent tests retain
 whole-frame PNG pixels, configured scale and independent viewer acceptance.
 
 </details>
@@ -5214,6 +5214,232 @@ testChanges:
       - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+```
+
+</details>
+
+
+<details>
+<summary>Organization and readability — change controls</summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-EN-20261201
+    status: VERIFIED
+    base: a55f1ce6b0b89f1b7447f439b39d002074455690
+    expires: 2026-12-31
+    allowDelete: true
+    reason: Extend governance with syntax-aware method spacing, documentation organization and feedback hygiene; preserve oracles, repair whitespace only and move two public-API tests into semantic packages without exposing internal seams.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=a55f1ce6b0b89f1b7447f439b39d002074455690" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExObservedQueryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExCleanupBrowserFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExSearchResponseComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutAccessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/recovery/AutoExBackendRecoveryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExEvidenceProfileIsolationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/system/AutoExE2eOverviewNarrativeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessArtifactAudit.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/geometry/AutoExPointerGeometryFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExProductTransitionSite.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnership.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnershipTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacingTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-ui/src/test/java/atf/ui/config/geometry/UiViewportScaleTest.java
+      - atf-ui/src/test/java/atf/ui/config/recovery/UiRecoveryConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiObservedQueryFingerprintComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/delivery/UiNetworkDeliveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/ObservationBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightReadinessBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/evidence/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/lifecycle/UiListenerScopeComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryObserverLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryRecordingComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/UiRecoveryLoopTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/RecoveryBrowserFixture.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/UiBackendRecoveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityBrowser.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityFixture.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationPreviewRedactionTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
+  - id: J1-QUALITY-RO-20261201
+    status: VERIFIED
+    base: a7730a058e20bb3e27f1d2bc5820291adce2d2ff
+    expires: 2026-12-31
+    allowDelete: true
+    reason: Extend governance with syntax-aware method spacing, documentation organization and feedback hygiene; preserve oracles, repair whitespace only and move two public-API tests into semantic packages without exposing internal seams.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=a7730a058e20bb3e27f1d2bc5820291adce2d2ff" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExObservedQueryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExCleanupBrowserFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExSearchResponseComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutAccessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/recovery/AutoExBackendRecoveryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExEvidenceProfileIsolationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/system/AutoExE2eOverviewNarrativeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessArtifactAudit.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/geometry/AutoExPointerGeometryFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExProductTransitionSite.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnership.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnershipTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacingTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-ui/src/test/java/atf/ui/config/geometry/UiViewportScaleTest.java
+      - atf-ui/src/test/java/atf/ui/config/recovery/UiRecoveryConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiObservedQueryFingerprintComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/delivery/UiNetworkDeliveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/ObservationBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightReadinessBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/evidence/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/lifecycle/UiListenerScopeComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryObserverLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryRecordingComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/UiRecoveryLoopTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/RecoveryBrowserFixture.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/UiBackendRecoveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityBrowser.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityFixture.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationPreviewRedactionTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
 ```
 
 </details>

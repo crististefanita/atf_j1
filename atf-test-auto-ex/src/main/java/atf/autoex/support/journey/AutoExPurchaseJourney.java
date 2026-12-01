@@ -24,6 +24,7 @@ public final class AutoExPurchaseJourney {
         ProductsPage products = searchConfiguredProduct(run);
         new AutoExPurchaseFlow().complete(new AutoExPurchaseUiFlow(run, products, inputs));
     }
+
     /** Opens the store, submits the configured search and validates the public UI result and route. */
     public static ProductsPage searchConfiguredProduct(AutoExPurchaseSession run) {
         AutoExConfiguration.Catalog product = openConfiguredStore(run);

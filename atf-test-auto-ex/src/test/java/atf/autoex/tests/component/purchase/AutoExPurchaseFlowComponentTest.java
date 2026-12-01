@@ -43,14 +43,23 @@ class AutoExPurchaseFlowComponentTest {
             calls.add(name);
             if (calls.size() - 1 == failedStage) throw failure;
         }
+
         @Override public void verifySelectedProduct() { stage("product"); }
+
         @Override public void addAndConfirmProduct() { stage("add"); }
+
         @Override public void verifyCartAndProceed() { stage("cart"); }
+
         @Override public void registerOwnedCustomer() { stage("register"); }
+
         @Override public void reviewCheckout() { stage("review"); }
+
         @Override public void openPaymentForm() { stage("payment"); }
+
         @Override public void confirmDemoOrder() { stage("order"); }
+
         @Override public void verifyInvoice() { stage("invoice"); }
+
         @Override public void deleteOwnedCustomer() { stage("cleanup"); }
     }
 }

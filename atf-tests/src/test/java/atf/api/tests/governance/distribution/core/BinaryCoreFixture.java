@@ -29,6 +29,7 @@ final class BinaryCoreFixture {
         Files.writeString(pom, "<project><groupId>atf.api</groupId><artifactId>atf-core</artifactId><version>fixture</version></project>");
         pack(false);
     }
+
     void pack(boolean hiddenDependency) throws Exception {
         Path source = root.resolve("fixture-source/atf/core/config/module/AtfModuleIds.java");
         Files.createDirectories(source.getParent());
@@ -48,6 +49,7 @@ final class BinaryCoreFixture {
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/NativeTest.java").put("sha256", "b".repeat(64));
         core.put("producerInputsSha256", digest(inputs)); mapper.writeValue(atf.libraries.PlatformLibrarySurface.provenance(root).toFile(), metadata);
     }
+
     static String digest(ObjectNode node) throws Exception {
         return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
                 .digest(node.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));

@@ -12,14 +12,23 @@ import java.util.List;
 /** Account-page capabilities, including owned-account cleanup and its visible checkpoints. */
 public interface AutoExAccountPagePort extends AutoExUiActions {
     String observeCustomerName();
+
     AutoExConfiguration configuration();
+
     AutoExAccountLifecycle accountLifecycle();
+
     Page page();
+
     String currentUrl();
+
     void navigate(URI destination);
+
     void checkpoint(AutoExTraceStep step, List<AtfAssertion> assertions);
+
     void onFailureCleanup(AccountCleanup cleanup);
+
     void clearFailureCleanup();
+
     boolean dismissGoogleVignetteIfPresent();
 
     @FunctionalInterface

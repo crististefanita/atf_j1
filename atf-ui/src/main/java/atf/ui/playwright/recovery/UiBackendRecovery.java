@@ -36,6 +36,7 @@ public final class UiBackendRecovery implements AutoCloseable {
         policy.requireKnownReadOnlyOperations(registry.values().stream().filter(operation -> operation.safety() == UiRecoveryOperation.Safety.READ_ONLY)
                 .map(UiRecoveryOperation::name).collect(java.util.stream.Collectors.toUnmodifiableSet()));
     }
+
     public Scope begin(String semanticOperation) {
         if (closed || active != null) throw new IllegalStateException("Recovery scopes cannot overlap, nest or reopen a closed invocation");
         var operation = operations.get(semanticOperation);
@@ -46,6 +47,7 @@ public final class UiBackendRecovery implements AutoCloseable {
         active = new Scope(operation);
         return active;
     }
+
     @Override public void close() { if (closed) return; closed = true; if (active != null) active.close(); }
 
     public final class Scope implements AutoCloseable {
@@ -58,12 +60,15 @@ public final class UiBackendRecovery implements AutoCloseable {
                     duration -> page.waitForTimeout(duration.toNanos() / 1_000_000.0), sink);
             observer = new UiRecoveryObserver(page, operation, stamp, Clock.systemUTC(), policy.enabled() && policy.captureBackendSignals());
         }
+
         /** Pass this remainder to any bounded work in the original action; it never creates a second deadline. */
         public Duration remaining() { if (closed) throw new IllegalStateException("Recovery scope is closed"); return loop.remaining(); }
+
         public UiRecoveryTrace await(Supplier<UiRecoveryTrace.Dom> readOnlyProbe) {
             if (closed) throw new IllegalStateException("Recovery scope is closed");
             return loop.await(observer, readOnlyProbe);
         }
+
         @Override public void close() { if (closed) return; closed = true; try { observer.close(); } finally { active = null; } }
     }
 }

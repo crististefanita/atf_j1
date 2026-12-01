@@ -15,9 +15,11 @@ public record ShopBrowserRuntime(PlaywrightUiSession browser, ShopBrowserCapture
     public ShopBrowserRuntime {
         Objects.requireNonNull(browser); Objects.requireNonNull(captures); Objects.requireNonNull(network);
     }
+
     public static ShopBrowserRuntime open(ShopConfiguration configuration, AtfConsoleSink console) {
         return open(configuration, console, PRODUCTION);
     }
+
     static ShopBrowserRuntime open(ShopConfiguration configuration, AtfConsoleSink console, Factory factory) {
         Objects.requireNonNull(configuration, "configuration"); Objects.requireNonNull(console, "console");
         Objects.requireNonNull(factory, "factory");
@@ -37,13 +39,16 @@ public record ShopBrowserRuntime(PlaywrightUiSession browser, ShopBrowserCapture
         default PlaywrightUiSession browser(ShopConfiguration configuration, AtfConsoleSink console) {
             return PlaywrightUiSession.open(configuration.browser(), console);
         }
+
         default ShopBrowserCaptureProvider captures(PlaywrightUiSession browser) {
             return new ShopBrowserCaptureProvider(browser.page(), UiScreenValidationConfiguration.defaults());
         }
+
         default ShopApiNetworkJournal network(ShopConfiguration configuration, PlaywrightUiSession browser) {
             var network = new ShopApiNetworkJournal(configuration.validationProfile(), configuration.api().evidenceBinding());
             network.attach(browser.page(), configuration.api().endpoint()); return network;
         }
+
         default void close(PlaywrightUiSession browser) { browser.close(); }
     }
 }

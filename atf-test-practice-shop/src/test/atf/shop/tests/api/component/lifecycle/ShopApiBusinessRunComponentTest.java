@@ -75,9 +75,13 @@ class ShopApiBusinessRunComponentTest {
         var closes = new AtomicInteger();
         ShopApiBusinessRun.Audit audit = new ShopApiBusinessRun.Audit() {
             public void observed(atf.core.http.response.ApiExecutionResult execution) { }
+
             public void requestFailed(atf.core.http.request.ApiRequest request, Throwable failure) { }
+
             public void validation(atf.shop.support.api.ShopApiReportValidation validation) { }
+
             public void failed(Throwable failure) { assertSame(businessFailure, failure); }
+
             public void close() { closes.incrementAndGet(); throw publicationFailure; }
         };
         var run = new ShopApiBusinessRun(() -> { throw businessFailure; }, () -> audit, false);
@@ -92,6 +96,7 @@ class ShopApiBusinessRunComponentTest {
         return new ShopApiBusinessRun.Inputs(ShopApiScenarioFixture.PRODUCT_NAME, ShopApiScenarioFixture.QUANTITY,
                 ShopConfigurationLoader.load().checkout().billing(), ShopPaymentMethod.CASH_ON_DELIVERY);
     }
+
     private static Path output(Case selected) throws Exception {
         var directory = ShopConfigurationLoader.load().apiReportDirectory().resolve("run-lifecycle");
         Files.createDirectories(directory);
@@ -126,6 +131,7 @@ class ShopApiBusinessRunComponentTest {
             return ordinary.send(request, url, auth);
         };
     }
+
     private static CompletableFuture<ApiResponse> json(int status, String body, String url) {
         return CompletableFuture.completedFuture(new ApiResponse(status, body,
                 Map.of("Content-Type", "application/json"), Duration.ZERO, url));

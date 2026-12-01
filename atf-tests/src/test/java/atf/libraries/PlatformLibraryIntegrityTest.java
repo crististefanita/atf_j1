@@ -97,6 +97,7 @@ class PlatformLibraryIntegrityTest {
                 .put("feedbackRegistry", "atf_j0/docs/feedback/README.md");
         refreshInputsDigest(library); mapper.writeValue(atf.libraries.PlatformLibrarySurface.provenance(root).toFile(), metadata);
     }
+
     private void pack(String artifact, String pom) throws Exception {
         try (var archive = new JarOutputStream(Files.newOutputStream(root.resolve("lib/atf-" + artifact + "-fixture.jar")))) {
             archive.putNextEntry(new JarEntry("META-INF/maven/atf.api/atf-" + artifact + "/pom.xml")); archive.write(pom.getBytes(java.nio.charset.StandardCharsets.UTF_8)); archive.closeEntry();
@@ -107,9 +108,11 @@ class PlatformLibraryIntegrityTest {
             archive.write(new byte[]{1}); archive.closeEntry();
         }
     }
+
     private static void refreshInputsDigest(com.fasterxml.jackson.databind.node.ObjectNode library) throws Exception {
         library.put("producerInputsSha256", java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
                 .digest(library.path("producerInputs").toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))));
     }
+
     private static String property(String artifact) { return artifact.equals("test-kit") ? "testkit" : artifact.equals("debug-ui") ? "debugui" : artifact; }
 }

@@ -68,7 +68,9 @@ class ShopBackendRecoveryComponentTest {
         }
 
         boolean captureBackendSignals() { return outcome != RecoveryOutcome.CAPTURE_DISABLED; }
+
         boolean expectedReady() { return outcome == RecoveryOutcome.RECOVERED; }
+
         boolean renderReport() {
             return outcome == RecoveryOutcome.EXHAUSTED
                     || expectedReady() && validationProfile == ShopValidationProfile.UI_ONLY;
@@ -102,9 +104,11 @@ class ShopBackendRecoveryComponentTest {
                                                                  RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.catalog(validationProfile));
     }
+
     @Test void exhaustedBackendKeepsOneDispatchAndAnExplicitReason(RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.exhausted());
     }
+
     @Test void missingCaptureRefusesEvenWhenRecoveryIsEnabled(RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.captureDisabled());
     }
@@ -246,9 +250,11 @@ class ShopBackendRecoveryComponentTest {
             ShopRecoveryExtentReportProbe.verify(viewer.page(), reportPath, stepTitle, records, checks);
         }
     }
+
     private Path yaml(boolean capture, String profile, String operation) throws Exception {
         return yaml(capture, profile, operation, ORIGIN);
     }
+
     private Path yaml(boolean capture, String profile, String operation, String origin) throws Exception {
         ObjectNode document;
         try (var input = getClass().getResourceAsStream("/atf-practice-shop.yaml")) { document = (ObjectNode) YAML.readTree(input); }
@@ -292,7 +298,9 @@ class ShopBackendRecoveryComponentTest {
             });
             server.start();
         }
+
         String origin() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
+
         @Override public void close() { server.stop(0); }
     }
     @AtfUiRecovery(DISABLED)

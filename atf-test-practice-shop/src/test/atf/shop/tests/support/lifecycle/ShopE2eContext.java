@@ -135,6 +135,7 @@ public final class ShopE2eContext implements AutoCloseable {
         return atf.shop.runtime.ShopRunReportFactory.open(configuration, evidenceProfile, console,
                 System.getProperty("atf.environment", ShopReportSystemMetadata.DEFAULT_ENVIRONMENT));
     }
+
     private static ShopE2eContext openBrowser(ShopConfiguration configuration,
                                                        ReportEvidenceProfile evidenceProfile,
                                                        UiExtentReportSession report,
@@ -152,6 +153,7 @@ public final class ShopE2eContext implements AutoCloseable {
             throw primary;
         }
     }
+
     /** Shared component seam for setup failures; keeps the real cause on the setup phase. */
     static void publishSetupFailureEvidence(UiExtentReportSession.UiPhase phase, String target,
                                             Collection<atf.reporting.ui.model.AtfUiActionRecord> actions,
@@ -168,8 +170,11 @@ public final class ShopE2eContext implements AutoCloseable {
     }
 
     public Page page() { return browser.page(); }
+
     public ShopConfiguration configuration() { return configuration; }
+
     public PlaywrightActionSequence actions() { return browser.newActionSequence(); }
+
     public atf.ui.playwright.recovery.UiBackendRecovery backendRecovery(PlaywrightActionSequence actions) {
         if (closed) throw new IllegalStateException("Shop invocation is closed");
         java.util.Objects.requireNonNull(actions, "actions");
@@ -181,8 +186,11 @@ public final class ShopE2eContext implements AutoCloseable {
         }
         return backendRecovery;
     }
+
     public Path reportPath() { return report.reportPath(); }
+
     public ShopApiNetworkJournal apiNetwork() { return apiNetwork; }
+
     public ReportScreenshot captureCheckpointScreenshot(String title,
             ReportScreenshotPolicy.CapturePoint capturePoint) {
         return evidenceProfile.capture(capturePoint, title, page().url(), browserCaptureProvider)

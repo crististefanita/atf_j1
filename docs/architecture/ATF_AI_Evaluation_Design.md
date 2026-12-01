@@ -14,10 +14,10 @@ they do not propose another Maven module.
 
 | Information type | Authoritative source |
 |---|---|
-| Implemented API and proofs | [ATF Validation](../atf-validation/README.md#ai-comparator--implemented-contract) |
-| Gap, readiness score, and next proof | [AI feedback](feedback/README_AI_Evaluation.md) |
+| Implemented API and proofs | [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract) |
+| Gap, readiness score, and next proof | [AI feedback](../feedback/README_AI_Evaluation.md) |
 | Target models, separations, and adoption conditions | this design |
-| General rules already executable | [ATF Tests](../atf-tests/README.md), [testing guide](ATF_Testing_Guide.md) |
+| General rules already executable | [ATF Tests](../../atf-tests/README.md), [testing guide](../execution/ATF_Testing_Guide.md) |
 
 Adopt observable contracts and patterns, not business behavior, scores, or
 orchestration from reference codebases. This design does not authorize code
@@ -37,8 +37,8 @@ target section does not mean that the API is implemented.
 | Current boundary | [41–42](#41-recalibration-rule) | recalibration against live code and the distinction between design and implementation |
 
 For behavior already shipped, start with
-[ATF Validation](../atf-validation/README.md#ai-comparator--implemented-contract);
-for prioritization and gaps, read the [AI feedback](feedback/README_AI_Evaluation.md)
+[ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract);
+for prioritization and gaps, read the [AI feedback](../feedback/README_AI_Evaluation.md)
 separately.
 
 ## 1. Purpose and boundary
@@ -48,7 +48,7 @@ that is auditable, repeatable, and extensible.
 
 The schemas in sections 4–18 are the target model, not complete signatures for
 the shipped API. The implemented form is documented in
-[ATF Validation](../atf-validation/README.md#ai-comparator--implemented-contract);
+[ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract);
 intent/review/state, separate normalized values, and the run registry are not
 claimed to be implemented merely because they appear in the schemas.
 
@@ -705,12 +705,12 @@ Comparator → snapshot and references → lifecycle → projections → regress
 
 Each increment preserves the previous boundary and requires nominal and
 negative cases. Status and delivery criteria are not duplicated here; they are in
-[active feedback](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+[active feedback](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 ## 20. Evaluator status
 
 Undelivered requirements and their criteria are kept only in
-[evaluator gaps](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+[evaluator gaps](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 <details>
 <summary>Agentic workflow — proposed proposal, handoff, guards, and validation plan</summary>
@@ -1225,18 +1225,18 @@ feedback and reconstructible evidence.
 ## 31. Agentic workflow status
 
 Proposal, handoff, facts, and score separation are tracked in the
-[workflow gaps](feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic).
+[workflow gaps](../feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic).
 This design does not authorize implementation of the proposed classes or modules.
 
 ## 32. Sources reviewed for this extension
 
 ATF Java:
 
-- [`atf-tests/README.md`](../atf-tests/README.md)
-- [`atf-test-kit/README.md`](../lib/README.TestKit.md#scope-and-integration)
+- [`atf-tests/README.md`](../../atf-tests/README.md)
+- [`atf-test-kit/README.md`](../../lib/README.TestKit.md#scope-and-integration)
 - [`ATF_Architecture.md`](ATF_Architecture.md)
-- [`ATF_Evidence_Capture_Contract.md`](ATF_Evidence_Capture_Contract.md)
-- [`ATF_Reporting_Contract.md`](ATF_Reporting_Contract.md)
+- [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
+- [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
 
 ATF1, used only as a source of ideas:
 
@@ -1256,10 +1256,10 @@ parallel methodology.
 ## 33. ATF contract sources
 
 - [`ATF_Architecture.md`](ATF_Architecture.md)
-- [`ATF_Evidence_Capture_Contract.md`](ATF_Evidence_Capture_Contract.md)
-- [`ATF_Reporting_Contract.md`](ATF_Reporting_Contract.md)
-- [`ATF_Testing_Guide.md`](ATF_Testing_Guide.md)
-- [`atf-ui/README.md`](../atf-ui/README.md)
+- [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
+- [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
+- [`ATF_Testing_Guide.md`](../execution/ATF_Testing_Guide.md)
+- [`atf-ui/README.md`](../../atf-ui/README.md)
 
 Live implementation of the analyzed vertical slice:
 
@@ -1273,7 +1273,7 @@ Live implementation of the analyzed vertical slice:
 ## 34. Readiness and evidence
 
 Scores, actual capabilities, and limits are calibrated only in the
-[feedback scorecard](feedback/README_AI_Evaluation.md#scorecard-executiv).
+[feedback scorecard](../feedback/README_AI_Evaluation.md#scorecard-executiv).
 This document does not maintain a second set of scores or run results.
 
 <details>
@@ -1643,15 +1643,15 @@ an agent or AI evaluator and does not decide the business verdict.
 
 ### 40.1 Implemented vertical slice — UI network observation
 
-Closed and promoted in [ATF UI](../atf-ui/README.md). The inspector proves
+Closed and promoted in [ATF UI](../../atf-ui/README.md). The inspector proves
 traffic observation; it is not AI evaluation and does not authorize mutation
 replay. There is no remaining AI ToDo for this capability.
 
 ### 40.2 Implemented vertical slice — AI comparator and invocation evidence
 
 The executable contract and tests are promoted in
-[ATF Validation](../atf-validation/README.md#ai-comparator--implemented-contract).
-Remaining work is indexed only in [active evaluator gaps](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator),
+[ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract).
+Remaining work is indexed only in [active evaluator gaps](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator),
 including `AMBIGUOUS` classification, the evidence registry, and publication.
 
 ### Explicitly reject
@@ -1670,11 +1670,11 @@ including `AMBIGUOUS` classification, the evidence registry, and publication.
 
 Code and tests determine delivery. Change the design only when a contract or
 architectural decision changes; status, scores, and gaps remain in
-[feedback-ul activ](feedback/README_AI_Evaluation.md).
+[feedback-ul activ](../feedback/README_AI_Evaluation.md).
 
 ## 42. Implementation boundary
 
 - Agentic composition and its configuration remain test-only, opt-in, and provider-neutral proposals within J1's existing boundaries, with Reporting external.
 - The network inspector and existing comparator are not an agent or an end-to-end AI vertical slice.
 - The first agentic pilot requires valid/invalid fixtures and diagnostics; it does not require a provider, browser, or HTML.
-- Mutation replay requires an explicit domain and idempotency contract, as described in [ATF UI](../atf-ui/README.md).
+- Mutation replay requires an explicit domain and idempotency contract, as described in [ATF UI](../../atf-ui/README.md).

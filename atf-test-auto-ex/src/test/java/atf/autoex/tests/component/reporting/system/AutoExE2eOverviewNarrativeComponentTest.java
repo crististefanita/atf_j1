@@ -251,9 +251,13 @@ class AutoExE2eOverviewNarrativeComponentTest {
             });
             server.start();
         }
+
         String origin() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
+
         void publishReport(Path report) { publishedReport = report.toAbsolutePath().normalize(); }
+
         String reportUrl() { return origin() + "/__extent_report"; }
+
         @Override public void close() { server.stop(0); }
     }
 }

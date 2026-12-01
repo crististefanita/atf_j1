@@ -16,6 +16,7 @@ class UiRecoveryConfigurationTest {
         assertFalse(off.captureBackendSignals());
         assertEquals("YAML", off.restrict(true, "YAML").source());
     }
+
     @Test void validPolicyIsImmutableAndAnAnnotationOnlyRestrictsItsExistingCeilings() {
         var operations = new ArrayList<>(List.of("catalog-readiness"));
         var policy = UiRecoveryConfigurationParser.parse(Map.of("enabled", true, "operations", operations,
@@ -27,12 +28,14 @@ class UiRecoveryConfigurationTest {
         assertEquals(READS, disabled.operations());
         assertThrows(UnsupportedOperationException.class, () -> policy.operations().add("cart"));
     }
+
     @Test void unknownKeysProfilesOperationsAndMutationsAreRejectedEvenWhenDisabled() {
         for (var values : List.of(Map.of("profile", "all"), Map.of("maxAttempt", 2),
                 Map.of("operations", List.of("cart-add")), Map.of("operations", List.of("catalog-readiness", "catalog-readiness")))) {
             assertThrows(IllegalArgumentException.class, () -> UiRecoveryConfigurationParser.parse(values, READS));
         }
     }
+
     @Test void malformedAndInconsistentBudgetsNeverBecomeDefaults() {
         for (var values : List.of(Map.of("enabled", "false"), Map.of("maxAttempts", 0), Map.of("maxAttempts", 1.5),
                 Map.of("operations", "catalog-readiness"), Map.of("totalTimeout", "PT0S"), Map.of("backoff", "PT-1S"),

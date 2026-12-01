@@ -276,9 +276,9 @@ not prove that each adapter selects the right evidence.
 | How does Reporting publish policy and HTML? | [Reporting JAR atlas](ATF_Reporting_Library_Atlas.md) |
 | How does J1 verify a library contract without a browser? | local consumer component tests and artifact-integrity governance |
 | How does J1 inspect a report in a browser? | a local consumer test and the ATF Debug/Playwright workflow |
-| How does the browser provide a neutral payload? | [`atf-ui/README.md`](../atf-ui/README.md) |
+| How does the browser provide a neutral payload? | [`atf-ui/README.md`](../../atf-ui/README.md) |
 | How does a consumer map its YAML and flow? | the consumer README |
-| What remains and how is it closed? | [`feedback/README.md`](feedback/README.md) and owner feedback |
+| What remains and how is it closed? | [`feedback/README.md`](../feedback/README.md) and owner feedback |
 
 Do not copy this matrix into every module. The local README keeps only its
 ownership and a link to the cross-cutting contract.

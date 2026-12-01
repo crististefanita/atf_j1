@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 /** JSON Schema equality compares mathematical numbers without narrowing. */
 public final class JsonValueEquality {
     private JsonValueEquality() { }
+
     public static boolean same(JsonNode left, JsonNode right) {
         if (left.isNumber() && right.isNumber()) return left.decimalValue().compareTo(right.decimalValue()) == 0;
         if (left.isArray() && right.isArray()) {

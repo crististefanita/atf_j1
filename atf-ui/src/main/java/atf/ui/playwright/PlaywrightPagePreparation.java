@@ -62,6 +62,7 @@ public final class PlaywrightPagePreparation {
             viewportPng = Objects.requireNonNull(viewportPng, "viewportPng").clone();
             Objects.requireNonNull(url, "url");
         }
+
         @Override public byte[] viewportPng() { return viewportPng.clone(); }
     }
 }

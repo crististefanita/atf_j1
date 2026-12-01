@@ -1,18 +1,18 @@
 # ATF J1 Documentation
 
-This index describes the five-module J1 reactor and the six versioned libraries it consumes. Start with [Architecture](ATF_Architecture.md) for local modules and dependency scope, then use the relevant guide for implementation details.
+This index describes the five-module J1 reactor and the six versioned libraries it consumes. Start with [Architecture](architecture/ATF_Architecture.md) for local modules and dependency scope, then use the relevant guide for implementation details.
 
 ## At a glance
 
 | Need | Start here |
 |---|---|
-| Understand local modules and selected libraries | [Architecture](ATF_Architecture.md), [library catalog](ATF_Workspace_Synchronization.md#consumed-library-catalog), and the root POM |
-| Follow a request or add an API scenario | [API test guide](ATF_Api_Test_Guide.md), [Core guide](ATF_Core_Consumer.md), and the consumer module README |
-| Understand UI, API, and Extent output | [Reporting consumer guide](ATF_Reporting_Consumer.md), [reporting contract](ATF_Reporting_Contract.md), and [display contract](ATF_Reporting_Display_Contract.md) |
-| Choose a test level and suite | [Testing guide](ATF_Testing_Guide.md) and [test annotations](ATF_Test_Infrastructure_Annotations.md) |
-| Work with selected library artifacts | [Library index](../lib/README.md) and [artifact synchronization](ATF_Workspace_Synchronization.md) |
+| Understand local modules and selected libraries | [Architecture](architecture/ATF_Architecture.md), [library catalog](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog), and the root POM |
+| Follow a request or add an API scenario | [API test guide](execution/ATF_Api_Test_Guide.md), [Core guide](architecture/ATF_Core_Consumer.md), and the consumer module README |
+| Understand UI, API, and Extent output | [Reporting consumer guide](reporting/ATF_Reporting_Consumer.md), [reporting contract](reporting/ATF_Reporting_Contract.md), and [display contract](reporting/ATF_Reporting_Display_Contract.md) |
+| Choose a test level and suite | [Testing guide](execution/ATF_Testing_Guide.md) and [test annotations](execution/ATF_Test_Infrastructure_Annotations.md) |
+| Work with selected library artifacts | [Library index](../lib/README.md) and [artifact synchronization](execution/ATF_Workspace_Synchronization.md) |
 | See an active gap or closure condition | [Feedback register](feedback/README.md) and the linked owner document |
-| Update documentation safely | [Documentation best practices](README_Atf_DocumentationBestPractices.md) and [build safety](ATF_Build_And_Execution_Safety.md) |
+| Update documentation safely | [Documentation best practices](practices/README_Atf_DocumentationBestPractices.md) and [build safety](execution/ATF_Build_And_Execution_Safety.md) |
 
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -34,29 +34,28 @@ The root POM is authoritative for the reactor and dependency versions. The
 module POMs define direct dependency scopes; the documentation explains how
 those dependencies are used and how local behavior is verified.
 
-## Reading order
+## Documentation groups
 
-| Topic | Documents |
+| Group | Purpose |
 |---|---|
-| Architecture | [Architecture](ATF_Architecture.md) · [root README](../README.md) |
-| Library contracts | [Core](ATF_Core_Consumer.md) · [Reporting](ATF_Reporting_Library_Atlas.md) · [Console](../lib/README.Console.md) · [Mock](../lib/README.Mock.md) · [Test Kit](../lib/README.TestKit.md) · [Debug UI](../lib/README.DebugUi.md) |
-| Consumers | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) |
-| Evidence and rendered reports | [Evidence contract](ATF_Evidence_Capture_Contract.md) · [Reporting consumer](ATF_Reporting_Consumer.md) · [Reporting contract](ATF_Reporting_Contract.md) · [Display contract](ATF_Reporting_Display_Contract.md) |
-| Test design and execution | [API guide](ATF_Api_Test_Guide.md) · [Testing guide](ATF_Testing_Guide.md) · [annotations](ATF_Test_Infrastructure_Annotations.md) · [build safety](ATF_Build_And_Execution_Safety.md) |
-| Governance and feedback | [ATF Tests](../atf-tests/README.md) · [active feedback](feedback/README.md) · [test-change controls](ATF_Test_Changes_Baseline.md) |
-| Best practices and proposal | [Best practices](README_Atf_BestPractices.md) · [code practices](README_Atf_CodeBestPractices.md) · [documentation practices](README_Atf_DocumentationBestPractices.md) · [AI evaluation design](ATF_AI_Evaluation_Design.md) |
+| [Architecture and library boundaries](architecture/README.md) | Modules, ports and dependencies. |
+| [Test design and safe execution](execution/README.md) | Test levels, configuration and staging. |
+| [Reporting and evidence contracts](reporting/README.md) | Scenarios, assertions and Extent rendering. |
+| [Engineering and documentation practices](practices/README.md) | OOP, review and documentation style. |
+| [Governance](governance/README.md) | Automated rules and change controls. |
+| [Feedback](feedback/README.md) | Open gaps and closure criteria. |
 
 ## Working rule for changes
 
-The shared reactor configuration is [config/atf.yaml](../config/atf.yaml); the [synchronization guide](ATF_Workspace_Synchronization.md#runtime-configuration) explains discovery and project-bounded paths.
+The shared reactor configuration is [config/atf.yaml](../config/atf.yaml); the [synchronization guide](execution/ATF_Workspace_Synchronization.md#runtime-configuration) explains discovery and project-bounded paths.
 
-Apply the [workspace rules](ATF_Workspace_Rules.md) across the reactor; detailed procedures remain with their owners.
+Apply the [workspace rules](execution/ATF_Workspace_Rules.md) across the reactor; detailed procedures remain with their owners.
 
 ~~~text
 inspect live code and feedback → stage the smallest change → run the relevant governance and behavior checks → inspect generated evidence → reconcile EN/RO → selectively synchronize
 ~~~
 
-Preserve active runs. Keep generated reports, caches, and temporary verification files outside source directories. The detailed procedure is in [Build and execution safety](ATF_Build_And_Execution_Safety.md).
+Preserve active runs. Keep generated reports, caches, and temporary verification files outside source directories. The detailed procedure is in [Build and execution safety](execution/ATF_Build_And_Execution_Safety.md).
 
 ## Documentation rules
 
@@ -97,4 +96,4 @@ node atf-tests/tools/documentation-editions.mjs compare <english-root> <romanian
 node atf-tests/tools/documentation-editions.test.mjs
 ~~~
 
-The governance suite also checks the documented library catalog and direct documentation relationships. See the [ATF Tests README](../atf-tests/README.md) for the exact gates and the [test-change baseline](ATF_Test_Changes_Baseline.md) for protected-test controls.
+The governance suite also checks the documented library catalog and direct documentation relationships. See the [ATF Tests README](../atf-tests/README.md) for the exact gates and the [test-change baseline](governance/ATF_Test_Changes_Baseline.md) for protected-test controls.

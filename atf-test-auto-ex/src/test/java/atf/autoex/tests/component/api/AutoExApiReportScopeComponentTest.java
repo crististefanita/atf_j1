@@ -94,13 +94,16 @@ class AutoExApiReportScopeComponentTest {
             previous.forEach((key, value) -> { if (value == null) System.clearProperty(key); else System.setProperty(key, value); });
         }
     }
+
     private static Path output() throws Exception {
         return Files.createDirectories(Path.of(System.getProperty("atf.test.reportDirectory", "target/scope-reports"))
                 .toAbsolutePath().resolve("api-scope").resolve(java.util.UUID.randomUUID().toString()));
     }
+
     private static List<Path> reports(Path directory) throws Exception {
         try (var files = Files.list(directory)) { return files.filter(file -> file.toString().endsWith(".html")).toList(); }
     }
+
     private static void publish(boolean mutation) {
         var requests = new AutoExApiRequestFactory();
         var request = mutation ? requests.deleteAccount("scope@example.test", "synthetic-password") : requests.productsList();

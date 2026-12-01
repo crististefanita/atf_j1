@@ -92,6 +92,7 @@ public class DocumentedUiGeometryContractTest {
         var pattern = DocumentedUiGeometryContracts.deliveredPattern(DocumentationLanguagePolicy.read(root));
         return source.lines().filter(line -> pattern.matcher(line).matches()).findFirst().orElseThrow();
     }
+
     private Path authority(String document) throws Exception {
         Path live = locateProjectRoot(); String module = document.substring(0, document.indexOf('/'));
         if (AtfGovernanceTestSupport.consumerDeclared(live, module)) return live;
@@ -104,6 +105,7 @@ public class DocumentedUiGeometryContractTest {
     }
 
     private static String read(Path root, String document) throws Exception { return Files.readString(root.resolve(document)); }
+
     private static List<String> inspect(Path root, String document, String content) throws Exception {
         return DocumentedUiGeometryContracts.inspect(root, document, content);
     }

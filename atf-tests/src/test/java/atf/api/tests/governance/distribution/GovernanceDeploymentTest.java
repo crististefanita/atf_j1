@@ -16,14 +16,15 @@ public class GovernanceDeploymentTest {
         prepare(true);
         assertEquals(List.of("atf-reporting/README.md"), GovernanceDeployment.read(root).documentationTargets("atf-reporting/README.md"));
         prepare(false);
-        assertEquals(List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Reporting_Consumer.md"),
+        assertEquals(List.of("docs/reporting/ATF_Reporting_Library_Atlas.md", "docs/reporting/ATF_Reporting_Consumer.md"),
                 GovernanceDeployment.read(root).documentationTargets("atf-reporting/README.md"));
         assertEquals(List.of("missing.md"), GovernanceDeployment.read(root).documentationTargets("missing.md"),
                 "An arbitrary absent target must never be silently substituted");
     }
+
     @Test void omittedLocalUiModulesResolveOnlyToJ1Documentation() {
         var deployment = new GovernanceDeployment(root, List.of(), true);
-        assertEquals(List.of("docs/ATF_Architecture.md", "docs/ATF_Testing_Guide.md"),
+        assertEquals(List.of("docs/architecture/ATF_Architecture.md", "docs/execution/ATF_Testing_Guide.md"),
                 deployment.documentationTargets("atf-ui/README.md"));
         assertEquals(List.of("lib/README.DebugUi.md"),
                 deployment.documentationTargets("atf-debug-ui/README.md"));
@@ -55,6 +56,7 @@ public class GovernanceDeploymentTest {
         Files.delete(root.resolve("atf-ui/pom.xml"));
         assertEquals("GOV-MODULE-POM: atf-ui", assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage());
     }
+
     @Test void binaryModeRequiresAnExplicitCoordinateAndRejectsShadowSource() throws Exception {
         prepare(false);
         var pom = root.resolve("pom.xml"); String original = Files.readString(pom);
@@ -63,6 +65,7 @@ public class GovernanceDeploymentTest {
         Files.writeString(pom, original); Files.createDirectory(root.resolve("atf-reporting"));
         assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage().startsWith("GOV-SHADOW:"));
     }
+
     @Test void duplicateAndUnknownModulesCannotBroadenTheContract() throws Exception {
         prepare(true); var pom = root.resolve("pom.xml"); String original = Files.readString(pom);
         for (String addition : List.of("atf-core", "atf-unknown")) {
@@ -70,6 +73,7 @@ public class GovernanceDeploymentTest {
             assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage().startsWith("GOV-REACTOR:"));
         }
     }
+
     @Test void binaryKitNeedsAnExplicitCoordinateAndRejectsParallelSource() throws Exception {
         prepare(false);
         Path pom = root.resolve("pom.xml"), kit = root.resolve("atf-test-kit");
@@ -152,7 +156,7 @@ public class GovernanceDeploymentTest {
 
     @Test void foundationDocumentationTargetsItsOwnContractAndPreservesUnknownTargetRefusal() throws Exception {
         foundation(false); var deployment = GovernanceDeployment.read(root);
-        assertEquals(List.of("docs/ATF_Reporting_Consumer.md", "docs/ATF_Workspace_Synchronization.md"),
+        assertEquals(List.of("docs/reporting/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md"),
                 deployment.documentationTargets("atf-test-practice-shop/README.md"));
         assertEquals(List.of("missing.md"), deployment.documentationTargets("missing.md"));
     }

@@ -64,6 +64,7 @@ public class ArchitectureModuleBoundaryTest {
         assertNoForbiddenReportingCore(fixtureRoot, List.of("atf.reporting"), violations);
         assertEquals(List.of(file + " contains atf.reporting"), violations);
     }
+
     @Test
     void rootPomExposesTheCanonicalReactorModuleCatalog() throws Exception {
         Path root = locateProjectRoot();

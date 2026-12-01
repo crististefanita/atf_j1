@@ -11,6 +11,7 @@ public record AutoExCheckoutAccess(String expectedCustomer, String observedCusto
         if (expectedCustomer == null || expectedCustomer.isBlank()) throw new IllegalArgumentException("owned customer is required");
         Objects.requireNonNull(cart, "cart");
     }
+
     public List<AutoExCartResult.Check> checks() {
         var checks = new ArrayList<AutoExCartResult.Check>();
         checks.add(new AutoExCartResult.Check("Owned customer", expectedCustomer,
@@ -19,5 +20,6 @@ public record AutoExCheckoutAccess(String expectedCustomer, String observedCusto
         checks.addAll(cart.checks());
         return List.copyOf(checks);
     }
+
     public boolean passed() { return checks().stream().allMatch(AutoExCartResult.Check::passed); }
 }

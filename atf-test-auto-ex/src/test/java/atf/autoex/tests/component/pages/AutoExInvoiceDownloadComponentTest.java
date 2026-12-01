@@ -20,6 +20,7 @@ class AutoExInvoiceDownloadComponentTest {
             assertEquals(0, fixture.gets(), "An unsafe document is not silently substituted by a GET");
         }
     }
+
     @ParameterizedTest @CsvSource({"download,1", "queue-once,2"})
     void anOwnedInvoiceDownloadMayRecoverOnlyItsObservedBusyGet(String mode, int gets) {
         try (var fixture = new AutoExInvoiceDownloadFixture(mode)) {
@@ -35,6 +36,7 @@ class AutoExInvoiceDownloadComponentTest {
             assertEquals(AtfReportStatus.PASS, record.getFirst().status(), "The action passes only after an actual Download event");
         }
     }
+
     @ParameterizedTest @CsvSource({"always-busy,2", "no-event,1", "redirect,1", "backoff-budget,1"})
     void refusalPreservesTheDeadlineAndNeverReplaysTheActivation(String mode, int gets) {
         try (var fixture = new AutoExInvoiceDownloadFixture(mode)) {

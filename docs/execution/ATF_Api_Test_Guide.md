@@ -5,8 +5,8 @@
 - goal: a deterministic, semantic, reproducible API test;
 - boundary: the test composes Core, the configured transport, and the validator;
 - verify the report separately against the Extent contract;
-- architecture: [ATF_Architecture.md](ATF_Architecture.md);
-- reporting: [ATF_Reporting_Contract.md](ATF_Reporting_Contract.md).
+- architecture: [ATF_Architecture.md](../architecture/ATF_Architecture.md);
+- reporting: [ATF_Reporting_Contract.md](../reporting/ATF_Reporting_Contract.md).
 
 ## Required steps
 
@@ -97,7 +97,7 @@ Do not create a node for each assertion. The table aggregates the current
 response so all deviations are visible together.
 
 Correlation selects the current observation before evaluating status, according
-to the [evidence contract](ATF_Evidence_Capture_Contract.md#select-evidence-before-the-verdict).
+to the [evidence contract](../reporting/ATF_Evidence_Capture_Contract.md#select-evidence-before-the-verdict).
 An error response and missing capture have distinct diagnostics; an older 2xx
 cannot replace evidence for the operation being evaluated.
 
@@ -113,7 +113,7 @@ Visible rules:
 - a timestamp is not a duration and does not appear as a column in `Tests`.
 
 Units, geometry, and badge palette are shared visual contracts, not API rules;
-the normative source is the [Reporting Display contract](ATF_Reporting_Display_Contract.md#visual-tokens).
+the normative source is the [Reporting Display contract](../reporting/ATF_Reporting_Display_Contract.md#visual-tokens).
 
 ## Separation of responsibilities
 
@@ -160,8 +160,8 @@ own policies.
 | Launch path | Current gate | Owner |
 |---|---|---|
 | configured generic catalog | `live` profile and transport opt-in | `atf-core` |
-| AutoEx API | independent opt-ins `atf.autoex.api.readonly.live.enabled` and `atf.autoex.api.live.enabled` | [AutoEx](../atf-test-auto-ex/README.md#direct-api-and-the-uiapi-evidence-boundary) |
-| authenticated Shop API | permitted authenticated profile, valid fixture, and API mode `LIVE` | [Shop](../atf-test-practice-shop/README.md#why-the-api-report-differs-from-the-ui-report) |
+| AutoEx API | independent opt-ins `atf.autoex.api.readonly.live.enabled` and `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/README.md#direct-api-and-the-uiapi-evidence-boundary) |
+| authenticated Shop API | permitted authenticated profile, valid fixture, and API mode `LIVE` | [Shop](../../atf-test-practice-shop/README.md#why-the-api-report-differs-from-the-ui-report) |
 
 In every case, preserve:
 

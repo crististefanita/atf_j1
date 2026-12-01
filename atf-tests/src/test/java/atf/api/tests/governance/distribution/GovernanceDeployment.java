@@ -85,21 +85,21 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
     public List<String> documentationTargets(String configured) {
         for (String artifact : List.of("console", "mock"))
             if (!sourceModules.contains("atf-" + artifact) && configured.equals("atf-" + artifact + "/README.md"))
-                return List.of("docs/ATF_Platform_Libraries.md");
+                return List.of("docs/architecture/ATF_Platform_Libraries.md");
         if (!sourceModules.contains(AtfModuleIds.TEST_KIT) && configured.equals("atf-test-kit/README.md")) return List.of("lib/README.TestKit.md");
-        if (!coreSource() && configured.equals("atf-core/README.md")) return List.of("docs/ATF_Core_Consumer.md");
+        if (!coreSource() && configured.equals("atf-core/README.md")) return List.of("docs/architecture/ATF_Core_Consumer.md");
         String module = configured.contains("/") ? configured.substring(0, configured.indexOf('/')) : "";
         if (module.equals(AtfModuleIds.DEBUG_UI) && !sourceModules.contains(module) && configured.equals(module + "/README.md"))
             return List.of("lib/README.DebugUi.md");
         if (module.equals(AtfModuleIds.UI) && !sourceModules.contains(module) && configured.equals(module + "/README.md"))
-            return List.of("docs/ATF_Architecture.md", "docs/ATF_Testing_Guide.md");
+            return List.of("docs/architecture/ATF_Architecture.md", "docs/execution/ATF_Testing_Guide.md");
         if (consumerModule(module) && !sourceModules.contains(module) && configured.equals(module + "/README.md"))
-            return List.of("docs/ATF_Reporting_Consumer.md", "docs/ATF_Workspace_Synchronization.md");
+            return List.of("docs/reporting/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md");
         if (!sourceModules.contains(AtfModuleIds.REPORTING_TESTS)
                 && List.of("atf-reporting-tests/README.md", "atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md").contains(configured))
-            return List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Testing_Guide.md");
+            return List.of("docs/reporting/ATF_Reporting_Library_Atlas.md", "docs/execution/ATF_Testing_Guide.md");
         return !reportingSource && configured.equals("atf-reporting/README.md")
-                ? List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Reporting_Consumer.md") : List.of(configured);
+                ? List.of("docs/reporting/ATF_Reporting_Library_Atlas.md", "docs/reporting/ATF_Reporting_Consumer.md") : List.of(configured);
     }
 
     private static boolean consumerModule(String module) {
@@ -131,12 +131,15 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
         return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
     }
+
     public static List<Element> children(Element parent, String name) {
         var result = new ArrayList<Element>();
         if (parent != null) for (var node = parent.getFirstChild(); node != null; node = node.getNextSibling())
             if (node instanceof Element element && element.getTagName().equals(name)) result.add(element);
         return List.copyOf(result);
     }
+
     public static Element child(Element parent, String name) { return children(parent, name).stream().findFirst().orElse(null); }
+
     public static String text(Element parent, String name) { var value = child(parent, name); return value == null ? "" : value.getTextContent().strip(); }
 }

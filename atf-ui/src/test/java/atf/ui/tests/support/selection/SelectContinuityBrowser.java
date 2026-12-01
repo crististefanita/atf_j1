@@ -29,15 +29,20 @@ public final class SelectContinuityBrowser implements AutoCloseable {
             throw failure;
         }
     }
+
     public SelectContinuityFixture open(String mode, String frame, boolean sensitive) throws Exception {
         return new SelectContinuityFixture(this, mode, frame, sensitive);
     }
+
     Page newPage() {
         Page page = session.page().context().browser().newPage();
         page.setDefaultTimeout(ACTION_TIMEOUT.toMillis()); page.setDefaultNavigationTimeout(3000);
         return page;
     }
+
     PlaywrightUiSession session() { return session; }
+
     List<AtfConsoleEvent> trace() { return trace; }
+
     @Override public void close() { session.close(); }
 }

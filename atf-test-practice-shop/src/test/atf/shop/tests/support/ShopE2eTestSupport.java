@@ -95,6 +95,7 @@ public final class ShopE2eTestSupport {
     @ExtendWith({AtfConsoleTestExtension.class, ShopE2eActivationExtension.class, E2eExtension.class})
     public @interface WithE2eHarness {
         HarnessProfile profile() default HarnessProfile.CONFIGURED;
+
         ActionDetailsMode actionDetails() default ActionDetailsMode.CONFIGURED;
     }
 
@@ -390,14 +391,23 @@ public final class ShopE2eTestSupport {
         }
 
         public ShopConfiguration configuration() { return harness.configuration(); }
+
         public ShopLocators locators() { return harness.locators(); }
+
         public Page page() { return harness.context().page(); }
+
         public PlaywrightActionSequence actions() { return actions; }
+
         public ShopApiNetworkJournal apiNetwork() { return harness.context().apiNetwork(); }
+
         public ShopTestSupport.AccountSetupMode accountSetupMode() { return harness.accountSetupMode(); }
+
         public Path registrationProfileFile() { return harness.registrationProfileFile(); }
+
         public TestRunScope runScope() { return harness.runScope(); }
+
         public ScopedTestValue<ShopCredentials> accounts() { return harness.accounts(); }
+
         public void checkpoint(ShopPurchaseTraceStep step, Collection<AtfAssertion> assertions,
                                Collection<ReportExecutionEvidence> apiEvidence) {
             if (completed || failed) throw new IllegalStateException("SETUP is already finished");
@@ -434,9 +444,13 @@ public final class ShopE2eTestSupport {
     public record E2eJourney(E2eHarness harness, PlaywrightActionSequence actions,
                              ShopE2eContext.Scenario scenario) {
         public ShopConfiguration configuration() { return harness.configuration(); }
+
         public ShopE2eContext context() { return harness.context(); }
+
         public ShopLocators locators() { return harness.locators(); }
+
         public Page page() { return context().page(); }
+
         public ShopApiNetworkJournal apiNetwork() { return context().apiNetwork(); }
 
         public void checkpoint(ShopPurchaseCheckpoint checkpoint) {

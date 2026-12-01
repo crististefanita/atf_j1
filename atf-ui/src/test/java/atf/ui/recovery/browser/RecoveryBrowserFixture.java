@@ -59,9 +59,13 @@ final class RecoveryBrowserFixture implements AutoCloseable {
         });
         server.start(); page.navigate(uri("/?mode=" + mode).toString());
     }
+
     URI uri(String route) { return URI.create("http://127.0.0.1:" + server.getAddress().getPort() + route); }
+
     boolean ready() { return page.locator("#ready").isVisible(); }
+
     int clicks() { return ((Number) page.evaluate("window.clicks")).intValue(); }
+
     @Override public void close() {
         release.countDown();
         try (playwright) { browser.close(); } finally { server.stop(0); executor.shutdownNow(); }

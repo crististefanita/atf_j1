@@ -12,8 +12,8 @@
 
 `ShopApiRunReport` owns the lifecycle and business verdict. Safe exception
 summarization is delegated to
-[Reporting](../docs/ATF_Reporting_Library_Atlas.md#diagnostics-and-navigation),
-with [Reporting library contract](../docs/ATF_Reporting_Library_Atlas.md).
+[Reporting](../docs/reporting/ATF_Reporting_Library_Atlas.md#diagnostics-and-navigation),
+with [Reporting library contract](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 Shop proofs continue to verify configuration, exchange selection, and the real adapter.
 
 </details>
@@ -38,7 +38,7 @@ flowchart LR
 - This map describes execution and evidence. Direct API execution and browser journeys have separate entry points and share Shop-owned expectations.
 - UI_API adds selected traffic evidence to a browser journey. The journal retains observations; Shop selects checkpoint exchanges and verifies their request identity and payload.
 - The Shop adapter supplies explicit comparisons and the business outcome. Reporting renders those supplied results and closes the artifact at the owning run boundary.
-- [Shop support](src/main/atf/shop/support/README.md) owns causal evidence; [configuration](src/test/resources/atf-practice-shop.yaml) and the [testing guide](../docs/ATF_Testing_Guide.md) define selection and prerequisites.
+- [Shop support](src/main/atf/shop/support/README.md) owns causal evidence; [configuration](src/test/resources/atf-practice-shop.yaml) and the [testing guide](../docs/execution/ATF_Testing_Guide.md) define selection and prerequisites.
 
 </details>
 
@@ -62,8 +62,8 @@ flowchart LR
 | what can I run on the site? | [E2E variants](#e2e-variants) | account, profile, and browser follow the annotations |
 | how do I verify failure → success? | [business acceptance](#business-failure-acceptance) | explicit negative case and opposite-profile neighbor |
 
-Run commands from [external staging](../docs/ATF_Build_And_Execution_Safety.md),
-with JDK 21 and Maven. The [shared guide](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+Run commands from [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md),
+with JDK 21 and Maven. The [shared guide](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
 defines acceptance; this README retains only application policy.
 
 ## Module ownership
@@ -377,7 +377,7 @@ The details that define the consumer contract are:
   statement, without a second step with a duplicate title.
 
 The generic visual form is in the
-[Reporting contract](../docs/ATF_Reporting_Contract.md#request-evidence).
+[Reporting contract](../docs/reporting/ATF_Reporting_Contract.md#request-evidence).
 
 </details>
 
@@ -497,11 +497,11 @@ replace registration and purchase through the real application.
 | Phase aggregation | In the `UNIFIED_FLOW` profile, Shop enables per-scenario accumulation. Guest UI-only publishes configuration checks directly in `TEST BODY`, without a `SETUP` phase. Authenticated setup keeps its own phase and status; a single terminal Gherkin node renders checkpoints in order, with provenance, assertions, and API validation beside their checkpoint. Failed authenticated setup completes the flow in `SETUP`, with no `TEST BODY` or invented terminal capture. `SCREEN_CHECKPOINTS` profiles retain publication by phase. |
 
 The generic lifecycle and rendering contract is owned by
-[`atf-reporting`](../docs/ATF_Reporting_Library_Atlas.md#captures-and-profiles).
+[`atf-reporting`](../docs/reporting/ATF_Reporting_Library_Atlas.md#captures-and-profiles).
 
 - Generic probes verify profile isolation; Shop probes verify mapping and
   integration. Lifecycle, phase order, and failed setup without `TEST BODY` are
-  described by the [owner](../docs/ATF_Reporting_Library_Atlas.md#tree-and-scopes).
+  described by the [owner](../docs/reporting/ATF_Reporting_Library_Atlas.md#tree-and-scopes).
 - `ShopUiOnlySingleFlowPurchaseE2eTest` keeps the same annotation and business
   flow. On UI-only success, the Reporting owner projects actions, observations,
   and cross-phase assertions into a shared UI validation, with one terminal
@@ -618,7 +618,7 @@ opens that artifact.
 </details>
 
 Generate a suite report and run actual-report acceptance in separate fresh
-staging areas, as required by the [build procedure](../docs/ATF_Build_And_Execution_Safety.md):
+staging areas, as required by the [build procedure](../docs/execution/ATF_Build_And_Execution_Safety.md):
 
 ```powershell
 mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBackendRecoveryComponentTest" "-Datf.practice.api-report-directory=target/recovery-suite-report" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -865,7 +865,7 @@ Component API tests separately verify routes and typed methods, guest/authentica
 variants, payloads, and exchange semantics through controlled transports. They
 do not certify the live service; `ShopStandaloneApiReportTest` is a separate
 opt-in proof, while generic renderer and markup tests belong to
-[Reporting library contract](../docs/ATF_Reporting_Library_Atlas.md).
+[Reporting library contract](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 
 `PUT` for quantity updates and `DELETE` for removing a product are module API
 contracts, not steps in the current E2E purchase. Billing completion is chosen
@@ -875,8 +875,8 @@ the channel does not change the checkout fixture.
 </details>
 
 Rendering contracts, tables, disclosures, screenshots, and the Extent model
-are owned by [`atf-reporting`](../docs/ATF_Reporting_Library_Atlas.md) and the
-[reporting contract](../docs/ATF_Reporting_Contract.md). The inspector, CSS
+are owned by [`atf-reporting`](../docs/reporting/ATF_Reporting_Library_Atlas.md) and the
+[reporting contract](../docs/reporting/ATF_Reporting_Contract.md). The inspector, CSS
 locators, and generic browser lifecycle are owned by [`atf-ui`](../atf-ui/README.md).
 This README covers only how the consumer configures them and binds them to
 Practice Shop checkpoints.
@@ -1165,8 +1165,8 @@ preserving the primary cause and other observed exchanges.
 - Component assertions remain in the standard collapsed step, with redaction
   before the 240-character limit. Controlled transport remains distinct from a live verdict.
 
-The producer and availability are in [Core library guide](../docs/ATF_Core_Consumer.md),
-and rendering is in [Reporting](../docs/ATF_Reporting_Library_Atlas.md#api-exchange-and-identity).
+The producer and availability are in [Core library guide](../docs/architecture/ATF_Core_Consumer.md),
+and rendering is in [Reporting](../docs/reporting/ATF_Reporting_Library_Atlas.md#api-exchange-and-identity).
 
 ### Why the API report differs from the UI report
 
@@ -1221,7 +1221,7 @@ sequenceDiagram
   `UiPhase.measureExecution()`; screenshots and evidence publication remain
   separate. Incomplete setup does not create a TEST BODY; HTML flush and browser
   release remain outside execution, according to the
-  [Reporting contract](../docs/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
+  [Reporting contract](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
 - API: `ShopApiLiveSuite` selects `ShopStandaloneApiReportTest`; the test keeps
   the oracle and opt-in, while the main runtime owns execution and the artifact.
 - `reports.api` sets the directory; the filename uses prefix
@@ -1324,7 +1324,7 @@ flowchart LR
 - [Kit](../lib/README.TestKit.md#scope-and-integration) owns delegation,
   per-invocation collection, and result reconciliation; the consumer injects
   redaction and configuration.
-- [Reporting](../docs/ATF_Reporting_Library_Atlas.md#verdict-and-assertions) owns
+- [Reporting](../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-and-assertions) owns
   the node, publication lifecycle, and Extent/fallback rendering.
 - The final message follows closure by the shared owner; changing the assertion
   preview does not change the artifact count or path opt-in policy.
@@ -1378,7 +1378,7 @@ separate from HTTP success and Shop mapping.
 
 ### Boundary between Shop tests and the Reporting library
 
-Apply the [shared ownership rule](../docs/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
+Apply the [shared ownership rule](../docs/execution/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
 the section below defines only Shop-specific examples and boundaries. The owner
 is determined by the asserted invariant, not by whether the test publishes a report.
 
@@ -1436,7 +1436,7 @@ mvn -pl atf-test-practice-shop -am "-Dtest=ShopE2eSuite" "-Dsurefire.failIfNoSpe
 - `ShopUiOnlySingleFlowPurchaseE2eTest` repeats the guest UI-only journey with a
   different evidence grouping; it is not a new business case.
 - The suite retains this variant for now; criteria for reducing its live run are in the
-  [business acceptance contract](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
+  [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
 
 Authenticated E2E with an existing account requires the local fixture
 described above. `ShopNewAccountPurchaseE2eTest` and `ShopE2eSuite` can create
@@ -1465,7 +1465,7 @@ authenticated run checks server behavior separately; an auditable 401 report
 does not certify a successful flow.
 
 Generic report interaction is tested in
-[Reporting library contract](../docs/ATF_Reporting_Library_Atlas.md); business mapping remains in Shop.
+[Reporting library contract](../docs/reporting/ATF_Reporting_Library_Atlas.md); business mapping remains in Shop.
 API login does not automatically prove UI authentication for the same account.
 
 </details>
@@ -1485,21 +1485,21 @@ API login does not automatically prove UI authentication for the same account.
   and their closure criteria.
 
 For cross-cutting test and code conventions, see the
-[ATF code best practices](../docs/README_Atf_CodeBestPractices.md); they are
+[ATF code best practices](../docs/practices/README_Atf_CodeBestPractices.md); they are
 not copied here as parallel rules.
 
 ## Owner documentation
 
-- [ATF architecture](../docs/ATF_Architecture.md) — module boundaries and ownership;
-- [ATF testing guide](../docs/ATF_Testing_Guide.md) — verification levels and canonical path;
-- [Annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
-- [Capture contract](../docs/ATF_Evidence_Capture_Contract.md) — generic axes for flow, actions, and screenshots;
-- [Core library guide](../docs/ATF_Core_Consumer.md) — neutral contracts and transport;
+- [ATF architecture](../docs/architecture/ATF_Architecture.md) — module boundaries and ownership;
+- [ATF testing guide](../docs/execution/ATF_Testing_Guide.md) — verification levels and canonical path;
+- [Annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
+- [Capture contract](../docs/reporting/ATF_Evidence_Capture_Contract.md) — generic axes for flow, actions, and screenshots;
+- [Core library guide](../docs/architecture/ATF_Core_Consumer.md) — neutral contracts and transport;
 - [Console library guide](../lib/README.Console.md) — diagnostic policy and report path display;
 - [`atf-ui`](../atf-ui/README.md) — browser, locator, and inspector contracts;
-- [`atf-reporting`](../docs/ATF_Reporting_Library_Atlas.md) — report model and rendering;
+- [`atf-reporting`](../docs/reporting/ATF_Reporting_Library_Atlas.md) — report model and rendering;
 - [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration) — annotations and test selection;
-- [Documentation best practices](../docs/README_Atf_DocumentationBestPractices.md) — structure and README governance;
+- [Documentation best practices](../docs/practices/README_Atf_DocumentationBestPractices.md) — structure and README governance;
 - [Feedback register](../docs/feedback/README.md) — active gaps only.
 
 ### Business failure acceptance
@@ -1562,7 +1562,7 @@ with loopback HTTP 500/200 and a real browser. Individual failure and failure
 followed by success in the opposite profile retain the cause, capture, and one
 HTML report per launch.
 Verdict markers are checked in markup, without scripts/styles, according to the
-  [shared test rule](../docs/ATF_Testing_Guide.md#consumer-component-audit).
+  [shared test rule](../docs/execution/ATF_Testing_Guide.md#consumer-component-audit).
 
 | Axis | Verified contract |
 |---|---|
@@ -1613,12 +1613,12 @@ main. The source sets in the table above describe the current implementation.
 - The three gates remain complete until equivalence tests are proven; screenshot
   policy does not justify a second business story.
 
-The [business acceptance contract](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+The [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
 describes the required evidence and separate review before reducing the selection.
 
 The catalog/checkout stages in `ShopPurchaseFlow` are implemented; separating
 business → UI flow → composed actions → Playwright remains a design target.
-The [testing guide](../docs/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations)
+The [testing guide](../docs/execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations)
 defines the boundaries and component proof for the first increment.
 
 ## Report directory root
@@ -1690,7 +1690,7 @@ from this table.
 <details>
 <summary><strong>Command for the local test</strong></summary>
 
-Run from the root of an [external staging area](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of an [external staging area](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-test-practice-shop -am "-Dtest=ShopOrderEvidenceComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

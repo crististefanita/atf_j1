@@ -23,11 +23,14 @@ final class BinaryReportingFixture {
         jar = lib.resolve("atf-reporting-fixture.jar"); pom = lib.resolve("atf-reporting-fixture.pom");
         publish();
     }
+
     void withAtfDependency() throws Exception {
         extraDependency = "<dependency><groupId>atf.api</groupId><artifactId>atf-core</artifactId><version>1</version></dependency>";
         publish();
     }
+
     void withHiddenReference() throws Exception { hiddenReference = true; publish(); }
+
     private void publish() throws Exception {
         String xml = "<project><groupId>atf.api</groupId><artifactId>atf-reporting</artifactId><version>fixture</version><dependencies>"
                 + extraDependency + "</dependencies></project>";

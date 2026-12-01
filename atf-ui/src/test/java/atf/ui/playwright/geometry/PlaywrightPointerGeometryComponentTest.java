@@ -33,6 +33,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(1,actions.snapshot().size());
         }
     }
+
     @ParameterizedTest @ValueSource(strings={"chromium","firefox","webkit"})
     void eachSupportedEngineUsesTrustedPointerInputAtSeventyPercent(String engine) throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70,engine)){
@@ -43,6 +44,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(.7,((Number)page.evaluate("devicePixelRatio")).doubleValue(),.000001);
         }
     }
+
     @ParameterizedTest @ValueSource(strings={"same","cross","nested"})
     void pointerFocusAndTrustedKeyboardReachTheSameFrame(String frame) throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
@@ -56,6 +58,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(9,actions.snapshot().size());
         }
     }
+
     @ParameterizedTest @CsvSource({"25,50","70,140","100,200","125,250","200,400"})
     void screenshotPixelsProveScaleRatherThanOnlyADeclaredSetting(int zoom,int expectedRedWidth) throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,zoom)){
@@ -71,6 +74,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals("keep",page.evaluate("document.documentElement.style.getPropertyValue('--fixture-owner')"));
         }
     }
+
     @ParameterizedTest @ValueSource(strings={"same","cross","nested"})
     void anOverlayStillRefusesPointerActivation(String frame) throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
@@ -83,6 +87,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals("FAIL",actions.snapshot().getFirst().status().name());assertEquals(1,actions.snapshot().size());
         }
     }
+
     @Test void disabledAndRemovedFramesNeverAuthorizeAnotherActivation() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
             var page=session.page();fixture.openReady(page);var actions=session.newActionSequence();
@@ -93,6 +98,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(2,actions.snapshot().size());assertTrue(actions.snapshot().stream().allMatch(a->a.status().name().equals("FAIL")));
         }
     }
+
     @Test void fixedLayoutAndPointerRemainConsistentAfterScrolling() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
             var page=session.page();fixture.openReady(page);
@@ -105,6 +111,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(0x0000ff,image.getRGB(image.getWidth()-20,5)&0xffffff);
         }
     }
+
     @ParameterizedTest @ValueSource(ints={70,100})
     void viewportCaptureRetainsEveryEdgeAndSurroundingPageContext(int zoom) throws Exception {
         var configuration=new UiBrowserConfiguration(java.net.URI.create("about:blank"),"chromium",true,
@@ -133,6 +140,7 @@ class PlaywrightPointerGeometryComponentTest {
             if(zoom==70)assertEquals(0x800080,image.getRGB(135,775)&0xffffff,"Seventy percent exposes context below the unscaled viewport");
         }
     }
+
     @Test void captureMasksUseTheSameGeometryAsTheNativePointer() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
             var page=session.page();fixture.openReady(page);
@@ -141,6 +149,7 @@ class PlaywrightPointerGeometryComponentTest {
             assertEquals(0x343a40,image.getRGB(228,276)&0xffffff,"Mask must cover the declared child input, not a translated neighbour");
         }
     }
+
     @Test void navigationAndNewPagesInheritScaleWithoutAnInitScript() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
             var page=session.page();fixture.openReady(page);page.navigate(fixture.home().resolve("?next=1").toString());
@@ -150,6 +159,7 @@ class PlaywrightPointerGeometryComponentTest {
             } finally {popup.close();}
         }
     }
+
     @Test void fullPageCaptureKeepsDocumentHeightInsteadOfCroppingToTheOutputViewport() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=open(fixture,70)){
             var page=session.page();fixture.openReady(page);
@@ -158,13 +168,16 @@ class PlaywrightPointerGeometryComponentTest {
             assertTrue(Math.abs(image.getWidth()-1440)<=1);assertTrue(image.getHeight()>1500);
         }
     }
+
     static Locator target(Page page,String frame,String selector){
         var scope=page.frameLocator("#"+frame);
         return frame.equals("nested")?scope.frameLocator("#inner").locator(selector):scope.locator(selector);
     }
+
     static PlaywrightUiSession open(PointerGeometryFixture fixture,int zoom){
         return open(fixture,zoom,"chromium");
     }
+
     static PlaywrightUiSession open(PointerGeometryFixture fixture,int zoom,String engine){
         return PlaywrightUiSession.open(new UiBrowserConfiguration(fixture.home(),engine,true,
                 Duration.ofMillis(850),PointerGeometryFixture.NAVIGATION_TIMEOUT,1440,1000,zoom,true));

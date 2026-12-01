@@ -29,7 +29,7 @@ The flow follows evidence membership, not a second HTTP execution. Request start
 ## Entry points and responsibilities
 
 Conversion in [ShopApiEvidenceMapper](api/ShopApiEvidenceMapper.java) retains
-the [typed query](../../../../../../docs/ATF_Reporting_Library_Atlas.md#api-exchange-and-identity)
+the [typed query](../../../../../../docs/reporting/ATF_Reporting_Library_Atlas.md#api-exchange-and-identity)
 for aggregate identity; the legacy view remains separate. Available pairs are
 retained in full. For redacted browser capture, the journal and `withTrace`
 retain only the opaque fingerprint; they do not reconstruct values or
@@ -109,4 +109,4 @@ Contracts and tests for the other checkpoints remain in the [module contract](..
 The reusable scope has a [UI contract](../../../../../../atf-ui/README.md#observation-listener-scope).
 Lookup observes application traffic; it does not issue a second GET or overwrite generated fields.
 
-Continue in the [Shop module guide](../../../../../../atf-test-practice-shop/README.md).
+Continue in the [Shop module guide](../../../../../README.md).

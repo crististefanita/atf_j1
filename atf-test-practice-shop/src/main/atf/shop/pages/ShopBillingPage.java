@@ -77,6 +77,7 @@ public final class ShopBillingPage {
         actions.fill(locators.houseNumber(page),address.houseNumber(),"billing house number is entered");
         lookup.inputsApplied();
     }
+
     private ShopPostalLookup.Address observedLookupAddress(PlaywrightActionSequence.ObservationBudget budget) {
         if(locators.postcodeLookupLoading(page).locator().isVisible()) return null;
         if(locators.postcodeLookupError(page).locator().isVisible()) throw new IllegalStateException("Application rejected postcode lookup");

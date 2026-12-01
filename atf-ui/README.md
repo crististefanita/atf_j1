@@ -61,7 +61,7 @@ flowchart LR
 
 `atf-ui` does not import the audit executor or section publisher: static
 validation and report projection belong to `atf-reporting`, while E2E scenarios
-are in the [Reporting library contract](../docs/ATF_Reporting_Library_Atlas.md).
+are in the [Reporting library contract](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 The UI module does not publish Extent or emit section assertions.
 
 ## Integration path
@@ -119,7 +119,7 @@ capture. It does not own `report.directory`, `apiSetup`, `audit`, or
 `filePrefix`; these settings are selected by the consumer and consumed by the
 Reporting library. `atf-ui` does not read them:
 
-[Reporting library contract](../docs/ATF_Reporting_Library_Atlas.md)
+[Reporting library contract](../docs/reporting/ATF_Reporting_Library_Atlas.md)
 
 ```yaml
 ui:
@@ -538,7 +538,7 @@ are reporting contracts, not CSS in `atf-ui`.
 
 The generic separation of flow mode, screenshot policy, and capture source is
 documented in
-[`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md).
+[`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md).
 `atf-ui` is the browser provider, not the owner of the policy, consumer YAML,
 or HTML publisher.
 
@@ -553,7 +553,7 @@ real Playwright actions
 
 Do not attach the same image to every assertion or use a Java assertion that
 hides the action from the report. The full contract for cardinality, markup,
-and rendering is in the [Reporting JAR atlas](../docs/ATF_Reporting_Library_Atlas.md).
+and rendering is in the [Reporting JAR atlas](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 
 ### Shared screen audit
 
@@ -603,7 +603,7 @@ flowchart LR
 The INFO observation has zero row duration; observation/backoff/total are
 explicit measurements in metadata, and cumulative total is not summed across
 each row. Explicit E2E phase duration remains separate from total BE scope
-duration, according to the [typed timing contract](../docs/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
+duration, according to the [typed timing contract](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
 The short labels have the following meanings:
 
 | In diagram | Full meaning |
@@ -730,7 +730,7 @@ identical/distinct causes, and retained callbacks.
 ## Network inspector — generic responsibility boundary
 
 The cross-module flow and setup/causal baseline have one owner in the
-[architecture diagram](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection).
+[architecture diagram](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection).
 
 `UiNetworkInspector` is opt-in and restricted to configured hosts:
 
@@ -955,9 +955,9 @@ Build and audit:
 - do not use the real Windows browser.
 
 For synchronization and safety, see
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md);
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md);
 for the visual contract, see
-[Reporting JAR atlas](../docs/ATF_Reporting_Library_Atlas.md).
+[Reporting JAR atlas](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 
 ## Quick verification
 
@@ -970,7 +970,7 @@ for the visual contract, see
 <details>
 <summary><strong>Command for a local check</strong></summary>
 
-Run from the root of [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-ui -am "-Dtest=UiNetworkInspectorComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

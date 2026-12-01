@@ -69,15 +69,22 @@ public final class ShopCartAcknowledgementFixture implements AutoCloseable {
             throw failure;
         }
     }
+
     private static Route.FulfillOptions json(int status) {
         return new Route.FulfillOptions().setStatus(status).setContentType("application/json")
                 .setHeaders(Map.of("Access-Control-Allow-Origin", "*", "Access-Control-Allow-Methods", "POST,OPTIONS", "Access-Control-Allow-Headers", "content-type"))
                 .setBody("{\"result\":\"item added\"}");
     }
+
     public void add() { new ShopProductPage(browser.page(), new ShopLocators(), actions, origin).addConfiguredQuantity(2); }
+
     public int clicks() { return ((Number) browser.page().evaluate("window.activations")).intValue(); }
+
     public int starts() { return starts.get(); }
+
     public int persisted() { return persisted; }
+
     public java.util.List<atf.core.ui.AtfUiActionRecord> records() { return actions.snapshot(); }
+
     @Override public void close() { browser.close(); }
 }

@@ -17,6 +17,7 @@ public class DocumentedBuildContractTest {
         Path root = locateProjectRoot();
         assertEquals(List.of(), DocumentedBuildContracts.inspect(root, architecture(root)));
     }
+
     @Test void aWrongDocumentedModuleCountFailsWithoutChangingThePom() throws Exception {
         Path root = locateProjectRoot(); byte[] pom = Files.readAllBytes(root.resolve("pom.xml"));
         String source = architecture(root);
@@ -28,9 +29,10 @@ public class DocumentedBuildContractTest {
         assertNotEquals(source, changed);
         var failures = DocumentedBuildContracts.inspect(root, changed);
         assertEquals(1, failures.size()); assertTrue(failures.getFirst().contains("declared=" + (observed + 1) + "; observed=" + observed + "; source=pom.xml"));
-        assertTrue(failures.getFirst().startsWith("DOC-FACT docs/ATF_Architecture.md:"));
+        assertTrue(failures.getFirst().startsWith("DOC-FACT docs/architecture/ATF_Architecture.md:"));
         assertArrayEquals(pom, Files.readAllBytes(root.resolve("pom.xml")));
     }
+
     @ParameterizedTest @ValueSource(strings={"Shop", "AutoEx"})
     void movingOnlyTheDocumentedKitToCompileIsRejected(String consumer) throws Exception {
         Path root = locateProjectRoot(); String source = architecture(root);
@@ -43,6 +45,7 @@ public class DocumentedBuildContractTest {
         assertTrue(failures.getFirst().contains(consumer + " Test Kit scope: declared=compile; observed=" + observed + "; source="));
         assertEquals(List.of(), DocumentedBuildContracts.inspect(root, source));
     }
+
     @Test void missingAndDuplicatedClaimsCannotSilentlySkipTheContract() throws Exception {
         Path root = locateProjectRoot(); String source = architecture(root);
         String row = source.lines().filter(line -> line.startsWith("| Shop |") && line.split("\\|", -1).length == 5).findFirst().orElseThrow();
@@ -51,6 +54,7 @@ public class DocumentedBuildContractTest {
         assertFalse(DocumentedBuildContracts.inspect(root,
                 DocumentedBuildContracts.MODULES.matcher(source).replaceFirst("The reactor declares")).isEmpty());
     }
+
     @ParameterizedTest @ValueSource(ints={8, 9, 10, 11, 12})
     void moduleCountMutantIsIndependentOfTheDeploymentSize(int count, @TempDir Path root) throws Exception {
         String modules = java.util.stream.IntStream.range(0, count).mapToObj(n -> "<module>" + (n == 0 ? "atf-test-practice-shop" : n == 1 ? "atf-test-auto-ex" : "module-" + n) + "</module>").collect(java.util.stream.Collectors.joining());
@@ -76,5 +80,6 @@ public class DocumentedBuildContractTest {
                     "declared=" + (count + 1) + "; observed=" + count + "; source=pom.xml"));
         }
     }
-    private static String architecture(Path root) throws Exception { return Files.readString(root.resolve("docs/ATF_Architecture.md")); }
+
+    private static String architecture(Path root) throws Exception { return Files.readString(root.resolve("docs/architecture/ATF_Architecture.md")); }
 }

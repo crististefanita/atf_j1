@@ -142,16 +142,21 @@ public abstract class AutoExBusinessFailureAcceptance {
     }
     public abstract static class Failure {
         protected abstract Point point();
+
         @Test void businessFailure(atf.autoex.runtime.AutoExE2eRun run) { execute(point(),true,run,getClass().getSimpleName()); }
     }
     public abstract static class Healthy {
         @Test @Order(1) void account(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.ACCOUNT,false,run,getClass().getSimpleName()+"-account"); }
+
         @Test @Order(2) void cart(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.CART,false,run,getClass().getSimpleName()+"-cart"); }
+
         @Test @Order(3) void purchase(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.PURCHASE,false,run,getClass().getSimpleName()+"-purchase"); }
     }
     public abstract static class HealthyBoundaries {
         @Test @Order(1) void recalculation(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.RECALCULATION,false,run,getClass().getSimpleName()+"-recalculation"); }
+
         @Test @Order(2) void removal(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.REMOVAL,false,run,getClass().getSimpleName()+"-removal"); }
+
         @Test @Order(3) void aftersetup(atf.autoex.runtime.AutoExE2eRun run) { execute(Point.AFTER_SETUP,false,run,getClass().getSimpleName()+"-aftersetup"); }
     }
 
@@ -185,6 +190,7 @@ public abstract class AutoExBusinessFailureAcceptance {
                 }
             });
         }
+
         void rethrowUnexpectedFailure() {
             boolean intended=negative && fault.injected() && primary!=null
                     && primary.getClass().getSimpleName().equals(point==Point.AFTER_SETUP?"IllegalStateException":"UiCheckpointFailure")
@@ -194,6 +200,7 @@ public abstract class AutoExBusinessFailureAcceptance {
                 if(primary instanceof Error error)throw error;
             }
         }
+
         void verify() {
             rethrowUnexpectedFailure();
             assertEquals(1,nativeCloses.get(),point+": real context closes exactly once");
@@ -217,6 +224,7 @@ public abstract class AutoExBusinessFailureAcceptance {
             assertEquals(guest&&!(negative&&point==Point.RECALCULATION)?1:0,removals.get(),point+": failed recalculation prevents removal; an executed removal is never replayed");
             assertEquals(point==Point.PURCHASE?1:0,payments.get(),point+": payment runs only at the purchase boundary");
         }
+
         String expectedCheckpoint() {
             return switch(point) {
                 case ACCOUNT -> "the disposable customer signs in with the same identity";

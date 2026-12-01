@@ -116,6 +116,8 @@ class PlaywrightClickPostconditionComponentTest {
     }
 
     private AtfLocator target(String selector) { return new AtfLocator(browser.page().locator(selector), selector); }
+
     private PlaywrightPagePreparation preparation() { return new PlaywrightPagePreparation(browser.page(), Duration.ofSeconds(5)); }
+
     private int clicks() { return ((Number) browser.page().evaluate("window.clicks")).intValue(); }
 }

@@ -25,17 +25,19 @@ public class CoreGovernanceSurfaceTest {
             assertTrue(surface.forbiddenReferences(List.of("atf.reporting", "atf.validation", "org.junit", "com.aventstack")).isEmpty());
         }
     }
+
     @Test void binaryCoreRequiresAnExplicitCoordinateAndRejectsShadowSource() throws Exception {
         new BinaryCoreFixture(root);
         assertFalse(GovernanceDeployment.read(root).coreSource());
         assertEquals(9, GovernanceDeployment.read(root).sourceModules().size());
-        assertEquals(List.of("docs/ATF_Core_Consumer.md"), GovernanceDeployment.read(root).documentationTargets("atf-core/README.md"));
+        assertEquals(List.of("docs/architecture/ATF_Core_Consumer.md"), GovernanceDeployment.read(root).documentationTargets("atf-core/README.md"));
         var pom = root.resolve("pom.xml"); var original = Files.readString(pom);
         Files.writeString(pom, original.replace("<atf.core.version>fixture</atf.core.version>", ""));
         assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage().startsWith("GOV-REACTOR:"));
         Files.writeString(pom, original); Files.createDirectory(root.resolve("atf-core"));
         assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage().startsWith("GOV-CORE-SHADOW:"));
     }
+
     @ParameterizedTest @ValueSource(strings = {"jar", "pom", "inputs"})
     void rejectsAlteredPublicationBytes(String part) throws Exception {
         var fixture = new BinaryCoreFixture(root);
@@ -46,6 +48,7 @@ public class CoreGovernanceSurfaceTest {
         String reason = switch (part) { case "jar" -> "GOV-CORE-HASH"; case "pom" -> "GOV-CORE-POM-HASH"; default -> "GOV-CORE-INPUTS-HASH"; };
         assertEquals(reason, assertThrows(IllegalStateException.class, () -> CoreGovernanceSurface.read(root)).getMessage());
     }
+
     @Test void acceptsExactlyOneFlatPairPerLibraryAndRejectsNestedOrExtraVersions() throws Exception {
         var fixture = new BinaryCoreFixture(root); CoreGovernanceSurface.read(root);
         Path extra = root.resolve("lib/atf-core-obsolete.jar"); Files.writeString(extra, "old");
@@ -55,6 +58,7 @@ public class CoreGovernanceSurfaceTest {
         Files.move(fixture.jar, nested.resolve(fixture.jar.getFileName()));
         assertThrows(java.nio.file.NoSuchFileException.class, () -> CoreGovernanceSurface.read(root));
     }
+
     @Test void dependencyDirectionIsCheckedInPomAndBytecode() throws Exception {
         var fixture = new BinaryCoreFixture(root);
         Files.writeString(fixture.pom, Files.readString(fixture.pom).replace("</project>", "<dependencies><dependency>"
@@ -65,12 +69,14 @@ public class CoreGovernanceSurfaceTest {
         fixture.pack(false); assertTrue(CoreGovernanceSurface.read(root).forbiddenReferences(List.of("java.sql")).isEmpty());
         fixture.pack(true); assertFalse(CoreGovernanceSurface.read(root).forbiddenReferences(List.of("java.sql")).isEmpty());
     }
+
     @Test void ownershipCannotSubstituteLoadedIdentityOrInventAnAbsentClass() throws Exception {
         new BinaryCoreFixture(root); var surface = CoreGovernanceSurface.read(root);
         assertTrue(surface.owns(root.resolve("atf-core/src/main/java/atf/core/config/module/AtfModuleIds.java")));
         assertFalse(surface.owns(root.resolve("atf-core/src/main/java/atf/core/Absent.java")));
         assertEquals("GOV-CORE-CODESOURCE", assertThrows(IllegalStateException.class, surface::assertBinaryLayout).getMessage());
     }
+
     @Test void rehashingAnEmptyNativeCatalogCannotAuthorizeIt() throws Exception {
         new BinaryCoreFixture(root); var mapper = new ObjectMapper(); var file = atf.libraries.PlatformLibrarySurface.provenance(root);
         var metadata = (ObjectNode) mapper.readTree(file.toFile()); var core = (ObjectNode) metadata.path("coreLibrary");

@@ -48,6 +48,7 @@ class UiNetworkPresentationStreamComponentTest {
         return new UiNetworkInspector(new UiNetworkInspectionConfiguration(true, Set.of("presentation.test"),
                 8, 2000, compact, UiNetworkSettlementPolicy.disabled()));
     }
+
     private static UiNetworkObservation observation(long sequence, String method, int status) {
         return new UiNetworkObservation(sequence, Instant.EPOCH, method, "https://presentation.test/records", "/records", status,
                 Map.of(), Map.of(), method.equals("POST") ? "{}" : "", "{}", "none", "none", "presentation.test", "fixture", "", true);

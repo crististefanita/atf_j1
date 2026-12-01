@@ -29,37 +29,47 @@ final class AutoExSearchDocument implements AutoCloseable {
             .add(() -> page.onRequestFailed(failures), () -> page.offRequestFailed(failures));
         listeners.attach();
     }
+
     private void requested(Request next) {
         if (!listeners.active() || !next.isNavigationRequest() || next.frame() != page.mainFrame()) return;
         count++;
         if (request == null) { request = next; method = next.method(); url = next.url(); }
     }
+
     private void responded(Response response) {
         if (listeners.active() && response.request() == request) status = response.status();
     }
+
     private void failed(Request failed) {
         if (listeners.active() && failed == request) failure = failed.failure();
     }
+
     void awaitResponse(ObservationBudget budget) {
         page.waitForCondition(() -> status != 0 || failure != null || count > 1,
             new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
         if (failure != null) throw new IllegalStateException("Search transport failed: " + failure + "; " + description());
         requireSingleRequest();
     }
+
     void requireSearch(URI products, String query) {
         requireSingleRequest();
         if (!"GET".equals(method) || !AutoExCatalogAssertions.matchesSearchLocation(products, query, url))
             throw new IllegalStateException("Search document does not match the owned GET route; " + description());
         if (status < 200 || status >= 300) throw new IllegalStateException("Search document rejected: HTTP " + status + "; " + description());
     }
+
     double previousOrigin() { return previousOrigin; }
+
     void requireSingleRequest() {
         if (count != 1) throw new IllegalStateException("Search requires one document request, without replay; " + description());
     }
+
     String description() {
         return "document=" + method + "; HTTP " + (status == 0 ? "unobserved" : status)
                 + "; request URL=" + url + "; navigation requests=" + count;
     }
+
     String url() { return url; }
+
     @Override public void close() { try { listeners.close(); } finally { request = null; } }
 }

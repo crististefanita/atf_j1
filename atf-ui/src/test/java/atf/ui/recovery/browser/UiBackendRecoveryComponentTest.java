@@ -19,11 +19,13 @@ class UiBackendRecoveryComponentTest {
         return new UiRecoveryConfiguration(true, "read-only", Set.of("catalog-readiness"), attempts,
                 Duration.ofSeconds(3), Duration.ofMillis(20), capture, "YAML; browser fixture");
     }
+
     private static UiBackendRecovery controller(RecoveryBrowserFixture fixture, UiRecoveryConfiguration policy, List<UiRecoveryTrace> traces) {
         var read = new UiRecoveryOperation("catalog-readiness", UiRecoveryOperation.Safety.READ_ONLY, fixture.uri("/"), fixture.uri("/catalog"), "GET");
         var write = new UiRecoveryOperation("cart-add", UiRecoveryOperation.Safety.MUTATION, fixture.uri("/"), fixture.uri("/add_to_cart"), "GET");
         return new UiBackendRecovery(fixture.page, policy, List.of(read, write), traces::add);
     }
+
     @ParameterizedTest @ValueSource(strings = {"delayed", "transient"})
     void applicationReadCompletesAfterPassiveReobservationWithOnePointerAction(String mode) throws Exception {
         try (var fixture = new RecoveryBrowserFixture(mode)) {
@@ -42,6 +44,7 @@ class UiBackendRecoveryComponentTest {
             }
         }
     }
+
     @ParameterizedTest @ValueSource(strings = {"noise", "frame", "query-change"})
     void unrelatedFramesRoutesAndChangedQueryCannotAuthorizeRecovery(String mode) throws Exception {
         try (var fixture = new RecoveryBrowserFixture(mode)) {
@@ -54,6 +57,7 @@ class UiBackendRecoveryComponentTest {
             }
         }
     }
+
     @Test void getMutationStillWritesExactlyOnceAndIsNeverReplayEligible() throws Exception {
         try (var fixture = new RecoveryBrowserFixture("mutation")) {
             var traces = new ArrayList<UiRecoveryTrace>();
@@ -65,6 +69,7 @@ class UiBackendRecoveryComponentTest {
             }
         }
     }
+
     @Test void changedDocumentNestedScopeAndMissingOptInAreRejected() throws Exception {
         try (var fixture = new RecoveryBrowserFixture("delayed")) {
             var traces = new ArrayList<UiRecoveryTrace>();
@@ -78,6 +83,7 @@ class UiBackendRecoveryComponentTest {
             }
         }
     }
+
     @Test void aResponseFromBeforeTheScopeCannotAuthorizeTheNextInvocation() throws Exception {
         try (var fixture = new RecoveryBrowserFixture("delayed")) {
             fixture.page.evaluate("() => { void fetch('/catalog'); }");
@@ -92,6 +98,7 @@ class UiBackendRecoveryComponentTest {
             }
         }
     }
+
     @Test void persistent503IsBoundedWithoutAnotherRequest() throws Exception {
         try (var fixture = new RecoveryBrowserFixture("exhaust")) {
             var traces = new ArrayList<UiRecoveryTrace>();

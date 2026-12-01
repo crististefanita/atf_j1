@@ -64,17 +64,28 @@ public final class ShopBillingLookupSite implements AutoCloseable {
             });
         });
     }
+
     private static Object invoke(Method method, Object target, Object[] arguments) throws Throwable {
         try { return method.invoke(target, arguments); } catch (InvocationTargetException failure) { throw failure.getCause(); }
     }
+
     public void open() { actual.navigate(origin + "/checkout"); }
+
     public Page page() { return port; }
+
     public URI endpoint() { return origin.resolve("/postcode-lookup"); }
+
     public int requests() { return requests.get(); }
+
     public int completed() { return completed.get(); }
+
     public String state() { return actual.locator("input[data-test='state']").inputValue(); }
+
     public int inputs(String field) { return inputEvents.getOrDefault(field, new AtomicInteger()).get(); }
+
     public int applied() { return ((Number) actual.evaluate("window.applyCount")).intValue(); }
+
     public List<String> address() { return List.of(actual.locator("#street").inputValue(), actual.locator("#city").inputValue(), state()); }
+
     @Override public void close() { server.stop(0); executor.shutdownNow(); }
 }

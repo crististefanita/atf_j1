@@ -32,12 +32,14 @@ public class ReportingGovernanceSurfaceTest {
         Files.createDirectories(impostor);
         assertFalse(ReportingGovernanceSurface.read(root).owns(impostor));
     }
+
     @Test void liveReportingUsesItsDeclaredSurface() throws Exception {
         var surface = ReportingGovernanceSurface.read(AtfGovernanceTestSupport.locateProjectRoot());
         surface.assertStandalonePom();
         if (surface.source()) assertTrue(Files.isRegularFile(AtfGovernanceTestSupport.locateProjectRoot().resolve("atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java")));
         else surface.assertBinaryLayout();
     }
+
     @ParameterizedTest @ValueSource(strings = {"jar", "pom", "inputs"})
     void alteredPublishedBytesCannotReuseTheOriginalProvenance(String part) throws Exception {
         var fixture = new BinaryReportingFixture(root);
@@ -48,6 +50,7 @@ public class ReportingGovernanceSurfaceTest {
         String expected = switch (part) { case "jar" -> "GOV-BINARY-HASH"; case "pom" -> "GOV-BINARY-POM-HASH"; default -> "GOV-BINARY-PRODUCER-INPUTS-HASH"; };
         assertEquals(expected, assertThrows(IllegalStateException.class, () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
+
     @Test void theMinimalLibraryKeepsJarPomAndProvenanceTogether() throws Exception {
         new BinaryReportingFixture(root);
         try (var files = Files.list(root.resolve("lib"))) {
@@ -57,6 +60,7 @@ public class ReportingGovernanceSurfaceTest {
         ReportingGovernanceSurface.read(root).assertStandalonePom();
         assertEquals(java.util.Set.of("NativeTest.java"), ReportingGovernanceSurface.read(root).nativeTestManifest());
     }
+
     @Test void aRehashedButMissingNativeCatalogIsRejected() throws Exception {
         new BinaryReportingFixture(root);
         var mapper = new ObjectMapper();
@@ -69,16 +73,19 @@ public class ReportingGovernanceSurfaceTest {
         assertEquals("GOV-BINARY-NATIVE-TESTS", assertThrows(IllegalStateException.class,
                 () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
+
     @Test void aCoherentButWrongCoordinateIsRejectedBeforeLoading() throws Exception {
         new BinaryReportingFixture(root);
         var pom = root.resolve("pom.xml"); Files.writeString(pom, Files.readString(pom).replace(
                 "<atf.reporting.version>fixture</atf.reporting.version>", "<atf.reporting.version>wrong</atf.reporting.version>"));
         assertEquals("GOV-BINARY-COORDINATE", assertThrows(IllegalStateException.class, () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
+
     @Test void coherentPackagingDoesNotAuthorizeAnAtfProductionDependency() throws Exception {
         var fixture = new BinaryReportingFixture(root); fixture.withAtfDependency();
         assertEquals("GOV-REPORTING-ATF-DEPENDENCY", assertThrows(IllegalStateException.class, () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
+
     @Test void undeclaredCoreReferencesAreDetectedInTheBytecode() throws Exception {
         var fixture = new BinaryReportingFixture(root);
         assertTrue(ReportingGovernanceSurface.read(root).forbiddenReferences(List.of("atf.core")).isEmpty());
@@ -86,6 +93,7 @@ public class ReportingGovernanceSurfaceTest {
         assertFalse(ReportingGovernanceSurface.read(root).forbiddenReferences(List.of("atf.core")).isEmpty(),
                 "A clean POM cannot hide a forbidden class dependency");
     }
+
     @Test void packagedOwnershipAndLoadedIdentityAreIndependentControls() throws Exception {
         new BinaryReportingFixture(root); var surface = ReportingGovernanceSurface.read(root);
         assertTrue(surface.owns(root.resolve("atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java")));

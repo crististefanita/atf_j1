@@ -164,6 +164,7 @@ final class AutoExBusinessArtifactAudit {
             if((image.getRGB(x,y)&0xFFFFFF)==color && ++count>=500)return true;
         return false;
     }
+
     private static void requireArtifact(boolean valid,String key,String detail) {
         if(!valid)throw new IllegalStateException(key+": "+detail);
     }

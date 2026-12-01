@@ -70,9 +70,11 @@ class AutoExComponentPhaseTimingComponentTest {
         if (!match.find()) throw new AssertionError("Missing typed timing attribute " + name);
         return Long.parseLong(match.group(1));
     }
+
     private static Run launch(org.junit.platform.engine.DiscoverySelector selector, int expected) throws Exception {
         return launch(selector, expected, 0);
     }
+
     private static Run launch(org.junit.platform.engine.DiscoverySelector selector, int expected, int failed) throws Exception {
         Path output = Files.createDirectories(Path.of("target", "component-phase-timing", UUID.randomUUID().toString()).toAbsolutePath());
         String property = AutoExExtentTestExtension.REPORT_DIRECTORY_PROPERTY;
@@ -98,6 +100,7 @@ class AutoExComponentPhaseTimingComponentTest {
             previous.forEach((key, value) -> { if (value == null) System.clearProperty(key); else System.setProperty(key, value); });
         }
     }
+
     private static void measured(Runnable action) {
         long start = System.nanoTime();
         try { action.run(); } finally { INNER_NANOS.addAndGet(System.nanoTime() - start); }
@@ -128,7 +131,9 @@ class AutoExComponentPhaseTimingComponentTest {
     @AutoExComponentTest @EnabledIfSystemProperty(named = ENABLED, matches = "true")
     public static class LifecycleFixture extends ParentFixture {
         @BeforeEach void setup() { measured(() -> assertTrue(true, "child setup")); }
+
         @AfterEach void teardown() { measured(() -> assertTrue(true, "child teardown")); }
+
         @Test void body(RecordedAssertions audit) {
             measured(() -> {
                 audit.equals("password", SECRET, SECRET);

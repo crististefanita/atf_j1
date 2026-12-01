@@ -8,8 +8,8 @@ reactor and the checks that protect their use.
 J1 resolves Core, Reporting, Console, Mock, Test Kit, and Debug UI from flat JAR/POM pairs
 in `lib`. The root POM selects versions; local adapters, configuration,
 business scenarios, and acceptance tests stay in their owning J1 modules.
-Library details are summarized in the [artifact catalog](ATF_Workspace_Synchronization.md#consumed-library-catalog)
-and the [local library index](../lib/README.md).
+Library details are summarized in the [artifact catalog](../execution/ATF_Workspace_Synchronization.md#consumed-library-catalog)
+and the [local library index](../../lib/README.md).
 
 ## Library contracts
 
@@ -87,7 +87,7 @@ when diagnosing classpath conflicts.
   component/E2E assertions. Offline checks do not imply device, external broker,
   or ASR acceptance.
 
-See [artifact synchronization](ATF_Workspace_Synchronization.md) and
-[isolated execution](ATF_Build_And_Execution_Safety.md), plus the individual
-[Console](../lib/README.Console.md), [Mock](../lib/README.Mock.md), and
-[Debug UI](../lib/README.DebugUi.md) guides.
+See [artifact synchronization](../execution/ATF_Workspace_Synchronization.md) and
+[isolated execution](../execution/ATF_Build_And_Execution_Safety.md), plus the individual
+[Console](../../lib/README.Console.md), [Mock](../../lib/README.Mock.md), and
+[Debug UI](../../lib/README.DebugUi.md) guides.

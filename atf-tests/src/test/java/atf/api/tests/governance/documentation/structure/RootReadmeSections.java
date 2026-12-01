@@ -119,7 +119,7 @@ final class RootReadmeSections {
                 new Technology("ATF Test Kit", List.of(library(pom, "testkit", "atf-test-kit"))),
                 new Technology("ExtentReports", List.of(library(pom, "reporting", "atf-reporting"))),
                 new Technology("ATF Debug UI", List.of(library(pom, "debugui", "atf-debug-ui"))),
-                new Technology("Markdown", List.of("docs/README_Atf_DocumentationBestPractices.md")),
+                new Technology("Markdown", List.of("docs/practices/README_Atf_DocumentationBestPractices.md")),
                 new Technology("Node.js", List.of("atf-tests/tools/documentation-editions.mjs",
                         "atf-tests/tools/documentation-editions.test.mjs")));
     }

@@ -1,4 +1,6 @@
-package atf.ui.playwright;
+package atf.ui.playwright.evidence;
+
+import atf.ui.playwright.UiScreenValidation;
 import atf.testkit.AtfComponentTest;
 
 

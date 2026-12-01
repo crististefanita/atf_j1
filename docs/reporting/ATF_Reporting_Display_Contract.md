@@ -213,7 +213,7 @@ screenshots into READMEs.
 Move a rule from feedback into this document only after live code and the right check
 demonstrate it. Feedback retains active gaps and their closure criteria; technical
 `VERIFIED` checks required for the baseline belong in
-[`ATF_Test_Changes_Baseline.md`](ATF_Test_Changes_Baseline.md), not in
+[`ATF_Test_Changes_Baseline.md`](../governance/ATF_Test_Changes_Baseline.md), not in
 functional feedback or the backlog.
 
 If a historical artifact contradicts this contract, mark it stale; it does not
@@ -226,4 +226,4 @@ and tests, or an explicit requirements change.
 - [Evidence Capture Contract](ATF_Evidence_Capture_Contract.md)
 - [Reporting JAR Atlas](ATF_Reporting_Library_Atlas.md)
 - [Reporting consumer guide](ATF_Reporting_Consumer.md)
-- [Active feedback register](feedback/README.md)
+- [Active feedback register](../feedback/README.md)

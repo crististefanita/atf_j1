@@ -37,5 +37,6 @@ public enum AutoExPurchaseTraceStep implements AutoExTraceStep {
     }
 
     public AtfGherkinKeyword keyword() { return keyword; }
+
     public String title() { return title; }
 }

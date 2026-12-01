@@ -34,6 +34,7 @@ class PointerGeometryPreparationComponentTest {
             assertEquals(1,actions.snapshot().size());assertEquals("PASS",actions.snapshot().getFirst().status().name());
         }
     }
+
     @Test void navigationTimeIsNotGrantedAgainToInitializationOrCapture() throws Exception {
         try(var fixture=new PointerGeometryFixture(Duration.ofMillis(2800),Duration.ofMillis(3000));
             var session=PlaywrightPointerGeometryComponentTest.open(fixture,100)) {
@@ -43,6 +44,7 @@ class PointerGeometryPreparationComponentTest {
             assertEquals(0,((Number)session.page().evaluate("window.childActivations")).intValue(),"No child frame emitted an activation during failed preparation");
         }
     }
+
     @Test void aMovingFixtureCannotAuthorizeInputThroughItsReadyMarkers() throws Exception {
         try(var fixture=new PointerGeometryFixture();var session=PlaywrightPointerGeometryComponentTest.open(fixture,70)) {
             session.page().addInitScript("""

@@ -10,7 +10,7 @@ The reactor retains exactly 5 existing modules.
 - Core, Reporting, Console, Mock, Test Kit, and Debug UI are consumed from versioned JAR/POM pairs under `lib`.
 - Debug UI remains producer-owned and appears only on the `atf-tests` test classpath; no Debug UI source module is present in J1.
 - The root POM and each module POM are authoritative for module membership, versions, and dependency scopes.
-- [Library synchronization](ATF_Workspace_Synchronization.md#consumed-library-catalog) records the selected artifacts; [library guides](../lib/README.md) describe their consumer-facing contracts.
+- [Library synchronization](../execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) records the selected artifacts; [library guides](../../lib/README.md) describe their consumer-facing contracts.
 
 ## Local reactor modules
 
@@ -144,7 +144,7 @@ The UI module returns neutral observations to the application adapter. Shop and 
 
 Practice Shop and AutoEx own their application scenarios. Their report-producing component and UI tests verify the J1 adapters, scenario evidence, generated Extent output, and browser-visible behavior selected by those suites. The local component tests keep assertion details in expandable report steps; browser checks verify the rendered report when the scenario requires it.
 
-A green J1 consumer test is evidence for the executed local path and selected library version. It is not evidence that every library contract or every application journey was exercised. See the [testing guide](ATF_Testing_Guide.md), [reporting consumer guide](ATF_Reporting_Consumer.md), and [active feedback](feedback/README.md).
+A green J1 consumer test is evidence for the executed local path and selected library version. It is not evidence that every library contract or every application journey was exercised. See the [testing guide](../execution/ATF_Testing_Guide.md), [reporting consumer guide](../reporting/ATF_Reporting_Consumer.md), and [active feedback](../feedback/README.md).
 
 ## Change control
 

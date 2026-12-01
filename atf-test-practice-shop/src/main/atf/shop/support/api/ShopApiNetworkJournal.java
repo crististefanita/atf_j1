@@ -344,6 +344,7 @@ public final class ShopApiNetworkJournal {
     }
 
     public List<Exchange> exchanges() { return List.copyOf(exchanges); }
+
     /** Returns the complete ordered browser network trace for the journey-level inspector. */
     public List<ReportExecutionEvidence> allEvidence() {
         return exchanges.stream()
@@ -393,6 +394,7 @@ public final class ShopApiNetworkJournal {
     public List<ReportExecutionEvidence> evidence(ShopApiCheckpoint checkpoint) {
         return evidenceByCheckpoint.getOrDefault(Objects.requireNonNull(checkpoint, "checkpoint"), List.of());
     }
+
     public String productId() { return productId; }
 
     private boolean enabled(ShopApiCheckpoint checkpoint) {
@@ -552,10 +554,12 @@ public final class ShopApiNetworkJournal {
         }
 
         public boolean isJsonResponse() { return MediaTypes.isJson(contentType()); }
+
         public String authType() {
             if (!observedAuthMethod.isBlank()) return observedAuthMethod;
             return ReportAuthMethod.fromHeaders(requestHeaders).wireValue();
         }
+
         public String summary() { return method + " " + path + " → " + statusLabel() + " " + contentType(); }
 
         public String statusLabel() { return status < 0 ? "Unavailable" : Integer.toString(status); }

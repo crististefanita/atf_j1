@@ -129,102 +129,178 @@ public final class ShopLocators {
             "xpath=//*[contains(normalize-space(text()), 'Payment was successful')]";
 
     public AtfLocator loginEmail(Page page) { return css(page, LOGIN_EMAIL); }
+
     public AtfLocator loginPassword(Page page) { return css(page, LOGIN_PASSWORD); }
+
     public AtfLocator loginSubmit(Page page) { return css(page, LOGIN_SUBMIT); }
+
     public AtfLocator registerFirstName(Page page) { return css(page, REGISTER_FIRST_NAME); }
+
     public AtfLocator registerLastName(Page page) { return css(page, REGISTER_LAST_NAME); }
+
     public AtfLocator registerDob(Page page) { return css(page, REGISTER_DOB); }
+
     public AtfLocator registerCountry(Page page) { return css(page, REGISTER_COUNTRY); }
+
     public AtfLocator registerPostalCode(Page page) { return css(page, REGISTER_POSTAL_CODE); }
+
     public AtfLocator registerHouseNumber(Page page) { return css(page, REGISTER_HOUSE_NUMBER); }
+
     public AtfLocator registerStreet(Page page) { return css(page, REGISTER_STREET); }
+
     public AtfLocator registerCity(Page page) { return css(page, REGISTER_CITY); }
+
     public AtfLocator registerState(Page page) { return css(page, REGISTER_STATE); }
+
     public AtfLocator registerPhone(Page page) { return css(page, REGISTER_PHONE); }
+
     public AtfLocator registerEmail(Page page) { return css(page, REGISTER_EMAIL); }
+
     public AtfLocator registerPassword(Page page) { return css(page, REGISTER_PASSWORD); }
+
     public AtfLocator registerSubmit(Page page) { return css(page, REGISTER_SUBMIT); }
+
     public AtfLocator searchQuery(Page page) { return css(page, SEARCH_QUERY); }
+
     public AtfLocator homeNavigation(Page page) { return css(page, HOME_NAVIGATION); }
+
     public AtfLocator homeBrand(Page page) { return css(page, HOME_BRAND); }
+
     public AtfLocator homeBanner(Page page) { return css(page, HOME_BANNER); }
+
     public AtfLocator homeSort(Page page) { return css(page, HOME_SORT); }
+
     public AtfLocator homePriceRange(Page page) { return css(page, HOME_PRICE_RANGE); }
+
     public AtfLocator homeSearchReset(Page page) { return css(page, HOME_SEARCH_RESET); }
+
     public AtfLocator homeSearchSubmit(Page page) { return css(page, HOME_SEARCH_SUBMIT); }
+
     public AtfLocator homeCategoryFilters(Page page) { return css(page, HOME_CATEGORY_FILTERS); }
+
     public AtfLocator homeBrandFilters(Page page) { return css(page, HOME_BRAND_FILTERS); }
+
     public AtfLocator homeEcoFilter(Page page) { return css(page, HOME_ECO_FILTER); }
+
     public AtfLocator homeProductGrid(Page page) { return css(page, HOME_PRODUCT_GRID); }
+
     /** First card is used only for strict synchronization; collection stays available for counts. */
     public AtfLocator homeProductGridFirst(Page page) {
         return new AtfLocator(page.locator(HOME_PRODUCT_GRID).first(), HOME_PRODUCT_GRID);
     }
+
     public AtfLocator homeProductNames(Page page) { return css(page, HOME_PRODUCT_NAMES); }
+
     public AtfLocator homeProductImages(Page page) { return css(page, HOME_PRODUCT_IMAGES); }
+
     public AtfLocator homePagination(Page page) { return css(page, HOME_PAGINATION); }
+
     public AtfLocator homeFooter(Page page) { return css(page, HOME_FOOTER); }
+
     public AtfLocator productLink(Page page, String name) {
         return css(page, ShopProductSelector.exactProductCard(name));
     }
+
     /** First exact-name card is the deterministic interaction target; the collection remains available for diagnostics. */
     public AtfLocator productLinkFirst(Page page, String name) {
         AtfLocator matchingProducts = productLink(page, name);
         return new AtfLocator(matchingProducts.locator().first(), matchingProducts.selector());
     }
+
     public AtfLocator productLinkByPath(Page page, String productPath) {
         return css(page, HtmlElement.ANCHOR.attributeEquals(HREF, productPath));
     }
+
     public AtfLocator accountBody(Page page) { return pageBody(page); }
+
     public AtfLocator accountHeading(Page page) { return css(page, ACCOUNT_HEADING); }
+
     public AtfLocator pageBody(Page page) { return css(page, HtmlElement.BODY.selector()); }
+
     public AtfLocator productName(Page page) { return css(page, PRODUCT_NAME); }
+
     public AtfLocator productPrice(Page page) { return css(page, PRODUCT_PRICE); }
+
     public AtfLocator productDescription(Page page) { return css(page, PRODUCT_DESCRIPTION); }
+
     public AtfLocator productQuantity(Page page) { return css(page, PRODUCT_QUANTITY); }
+
     /** Either purchasable controls or an explicit stock verdict; a disabled input alone is unresolved. */
     public AtfLocator productAvailability(Page page) { return css(page, PRODUCT_AVAILABILITY); }
+
     public AtfLocator productOutOfStock(Page page) { return css(page, PRODUCT_OUT_OF_STOCK); }
+
     public AtfLocator addToCart(Page page) { return css(page, ADD_TO_CART); }
+
     public AtfLocator cart(Page page) { return css(page, CART); }
+
     public AtfLocator cartProductTitle(Page page) { return css(page, CART_PRODUCT_TITLE); }
+
     public AtfLocator cartProductPrice(Page page) { return css(page, CART_PRODUCT_PRICE); }
+
     public AtfLocator cartLineTotal(Page page) { return css(page, CART_LINE_TOTAL); }
+
     public AtfLocator cartTotal(Page page) { return css(page, CART_TOTAL); }
+
     public AtfLocator cartProductQuantity(Page page) { return css(page, CART_PRODUCT_QUANTITY); }
+
     public AtfLocator cartProceed(Page page) { return css(page, CART_PROCEED); }
+
     public AtfLocator guestTab(Page page) { return css(page, GUEST_TAB); }
+
     public AtfLocator guestEmail(Page page) { return css(page, GUEST_EMAIL); }
+
     public AtfLocator guestFirstName(Page page) { return css(page, GUEST_FIRST_NAME); }
+
     public AtfLocator guestLastName(Page page) { return css(page, GUEST_LAST_NAME); }
+
     public AtfLocator guestSubmit(Page page) { return css(page, GUEST_SUBMIT); }
+
     public AtfLocator guestProceed(Page page) { return css(page, GUEST_PROCEED); }
+
     public AtfLocator authenticatedProceed(Page page) { return css(page, AUTHENTICATED_PROCEED); }
+
     public AtfLocator country(Page page) { return css(page, COUNTRY); }
+
     public AtfLocator postcodeLookupLoading(Page page) { return css(page, POSTCODE_LOOKUP_LOADING); }
+
     public AtfLocator postcodeLookupError(Page page) { return css(page, POSTCODE_LOOKUP_ERROR); }
+
     public AtfLocator selectedCountry(Page page) { return css(page, COUNTRY_SELECTED_OPTION); }
+
     public AtfLocator postalCode(Page page) { return css(page, POSTAL_CODE); }
+
     public AtfLocator houseNumber(Page page) { return css(page, HOUSE_NUMBER); }
+
     public AtfLocator street(Page page) { return css(page, STREET); }
+
     public AtfLocator city(Page page) { return css(page, CITY); }
+
     public AtfLocator state(Page page) { return css(page, STATE); }
+
     public AtfLocator billingProceed(Page page) { return css(page, BILLING_PROCEED); }
+
     public AtfLocator paymentMethod(Page page) { return css(page, PAYMENT_METHOD); }
+
     public AtfLocator selectedPaymentMethod(Page page) {
         return css(page, PAYMENT_METHOD_SELECTED_OPTION);
     }
+
     public AtfLocator paymentCheck(Page page) { return css(page, PAYMENT_CHECK); }
+
     public AtfLocator paymentSuccess(Page page) { return css(page, PAYMENT_SUCCESS); }
+
     public AtfLocator confirmOrder(Page page) {
         return new AtfLocator(page.getByRole(AriaRole.BUTTON,
                 new Page.GetByRoleOptions().setName("Confirm").setExact(true)),
                 "role=button[name='Confirm']");
     }
+
     public AtfLocator orderConfirmation(Page page) {
         String selector = "xpath=//*[contains(normalize-space(text()), 'Thanks for your order!')]";
         return new AtfLocator(page.locator(selector), selector);
     }
+
     /** Resolves a semantic control for annotation-driven page validation. */
     public AtfLocator control(Page page, ShopControl control) {
         Objects.requireNonNull(control, "control");
@@ -295,6 +371,7 @@ public final class ShopLocators {
             case ACCOUNT_MARKER -> accountHeading(page);
         };
     }
+
     public AtfLocator searchSubmit(Page page) {
         String selector = HtmlElement.FORM.selector() + ":has(" + SEARCH_QUERY + ") "
                 + HtmlElement.BUTTON.attributeEquals(TYPE, "submit");

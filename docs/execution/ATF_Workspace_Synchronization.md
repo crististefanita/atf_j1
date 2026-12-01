@@ -26,7 +26,7 @@ records artifact hashes and package origin.
 
 The versions above must match the root POM properties and the filenames in
 `lib`. Library usage and dependency boundaries are described in the
-[local library index](../lib/README.md).
+[local library index](../../lib/README.md).
 
 ## Artifact flow
 
@@ -78,7 +78,7 @@ acceptance. Shop and AutoEx do not depend on the inspector.
 
 ## Runtime configuration
 
-[config/atf.yaml](../config/atf.yaml) is the shared project configuration. Core, Reporting, Console and Test Kit discover it from the root or a module, including direct IntelliJ launches.
+[config/atf.yaml](../../config/atf.yaml) is the shared project configuration. Core, Reporting, Console and Test Kit discover it from the root or a module, including direct IntelliJ launches.
 
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%

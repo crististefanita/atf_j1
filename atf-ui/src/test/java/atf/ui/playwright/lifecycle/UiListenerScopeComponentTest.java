@@ -18,6 +18,7 @@ class UiListenerScopeComponentTest {
         assertThrows(IllegalStateException.class, scope::attach);
         assertThrows(IllegalStateException.class, () -> scope.add(() -> {}, () -> {}));
     }
+
     @Test void rollbackCombinesRepeatedAndDistinctFailuresWithoutCycles() {
         var scope = new UiListenerScope(); var primary = new AssertionError("acquire");
         var secondary = new IllegalStateException("withdraw"); var removed = new ArrayList<Integer>();

@@ -8,7 +8,7 @@
 
 This document separates AI evaluator gaps from implementation readiness.
 The target design and patterns extracted from ATF1/.NET are in the
-[project AI design](../ATF_AI_Evaluation_Design.md).
+[project AI design](../architecture/ATF_AI_Evaluation_Design.md).
 
 The AI backlog is not part of the active priority order in the shared register.
 The proposed implementation preserves J1's existing boundaries; the absence
@@ -74,7 +74,7 @@ with its owner; proposed design is not evidence of delivery.
   projection.
 
 The executable contract is in [Validation](../../atf-validation/README.md#ai-comparator--implemented-contract);
-generic [reporting](../ATF_Reporting_Contract.md), [UI observation](../../atf-ui/README.md),
+generic [reporting](../reporting/ATF_Reporting_Contract.md), [UI observation](../../atf-ui/README.md),
 and [governance](../../atf-tests/README.md) infrastructure does not by itself
 prove an AI integration. The gap tables above retain the ID, boundary, and
 missing evidence; design and conceptual options remain in the project document.
@@ -102,7 +102,7 @@ integration evidence and does not replace the deterministic matrix.
 - At closure, the demonstrated contract moves to the owner's README and leaves this backlog.
 
 Domain ordering is in the [feedback register](README.md); contracts and
-designed options are in the [AI design](../ATF_AI_Evaluation_Design.md).
+designed options are in the [AI design](../architecture/ATF_AI_Evaluation_Design.md).
 
 ## Verification of the delivered comparator
 
@@ -110,8 +110,8 @@ designed options are in the [AI design](../ATF_AI_Evaluation_Design.md).
 |---|---|---|
 | Is expected data and the verdict independent of the renderer? | [Evaluator](../../atf-validation/src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) and [AiEvaluationEvaluatorTest](../../atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java) | local comparison; does not invoke an AI provider |
 | What does the module publish? | [Validation contract](../../atf-validation/README.md#ai-comparator--implemented-contract) and [local check](../../atf-validation/README.md#quick-verification) | the snapshot is not yet an AI projection in Extent |
-| What remains design only? | [AI design](../ATF_AI_Evaluation_Design.md) and the criteria in this feedback | documenting conceptual YAML does not make it a runtime option |
+| What remains design only? | [AI design](../architecture/ATF_AI_Evaluation_Design.md) and the criteria in this feedback | documenting conceptual YAML does not make it a runtime option |
 
 The existing readiness score is not recalculated by an editorial improvement.
 The quality of this README and the completeness of the proposed functionality
-are separate assessments, according to the [documentation rubric](../README_Atf_DocumentationBestPractices.md#editorial-review-rubric).
+are separate assessments, according to the [documentation rubric](../practices/README_Atf_DocumentationBestPractices.md#editorial-review-rubric).

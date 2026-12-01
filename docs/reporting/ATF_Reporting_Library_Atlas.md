@@ -1,6 +1,6 @@
 # Reporting as a library — consumer integration atlas
 
-Current coordinates, hashes, and consumer acceptance are recorded in [library provenance](../lib/library-provenance.json). This guide describes the Reporting contract exercised by J1 and its observable integration boundaries.
+Current coordinates, hashes, and consumer acceptance are recorded in [library provenance](../../lib/library-provenance.json). This guide describes the Reporting contract exercised by J1 and its observable integration boundaries.
 
 ## At a glance
 
@@ -17,8 +17,8 @@ assume library source is part of the J1 reactor.
 
 ## Library identity
 
-The version is declared in the [J1 POM](../pom.xml); [lib](../lib) contains
-the Core and Reporting JAR/POM pairs directly in the folder. [Provenance](../lib/library-provenance.json) records
+The version is declared in the [J1 POM](../../pom.xml); [lib](../../lib) contains
+the Core and Reporting JAR/POM pairs directly in the folder. [Provenance](../../lib/library-provenance.json) records
 the binary/POM hashes, input fingerprint, and catalog of native checks.
 
 The fingerprint identifies the packaged inputs without carrying library source
@@ -64,8 +64,8 @@ flowchart LR
 |---|---|---|
 | `AtfReportPorts` | Session → Scenario → Phase → steps/request/validation | JUnit extension and session owner |
 | `ExtentReportSession`, `HtmlReportSession` | two renderers over published facts | output selection and finalization |
-| `UiExtentReportOptions`, `UiExtentReportSession` | checkpoints and UI/API profile | [Shop factory](../atf-test-practice-shop/src/main/atf/shop/runtime/ShopRunReportFactory.java), [AutoEx runtime](../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) |
-| `AtfAssertion`, `AssertionAuditReport` | already evaluated results | [Kit audit](../lib/README.TestKit.md#scope-and-integration) |
+| `UiExtentReportOptions`, `UiExtentReportSession` | checkpoints and UI/API profile | [Shop factory](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopRunReportFactory.java), [AutoEx runtime](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) |
+| `AtfAssertion`, `AssertionAuditReport` | already evaluated results | [Kit audit](../../lib/README.TestKit.md#scope-and-integration) |
 | `ReportRequest`, `ReportResponse`, `ReportExecutionEvidence` | exchange and terminal execution | consumer's main mapper |
 | `ReportEnvironmentSnapshot`, `ReportingSettings` | metadata and display limits | composition root and configuration |
 
@@ -137,7 +137,7 @@ The caller evaluates the comparison once, from an independent expected value and
 the observed actual value. The renderer preserves FAIL/SKIP and does not reevaluate
 equality from shortened text; a PASS parent or successful cleanup does not erase a FAIL.
 
-The [component audit](ATF_Testing_Guide.md#consumer-component-audit)
+The [component audit](../execution/ATF_Testing_Guide.md#consumer-component-audit)
 preserves the comparison and standard collapsible step. Unit tests have their own
 contract, without artificial E2E steps.
 
@@ -149,7 +149,7 @@ the comparison, Java source length, or a prompt.
 
 `ReportEnvironmentSnapshot` supplies System from allowed fields. The requested viewport
 and configured zoom do not replace browser CSS/DPR measurement;
-the consumer adapts [its configuration](ATF_Test_Infrastructure_Annotations.md).
+the consumer adapts [its configuration](../execution/ATF_Test_Infrastructure_Annotations.md).
 
 ## API exchange and identity
 
@@ -177,8 +177,8 @@ Measure execution, captures, and publication at their respective owners; aggrega
 does not automatically give the E2E duration. Carry typed timing, keeping unknown
 distinct from zero; its models and rendering come from the selected library.
 
-[Runtime AutoEx](../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md)
-and [Shop support](../atf-test-practice-shop/src/main/atf/shop/support/README.md)
+[Runtime AutoEx](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md)
+and [Shop support](../../atf-test-practice-shop/src/main/atf/shop/support/README.md)
 show the local adapters.
 
 ## Diagnostics and navigation
@@ -218,7 +218,7 @@ Reporting receives typed facts or adapted INFO rows; a successful observation
 does not rewrite a FAIL or authorize mutation replay.
 
 The adapter preserves the operation, attempt, cause, budget, and correlation.
-The neutral projection is owned by [Reporting](feedback/ATF_Reporting_Feedback.md);
+The neutral projection is owned by [Reporting](../feedback/ATF_Reporting_Feedback.md);
 J1 fixes losses caused by its caller.
 
 ## Components and shared report
@@ -246,7 +246,7 @@ do not patch library source or JAR contents in `lib`.
 
 ## Explicit profile and temporal sources
 
-[Reporting library contract](../lib/README.Reporting.md) separates caller intent from artifact inspection; the legacy call remains Extent/HTTP.
-The [current library provenance](../lib/library-provenance.json) identifies the
+[Reporting library contract](../../lib/README.Reporting.md) separates caller intent from artifact inspection; the legacy call remains Extent/HTTP.
+The [current library provenance](../../lib/library-provenance.json) identifies the
 delivered binary and consumer acceptance; this reactor documents the library
 contract and verifies its own use of the selected bytes.

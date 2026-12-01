@@ -52,8 +52,11 @@ public final class ShopOrderRequestStartFixture implements AutoCloseable {
     }
 
     public String origin() { return "http://api.practicesoftwaretesting.com:" + server.getAddress().getPort(); }
+
     public int oldRequests() { return oldRequests.get(); }
+
     public int currentRequests() { return currentRequests.get(); }
+
     public void releaseOld() { releaseOld.countDown(); }
 
     private static void respond(HttpExchange exchange, int status, String contentType, String text) throws IOException {

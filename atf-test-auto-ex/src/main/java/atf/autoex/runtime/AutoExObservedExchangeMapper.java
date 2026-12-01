@@ -24,6 +24,7 @@ import static atf.reporting.ui.contract.ReportUiContract.Phase.TEST_BODY;
 /** Converts already sanitized UI observations into Reporting values at the consumer boundary. */
 public final class AutoExObservedExchangeMapper {
     private AutoExObservedExchangeMapper() { }
+
     public static ReportExecutionEvidence map(UiNetworkObservation observation) {
         URI target = URI.create(observation.url());
         var query = observation.queryFingerprint().isEmpty() && !UiNetworkObservation.REDACTED_QUERY.equals(target.getRawQuery())

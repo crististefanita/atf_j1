@@ -73,7 +73,7 @@ flowchart LR
 
 Reporting controls report identity, captured and published timing, assertions,
 and disclosures. Core integration and application acceptance are separate from
-the Reporting contract. The [Reporting library atlas](ATF_Reporting_Library_Atlas.md)
+the Reporting contract. The [Reporting library atlas](../reporting/ATF_Reporting_Library_Atlas.md)
 describes the observable contract.
 
 ## Complete JSON documents and faithful evidence

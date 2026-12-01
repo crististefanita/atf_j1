@@ -19,9 +19,11 @@ class UiViewportScaleTest {
         assertEquals(1440,config.viewportWidth());assertEquals(1000,config.viewportHeight());
         assertTrue(geometry.description().contains("1440 × 1000 requested output"));
     }
+
     @Test void anUnrepresentableLayoutIsRefusedBeforeBrowserAcquisition(){
         assertThrows(IllegalArgumentException.class,()->new UiViewportScale(configuration(Integer.MAX_VALUE,1000,25)));
     }
+
     private static UiBrowserConfiguration configuration(int width,int height,int zoom){
         return new UiBrowserConfiguration(URI.create("about:blank"),"chromium",true,Duration.ofSeconds(1),Duration.ofSeconds(5),width,height,zoom,true);
     }

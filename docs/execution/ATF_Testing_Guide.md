@@ -2,7 +2,7 @@
 
 **J1 scope:** Reporting is consumed as the selected versioned JAR/POM pair.
 This guide covers tests in the local J1 modules and the consumer evidence those
-tests produce. The [Reporting consumer guide](ATF_Reporting_Consumer.md) explains
+tests produce. The [Reporting consumer guide](../reporting/ATF_Reporting_Consumer.md) explains
 artifact selection and the limits of local acceptance.
 
 ## At a glance
@@ -83,11 +83,11 @@ do not own report rendering; the selected Reporting library supplies it.
 
 - `AuditedAssertions` and `RecordedAssertions` preserve the single JUnit evaluation;
   result policy, phases, and the default limit of 240 characters are documented in
-  [Test Kit](../lib/README.TestKit.md#scope-and-integration).
+  [Test Kit](../../lib/README.TestKit.md#scope-and-integration).
 - The configured budget propagates from the report owner to the collector, including
   when it overrides the default; `Overview → System` shows the effective value. Consumer probes
   verify individual and suite launches, while the shared contract is in
-  [Reporting](ATF_Reporting_Library_Atlas.md#verdict-and-assertions).
+  [Reporting](../reporting/ATF_Reporting_Library_Atlas.md#verdict-and-assertions).
 - A passing component test requires an audited check; a diagnostic or fabricated
   HTTP step does not replace the comparison. Expectations remain independent of observations.
 - Comparisons whose meaning is not clear from their values use declarative
@@ -103,7 +103,7 @@ do not own report rendering; the selected Reporting library supplies it.
   the synchronous DOM counter counts native activations without asynchronous RPC confirmation.
 - Individual launches and suites use the same application adapter;
   Extent/fallback validation and disclosure interaction are tested in
-  [Reporting consumer guide](ATF_Reporting_Consumer.md).
+  [Reporting consumer guide](../reporting/ATF_Reporting_Consumer.md).
 
 The shared session belongs to the declared class or suite; the scenario,
 comparisons, and measured timing remain per invocation. Final publication and
@@ -117,14 +117,14 @@ path notification follow owner closure, once the artifact exists.
 | Executable selectors and excluded comments | Core + ATF Tests | `AtfJavaSourceReferencesTest`, `ConsumerSuiteCoverageGovernanceTest` |
 
 The session and publication thread contract remains with
-[Reporting](ATF_Reporting_Library_Atlas.md#components-and-shared-report);
+[Reporting](../reporting/ATF_Reporting_Library_Atlas.md#components-and-shared-report);
 the test inventory and change policy remain with
-[ATF Tests](../atf-tests/README.md#test-change-governance).
+[ATF Tests](../../atf-tests/README.md#test-change-governance).
 
 ### Individual and suite business acceptance
 
-The explicit probes for [Shop](../atf-test-practice-shop/README.md#business-failure-acceptance)
-and [AutoEx](../atf-test-auto-ex/README.md#business-failure-acceptance)
+The explicit probes for [Shop](../../atf-test-practice-shop/README.md#business-failure-acceptance)
+and [AutoEx](../../atf-test-auto-ex/README.md#business-failure-acceptance)
 run the real journeys and lifecycle. The fault changes only the fixture
 observation; the expected result, operation, and application verdict remain independent.
 
@@ -165,7 +165,7 @@ healthy neighbor; Tests/Fails/Overview totals must match the JUnit execution.
   collection; the JUnit launcher and browser remain in the consumer.
 
 - `OTHER` does not become a second AutoEx deletion navigation; two real
-  navigations are rejected. The [delete contract](../atf-test-auto-ex/README.md#delete-account--interrupted-navigation)
+  navigations are rejected. The [delete contract](../../atf-test-auto-ex/README.md#delete-account--interrupted-navigation)
   separates the full diagnostic from permission to continue, without inventing server-side effects.
 - The default preview of 240, effective screenshot policy, and timeouts remain
   owned by the relevant module; unit tests do not artificially receive an E2E/component contract.
@@ -188,16 +188,16 @@ Cells show only levels that exist in the current executable suites.
 | Module | Unit | Component | Integration | E2E | Owner and primary purpose |
 |---|:---:|:---:|:---:|:---:|---|
 | Core library | — | — | — | — | consumed API contracts; Core source tests are outside J1 |
-| [`atf-validation`](../atf-validation/README.md) | ✅ | ✅ | — | — | validation rules and typed results |
+| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | validation rules and typed results |
 | Console library | — | — | — | — | structured diagnostic output consumed by local modules |
 | Mock library | — | — | — | — | deterministic fake transport used by local tests |
-| [`atf-ui`](../atf-ui/README.md) | ✅ | ✅ | — | — | generic Playwright policy and adapter |
-| [Debug UI library](../lib/README.DebugUi.md) | — | ✅ | — | — | Producer-owned, test-scoped inspector for existing HTML; not a report producer |
+| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | generic Playwright policy and adapter |
+| [Debug UI library](../../lib/README.DebugUi.md) | — | ✅ | — | — | Producer-owned, test-scoped inspector for existing HTML; not a report producer |
 | Selected Reporting library | — | — | — | — | versioned binary dependency; its source tests are outside this reactor |
 | J1 Reporting consumer evidence | — | ✅ | ✅ | ✅ | local adapters, scenarios, and rendered report behavior |
-| [`atf-test-practice-shop`](../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumer: contracts, API, flows, and browser journeys |
-| [`atf-test-auto-ex`](../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumer: purchase journeys in distinct UI profiles, component probes, and opt-in live API |
-| [`atf-tests`](../atf-tests/README.md) | — | ✅ | ✅ | — | boundary and whole-reactor governance |
+| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumer: contracts, API, flows, and browser journeys |
+| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumer: purchase journeys in distinct UI profiles, component probes, and opt-in live API |
+| [`atf-tests`](../../atf-tests/README.md) | — | ✅ | ✅ | — | boundary and whole-reactor governance |
 | Test Kit library | — | — | — | — | test-level annotations and support consumed by local suites |
 
 The guard reflects the owners without falsifying the reactor structure:
@@ -220,10 +220,10 @@ Move the invariant, not the fixture or the entire test:
 
 | What the test asserts | Owner | What remains local in the consumer |
 |---|---|---|
-| application rules, UI/API paths, payloads, and data propagation | [`atf-test-practice-shop`](../atf-test-practice-shop/README.md#boundary-between-shop-tests-and-the-reporting-library) / [`atf-test-auto-ex`](../atf-test-auto-ex/README.md#suites-and-evidence-variants) | all business probes, including mock-backed ones; the mock isolates transport without changing ownership |
+| application rules, UI/API paths, payloads, and data propagation | [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md#boundary-between-shop-tests-and-the-reporting-library) / [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md#suites-and-evidence-variants) | all business probes, including mock-backed ones; the mock isolates transport without changing ownership |
 | translation of the application contract to the public Reporting port | the consumer that owns the adapter | business intent/title, mapping the expectation to the exchange, specific status, and local redaction policy |
 | generic Reporting contract described by the selected library | the guide describes its public contract; J1 verifies only local consumer integrations | consumer scenarios and adapters remain in Shop or AutoEx |
-| reusable, strictly test-only APIs and lifecycles: annotations, resolvers, classification, and generic primitives | [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration) | the application keeps its fixture, lifecycle, business assertions, and report publication |
+| reusable, strictly test-only APIs and lifecycles: annotations, resolvers, classification, and generic primitives | [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration) | the application keeps its fixture, lifecycle, business assertions, and report publication |
 
 A probe can remain consumer-owned while it publishes an artifact and verifies
 the local adapter contract:
@@ -277,7 +277,7 @@ three selections. Remove redundant suites, not tests that expose a gap.
   move the generic probe and its negative cases to the owner, using a neutral fixture.
 - Delete a copy only after identifying the equivalent probe and running
   both boundaries; for tests, apply the
-  [test-change control](../atf-tests/README.md#test-change-governance).
+  [test-change control](../../atf-tests/README.md#test-change-governance).
 - Count business scenarios, channels, and evidence profiles separately.
   `UI_API` may exercise a precondition or correlation absent from `UI`;
   merely changing screenshot/grouping policy does not add a business case.
@@ -314,7 +314,7 @@ target; it does not describe a move already applied to the current harnesses.
   quality; compare assertions, ownership, failure path, and actual selection.
 
 The generic evidence contract is in
-[ATF Evidence Capture](ATF_Evidence_Capture_Contract.md); verification conditions before mutations are in
+[ATF Evidence Capture](../reporting/ATF_Evidence_Capture_Contract.md); verification conditions before mutations are in
 [consumer business acceptance](#individual-and-suite-business-acceptance).
 
 ### Separating business flows, UI flows, and validations
@@ -364,8 +364,8 @@ instrumentation, Reporting owns the projection, and the Kit receives only neutra
 primitives, without application vocabulary or a generic workflow engine.
 
 Current contracts and probes are in the
-[AutoEx stages](../atf-test-auto-ex/README.md#purchase-stages-and-ui-adapter) and
-[Shop flow separation](../atf-test-practice-shop/README.md#flow-separation-baseline).
+[AutoEx stages](../../atf-test-auto-ex/README.md#purchase-stages-and-ui-adapter) and
+[Shop flow separation](../../atf-test-practice-shop/README.md#flow-separation-baseline).
 Shared verification criteria are in
 [consumer acceptance](#individual-and-suite-business-acceptance).
 
@@ -422,7 +422,7 @@ mvn -pl atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=ShopComponentSuite,A
 ## UI/API path and what the tests verify
 
 The mixed checkpoint contract is owned by
-[ATF Reporting Contract](ATF_Reporting_Contract.md#request-evidence):
+[ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#request-evidence):
 
 - one Gherkin statement has sibling `UI validation` and `API validation` children;
 - real exchanges appear only under `API validation`;
@@ -494,11 +494,11 @@ SETUP
 - `AutoExPurchaseSession` remains an internal API of the consumer runtime; it is
   not precedent for a generic port in the Kit. Splitting it into small local
   ports is a separate target from the already delivered source-set move.
-- The AutoEx boundary is described in the [Automation Exercise README](../atf-test-auto-ex/README.md),
-  and the cross-consumer rule is in the [Test Kit README](../lib/README.TestKit.md#scope-and-integration).
+- The AutoEx boundary is described in the [Automation Exercise README](../../atf-test-auto-ex/README.md),
+  and the cross-consumer rule is in the [Test Kit README](../../lib/README.TestKit.md#scope-and-integration).
 
 The report shape and ownership of each piece of evidence are defined in the
-[ATF Reporting Contract](ATF_Reporting_Contract.md#setup-evidence).
+[ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#setup-evidence).
 
 ### Expandable section stability — browser verification
 
@@ -550,7 +550,7 @@ The short labels have the following meanings:
 | browser on a fresh artifact | after delayed normalization, the parent remains open; reopening the scenario does not automatically open children |
 
 Normative details and browser-proof steps are in the
-[reporting contract](ATF_Reporting_Contract.md). This gate applies to
+[reporting contract](../reporting/ATF_Reporting_Contract.md). This gate applies to
 disclosure/navigation changes; it does not justify a new E2E for every
 content variation.
 
@@ -562,8 +562,8 @@ content variation.
 
 These probes do not automatically certify every projection or the local verdict
 for each exchange. The contract and proof matrix belongs to
-[Reporting consumer guide](ATF_Reporting_Consumer.md); active gaps remain in the
-[feedback register](feedback/README.md), separate from technical controls.
+[Reporting consumer guide](../reporting/ATF_Reporting_Consumer.md); active gaps remain in the
+[feedback register](../feedback/README.md), separate from technical controls.
 
 ## Principles for short, plug-and-play tests
 
@@ -580,8 +580,8 @@ for each exchange. The contract and proof matrix belongs to
 - `support` code does not own executable verdicts or introduce hidden lifecycle.
 
 Detailed rules for OOP, fixtures, imports, package cohesion, and
-anti-duplication are in [code best practices](README_Atf_CodeBestPractices.md).
-Test-only contracts and annotations are in [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration).
+anti-duplication are in [code best practices](../practices/README_Atf_CodeBestPractices.md).
+Test-only contracts and annotations are in [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration).
 
 ## Execution and rendered proof
 
@@ -600,7 +600,7 @@ E2E runs, and promotion, follow [Build and Execution Safety](ATF_Build_And_Execu
 | Claim | Minimum proof |
 |---|---|
 | HTML, CSS, JavaScript, disclosure, or visual order | component test for markup and contract |
-| rendering or interaction | fresh artifact verified in ATF Debug/TAB MCP, as specified by the [gate](README_Atf_BestPractices.md) |
+| rendering or interaction | fresh artifact verified in ATF Debug/TAB MCP, as specified by the [gate](../practices/README_Atf_BestPractices.md) |
 | old run or artifact name | not permanent evidence |
 
 ## Completion criteria
@@ -618,9 +618,9 @@ E2E runs, and promotion, follow [Build and Execution Safety](ATF_Build_And_Execu
 
 | Question | Owning document |
 |---|---|
-| what is a module's boundary? | [ATF Architecture](ATF_Architecture.md) |
+| what is a module's boundary? | [ATF Architecture](../architecture/ATF_Architecture.md) |
 | how do I add an API test? | [ATF API Test Guide](ATF_Api_Test_Guide.md) |
-| what shape do the evidence and report have? | [ATF Reporting Contract](ATF_Reporting_Contract.md) |
-| where are Practice Shop flows and configuration tested? | [Practice Shop README](../atf-test-practice-shop/README.md) |
-| what does the whole-reactor suite protect? | [ATF Tests README](../atf-tests/README.md) |
+| what shape do the evidence and report have? | [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md) |
+| where are Practice Shop flows and configuration tested? | [Practice Shop README](../../atf-test-practice-shop/README.md) |
+| what does the whole-reactor suite protect? | [ATF Tests README](../../atf-tests/README.md) |
 | how do I build without affecting active runs? | [Build and Execution Safety](ATF_Build_And_Execution_Safety.md) |

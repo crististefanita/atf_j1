@@ -1,4 +1,8 @@
-package atf.ui.playwright;
+package atf.ui.playwright.preparation;
+
+import atf.ui.playwright.PlaywrightPagePreparation;
+import atf.ui.playwright.PlaywrightUiSession;
+import atf.ui.playwright.AtfLocator;
 
 import atf.testkit.AtfComponentTest;
 import atf.ui.config.UiBrowserConfiguration;

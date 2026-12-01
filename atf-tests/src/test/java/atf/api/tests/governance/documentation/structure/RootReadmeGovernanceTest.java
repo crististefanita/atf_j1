@@ -437,13 +437,13 @@ public class RootReadmeGovernanceTest {
                     "| Support | Test input | No independent verdict |"};
         String layerIntro = romanian
                 ? "Alege nivelul minim care demonstrează comportamentul. Vezi "
-                        + "[ghidul de testare](docs/ATF_Testing_Guide.md)."
+                        + "[ghidul de testare](docs/execution/ATF_Testing_Guide.md)."
                 : "Choose the smallest layer that proves the behavior. See "
-                        + "[testing guide](docs/ATF_Testing_Guide.md).";
+                        + "[testing guide](docs/execution/ATF_Testing_Guide.md).";
         String verifyText = romanian ? "Rulează în staging." : "Run in staging.";
         String architectureLink = romanian
-                ? "[Arhitectură](docs/ATF_Architecture.md)"
-                : "[Architecture](docs/ATF_Architecture.md)";
+                ? "[Arhitectură](docs/architecture/ATF_Architecture.md)"
+                : "[Architecture](docs/architecture/ATF_Architecture.md)";
         String libraryNote = romanian
                 ? "Vezi [indexul bibliotecilor](lib/README.md)."
                 : "See the [library index](lib/README.md).";

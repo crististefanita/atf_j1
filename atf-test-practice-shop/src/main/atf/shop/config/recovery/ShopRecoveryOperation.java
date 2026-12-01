@@ -5,6 +5,8 @@ public enum ShopRecoveryOperation {
     CATALOG_READINESS("catalog-readiness");
     private final String key;
     ShopRecoveryOperation(String key) { this.key = key; }
+
     public String key() { return key; }
+
     public static Set<String> readOnlyNames() { return Set.of(CATALOG_READINESS.key); }
 }

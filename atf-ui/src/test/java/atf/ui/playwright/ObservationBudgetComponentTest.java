@@ -42,6 +42,7 @@ class ObservationBudgetComponentTest {
         ticks.addAndGet(Duration.ofMillis(250).toNanos());
         assertThrows(IllegalStateException.class, budget::remainingMilliseconds);
     }
+
     @Test void pointerAndSuccessiveReadOnlyConfirmationsNeverRenewThe1100msDeadline() {
         var probe=new Probe(400);
         var failure=assertThrows(IllegalStateException.class,()->probe.actions.clickAndAwait(probe.target,"confirmed",budget->{
@@ -54,16 +55,19 @@ class ObservationBudgetComponentTest {
         assertTrue(failure.getCause().getMessage().contains("budget exhausted"));
         probe.verify("FAIL");
     }
+
     @Test void exhaustionDuringPointerCannotStartTheConfirmation() {
         var probe=new Probe(1100);var confirmations=new AtomicInteger();
         assertThrows(IllegalStateException.class,()->probe.actions.clickAndAwait(probe.target,"confirmed",budget->confirmations.incrementAndGet()));
         assertEquals(0,confirmations.get());probe.verify("FAIL");
     }
+
     @Test void aConfirmationThatReturnsAtTheDeadlineCannotPublishPass() {
         var probe=new Probe(100);
         assertThrows(IllegalStateException.class,()->probe.actions.clickAndAwait(probe.target,"confirmed",budget->probe.advance(1000)));
         probe.verify("FAIL");
     }
+
     @Test void successfulConfirmationAndOriginalRefusalBothKeepOneActivation() {
         var success=new Probe(400);
         success.actions.clickAndAwait(success.target,"confirmed",budget->{success.advance(600);assertEquals(100d,budget.remainingMilliseconds());});
@@ -84,7 +88,9 @@ class ObservationBudgetComponentTest {
             });
             target=new AtfLocator(locator,"#product");
         }
+
         void advance(long millis){ticks.addAndGet(Duration.ofMillis(millis).toNanos());}
+
         void verify(String status){assertEquals(1,activations.get());assertEquals(1,actions.snapshot().size());assertEquals(status,actions.snapshot().getFirst().status().name());}
     }
 }

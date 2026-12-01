@@ -2,6 +2,7 @@ package atf.api.tests.governance;
 
 import atf.api.tests.governance.layers.AtfJavaSourceInventory;
 import atf.core.files.AtfJavaSourceReferences;
+import atf.api.tests.governance.source.JavaMethodSpacing;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -33,6 +34,19 @@ public class AtfSourceReadabilityGovernanceTest {
             "atf/reporting/support/CoreReportPortsAdapter.java",
             "atf/ui/tests/extent/support/audit/ReportAuditContext.java",
             "atf/ui/tests/extent/support/audit/ReportUiActionAdapters.java");
+
+    @Test
+    void adjacentMethodAndConstructorDeclarationsHaveABlankLine() throws Exception {
+        Path root = locateProjectRoot();
+        var violations = new ArrayList<String>();
+        for (Path file : AtfJavaSourceInventory.allSources(root)) {
+            for (var finding : JavaMethodSpacing.inspect(Files.readString(file))) {
+                violations.add(root.relativize(file) + ":" + finding.line() + ": " + finding.method()
+                        + " — insert a blank line after the preceding declaration, before comments or annotations");
+            }
+        }
+        assertTrue(violations.isEmpty(), () -> "Java method spacing: " + violations);
+    }
 
     @Test
     void reportingTestsDoNotUseFullyQualifiedAtfInvocationsInExpressions() throws Exception {

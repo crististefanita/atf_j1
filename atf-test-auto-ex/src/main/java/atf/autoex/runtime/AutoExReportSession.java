@@ -39,5 +39,6 @@ public final class AutoExReportSession implements AutoCloseable {
     }
 
     public UiExtentReportSession report() { return report; }
+
     @Override public void close() { report.close(); }
 }

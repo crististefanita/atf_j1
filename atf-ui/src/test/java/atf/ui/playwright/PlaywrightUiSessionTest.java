@@ -85,6 +85,7 @@ class PlaywrightUiSessionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> PlaywrightUiSession.configuredExecutablePath("missing-playwright-browser.exe"));
     }
+
     static Stream<org.junit.jupiter.params.provider.Arguments> acquisitionFailures() {
         return Stream.of("driver", "type", "launch", "context", "timeout", "page", "attach")
                 .flatMap(stage -> Stream.of(new IllegalStateException(stage), new AssertionError(stage))
@@ -155,6 +156,7 @@ class PlaywrightUiSessionTest {
         final Map<String, Throwable> closeFailures = new HashMap<>();
         final List<String> closed = new ArrayList<>();
         DriverProbe(String stage, Throwable primary) { this.stage = stage; this.primary = primary; }
+
         @Override public Playwright get() { fail("driver"); return proxy(Playwright.class, "driver"); }
 
         private <T> T proxy(Class<T> type, String owner) {
@@ -173,8 +175,11 @@ class PlaywrightUiSessionTest {
                 };
             }));
         }
+
         private void fail(String current) { if (current.equals(stage)) rethrow(primary); }
+
         private void close(String owner) { closed.add(owner); rethrow(closeFailures.get(owner)); }
+
         private static void rethrow(Throwable failure) {
             if (failure instanceof RuntimeException runtime) throw runtime;
             if (failure instanceof Error error) throw error;

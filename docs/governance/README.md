@@ -1,0 +1,41 @@
+# Governance and controlled improvement
+
+## At a glance
+
+Governance detects reproducible deviations; maintenance chooses the smallest repair. A green suite proves executed criteria without automatically certifying UI scenarios or IntelliJ acceptance.
+
+~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+flowchart LR
+  Scan["Sources"] -->|checks| Gate["Rules"]
+  Gate -->|locates| Finding["Finding"]
+  Finding -->|guides| Repair["Repair"]
+  Repair -->|validates| Proof["Probes"]
+  Proof -->|updates| Owner["Owners"]
+~~~
+
+<details>
+<summary><strong>Legend — from a deviation to a verified contract</strong></summary>
+
+The inventory uses POM-declared sources and project-owned documents. A diagnostic names the file, rule and repair; tests preserve an invalid case and its real repair. Human review confirms meaning, rendering where relevant and selective promotion.
+
+</details>
+
+## Rules and checks
+
+| Boundary | Permanent check |
+|---|---|
+| At most eight classes in each test package | AtfPackageCohesionGovernanceTest; no test-package size waivers |
+| At most eight immediate entries in each documentation group | DocumentationOrganizationGovernanceTest; documents, index and child groups |
+| A blank line between adjacent methods or constructors | AtfSourceReadabilityGovernanceTest and JavaMethodSpacingTest; JDK syntax analysis |
+| Active feedback without closed sections | DocumentationContextArtifactGovernanceTest; stable rules remain with their owner |
+| Rules retained in the standard suite | CodeGovernanceSuiteCoverageTest; deliberate omissions are detected |
+
+## Verification and maintenance
+
+- Run the [governance suite](../../atf-tests/README.md) in [isolated staging](../execution/ATF_Build_And_Execution_Safety.md).
+- Record test changes in the [explicit controls](ATF_Test_Changes_Baseline.md); preserve existing oracles.
+- Move stable rules to their owner and keep only open gaps and closure criteria in [feedback](../feedback/README.md).
+- Numeric limits do not replace OOP cohesion or semantic review; do not generate automatic refactorings or acceptance scores.
+
+[Documentation index](../README.md)

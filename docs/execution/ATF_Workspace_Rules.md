@@ -14,7 +14,7 @@ The live checkout owns sources and acceptance criteria; builds run in separate s
   [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) before changing or delivering code.
 - Consume Core, Reporting, Console, Mock, Test Kit, and Debug UI through the versioned
   JAR/POM pairs in `lib`. Use the root POM for selected versions and
-  [lib/library-provenance.json](../lib/library-provenance.json) for coordinates, hashes, and recorded package origin.
+  [lib/library-provenance.json](../../lib/library-provenance.json) for coordinates, hashes, and recorded package origin.
   Do not copy library source into this reactor.
 - Keep each J1 consumer adapter, domain expectation, configuration, and
   integration test local. Describe shared dependencies by library name,
@@ -56,4 +56,4 @@ The live checkout owns sources and acceptance criteria; builds run in separate s
 
 ## Verification
 
-[Governance](../atf-tests/README.md) checks the single location of this guide, index navigation and the provenance manifest under `lib`. Follow [documentation practices](README_Atf_DocumentationBestPractices.md) for style, links and EN/RO editions; follow the procedures above for execution and promotion.
+[Governance](../../atf-tests/README.md) checks the single location of this guide, index navigation and the provenance manifest under `lib`. Follow [documentation practices](../practices/README_Atf_DocumentationBestPractices.md) for style, links and EN/RO editions; follow the procedures above for execution and promotion.

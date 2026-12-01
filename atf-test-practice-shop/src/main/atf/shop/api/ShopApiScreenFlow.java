@@ -12,7 +12,10 @@ public final class ShopApiScreenFlow {
     public ShopApiScreenFlow(ShopApiClient client) { this.client = client; }
 
     public ShopLoginApi login() { return new ShopLoginApi(client); }
+
     public ShopCatalogApi catalog() { return new ShopCatalogApi(client); }
+
     public ShopCartApi cart() { return new ShopCartApi(client); }
+
     public ShopCheckoutApi checkout() { return new ShopCheckoutApi(client); }
 }

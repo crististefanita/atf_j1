@@ -40,9 +40,13 @@ final class UiRecoveryObserver implements UiRecoveryLoop.Observation, AutoClosea
             listeners.attach();
         }
     }
+
     @Override public boolean currentDocument() { return !closed && !page.isClosed() && !documentChanged && page.mainFrame() == frame; }
+
     @Override public boolean conflictingRequest() { return conflicting; }
+
     @Override public Optional<Throwable> failure() { return Optional.ofNullable(captureFailure); }
+
     @Override public Optional<UiRecoverySignal> signal() { return signals.isEmpty() ? Optional.empty() : Optional.of(signals.lastEntry().getValue()); }
 
     private void request(Request request) {
@@ -61,6 +65,7 @@ final class UiRecoveryObserver implements UiRecoveryLoop.Observation, AutoClosea
             signals.put(next, new UiRecoverySignal(stamp, next, clock.instant(), UiRecoverySignal.Kind.PENDING, 0, ""));
         } catch (RuntimeException unavailable) { captureFailed(unavailable); }
     }
+
     private void response(Response response) {
         if (!listeners.active()) return;
         Long index = owned.get(response.request());
@@ -70,16 +75,19 @@ final class UiRecoveryObserver implements UiRecoveryLoop.Observation, AutoClosea
             signals.put(index, new UiRecoverySignal(stamp, index, clock.instant(), UiRecoverySignal.Kind.RESPONSE, response.status(), retryAfter));
         } catch (RuntimeException unavailable) { captureFailed(unavailable); }
     }
+
     private void failed(Request request) {
         if (!listeners.active()) return;
         Long index = owned.get(request);
         if (index != null) signals.put(index, new UiRecoverySignal(stamp, index, clock.instant(), UiRecoverySignal.Kind.REQUEST_FAILED, 0, ""));
     }
+
     private void captureFailed(RuntimeException failure) {
         conflicting = true;
         if (captureFailure == null) captureFailure = failure;
         else if (failure != captureFailure) captureFailure.addSuppressed(failure);
     }
+
     @Override public void close() {
         if (closed) return;
         closed = true;

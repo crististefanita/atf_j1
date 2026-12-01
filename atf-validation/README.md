@@ -16,7 +16,7 @@ make HTTP calls, know about Extent, or build HTML/CSS.
 
 ## Core diagram
 
-The diagram follows response evaluation and publication. Direct dependency scopes are documented in the [architecture guide](../docs/ATF_Architecture.md).
+The diagram follows response evaluation and publication. Direct dependency scopes are documented in the [architecture guide](../docs/architecture/ATF_Architecture.md).
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -293,7 +293,7 @@ Implementation limits remain explicit:
 
 - `AMBIGUOUS` exists in the enum, but the evaluator does not produce it.
 - Run ledger, lifecycle, review/state, reporting, and regression delta remain in [AI feedback](../docs/feedback/README_AI_Evaluation.md).
-- Target models and boundary decisions are in the [AI design](../docs/ATF_AI_Evaluation_Design.md); proposed schemas are not additional signatures of the implemented API.
+- Target models and boundary decisions are in the [AI design](../docs/architecture/ATF_AI_Evaluation_Design.md); proposed schemas are not additional signatures of the implemented API.
 - `REGEX_RESTRICTED` requires a matcher with bounded execution; the existing technical score is not yet a per-case configurable business rubric.
 
 ## JAR usage
@@ -323,7 +323,7 @@ pulling the renderer or HTML assets onto the classpath of a contract consumer.
 <details>
 <summary><strong>Command for a local check</strong></summary>
 
-Run from the root of [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-validation -am "-Dtest=ResponseContractTest,ValidationPreviewRedactionTest,AiEvaluationEvaluatorTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

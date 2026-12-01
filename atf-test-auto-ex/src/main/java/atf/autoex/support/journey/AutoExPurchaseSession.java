@@ -10,12 +10,19 @@ import java.util.List;
 /** Journey facade composing page ports; the JUnit lifecycle is supplied by the test harness. */
 public interface AutoExPurchaseSession extends AutoExCartJourneyPort, AutoExCheckoutPagePort {
     void checkpoint(AutoExTraceStep step, List<AtfAssertion> assertions);
+
     void apiCheckpoint(AutoExTraceStep step, List<AtfAssertion> assertions);
+
     void finalScreenshot(AutoExTraceStep step, List<AtfAssertion> assertions);
+
     AutoExCatalogSnapshot inspectCatalogApi(String productName);
+
     boolean observesApiTraffic();
+
     void markCausalApiTrafficBaseline();
+
     CartMutationObservation awaitCartExchange(String productId);
+
     void cartAddCheckpoint(AutoExTraceStep step, CartMutationObservation mutation,
                            List<AtfAssertion> uiAssertions);
 

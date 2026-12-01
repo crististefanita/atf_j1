@@ -66,4 +66,4 @@ The browser session owns the page and the inspector owns its listeners. Start id
 
 Retention conditions and consumer examples are in the [module contract](../../../../../../README.md).
 
-Continue in the [UI module guide](../../../../../../../atf-ui/README.md).
+Continue in the [UI module guide](../../../../../../README.md).

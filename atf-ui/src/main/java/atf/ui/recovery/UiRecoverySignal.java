@@ -15,6 +15,7 @@ public record UiRecoverySignal(Stamp stamp, long sequence, Instant capturedAt, K
                 || (kind != Kind.RESPONSE && status != 0)) throw new IllegalArgumentException("Invalid scoped recovery signal");
         retryAfter = retryAfter == null ? "" : retryAfter.trim();
     }
+
     public String description() { return kind == Kind.RESPONSE ? "HTTP " + status + "; sequence=" + sequence
             : kind.name() + "; response status not captured; sequence=" + sequence; }
 }

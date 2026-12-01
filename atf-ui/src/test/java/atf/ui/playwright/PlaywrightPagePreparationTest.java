@@ -104,6 +104,7 @@ class PlaywrightPagePreparationTest {
             });
             preparation = new PlaywrightPagePreparation(page, Duration.ofSeconds(5), ticks::get);
         }
+
         void advance(long millis) { ticks.addAndGet(Duration.ofMillis(millis).toNanos()); }
     }
 }

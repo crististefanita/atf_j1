@@ -41,6 +41,7 @@ public final class ShopBusinessFault {
         if (page.isClosed() || !page.url().startsWith("http")) return 0;
         return ((Number) page.evaluate("() => Number(sessionStorage.getItem('atf-business-fault-count') || 0)")).intValue();
     }
+
     public int captureColor() { return captureColor; }
 
     private static final String SCRIPT = """

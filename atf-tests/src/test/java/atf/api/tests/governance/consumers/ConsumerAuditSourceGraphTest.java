@@ -34,6 +34,7 @@ class ConsumerAuditSourceGraphTest {
         assertTrue(ConsumerAuditSourceGraph.violations(fakeMarker, ANNOTATIONS).stream()
                 .anyMatch(violation -> violation.contains("reporting marker")));
     }
+
     @Test void rejectsRawAssertionsThroughAnAliasAndAnImportedHelper() {
         var sources = Map.of("fixture.Component", """
                 package fixture;
@@ -45,6 +46,7 @@ class ConsumerAuditSourceGraphTest {
         assertTrue(ConsumerAuditSourceGraph.violations(sources, ANNOTATIONS).stream()
                 .anyMatch(violation -> violation.contains("fixture.Helper")));
     }
+
     @Test void followsInheritedComponentContractsAndIgnoresCommentExamples() {
         var sources = Map.of("fixture.Child", "package fixture; class Child extends Parent {}",
                 "fixture.Parent", """
@@ -60,6 +62,7 @@ class ConsumerAuditSourceGraphTest {
                 sources.get("fixture.Parent").replace("atf.testkit.assertions.AuditedAssertions", "org.junit.jupiter.api.Assertions"));
         assertFalse(ConsumerAuditSourceGraph.violations(raw, ANNOTATIONS).isEmpty());
     }
+
     @Test void rawComponentMarkerStillRequiresItsConsumerReportingContract() {
         var source = Map.of("fixture.Bad", "package fixture;\n@AtfComponentTest\nclass Bad { @Test void test() {} }");
         assertTrue(ConsumerAuditSourceGraph.violations(source, Map.of()).stream()

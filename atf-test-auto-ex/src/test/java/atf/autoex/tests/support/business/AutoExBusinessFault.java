@@ -107,9 +107,13 @@ public final class AutoExBusinessFault {
                 }
                 """, MARKER);
     }
+
     public boolean injected() { return injected; }
+
     public String selector() { return selector; }
+
     public int cleanupCalls() { return cleanupCalls; }
+
     public int captureColor() { return captureColor; }
 
     /** Browser ownership for the offline component: the executable test consumes observations, not a native page. */
@@ -126,11 +130,17 @@ public final class AutoExBusinessFault {
                     <p id="empty_cart">Cart is empty!</p>
                     """);
         }
+
         public AutoExBusinessFault fault(Point point) { return new AutoExBusinessFault(page, point); }
+
         public String text(String selector) { return page.locator(selector).textContent(); }
+
         public String url() { return page.url(); }
+
         public int markers() { return page.locator("#" + MARKER).count(); }
+
         public int markedNodes() { return page.locator("[data-atf-fault-node]").count(); }
+
         public atf.autoex.support.account.AutoExAccountDeletionAttempt.Traffic deletionTrafficAfter(String url) {
             page.route("**/*", route -> route.fulfill(new com.microsoft.playwright.Route.FulfillOptions()
                     .setStatus(200).setBody("controlled response").setHeaders(Map.of("Access-Control-Allow-Origin", "*"))));
@@ -140,6 +150,7 @@ public final class AutoExBusinessFault {
                 return attempt.traffic();
             }
         }
+
         @Override public void close() { try { browser.close(); } finally { playwright.close(); } }
     }
 }

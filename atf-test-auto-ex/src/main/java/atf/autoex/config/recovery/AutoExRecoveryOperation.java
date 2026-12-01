@@ -5,6 +5,8 @@ public enum AutoExRecoveryOperation {
     CATALOG_READINESS("catalog-readiness");
     private final String key;
     AutoExRecoveryOperation(String key) { this.key = key; }
+
     public String key() { return key; }
+
     public static Set<String> readOnlyNames() { return Set.of(CATALOG_READINESS.key); }
 }

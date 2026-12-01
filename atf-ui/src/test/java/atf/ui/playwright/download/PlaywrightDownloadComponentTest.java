@@ -19,6 +19,7 @@ class PlaywrightDownloadComponentTest {
         assertEquals("Download", fixture.records().getFirst().operation());
         assertEquals(AtfReportStatus.PASS, fixture.records().getFirst().status());
     }
+
     @ParameterizedTest @ValueSource(strings = {"attach", "click", "readiness", "no-event", "same", "distinct", "cleanup"})
     void everyFailureKeepsItsCauseAndNeverReplaysTheActivation(String mode) {
         var fixture = new UiDownloadPortFixture(mode);

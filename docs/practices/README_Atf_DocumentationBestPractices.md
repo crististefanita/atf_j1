@@ -62,7 +62,7 @@ they materially improve label legibility:
   `<details>`, not presentation markup that depends on one viewer;
 - `DocumentationStyleGovernanceTest` protects this rule for all designated
   READMEs and normative Markdown documents, such as
-  `docs/ATF_Architecture.md`; its diagnostic identifies the file, line, rule, and fix.
+  `docs/architecture/ATF_Architecture.md`; its diagnostic identifies the file, line, rule, and fix.
 
 ## Language editions and documentation branches
 
@@ -119,7 +119,7 @@ Stable documentation and feedback have different cadences. The owner's README
 describes the validated contract; feedback changes dynamically as evidence
 appears, TODOs close, or the remaining boundary changes.
 
-[Workspace rules](ATF_Workspace_Rules.md) belong under `docs` and are linked from its index; the root retains no `AGENTS.md` copy. The [library provenance](../lib/library-provenance.json) manifest belongs in `lib`, beside its JAR/POM pairs; moving it preserves its bytes and the meaning of recorded paths. Update readers, fixtures and links together, with no compatibility copies at the root or under `docs`.
+[Workspace rules](../execution/ATF_Workspace_Rules.md) belong under `docs` and are linked from its index; the root retains no `AGENTS.md` copy. The [library provenance](../../lib/library-provenance.json) manifest belongs in `lib`, beside its JAR/POM pairs; moving it preserves its bytes and the meaning of recorded paths. Update readers, fixtures and links together, with no compatibility copies at the root or under `docs`.
 
 ### Approved baseline takes precedence
 
@@ -192,8 +192,8 @@ and normative README:
   even if the rest can be promoted or removed;
 - do not close, rewrite, or delete a `testChanges` control just because it
   expired or a new commit appeared: compare changes to the baseline and follow
-  the [test changes baseline](ATF_Test_Changes_Baseline.md) and
-  [test governance](../atf-tests/README.md#test-change-governance).
+  the [test changes baseline](../governance/ATF_Test_Changes_Baseline.md) and
+  [test governance](../../atf-tests/README.md#test-change-governance).
 
 Governance tests remain a protected contract. If the target document fails,
 fix the document; change the test rule only through direct feedback, a named
@@ -460,7 +460,7 @@ of copying the full tree into every module:
 `Setup evidence` summarizes the checks, while actions and exchanges remain
 separate technical evidence under the causal checkpoint. In a mixed step,
 `UI validation` and `API validation` are siblings of the same Gherkin sentence.
-The full contract is owned by [ATF Reporting Contract](ATF_Reporting_Contract.md);
+The full contract is owned by [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md);
 the consumer README explains only its configuration.
 
 ## Project overview and links to documentation owners
@@ -606,15 +606,15 @@ histories, or local artifacts.
 
 | Dimension | Native check | What still requires manual review |
 |---|---|---|
-| Structure | [README structure](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java) | first screen and reader journey |
-| Root scope | [root README governance](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) | local-first framing and the final library-index note |
-| Document population | [project-map and snapshot governance](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java) | no general project maps or dated/versioned report snapshots |
-| Links and fragments | [all governed documents](../atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java) and [negative checks](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java) | meaning of the label and claim next to the link |
-| Style and prose | [style](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java) and [prose](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java) | exact wording, useful density, and first screen |
-| Diagrams and legends | [diagram governance](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) | rendering, geometry, and preservation of meaning |
-| Factual accuracy | owner code/POM/test, plus [module map](ATF_Architecture.md) | boundary between delivered behavior, executed evidence, and proposal |
+| Structure | [README structure](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java) | first screen and reader journey |
+| Root scope | [root README governance](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) | local-first framing and the final library-index note |
+| Document population | [project-map and snapshot governance](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java) | no general project maps or dated/versioned report snapshots |
+| Links and fragments | [all governed documents](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java) and [negative checks](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java) | meaning of the label and claim next to the link |
+| Style and prose | [style](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java) and [prose](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java) | exact wording, useful density, and first screen |
+| Diagrams and legends | [diagram governance](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) | rendering, geometry, and preservation of meaning |
+| Factual accuracy | owner code/POM/test, plus [module map](../architecture/ATF_Architecture.md) | boundary between delivered behavior, executed evidence, and proposal |
 
-Run the [governance](../atf-tests/README.md#quick-verification) command in
+Run the [governance](../../atf-tests/README.md#quick-verification) command in
 staging; inspect rendered Markdown artifacts in the MCP tab. The editorial
 rubric remains the one [above](#editorial-review-rubric), with no thresholds
 or exceptions introduced for a particular review.
@@ -623,3 +623,10 @@ The active feedback index keeps open gaps and links to current contract owners.
 Remove completed run journals, dated closure rows and acceptance counts; preserve
 original evidence in Git history or owned artifacts. Documentation governance
 checks both language editions while allowing dates in active finding identifiers.
+
+
+## Group organization and feedback hygiene
+
+Each docs group has at most eight immediate entries: Markdown documents, its README.md index and child groups containing documentation. Split by responsibility and update relative links; do not invent folders to bypass the limit. DocumentationOrganizationGovernanceTest checks the budget and each group’s index.
+
+Feedback keeps only open gaps, owners and closure criteria. Move stable contracts to their guides and remove closed sections or pages with no active gap, updating all references. DocumentationContextArtifactGovernanceTest checks closed sections throughout the feedback directory, with invalid and repaired examples.

@@ -35,6 +35,7 @@ class ShopApiMethodFidelityTest {
         assertEquals(NOT_CAPTURED,
                 ShopApiEvidenceMapper.toExecution(unavailable).response().bodyAvailability());
     }
+
     @Test
     void capturedMethodsRemainFaithfulInModelSignatureAndReplay() throws Exception {
         var json = new ObjectMapper();
