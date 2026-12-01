@@ -27,3 +27,12 @@ Keep this finding open until both IDE-generated artifacts pass.
 - Separate request identity, current/stale ordering, duplicates and cleanup only against the same oracles. Keep parsing and DOM application in the smallest cases requiring a real browser, the 1,100 ms observation limit and every negative check.
 
 Close after page-free invariants, retained browser cases and the complete ShopComponentSuite pass with the original limits, then inspect the verdict and expanded evidence in that exact run’s Extent report. Keep exploratory output in TMP; do not publish an aggregate report as qualified before that proof.
+
+## UI-RUNTIME-PREPARATION — prepared browsers before test execution
+
+**Status: Open. Priority: P1. Owner:** browser runtime composition.
+
+- SDK creation can enter browser installation before launch even when an external browser is selected; action/navigation budgets do not bound that preparation phase.
+- Close after explicit preparation and bounded preflight precede acquisition, an absent required browser fails diagnostically without installation during the test, and SDK-selected Node, original action budgets, failure causes and report cleanup remain verified. An early refusal must still emit owned Extent failure evidence, with an expandable preparation step and the original cause.
+
+[Runtime](../../atf-ui/src/main/java/atf/ui/playwright/PlaywrightUiSession.java) · [Execution safety](../execution/ATF_Build_And_Execution_Safety.md)

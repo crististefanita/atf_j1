@@ -5443,3 +5443,25 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Verified control — mandatory source admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SOURCE-SCOPE-ADMISSION-20261201
+    status: VERIFIED
+    base: 472f077ff69ee2ae1fe8d457a24f8d1fce9b2441
+    expires: 2026-12-31
+    reason: Reject unknown project roots and empty mandatory source inventories; retain valid module launches, optional inventories and real invalid/repair controls without weakening existing oracles.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=472f077ff69ee2ae1fe8d457a24f8d1fce9b2441" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>

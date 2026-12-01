@@ -35,6 +35,16 @@ public final class AtfJavaSourceInventory {
         return result.stream().sorted().toList();
     }
 
+    /** Whole-project gates must inspect authored Java rather than accept an empty inventory. */
+    public static List<Path> requireAllSources(Path project) throws Exception {
+        List<Path> result = allSources(project);
+        if (result.isEmpty()) {
+            throw new IOException("SOURCE-INVENTORY-EMPTY: no Java sources under declared Maven roots in "
+                    + project.toAbsolutePath().normalize());
+        }
+        return result;
+    }
+
     private static List<Path> sources(Path project, String element, String defaultDirectory) throws Exception {
         Path root = project.toAbsolutePath().normalize();
         Set<Path> sourceRoots = new LinkedHashSet<>();

@@ -10,10 +10,12 @@ record library observations by coordinate, version, hash, and local reproducer.
 
 | Finding | Local owner | Next evidence |
 |---|---|---|
-| [UI-PLAYWRIGHT-COHESION](ATF_Code_Quality_Feedback.md#ui-playwright-cohesion--nine-classes-at-one-public-boundary) | Playwright adapter | semantic split without a wider API; retain lifecycle and budget tests |
+| [Code and governance](ATF_Code_Quality_Feedback.md) | Controls and Playwright adapter | bind executed proof, maintain bounded analysis and cohesion |
 | [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | AutoEx purchase journey | monitor; on recurrence compare the modal and network trace with the focused fresh-browser Extent run |
 | [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Shop test-suite boundary | separate page-free invariants; keep the original 1,100 ms limit and qualify every browser case |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Consumer launch configuration | run both recovery components from IntelliJ and validate those emitted artifacts with the existing browser acceptance |
+| [UI-RUNTIME-PREPARATION](ATF_Reporting_Feedback.md#ui-runtime-preparation--prepared-browsers-before-test-execution) | Browser composition | explicit preparation, bounded preflight and refusal without installation during tests |
+| [DOC-CONSUMER-ENTRYPOINTS](ATF_Documentation_Feedback.md#doc-consumer-entrypoints--separate-orientation-from-extensive-contracts) | Shop and AutoEx guides | concise entry points, owned contracts and preserved anchors |
 
 ## Deferred AI design backlog
 

@@ -25,6 +25,7 @@ The inventory uses POM-declared sources and project-owned documents. A diagnosti
 
 | Boundary | Permanent check |
 |---|---|
+| Known project root and mandatory source input | ProjectSourceScopeGovernanceTest; `GOV-ROOT` and `SOURCE-INVENTORY-EMPTY` reject unevaluated reviews |
 | At most eight classes in each test package | AtfPackageCohesionGovernanceTest; no test-package size waivers |
 | At most eight immediate entries in each documentation group | DocumentationOrganizationGovernanceTest; documents, index and child groups |
 | A blank line between adjacent methods or constructors | AtfSourceReadabilityGovernanceTest and JavaMethodSpacingTest; JDK syntax analysis |

@@ -269,10 +269,17 @@ output.
 and readability governance. It reads the same roots for each POM, including
 Shop's `src/main` and `src/test`.
 
+
+`locateProjectRoot` requires an existing directory and an ancestor containing
+`pom.xml`, `atf-tests` and `atf-validation`; otherwise it rejects with `GOV-ROOT`.
+Project-wide readability checks use `requireAllSources`, which rejects an empty
+Java inventory with `SOURCE-INVENTORY-EMPTY`. `allSources` retains optional
+semantics for fixtures and partial selections.
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Pom["POM + defaults"] -->|determines| Roots["Inventory"]
+    Project["Valid project root"] -->|selects| Pom["POM + defaults"] -->|determines| Roots["Inventory"]
     Roots -->|feeds| Scan["Guards"]
     Scan -->|identifies| Result["Diagnostic"]
 ```
@@ -315,6 +322,15 @@ comparing compilable sources with those actually inspected.
 The [inventory test](src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
 independently compiles sources in `target`/`artifacts` packages and requires the
 violation to be detected in each file; module output remains outside the selection.
+
+
+[Source admission](src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java)
+preserves rejection of invalid launches and empty mandatory inventories, their
+repairs and valid module-root resolution. Omitted local Reporting sources remain
+an explicitly optional boundary of this binary consumer. The permanent probe
+launches both real Jupiter entry points in a separate JVM: unknown root, empty
+inventory and invalid source are rejected; the repair passes. The suite working
+directory is never mutated, and the owned process has a 120 s bound.
 
 ## Test change governance
 
