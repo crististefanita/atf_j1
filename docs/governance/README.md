@@ -7,11 +7,11 @@ Governance detects reproducible deviations; maintenance chooses the smallest rep
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
 flowchart LR
-  Scan["Sources"] -->|checks| Gate["Rules"]
-  Gate -->|locates| Finding["Finding"]
+  Scan["Sources"] -->|feed| Gate["Rules"]
+  Gate -->|locate| Finding["Finding"]
   Finding -->|guides| Repair["Repair"]
-  Repair -->|validates| Proof["Probes"]
-  Proof -->|updates| Owner["Owners"]
+  Repair -->|faces| Proof["Probes"]
+  Proof -->|inform| Owner["Owners"]
 ~~~
 
 <details>
