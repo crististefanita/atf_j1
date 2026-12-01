@@ -301,7 +301,7 @@ flowchart LR
 | `atf.core.files.AtfJavaSourceInventory` | declarațiile de package dintr-o rădăcină deja aleasă, pentru coeziune | nu rezolvă POM-uri și nu demonstrează acoperirea inventarului Maven |
 
 Un test verde al grupării Core nu închide lacuna de selecție a guard-urilor
-Maven. [Criteriul de acoperire](README.md#inventarul-comun-al-surselor-java)
+Maven. [Criteriul de acoperire](#inventarul-comun-al-surselor-java)
 cere compararea surselor compilabile cu cele efectiv inspectate.
 
 [Proba inventarului](src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
@@ -492,8 +492,8 @@ mvn -pl atf-tests -am test
 mvn -pl atf-tests -am "-Dtest=ConsumerModuleArchitectureGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-Comenzile de business sunt la [Shop](../atf-test-practice-shop/README.md#cum-se-verifică-modulul)
-și [AutoEx](../atf-test-auto-ex/README.md#rulare), cu opt-in-urile proprii.
+Comenzile de business sunt la [Shop](../atf-test-practice-shop/docs/api/README.md#cum-se-verifică-modulul)
+și [AutoEx](../atf-test-auto-ex/docs/execution/README.md#rulare), cu opt-in-urile proprii.
 
 Build-urile se fac într-un staging extern (`${ATF_STAGING_ROOT}/...`), fără a
 opri execuții active. Se sincronizează numai fișierele aprobate, după recitirea
@@ -562,3 +562,7 @@ implementare este în ownerul semantic ReportTags.
 - O a zecea clasă este refuzată.
 - Înlocuirea unui contract cu alt tip, la același număr fizic, este refuzată.
 - API-ul vechi rămâne executabil; puntea nu primește o politică nouă de taguri.
+
+## Calitate nativă și închidere executată
+
+[Profilul opțional quality-review](../docs/governance/quality/README.md) compilează ambele seturi de surse, rulează analizoare native cu versiuni fixate și verifică responsabilitățile compilate și completitudinea rezultatelor. Controalele VERIFIED noi leagă instantaneul sursă propus și octeții rezultatelor native originale de o arhivă externă de execuție. Autorizarea ACTIVE și înregistrările VERIFIED istorice nu înlocuiesc această calificare.

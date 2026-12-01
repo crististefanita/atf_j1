@@ -65,7 +65,13 @@ public final class DocumentationGovernanceSupport {
                 && List.of("README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md")
                 .contains(normalized.getFileName().toString()))
                 || (Files.isRegularFile(normalized)
-                && normalized.startsWith(docsRoot)
+                && (normalized.startsWith(docsRoot) || isModuleDocumentation(projectRoot, normalized))
                 && normalized.getFileName().toString().toLowerCase().endsWith(".md"));
+    }
+
+    private static boolean isModuleDocumentation(Path root, Path file) {
+        Path relative = root.relativize(file);
+        return relative.getNameCount() >= 3 && relative.getName(1).toString().equals("docs")
+                && Files.isRegularFile(root.resolve(relative.getName(0)).resolve("pom.xml"));
     }
 }

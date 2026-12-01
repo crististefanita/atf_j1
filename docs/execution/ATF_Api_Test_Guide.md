@@ -160,8 +160,8 @@ endpoint validat de `ApiLiveTransportCatalog`. Configurația generică poate cit
 | Lansare | Gate curent | Owner |
 |---|---|---|
 | Catalog generic configurat | profil `live` și opt-in de transport | `atf-core` |
-| API AutoEx | opt-in-uri independente `atf.autoex.api.readonly.live.enabled` și `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/README.md#api-direct-și-limita-evidence-ului-uiapi) |
-| API autentificat Shop | profil autentificat permis, fixture valid și mod API `LIVE` | [Shop](../../atf-test-practice-shop/README.md#de-ce-raportul-api-nu-arată-ca-raportul-ui) |
+| API AutoEx | opt-in-uri independente `atf.autoex.api.readonly.live.enabled` și `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/docs/api/README.md#api-direct-și-limita-evidence-ului-uiapi) |
+| API autentificat Shop | profil autentificat permis, fixture valid și mod API `LIVE` | [Shop](../../atf-test-practice-shop/docs/api/README.md#de-ce-raportul-api-nu-arată-ca-raportul-ui) |
 
 În toate cazurile se păstrează:
 

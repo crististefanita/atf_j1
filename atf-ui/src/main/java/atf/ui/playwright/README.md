@@ -79,3 +79,14 @@ Contractul scope-ului este la [UI](../../../../../../README.md#scope-ul-listener
 inspectorul de rețea își păstrează separat ownership-ul și ordinea de release.
 
 Continuă orientarea în [ghidul modulului UI](../../../../../../README.md).
+
+## Coeziune și pregătirea mediului
+
+Cele nouă clase de producție formează o responsabilitate de pachet revizuită și înghețată: tipurile publice de operații și colaboratorii cu acces de pachet rămân împreună. Guvernanța inventarului exact respinge a zecea clasă sau înlocuirea unui nume. Reevaluați excepția când o responsabilitate nouă are un contract independent cu apelanții; mutarea unui director care expune detalii interne nu repară coeziunea.
+
+- Pregătiți browserul selectat înainte de execuție.
+- Driverul dezactivează descărcarea browserelor, moștenește Node selectat de SDK și validează executabilul ales.
+- Bugetele existente de lansare, acțiune și navigare rămân neschimbate.
+- Revenirea după achiziție păstrează cauza principală și încearcă fiecare eliberare de resurse deținută.
+
+[Verificările native de pregătire](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java) acoperă memoria cache lipsă, calea explicită invalidă și un browser pregătit cu intrare reală.

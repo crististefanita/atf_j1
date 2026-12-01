@@ -1,5 +1,10 @@
 package atf.shop.tests.support.lifecycle;
 
+import java.io.IOException;
+import atf.reporting.evidence.profile.ReportEvidenceProfile;
+import static atf.testkit.assertions.AuditedAssertions.assertSame;
+import static atf.testkit.assertions.AuditedAssertions.assertThrows;
+
 import atf.reporting.console.AtfConsoleSink;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.ui.model.AtfUiActionRecord;
@@ -51,6 +56,26 @@ class ShopE2eFailureReportComponentTest {
         assertTrue(html.contains("authenticated account setup failure"));
         assertFalse(html.contains(FIXTURE_SECRET), "raw credential text never reaches the report");
         assertTrue(html.contains("FAIL"), "the report keeps the actual failed outcome");
+    }
+
+    @Test
+    void browserAcquisitionFailureStillPublishesAnExpandableAssertionAndOriginalCause() throws Exception {
+        Path output = Files.createTempDirectory("shop-browser-preparation-");
+        Path artifact;
+        var primary = new IllegalStateException("Prepared browser missing", new IOException("fixture executable unavailable"));
+        try (var report = UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(output)
+                .fileName("shop-browser-preparation-failure-component.html").console(AtfConsoleSink.noOp()).build())) {
+            artifact = report.reportPath();
+            var actual = assertThrows(IllegalStateException.class,
+                    () -> ShopE2eContext.acquireBrowser(ReportEvidenceProfile.defaults(),
+                            report, null, () -> { throw primary; }));
+            assertSame(primary, actual);
+        }
+        String html = Files.readString(artifact);
+        assertTrue(html.contains("Browser preparation"));
+        assertTrue(html.contains("Browser acquisition"));
+        assertTrue(html.contains("fixture executable unavailable"));
+        assertTrue(html.contains("FAIL"));
     }
 
     private static final class TimeoutError extends RuntimeException {

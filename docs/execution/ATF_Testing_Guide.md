@@ -123,8 +123,8 @@ inventarul testelor și politica schimbării lor rămân la
 
 ### Acceptanța business individual și prin suită
 
-Probele explicite pentru [Shop](../../atf-test-practice-shop/README.md#acceptanța-failure-urilor-business)
-și [AutoEx](../../atf-test-auto-ex/README.md#acceptanța-failure-urilor-business)
+Probele explicite pentru [Shop](../../atf-test-practice-shop/docs/execution/README.md#acceptanța-failure-urilor-business)
+și [AutoEx](../../atf-test-auto-ex/docs/api/README.md#acceptanța-failure-urilor-business)
 rulează journey-urile și lifecycle-ul reale. Fault-ul modifică numai observația
 din fixture; expected-ul, operația și verdictul aplicației rămân independente.
 
@@ -165,7 +165,7 @@ totalurile Tests/Fails/Overview trebuie să corespundă execuției JUnit.
   selectată de caller; launcherul JUnit și browserul rămân la consumer.
 
 - `OTHER` nu devine o a doua navigare de ștergere AutoEx; două navigări reale
-  sunt refuzate. [Contractul de ștergere](../../atf-test-auto-ex/README.md#delete-account--navigare-întreruptă)
+  sunt refuzate. [Contractul de ștergere](../../atf-test-auto-ex/docs/journeys/README.md#delete-account--navigare-întreruptă)
   separă diagnosticul complet de permisul de continuare, fără efecte server-side inventate.
 - Preview-ul implicit 240, politica efectivă de captură și timeout-urile rămân
   cele ale ownerului; unit tests nu primesc artificial contractul E2E/componentă.
@@ -222,7 +222,7 @@ invariantul, nu fixture-ul și nici testul întreg:
 
 | Ce afirmă testul | Responsabil | Ce rămâne local la consumator |
 |---|---|---|
-| regulile aplicației, traseele UI/API, payload-ul și propagarea datelor | [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md#limita-dintre-testele-shop-și-biblioteca-reporting) / [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md#suite-și-variante-de-evidence) | toate probele business, inclusiv cele cu mock; mock-ul izolează transportul, nu schimbă owner-ul |
+| regulile aplicației, traseele UI/API, payload-ul și propagarea datelor | [`atf-test-practice-shop`](../../atf-test-practice-shop/docs/api/README.md#limita-dintre-testele-shop-și-biblioteca-reporting) / [`atf-test-auto-ex`](../../atf-test-auto-ex/docs/execution/README.md#suite-și-variante-de-evidence) | toate probele business, inclusiv cele cu mock; mock-ul izolează transportul, nu schimbă owner-ul |
 | traducerea contractului aplicației în portul public Reporting | consumerul care deține adaptorul | intenția/titlul business, asocierea așteptării la exchange, statusul specific și politica locală de redactare |
 | contractul Reporting generic descris de biblioteca selectată | ghidul descrie contractul public; J1 verifică numai integrările locale ale consumatorilor | scenariile și adaptoarele rămân la Shop sau AutoEx |
 | API-uri și cicluri de viață reutilizabile, exclusiv pentru teste: adnotări, rezolvoare, clasificare și primitive generice | [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration) | aplicația păstrează fixture-ul, ciclul de viață și adaptarea de business; Kit-ul nu preia aserțiuni business sau teste de raportare |
@@ -367,8 +367,8 @@ browserului, Reporting deține proiecția, iar Kit primește numai primitive neu
 fără vocabularul aplicației sau un motor generic de workflow.
 
 Contractele și probele curente sunt la
-[etapele AutoEx](../../atf-test-auto-ex/README.md#etapele-purchase-și-adaptorul-ui) și
-[separarea flow-ului Shop](../../atf-test-practice-shop/README.md#baseline-pentru-separarea-flow-ului).
+[etapele AutoEx](../../atf-test-auto-ex/docs/journeys/README.md#etapele-purchase-și-adaptorul-ui) și
+[separarea flow-ului Shop](../../atf-test-practice-shop/docs/journeys/README.md#baseline-pentru-separarea-flow-ului).
 Criteriile comune de verificare sunt în
 [acceptanța consumerilor](#acceptanța-business-individual-și-prin-suită).
 

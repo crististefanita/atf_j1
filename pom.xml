@@ -158,6 +158,53 @@
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <profile>
+            <id>quality-review</id>
+            <build><plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version>
+                    <executions><execution><id>quality-classpath</id><phase>process-test-classes</phase><goals><goal>build-classpath</goal></goals>
+                        <configuration><includeScope>test</includeScope><outputFile>${project.build.directory}/quality-classpath.txt</outputFile></configuration>
+                    </execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.spotbugs</groupId><artifactId>spotbugs-maven-plugin</artifactId><version>4.10.5.0</version>
+                    <configuration><includeTests>true</includeTests><effort>Max</effort><threshold>Low</threshold>
+                        <xmlOutput>true</xmlOutput><skipEmptyReport>false</skipEmptyReport><noClassOk>true</noClassOk>
+                        <failOnError>true</failOnError><maxHeap>768</maxHeap><timeout>600000</timeout></configuration>
+                    <executions><execution><id>quality-bytecode</id><phase>verify</phase><goals><goal>spotbugs</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-pmd-plugin</artifactId><version>3.28.0</version>
+                    <configuration><includeTests>true</includeTests><targetJdk>21</targetJdk><analysisCache>false</analysisCache>
+                        <format>xml</format><linkXRef>false</linkXRef><skipEmptyReport>false</skipEmptyReport>
+                        <minimumTokens>100</minimumTokens><ignoreIdentifiers>false</ignoreIdentifiers><ignoreLiterals>false</ignoreLiterals>
+                        <rulesets><ruleset>${maven.multiModuleProjectDirectory}/config/quality/pmd.xml</ruleset></rulesets></configuration>
+                    <executions><execution><id>quality-source</id><phase>verify</phase><goals><goal>pmd</goal><goal>cpd</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+                    <configuration><skip>false</skip><executable>${java.home}/bin/java</executable></configuration>
+                    <executions>
+                        <execution><id>quality-start</id><phase>process-test-classes</phase><goals><goal>exec</goal></goals><configuration><arguments>
+                            <argument>${maven.multiModuleProjectDirectory}/atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java</argument>
+                            <argument>start</argument><argument>${project.artifactId}</argument><argument>${project.packaging}</argument>
+                            <argument>${project.basedir}</argument><argument>${project.build.sourceDirectory}</argument><argument>${project.build.testSourceDirectory}</argument>
+                            <argument>${project.build.outputDirectory}</argument><argument>${project.build.testOutputDirectory}</argument><argument>${project.build.directory}</argument>
+                        </arguments></configuration></execution>
+                        <execution><id>quality-verify</id><phase>verify</phase><goals><goal>exec</goal></goals><configuration><arguments>
+                            <argument>${maven.multiModuleProjectDirectory}/atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java</argument>
+                            <argument>verify</argument><argument>${project.artifactId}</argument><argument>${project.packaging}</argument>
+                            <argument>${project.basedir}</argument><argument>${project.build.sourceDirectory}</argument><argument>${project.build.testSourceDirectory}</argument>
+                            <argument>${project.build.outputDirectory}</argument><argument>${project.build.testOutputDirectory}</argument><argument>${project.build.directory}</argument>
+                        </arguments></configuration></execution>
+                    </executions>
+                </plugin>
+            </plugins></build>
+        </profile>
+    </profiles>
 </project>
 
 

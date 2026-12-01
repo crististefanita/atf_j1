@@ -50,6 +50,17 @@ public final class ShopApiAssertions {
         boolean searchSucceeded = search != null
                 && SUCCESS_STATUS.matches(search.status())
                 && search.isJsonResponse();
+        String searchBody = search == null ? "" : search.requestBody();
+        String detailBody = detail == null ? "missing" : detail.responseBody();
+        String queryObservation = search == null ? "missing" : searchBody.isBlank()
+                ? query(search.url(), ShopApiQueryParameter.SEARCH.wireValue()) : searchBody;
+        boolean queryMatches = search != null && (exactText(searchBody,
+                ShopApiQueryParameter.SEARCH.wireValue(), productName)
+                || productName.equals(query(search.url(), ShopApiQueryParameter.SEARCH.wireValue())));
+        boolean identityMatches = search != null && detail != null
+                && exactText(detailBody, ShopApiJsonField.ID.wireValue(), productId)
+                && exactText(detailBody, ShopApiJsonField.NAME.wireValue(),
+                productNameForId(search.responseBody(), productId));
         return List.of(
                 check("API precondition · catalog search",
                         ShopApiOperation.SEARCH.wireValue() + " "
@@ -57,19 +68,12 @@ public final class ShopApiAssertions {
                         search == null ? "missing" : search.reportSummary(), searchSucceeded),
                 check("API request query · catalog search",
                         ShopApiQueryParameter.SEARCH.wireValue() + "=" + productName,
-                        search.requestBody().isBlank()
-                                ? query(search.url(), ShopApiQueryParameter.SEARCH.wireValue())
-                                : search.requestBody(),
-                        exactText(search.requestBody(), ShopApiQueryParameter.SEARCH.wireValue(), productName)
-                                || productName.equals(query(search.url(), ShopApiQueryParameter.SEARCH.wireValue()))),
+                        queryObservation, queryMatches),
                 check("API response JSON · product identity", productName + " / " + productId,
                         "id=" + productId + ", name=" + productName + ", response="
-                                + compact(detail.responseBody(), 280),
-                        exactText(detail.responseBody(), ShopApiJsonField.ID.wireValue(), productId)
-                                && exactText(detail.responseBody(), ShopApiJsonField.NAME.wireValue(),
-                                productNameForId(search.responseBody(), productId))),
+                                + compact(detailBody, 280), identityMatches),
                 check("API response headers · product detail", MediaTypes.APPLICATION_JSON,
-                        detail.contentType(), detail.isJsonResponse()),
+                        detail == null ? "missing" : detail.contentType(), detail != null && detail.isJsonResponse()),
                 trace("catalog search", search),
                 trace("product detail", detail));
     }

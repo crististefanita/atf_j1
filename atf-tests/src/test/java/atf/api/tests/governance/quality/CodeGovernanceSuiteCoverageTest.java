@@ -7,6 +7,8 @@ import atf.api.tests.governance.AtfSourceReadabilityGovernanceTest;
 import atf.api.tests.governance.source.SourceLanguageGovernanceTest;
 import atf.api.tests.governance.source.JavaMethodSpacingTest;
 import atf.api.tests.governance.source.ProjectSourceScopeGovernanceTest;
+import atf.api.tests.governance.changes.evidence.TestChangeEvidenceTest;
+import atf.api.tests.governance.quality.QualityReportsGovernanceTest;
 import atf.api.tests.governance.documentation.structure.DocumentationOrganizationGovernanceTest;
 import atf.api.tests.governance.ConstantsOwnershipGovernanceTest;
 import atf.api.tests.governance.consumers.ConsumerModuleArchitectureGovernanceTest;
@@ -35,7 +37,9 @@ public class CodeGovernanceSuiteCoverageTest {
             AtfSourceReadabilityGovernanceTest.class,
             SourceLanguageGovernanceTest.class,
             JavaMethodSpacingTest.class,
-        ProjectSourceScopeGovernanceTest.class,
+            ProjectSourceScopeGovernanceTest.class,
+            TestChangeEvidenceTest.class,
+            QualityReportsGovernanceTest.class,
             DocumentationOrganizationGovernanceTest.class,
             ConstantsOwnershipGovernanceTest.class,
             ConsumerModuleArchitectureGovernanceTest.class,
@@ -63,7 +67,7 @@ public class CodeGovernanceSuiteCoverageTest {
 
     @Test
     void omissionMutantsAreDetectedForEveryRequiredCodeGate() {
-        assertEquals(12, REQUIRED_CODE_GATES.size());
+        assertEquals(14, REQUIRED_CODE_GATES.size());
         for (Class<?> required : REQUIRED_CODE_GATES) {
             var mutant = new HashSet<>(REQUIRED_CODE_GATES);
             mutant.remove(required);

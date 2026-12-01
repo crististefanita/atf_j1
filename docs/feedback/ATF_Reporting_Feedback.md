@@ -28,11 +28,11 @@ Păstrați constatarea deschisă până trec ambele artefacte generate de IDE.
 
 Închide după acceptarea invariantelor fără pagină, a cazurilor de browser păstrate și a întregii ShopComponentSuite cu limitele inițiale, apoi inspectează verdictul și dovezile expandate din raportul Extent al acelei execuții. Păstrează rezultatele exploratorii în TMP; nu publica un raport agregat drept calificat înaintea acestei dovezi.
 
-## UI-RUNTIME-PREPARATION — pregătirea browserelor înaintea testului
+## UI-RUNTIME-PREPARATION — limitarea achiziției SDK-ului nativ
 
-**Stare: Deschis. Prioritate: P1. Responsabil:** compoziția runtime-ului de browser.
+**Stare: Deschis. Prioritate: P1. Responsabil:** granița mediului de execuție atf-ui.
 
-- Crearea SDK-ului poate începe instalarea browserelor înaintea lansării chiar dacă este ales un browser extern; bugetele acțiunilor/navigării nu limitează această fază de pregătire.
-- Închide după pregătire explicită și preflight limitat înaintea achiziției, refuz diagnostic al browserului obligatoriu absent fără instalare în timpul testului și verificarea Node-ului ales de SDK, a bugetelor inițiale, cauzelor erorilor și închiderii raportului. Un refuz timpuriu trebuie să emită în continuare dovezi Extent ale eșecului, cu pas de pregătire expandabil și cauza inițială.
+- `Playwright.create()` poate aștepta înaintea achiziției browserului, în afara bugetelor de acțiune/navigare. Regresia nativă are limite independente pentru faze; achiziția din producție nu are încă un termen propriu de anulare.
+- Închideți printr-o graniță de achiziție/anulare acceptată de SDK, care eliberează fiecare proces achiziționat, păstrează cauza inițială și pasul Extent de pregătire eșuată și menține selecția Node a SDK-ului și bugetele de business existente.
 
-[Runtime](../../atf-ui/src/main/java/atf/ui/playwright/PlaywrightUiSession.java) · [Execuție sigură](../execution/ATF_Build_And_Execution_Safety.md)
+[Responsabilul execuției](../../atf-ui/src/main/java/atf/ui/playwright/README.md) · [Regresie nativă](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java)

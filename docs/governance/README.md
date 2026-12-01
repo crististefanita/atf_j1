@@ -27,7 +27,7 @@ Inventarul folosește sursele declarate în POM și documentele deținute de pro
 |---|---|
 | Rădăcină de proiect cunoscută și surse obligatorii prezente | ProjectSourceScopeGovernanceTest; `GOV-ROOT` și `SOURCE-INVENTORY-EMPTY` resping evaluările fără intrări |
 | Maximum opt clase în fiecare pachet de teste | AtfPackageCohesionGovernanceTest; fără derogări de dimensiune în teste |
-| Maximum opt intrări directe în fiecare grup de documentație | DocumentationOrganizationGovernanceTest; documente, index și subgrupuri |
+| Maximum opt intrări directe în fiecare grup de documentație | DocumentationOrganizationGovernanceTest; documente, index și subgrupuri, inclusiv documentația deținută de module |
 | Linie goală între metode sau constructori adiacenți | AtfSourceReadabilityGovernanceTest și JavaMethodSpacingTest; analiză sintactică JDK |
 | Feedback activ fără secțiuni închise | DocumentationContextArtifactGovernanceTest; regulile stabile rămân la proprietar |
 | Reguli păstrate în suita standard | CodeGovernanceSuiteCoverageTest; eliminările deliberate sunt detectate |
@@ -40,3 +40,5 @@ Inventarul folosește sursele declarate în POM și documentele deținute de pro
 - Limitele numerice nu înlocuiesc coeziunea OOP sau revizia semantică; nu genera automat refactorizări ori note de acceptare.
 
 [Indexul documentației](../README.md)
+
+[Revizie de calitate menținută și închidere executată](quality/README.md) — analizoare native, responsabilități compilate, rezultate complete și arhive originale de execuție.

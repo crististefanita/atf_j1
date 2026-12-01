@@ -11,12 +11,11 @@ reproducere locală.
 
 | Constatare | Responsabil local | Dovada următoare |
 |---|---|---|
-| [Cod și guvernanță](ATF_Code_Quality_Feedback.md) | Controale și adaptor Playwright | dovezi executate, analiză delimitată și coeziune |
+| [Claritatea codului](ATF_Code_Quality_Feedback.md) | Valoarea și publicarea validării | păstrarea contractului public la separarea deciziei imutabile de starea publicării |
 | [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | monitorizează; la reapariție compară modalul și urma de rețea cu rularea Extent focalizată în browser nou |
 | [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Limita suitei Shop | mută invariabilele fără pagină în componente; păstrează limita de 1.100 ms și califică toate cazurile browser |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Configurarea lansării consumerilor | rulează componentele recovery din IntelliJ și validează artefactele emise cu acceptanța browser existentă |
-| [UI-RUNTIME-PREPARATION](ATF_Reporting_Feedback.md#ui-runtime-preparation--pregătirea-browserelor-înaintea-testului) | Compoziția browserului | pregătire explicită, preflight limitat și probă de refuz fără instalare în test |
-| [DOC-CONSUMER-ENTRYPOINTS](ATF_Documentation_Feedback.md#doc-consumer-entrypoints--separarea-orientării-de-contractele-ample) | Ghidurile Shop și AutoEx | puncte de intrare concise, contracte deținute și ancore păstrate |
+| [UI-RUNTIME-PREPARATION](ATF_Reporting_Feedback.md#ui-runtime-preparation--limitarea-achiziției-sdk-ului-nativ) | Achiziția SDK-ului nativ | anulare proprie, cauză inițială și eliberarea proceselor înaintea achiziției browserului |
 
 ## Backlog de proiectare AI amânat
 

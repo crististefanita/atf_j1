@@ -14,6 +14,10 @@ import atf.testkit.evidence.AtfUiEvidencePlan;
 import atf.testkit.evidence.AtfUiEvidenceResolver;
 import atf.testkit.files.AtfTestResourceReader;
 import atf.testkit.lifecycle.TestRunInitialization;
+import atf.testkit.lifecycle.FailureAwareCleanup;
+import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfGherkinKeyword;
+import java.util.function.Supplier;
 import atf.testkit.output.ReportOutputDirectory;
 import atf.ui.playwright.PlaywrightUiSession;
 import atf.autoex.config.AutoExConfiguration;
@@ -32,7 +36,7 @@ import java.util.List;
 import static atf.reporting.ui.contract.ReportUiContract.Phase.TEST_BODY;
 
 /** Resolves JUnit metadata before acquiring runtime resources through the shared Kit. */
-final class AutoExRunFactory {
+public final class AutoExRunFactory {
     private static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(AutoExRunFactory.class);
     private static final String SUITE_REPORT_KEY = "auto-ex-suite-report";
     private AutoExRunFactory() { }
@@ -80,7 +84,7 @@ final class AutoExRunFactory {
         UiExtentReportSession report = reportResource.report();
         AutoExConfiguration runConfiguration = configuration;
         return TestRunInitialization.create(
-                () -> PlaywrightUiSession.open(runConfiguration.browser(), console),
+                () -> acquireBrowser(() -> PlaywrightUiSession.open(runConfiguration.browser(), console), report, evidence, launch),
                 browser -> report.startScenario(context.getRequiredTestClass().getSimpleName(),
                         context.getRequiredTestClass().getPackageName(), context.getDisplayName(),
                         List.of("e2e", "ui", "automation-exercise"), evidence),
@@ -93,6 +97,31 @@ final class AutoExRunFactory {
                 phase -> phase.complete(AtfReportStatus.FAIL),
                 scenario -> scenario.complete(AtfReportStatus.FAIL),
                 PlaywrightUiSession::close);
+    }
+
+    /** Consumer-owned failure adapter; a rejected browser still has an auditable scenario. */
+    public static PlaywrightUiSession acquireBrowser(Supplier<PlaywrightUiSession> factory,
+            UiExtentReportSession report, ReportEvidenceProfile profile, AutoExLaunchMetadata launch) {
+        try { return factory.get(); }
+        catch (RuntimeException | Error primary) {
+            FailureAwareCleanup.runAll(primary, () -> {
+                String identity = launch.testClass();
+                int separator = identity.lastIndexOf('.');
+                var scenario = report.startScenario(identity.substring(separator + 1),
+                        separator < 0 ? "atf.autoex.tests" : identity.substring(0, separator),
+                        "Browser preparation failed before the test body", List.of("ui", "e2e", "preparation"), profile);
+                FailureAwareCleanup.runAll(primary, () -> launch.publish(scenario), () -> {
+                    var phase = scenario.startPhase("Browser preparation");
+                    FailureAwareCleanup.runAll(primary,
+                            () -> phase.setup(AtfGherkinKeyword.GIVEN, "Prepared browser", "browser runtime",
+                                    List.of(new AtfAssertion("Browser acquisition", "a provisioned native browser is acquired",
+                                            "browser acquisition was rejected", false)), AtfReportStatus.FAIL),
+                            () -> phase.failureEvidence("Browser preparation failed", "browser runtime", List.of(), primary, ""),
+                            () -> phase.complete(AtfReportStatus.FAIL));
+                }, () -> scenario.complete(AtfReportStatus.FAIL));
+            });
+            throw primary;
+        }
     }
 
     private static final class ReportResource implements ExtensionContext.Store.CloseableResource {

@@ -199,8 +199,8 @@ de același nivel sunt respinse.
 - `AtfUiRecoveryResolverTest` și probele `AutoExBackendRecoveryComponentTest` /
   `ShopBackendRecoveryComponentTest` protejează precedența și binding-ul YAML.
 - Cheile exacte și capturarea pasivă sunt la [UI](../../atf-ui/README.md#recuperare-be-prin-observație-pasivă),
-  [AutoEx](../../atf-test-auto-ex/README.md#politica-be-a-catalogului) și
-  [Shop](../../atf-test-practice-shop/README.md#politica-be-a-catalogului).
+  [AutoEx](../../atf-test-auto-ex/docs/api/README.md#politica-be-a-catalogului) și
+  [Shop](../../atf-test-practice-shop/docs/api/README.md#politica-be-a-catalogului).
 
 </details>
 
@@ -250,7 +250,7 @@ Mapping-ul adnotării este responsabilitatea adaptorului consumer:
 
 - Adnotarea absentă lasă toate axele la configurația consumerului.
 - Mapping-ul și lifecycle-ul raportului partajat sunt documentate în
-  [README-ul Shop](../../atf-test-practice-shop/README.md#raport-partajat--starea-consumerului).
+  [README-ul Shop](../../atf-test-practice-shop/docs/journeys/README.md#raport-partajat--starea-consumerului).
 - `ShopE2eContextEvidenceProfileTest` verifică profilul explicit și agregarea fazelor;
   `ReportEvidenceProfileIntegrationTest` verifică izolarea generică a scenariilor.
 - Reducerea suitei live are criterii distincte în

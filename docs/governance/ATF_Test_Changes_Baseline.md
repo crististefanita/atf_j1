@@ -3370,7 +3370,7 @@ testChanges:
 ## Control tehnic verificat — ownerul probei de compactare
 
 [UI](../../atf-ui/README.md#inspectorul-de-rețea--limită-generică-de-responsabilitate)
-verifică prezentarea; [Shop](../../atf-test-practice-shop/README.md#boundary-ul-probelor-api)
+verifică prezentarea; [Shop](../../atf-test-practice-shop/docs/api/README.md#boundary-ul-probelor-api)
 verifică datele coșului și activarea reală. Excepția Shop din testChanges
 nu înlocuiește review-ul ori proba comportamentală.
 
@@ -5470,6 +5470,77 @@ testChanges:
       - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Controale verificate — dovezi executate, calitate și ghidurile consumerilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-VERIFIED-NATIVE-EVIDENCE-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă autorizarea de calificarea executată; leagă arborele Git și diferența revizuită, identitatea controlului, selectorii nativi, rezultatele pozitive și de respingere și octeții originali ai rapoartelor, păstrând istoricul și verificările existente.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSelections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidence.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-MAINTAINED-QUALITY-PROFILE-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Fixează analiza surselor și a bytecode-ului pentru fiecare modul local, păstrează rezultatele native originale, respinge intrările absente sau omise și încălcările responsabilităților compilate și menține controale reale invalide/corectate, fără transformarea totalurilor de avertismente în note.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-CONSUMER-DOCUMENTATION-OWNERS-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă orientarea concisă a modulelor de contractele detaliate; păstrează secțiunile și ancorele originale, verifică ghidurile deținute de module și respinge pierderea indexului sau depășirea grupurilor de opt intrări.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-PREPARED-BROWSER-EXECUTION-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă pregătirea browserului de execuție, păstrează selecția Node a SDK-ului și bugetele existente și verifică refuzul nativ și raportarea Extent a achiziției eșuate, cu aserțiune expandabilă și cauza inițială.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=PlaywrightRuntimePreparationComponentTest,PlaywrightUiSessionTest,ShopE2eFailureReportComponentTest,AutoExRunLifecycleAdapterComponentTest,ShopApiAssertionsTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
 ```
 
 </details>
