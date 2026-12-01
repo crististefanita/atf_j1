@@ -44,6 +44,7 @@ public final class AutoExReadOnlyNavigation {
         private final PlaywrightActionSequence.ObservationBudget budget;
         private int attempt = 1;
         private Recovery(PlaywrightActionSequence.ObservationBudget budget) { this.budget = budget; }
+
         public void recoverIfBusy() { attempt = recover(attempt, budget); }
     }
 

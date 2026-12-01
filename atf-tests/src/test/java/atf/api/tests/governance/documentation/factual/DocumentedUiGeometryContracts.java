@@ -32,8 +32,11 @@ final class DocumentedUiGeometryContracts {
             "(?m)^\\| YAML livrat \\| `(\\d+) × (\\d+)` \\| `(\\d+)` \\| `(\\d+) × (\\d+)` \\| `([0-9.]+)` \\|");
 
     static Pattern defaultPattern(String language) { return language.equals("ro") ? DEFAULT_RO : DEFAULT_EN; }
+
     static Pattern examplePattern(String language) { return language.equals("ro") ? EXAMPLE_RO : EXAMPLE_EN; }
+
     static Pattern deliveredPattern(String language) { return language.equals("ro") ? DELIVERED_RO : DELIVERED_EN; }
+
     private DocumentedUiGeometryContracts() { }
 
     static List<String> inspect(Path root, String relative, String document) throws Exception {
@@ -115,10 +118,12 @@ final class DocumentedUiGeometryContracts {
 
     private record Geometry(int width, int height, int zoom, int cssWidth, int cssHeight, BigDecimal dpr) {
         Geometry { dpr = dpr.stripTrailingZeros(); }
+
         static Geometry read(Matcher row) {
             return new Geometry(Integer.parseInt(row.group(1)), Integer.parseInt(row.group(2)), Integer.parseInt(row.group(3)),
                     Integer.parseInt(row.group(4)), Integer.parseInt(row.group(5)), new BigDecimal(row.group(6)));
         }
+
         static Geometry from(int width, int height, int zoom) {
             var defaults = UiBrowserConfiguration.defaults();
             var configuration = new UiBrowserConfiguration(defaults.baseUrl(), defaults.browser(), defaults.headless(), defaults.timeout(),

@@ -24,18 +24,26 @@ class UiRecoveryLoopTest {
         boolean current = true, conflict;
         final Clock clock = new Clock() {
             public ZoneId getZone() { return ZoneOffset.UTC; }
+
             public Clock withZone(ZoneId zone) { return this; }
+
             public Instant instant() { return BASE.plusNanos(nanos.get()); }
         };
         UiRecoveryLoop loop(boolean enabled, boolean capture, int attempts, Duration timeout, UiRecoveryLoop.Wait wait) {
             return new UiRecoveryLoop(new UiRecoveryConfiguration(enabled, "read-only", Set.of(OP.name()), attempts,
                     timeout, Duration.ofMillis(10), capture, "YAML; fixture"), OP, stamp, nanos::get, clock, wait, traces::add);
         }
+
         UiRecoveryLoop loop(int attempts) { return loop(true, true, attempts, Duration.ofSeconds(3), d -> nanos.addAndGet(d.toNanos())); }
+
         void response(int status, String retry) { signal = Optional.of(new UiRecoverySignal(stamp, 1, clock.instant(), UiRecoverySignal.Kind.RESPONSE, status, retry)); }
+
         public boolean currentDocument() { return current; }
+
         public boolean conflictingRequest() { return conflict; }
+
         public Optional<UiRecoverySignal> signal() { return signal; }
+
         public Optional<Throwable> failure() { return Optional.ofNullable(failure); }
     }
     @Test void aSuccessfulInitialProbeNeedsNeitherRecoveryNorPassiveCaptureWhenOff() {
@@ -44,6 +52,7 @@ class UiRecoveryLoopTest {
         assertEquals(1, f.traces.size()); assertTrue(f.traces.getFirst().signal().isEmpty());
         assertThrows(IllegalStateException.class, () -> loop.await(f, () -> Dom.READY));
     }
+
     @Test void correlatedSuccessWithDelayedDomReobservesWithoutAnActionCallback() {
         var f = new Fixture(); var loop = f.loop(3); f.response(200, "");
         var calls = new AtomicInteger();
@@ -53,6 +62,7 @@ class UiRecoveryLoopTest {
         assertEquals(Duration.ofMillis(5), result.probeTime());
         assertEquals(Duration.ofMillis(10), f.traces.getFirst().backoffTime());
     }
+
     @Test void aCorrelatedTransientResponseMustBecomeSuccessfulBeforeRecoveredDomCanPass() {
         var f = new Fixture(); var loop = f.loop(3); f.response(503, "");
         var calls = new AtomicInteger();
@@ -61,6 +71,7 @@ class UiRecoveryLoopTest {
         }).decision());
         assertEquals(2, calls.get()); assertEquals(Reason.TRANSIENT, f.traces.getFirst().reason());
     }
+
     @Test void refusalMatrixDoesNotPromoteMissingForeignFailedRedirectOrBusinessSignals() {
         for (var reason : List.of(Reason.MISSING_SIGNAL, Reason.UNCORRELATED_SIGNAL, Reason.REQUEST_FAILED,
                 Reason.HTTP_REFUSAL, Reason.REDIRECT_UNCONFIRMED, Reason.CONFLICTING_REQUEST,
@@ -86,6 +97,7 @@ class UiRecoveryLoopTest {
             assertEquals(1, f.traces.size()); assertFalse(f.traces.stream().anyMatch(t -> t.decision() == Decision.REOBSERVE));
         }
     }
+
     @Test void offAndUncapturedPoliciesCannotBorrowUiApiPresentationAsPermission() {
         var off = new Fixture(); off.response(503, "");
         assertEquals(Reason.DISABLED, assertThrows(UiRecoveryException.class,
@@ -94,6 +106,7 @@ class UiRecoveryLoopTest {
         assertEquals(Reason.CAPTURE_DISABLED, assertThrows(UiRecoveryException.class,
                 () -> missing.loop(true, false, 3, Duration.ofSeconds(1), d -> fail()).await(missing, () -> Dom.PENDING)).trace().reason());
     }
+
     @Test void firstEvaluationConsumesAnAttemptAndLateSuccessCannotEscapeTheSharedDeadline() {
         var f = new Fixture(); var loop = f.loop(2); f.response(200, "");
         var count = new AtomicInteger();
@@ -106,6 +119,7 @@ class UiRecoveryLoopTest {
         actionSpent.nanos.set(Duration.ofSeconds(4).toNanos());
         assertEquals(0, assertThrows(UiRecoveryException.class, () -> spentLoop.await(actionSpent, () -> { fail("no probe budget remains"); return Dom.READY; })).trace().attempt());
     }
+
     @Test void retryAfterIsNotRenewedAndCannotExceedTheOneDeadline() {
         var f = new Fixture(); var loop = f.loop(3); f.response(429, "1");
         assertThrows(UiRecoveryException.class, () -> loop.await(f, () -> Dom.PENDING));
@@ -117,6 +131,7 @@ class UiRecoveryLoopTest {
         var invalid = new Fixture(); var invalidLoop = invalid.loop(3); invalid.response(503, "-1");
         assertEquals(Reason.INVALID_RETRY_AFTER, assertThrows(UiRecoveryException.class, () -> invalidLoop.await(invalid, () -> Dom.PENDING)).trace().reason());
     }
+
     @Test void captureFailurePreservesItsCauseAndNeverReobserves() {
         var f = new Fixture(); var loop = f.loop(3); f.response(200, "");
         var primary = new IllegalStateException("controlled capture failure");
@@ -125,6 +140,7 @@ class UiRecoveryLoopTest {
         assertEquals(Reason.CAPTURE_FAILURE, f.traces.getFirst().reason());
         assertEquals(1, f.traces.size()); assertEquals(0, f.nanos.get());
     }
+
     @Test void publicationFaultCannotRetryBusinessOrMaskItsPrimaryFailure() {
         var f = new Fixture(); f.response(200, "");
         var publication = new IllegalStateException("controlled publication failure");
@@ -137,6 +153,7 @@ class UiRecoveryLoopTest {
         assertEquals(List.of(publication), List.of(business.getSuppressed()));
         assertEquals(0, f.nanos.get());
     }
+
     @Test void businessAssertionAndInterruptionAreNeverRetriedOrRewritten() {
         var f = new Fixture(); var loop = f.loop(3); f.response(200, "");
         var original = new AssertionError("business mismatch");

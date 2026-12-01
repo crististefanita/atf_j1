@@ -213,7 +213,7 @@ capturile de rulare nu se copiază în README-uri.
 O regulă trece din feedback în acest document numai după ce codul live și proba
 potrivită o demonstrează. Feedback-ul păstrează gap-urile active și criteriul
 lor de închidere; controalele tehnice `VERIFIED` necesare baseline-ului stau în
-[`ATF_Test_Changes_Baseline.md`](ATF_Test_Changes_Baseline.md), nu în
+[`ATF_Test_Changes_Baseline.md`](../governance/ATF_Test_Changes_Baseline.md), nu în
 feedback-ul funcțional sau în backlog.
 
 Dacă un artifact istoric contrazice acest contract, este marcat stale și nu
@@ -225,5 +225,5 @@ redeschide singur un ToDo. Redeschiderea cere o abatere reproductibilă în codu
 - [Contractul semantic de raportare](ATF_Reporting_Contract.md)
 - [Contractul de captură a evidence-ului](ATF_Evidence_Capture_Contract.md)
 - [Atlasul Reporting JAR](ATF_Reporting_Library_Atlas.md)
-- [Ghidul consumerului Reporting](./ATF_Reporting_Consumer.md)
-- [Registrul feedback-ului activ](feedback/README.md)
+- [Ghidul consumerului Reporting](ATF_Reporting_Consumer.md)
+- [Registrul feedback-ului activ](../feedback/README.md)

@@ -101,6 +101,7 @@ class AutoExLaunchMetadataComponentTest {
             context.getStore(STORE).put("scenario", scenario);
             AutoExLaunchMetadata.capture(context).publish(scenario);
         }
+
         @Override public void afterEach(ExtensionContext context) {
             context.getStore(STORE).remove("scenario", UiExtentReportSession.UiScenario.class)
                     .complete(AtfReportStatus.PASS);
@@ -122,6 +123,7 @@ class AutoExLaunchMetadataComponentTest {
     @Tag("launch-selected")
     public static class First {
         @Test void local() { }
+
         @Test void other() { }
     }
 

@@ -34,6 +34,7 @@ final class ShopCatalogObservation implements AutoCloseable {
                 .add(() -> page.onFrameNavigated(navigated), () -> page.offFrameNavigated(navigated));
         listeners.attach();
     }
+
     private void requested(Request request) {
         if (!listeners.active()) return;
         URI actual = URI.create(request.url()).normalize();
@@ -43,23 +44,32 @@ final class ShopCatalogObservation implements AutoCloseable {
             current=request; receipt=null; requests++;
         }
     }
+
     private void responded(Response response) {
         if (listeners.active() && response.request() == current)
             receipt=new Receipt(requests, current.method(), response.status(), response.headerValue("retry-after"), "");
     }
+
     private void failed(Request request) {
         if (listeners.active() && request == current)
             receipt=new Receipt(requests, request.method(), 0, "", Objects.requireNonNullElse(request.failure(), "unavailable"));
     }
+
     private void navigated(Frame frame) { if (listeners.active() && frame == page.mainFrame()) documents++; }
+
     Receipt latest() { return receipt; }
+
     int requests() { return requests; }
+
     long documents() { return documents; }
+
     void resetRequest() { current=null;receipt=null; }
+
     @Override public void close() { resetRequest(); listeners.close(); }
 
     record Receipt(int attempt, String method, int status, String retryAfter, String failure) {
         String statusText() { return status == 0 ? "unavailable" : Integer.toString(status); }
+
         @Override public String toString() {
             return "Receipt[attempt=" + attempt + ", method=" + method + ", status=" + statusText()
                     + ", retryAfter=" + retryAfter + ", failure=" + failure + "]";

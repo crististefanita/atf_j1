@@ -49,6 +49,7 @@ final class ShopPurchaseJourneyContext {
     }
 
     CatalogInputs catalogInputs() { return catalogInputs; }
+
     CheckoutInputs checkoutInputs() { return checkoutInputs; }
 
     record CatalogInputs(Page page, PlaywrightActionSequence actions,

@@ -52,16 +52,19 @@ public final class ShopPostalLookup implements AutoCloseable {
                 .add(()->page.onFrameNavigated(navigated),()->page.offFrameNavigated(navigated));
         listeners.attach();
     }
+
     /** The application's 300ms input debounce is consumed inside the existing observation deadline. */
     public void inputsApplied() {
         if(!listeners.active() || evaluated || inputsAppliedAt!=0) throw new IllegalStateException("Lookup inputs are already closed or applied");
         inputsAppliedAt=System.nanoTime();
     }
+
     private boolean relevant(Request request) {
         URI actual=URI.create(request.url());
         return "GET".equals(request.method()) && endpoint.getRawPath().equals(actual.getRawPath())
                 && origin.equals(UiRecoveryOperation.origin(actual)) && request.frame()==frame;
     }
+
     private void started(Request request) {
         if(!listeners.active()) return;
         try {
@@ -73,6 +76,7 @@ public final class ShopPostalLookup implements AutoCloseable {
             }
         } catch(RuntimeException unavailable) {observationFailure=unavailable;}
     }
+
     private void completed(Request request,boolean networkFailed) {
         if(!listeners.active()) return;
         if(!pending.remove(request)) {
@@ -85,6 +89,7 @@ public final class ShopPostalLookup implements AutoCloseable {
         currentCompleted=true;
         if(networkFailed) failure=new IllegalStateException("Current postcode lookup failed before its response completed");
     }
+
     /** Driver reads happen outside event callbacks; a newer request cannot inherit an older body. */
     private void readCurrent() {
         if(current==null || !currentCompleted || loadedFor==current || failure!=null) return;
@@ -100,6 +105,7 @@ public final class ShopPostalLookup implements AutoCloseable {
         } catch(RuntimeException unavailable) {problem=unavailable;}
         if(current==reading) {loadedFor=reading;response=address;failure=problem;status=capturedStatus;}
     }
+
     public Address await(Supplier<Address> dom, ObservationBudget budget) {
         var observed=new java.util.concurrent.atomic.AtomicReference<Address>();
         evaluate(()->{
@@ -111,11 +117,13 @@ public final class ShopPostalLookup implements AutoCloseable {
         },budget);
         return observed.get();
     }
+
     /** Configured fields own final values; they wait out autofill without requiring an invented lookup. */
     public void settleInputs(BooleanSupplier appIdle,ObservationBudget budget) {
         if(inputsAppliedAt==0) throw new IllegalStateException("Native billing inputs must be applied before settlement");
         evaluate(appIdle,budget);
     }
+
     private void evaluate(BooleanSupplier condition,ObservationBudget budget) {
         if(!listeners.active() || evaluated) throw new IllegalStateException("Postcode lookup observation is single-use");
         evaluated=true;
@@ -140,25 +148,31 @@ public final class ShopPostalLookup implements AutoCloseable {
             throw new IllegalStateException("Postcode lookup not confirmed; "+summary(),unavailable);
         }
     }
+
     private void requireScope() {
         if(!listeners.active() || documentChanged || page.mainFrame()!=frame) throw new IllegalStateException("Postcode lookup document changed or closed");
         if(observationFailure!=null) throw observationFailure;
     }
+
     public String summary() {return "owned starts="+starts+"; completed="+completions+"; pending="+pending.size()
             +"; current status="+(status==null?"not observed":status)+"; input debounce=300ms; direct requests=0";}
+
     private static String field(JsonNode body,String name) {
         JsonNode value=body.get(name);
         if(value==null || !value.isTextual() || value.textValue().isBlank()) throw new IllegalStateException("Current postcode lookup has no non-empty "+name);
         return value.textValue().trim();
     }
+
     private static String required(String value) {
         if(value==null || value.isBlank()) throw new IllegalArgumentException("Postcode lookup input must not be blank");
         return value.trim();
     }
+
     private static Map<String,String> query(URI uri) {
         var result=new HashMap<String,String>();
         for(var value:ApiQueryParameters.fromUri(uri).values()) if(result.putIfAbsent(value.name(),value.value())!=null) return Map.of();
         return result;
     }
+
     @Override public void close() {pending.clear();current=null;response=null;listeners.close();}
 }

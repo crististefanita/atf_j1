@@ -7,5 +7,6 @@ public final class UiRecoveryException extends IllegalStateException {
         super("BE recovery " + trace.decision() + " for " + trace.operation() + ": " + trace.reason());
         this.trace = trace;
     }
+
     public UiRecoveryTrace trace() { return trace; }
 }

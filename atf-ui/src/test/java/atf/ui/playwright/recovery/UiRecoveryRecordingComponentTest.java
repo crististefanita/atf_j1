@@ -25,6 +25,7 @@ class UiRecoveryRecordingComponentTest {
             default -> throw new AssertionError("No browser dispatch or listener acquisition is allowed for disabled capture: " + method.getName());
         });
     }
+
     @Test void sharedRecordingPreservesPolicySourceAndAnObservationOnlyVerdict() {
         var actions = new PlaywrightActionSequence();
         var policy = UiRecoveryConfiguration.disabled().restrict(false, "class probe");
@@ -39,6 +40,7 @@ class UiRecoveryRecordingComponentTest {
         assertTrue(row.observed().startsWith("INITIAL_READY; READY; backend signal not captured"));
         assertEquals(AtfReportStatus.INFO, row.status()); assertEquals(AtfUiEvidenceSource.OBSERVE, row.source());
     }
+
     @Test void aProbeFailureIsRecordedWithoutReplacingItsOriginalCauseOrPublishingPass() {
         var actions = new PlaywrightActionSequence(); var original = new AssertionError("controlled probe failure");
         var operation = new UiRecoveryOperation("catalog", UiRecoveryOperation.Safety.READ_ONLY, ORIGIN, ORIGIN.resolve("/read"), "GET");

@@ -67,8 +67,11 @@ class AutoExBackendRecoveryComponentTest {
         }
 
         boolean captureBackendSignals() { return outcome != RecoveryOutcome.CAPTURE_DISABLED; }
+
         boolean expectedReady() { return outcome == RecoveryOutcome.RECOVERED; }
+
         boolean inspectNetwork() { return validationMode == ValidationMode.UI_API; }
+
         boolean renderReport() {
             return outcome == RecoveryOutcome.EXHAUSTED
                     || expectedReady() && validationMode == ValidationMode.UI_ONLY;
@@ -102,9 +105,11 @@ class AutoExBackendRecoveryComponentTest {
                                                                  RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.catalog(validationMode));
     }
+
     @Test void exhaustedBackendKeepsOneDispatchAndAnExplicitReason(RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.exhausted());
     }
+
     @Test void missingCaptureRefusesEvenWhenRecoveryIsEnabled(RecordedAssertions checks) throws Exception {
         runBrowser(checks, RecoveryScenario.captureDisabled());
     }
@@ -231,9 +236,11 @@ class AutoExBackendRecoveryComponentTest {
             AutoExRecoveryExtentReportProbe.verify(viewer.page(), reportPath, stepTitle, records, checks);
         }
     }
+
     private Path yaml(boolean capture, String profile, String operation) throws Exception {
         return yaml(capture, profile, operation, ORIGIN);
     }
+
     private Path yaml(boolean capture, String profile, String operation, String origin) throws Exception {
         ObjectNode document;
         try (var input = getClass().getResourceAsStream("/atf-auto-ex.yaml")) { document = (ObjectNode) YAML.readTree(input); }
@@ -275,7 +282,9 @@ class AutoExBackendRecoveryComponentTest {
             });
             server.start();
         }
+
         String origin() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
+
         @Override public void close() { server.stop(0); }
     }
     @AtfUiRecovery(DISABLED)

@@ -64,4 +64,4 @@ Sesiunea browserului deține pagina, iar inspectorul deține listenerii săi. Id
 
 Condițiile de retenție și exemplele consumer sunt în [contractul modulului](../../../../../../README.md).
 
-Continuă orientarea în [ghidul modulului UI](../../../../../../../atf-ui/README.md).
+Continuă orientarea în [ghidul modulului UI](../../../../../../README.md).

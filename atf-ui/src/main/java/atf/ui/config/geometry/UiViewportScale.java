@@ -30,7 +30,9 @@ public final class UiViewportScale {
     }
 
     public int layoutWidth() { return layoutWidth; }
+
     public int layoutHeight() { return layoutHeight; }
+
     public double deviceScaleFactor() { return deviceScaleFactor; }
 
     /** Configured intent, not a claim that a screenshot was captured or measured. */

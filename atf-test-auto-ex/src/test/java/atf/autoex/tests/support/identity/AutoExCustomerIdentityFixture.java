@@ -50,7 +50,9 @@ public final class AutoExCustomerIdentityFixture implements AutoCloseable {
     }
 
     public AutoExCheckoutUiFlow adapter() { return adapter; }
+
     public String checkoutActivations() { return String.valueOf(browser.page().evaluate("String(window.checkouts||0)")); }
+
     @Override public void close() { browser.close(); }
 
     private static String document(String mode) {

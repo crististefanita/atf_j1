@@ -13,6 +13,7 @@ import java.util.Objects;
 public final class ShopRunReportFactory {
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
     private ShopRunReportFactory() { }
+
     public static UiExtentReportSession open(ShopConfiguration configuration, ReportEvidenceProfile profile,
                                               AtfConsoleSink console, String environment) {
         Objects.requireNonNull(configuration); Objects.requireNonNull(profile); Objects.requireNonNull(console); Objects.requireNonNull(environment);

@@ -5,6 +5,7 @@ public final class AutoExStoreUnavailableException extends IllegalStateException
     public AutoExStoreUnavailableException(String method, String path, int attempt, int maximum, boolean safe) {
         this("queue full", method, path, attempt, maximum, safe);
     }
+
     public AutoExStoreUnavailableException(String reason, String method, String path, int attempt, int maximum, boolean safe) {
         super("Automation Exercise store unavailable: " + reason + " at " + method + " " + path
                 + "; document attempt " + attempt + "/" + maximum

@@ -61,7 +61,7 @@ public class DocumentedLibraryCatalogTest {
     }
 
     private static String catalog(Path root) throws Exception {
-        return Files.readString(root.resolve("docs/ATF_Workspace_Synchronization.md"));
+        return Files.readString(root.resolve("docs/execution/ATF_Workspace_Synchronization.md"));
     }
 
     private static String libraryIndex(Path root) throws Exception {

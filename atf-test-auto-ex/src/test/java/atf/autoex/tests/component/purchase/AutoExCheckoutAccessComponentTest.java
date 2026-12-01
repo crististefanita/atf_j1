@@ -54,7 +54,9 @@ class AutoExCheckoutAccessComponentTest {
     private static AutoExCheckoutFlow.Port port(String customer, AutoExOrderLine cart, List<String> calls) {
         return new AutoExCheckoutFlow.Port() {
             public String customerName() { calls.add("customer"); return customer; }
+
             public AutoExOrderLine observe() { calls.add("cart"); return cart; }
+
             public void proceedToCheckout() { calls.add("checkout"); }
         };
     }

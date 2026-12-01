@@ -16,11 +16,13 @@ public record UiRecoveryOperation(String name, Safety safety, URI pageOrigin, UR
             throw new IllegalArgumentException("This recovery increment requires an explicitly classified GET/HEAD read");
         }
     }
+
     public boolean matches(String verb, String url) {
         try { var actual = URI.create(url); return method.equals(verb) && origin(endpoint).equals(origin(actual))
                 && Objects.equals(endpoint.getRawPath(), actual.getRawPath()); }
         catch (IllegalArgumentException invalid) { return false; }
     }
+
     public static String origin(URI uri) {
         Objects.requireNonNull(uri);
         String scheme = Objects.toString(uri.getScheme(), "").toLowerCase(Locale.ROOT);

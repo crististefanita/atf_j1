@@ -9,8 +9,8 @@ J1 rezolvă Core, Reporting, Console, Mock, Test Kit și Debug UI din perechile 
 plate din `lib`. POM-ul rădăcină selectează versiunile; adaptoarele locale,
 configurația, scenariile business și testele de acceptanță rămân în modulele J1
 care le dețin. Detaliile bibliotecilor sunt rezumate în
-[catalogul artefactelor](ATF_Workspace_Synchronization.md) și
-[indexul local al bibliotecilor](../lib/README.md).
+[catalogul artefactelor](../execution/ATF_Workspace_Synchronization.md) și
+[indexul local al bibliotecilor](../../lib/README.md).
 
 ## Contractele bibliotecilor
 
@@ -88,7 +88,7 @@ când investighezi conflicte de classpath.
   component/E2E auditabile și colapsabile. Verificările offline nu implică
   acceptanță pe dispozitiv, broker extern sau ASR.
 
-Vezi [sincronizarea artefactelor](ATF_Workspace_Synchronization.md) și
-[execuția izolată](ATF_Build_And_Execution_Safety.md), precum și ghidurile
-individuale pentru [Console](../lib/README.Console.md), [Mock](../lib/README.Mock.md)
-și [Debug UI](../lib/README.DebugUi.md).
+Vezi [sincronizarea artefactelor](../execution/ATF_Workspace_Synchronization.md) și
+[execuția izolată](../execution/ATF_Build_And_Execution_Safety.md), precum și ghidurile
+individuale pentru [Console](../../lib/README.Console.md), [Mock](../../lib/README.Mock.md)
+și [Debug UI](../../lib/README.DebugUi.md).

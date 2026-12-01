@@ -50,6 +50,7 @@ public final class ShopExtentTestExtension implements ComponentAuditAdapter {
             @Override public AssertionValueDisplay display() {
                 return new AssertionValueDisplay(owner.run().assertionMaxDisplayCharacters(), report::redactField);
             }
+
             @Override public void publish(ComponentAssertionAudit.Result result) {
                 for (var phase : result.phases()) {
                     var assertions = phase.checks().stream().map(check -> new AtfAssertion(check.name(),
@@ -61,6 +62,7 @@ public final class ShopExtentTestExtension implements ComponentAuditAdapter {
                 }
                 report.complete(status(result.outcome()));
             }
+
             @Override public void close() { report.close(); }
         };
     }

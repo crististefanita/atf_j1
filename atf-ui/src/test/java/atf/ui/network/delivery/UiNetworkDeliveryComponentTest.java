@@ -61,10 +61,12 @@ class UiNetworkDeliveryComponentTest {
             assertTrue(inspector.statistics().complete()); assertEquals(0, inspector.statistics().dropped());
         }
     }
+
     private static UiNetworkInspector inspector() {
         return new UiNetworkInspector(UiNetworkInspectionConfiguration.forHosts(Set.of("delivery.fixture.test"))
                 .withCapturePolicy(UiNetworkCapturePolicy.asynchronous()));
     }
+
     private static UiNetworkObservation raw() {
         return new UiNetworkObservation(1, Instant.EPOCH, "GET", "https://delivery.fixture.test/read", "/read", 200,
                 Map.of(), Map.of(), "", "{\"password\":\"PRIVATE_FIXTURE_PASSWORD\"}", "none", "none", "fixture", "controlled", "untrusted", true, "", UiNetworkCapturePolicy.ResourceKind.FETCH);

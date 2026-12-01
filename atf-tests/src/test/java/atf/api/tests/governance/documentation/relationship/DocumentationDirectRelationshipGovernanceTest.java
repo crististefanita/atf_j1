@@ -23,7 +23,7 @@ public class DocumentationDirectRelationshipGovernanceTest {
     // Reject other ATF workspace identifiers and paths while allowing library release labels such as J18.
     private static final Pattern OTHER_ATF_PROJECT = Pattern.compile(
             "(?i)(?<![\\p{L}\\p{N}])(?:ATF[-_ ]?J(?:0|[2-9]|[1-9]\\d+)|atf[_-]j(?:0|[2-9]|[1-9]\\d+)|J0)(?![\\p{L}\\p{N}])");
-    private static final String HISTORICAL_BASELINE = "docs/ATF_Test_Changes_Baseline.md";
+    private static final String HISTORICAL_BASELINE = "docs/governance/ATF_Test_Changes_Baseline.md";
     private static final String SOURCE_MARKER = "<a id=\"shared-library-source\"></a>";
     private static final List<String> LIBRARY_GUIDES = List.of(
             "README.md", "README.Core.md", "README.Reporting.md", "README.Console.md",

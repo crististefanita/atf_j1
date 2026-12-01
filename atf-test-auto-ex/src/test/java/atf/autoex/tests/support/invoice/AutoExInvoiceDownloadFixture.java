@@ -61,10 +61,16 @@ public final class AutoExInvoiceDownloadFixture implements AutoCloseable {
                 });
         checkout = new CheckoutPage(port);
     }
+
     public AutoExInvoiceSnapshot invoice() { return checkout.downloadInvoice(); }
+
     public int clicks() { return clicks.get(); }
+
     public int gets() { return gets.get(); }
+
     public int posts() { return posts.get(); }
+
     public java.util.List<atf.core.ui.AtfUiActionRecord> records() { return actions.snapshot(); }
+
     @Override public void close() { browser.close(); }
 }

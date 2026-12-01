@@ -95,10 +95,13 @@ class ShopPointerGeometryComponentTest {
                     + "<iframe id='opaque' sandbox='allow-scripts' srcdoc=\"" + encoded + "\"></iframe>"
                     + "<div id='cover' style='display:none;position:fixed;inset:0;background:white;z-index:10'></div>");
         }
+
         AtfLocator activate(String frame) {
             return new AtfLocator(page.frameLocator("#" + frame).locator("#activate"), "#" + frame + " >> #activate");
         }
+
         String value(String frame, String selector) { return page.frameLocator("#" + frame).locator(selector).innerText(); }
+
         void cover() { page.evaluate("document.getElementById('cover').style.display='block'"); }
     }
 }

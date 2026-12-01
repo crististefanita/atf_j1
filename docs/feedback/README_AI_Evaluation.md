@@ -8,7 +8,7 @@
 
 Acest document separă lacunele evaluatorului AI de gradul de pregătire al implementării.
 Designul țintă și tiparele extrase din ATF1/.NET sunt în
-[designul AI al proiectului](../ATF_AI_Evaluation_Design.md).
+[designul AI al proiectului](../architecture/ATF_AI_Evaluation_Design.md).
 
 Restanțele AI nu intră în ordinea priorităților active din registrul comun.
 Implementarea propusă păstrează limitele existente ale J1; absența unui modul nou nu
@@ -74,7 +74,7 @@ implementat rămâne la responsabilul său; designul propus nu este dovadă de l
   proiecția raportului.
 
 Contractul executabil este în [Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat);
-infrastructura generică de [raportare](../ATF_Reporting_Contract.md),
+infrastructura generică de [raportare](../reporting/ATF_Reporting_Contract.md),
 [observare UI](../../atf-ui/README.md) și
 [guvernanță](../../atf-tests/README.md) nu dovedește singură o integrare AI.
 Tabelele de lacune de mai sus păstrează ID-ul, limita și proba lipsă; designul
@@ -103,7 +103,7 @@ propria probă de integrare și nu înlocuiește matricea deterministă.
 - La închidere, contractul demonstrat se promovează în README-ul responsabilului și dispare din acest registru de restanțe.
 
 Ordinea domeniilor este în [registrul de constatări](README.md), iar contractele și
-opțiunile proiectate sunt în [designul AI](../ATF_AI_Evaluation_Design.md).
+opțiunile proiectate sunt în [designul AI](../architecture/ATF_AI_Evaluation_Design.md).
 
 ## Verificarea comparatorului livrat
 
@@ -111,8 +111,8 @@ opțiunile proiectate sunt în [designul AI](../ATF_AI_Evaluation_Design.md).
 |---|---|---|
 | Valorile expected și verdictul sunt independente de renderer? | [Evaluatorul](../../atf-validation/src/main/java/atf/validation/ai/AiEvaluationEvaluator.java) și [AiEvaluationEvaluatorTest](../../atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java) | comparație locală; nu apelează un furnizor AI |
 | Ce publică modulul? | [Contractul Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat) și [verificarea locală](../../atf-validation/README.md#verificare-rapidă) | instantaneul nu este încă o proiecție AI în Extent |
-| Ce rămâne doar proiectat? | [Designul AI](../ATF_AI_Evaluation_Design.md) și criteriile din acest feedback | documentarea YAML-ului conceptual nu îl transformă într-o opțiune runtime |
+| Ce rămâne doar proiectat? | [Designul AI](../architecture/ATF_AI_Evaluation_Design.md) și criteriile din acest feedback | documentarea YAML-ului conceptual nu îl transformă într-o opțiune runtime |
 
 Gradul de pregătire existent nu se recalculează printr-o îmbunătățire editorială.
 Calitatea acestui README și completitudinea funcționalității propuse sunt
-evaluări distincte, conform [rubricii documentare](../README_Atf_DocumentationBestPractices.md#rubrica-reviziei-editoriale).
+evaluări distincte, conform [rubricii documentare](../practices/README_Atf_DocumentationBestPractices.md#rubrica-reviziei-editoriale).

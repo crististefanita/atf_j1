@@ -26,33 +26,43 @@ class AutoExSearchResponseComponentTest {
         verify(status, "<h3>" + AutoExSelectors.STORE_BUSY_MESSAGE + "</h3>", Mode.DOCUMENT, false,
                 status == 200 ? "queue full" : "HTTP " + status);
     }
+
     @Test void unsuccessfulHttpCannotPassEvenWithTheExpectedProductInTheBody() throws Exception {
         verify(525, product(), Mode.DOCUMENT, false, "HTTP 525");
     }
+
     @Test void aHistoryOnlyUrlChangeAndStaleProductCannotPretendToBeASearchResponse() throws Exception {
         verify(200, product(), Mode.HISTORY, false, "document");
     }
+
     @Test void aSuccessfulOwnedDocumentConfirmsOneClickAndOneGet() throws Exception {
         verify(200, product(), Mode.DOCUMENT, true, "HTTP 200");
     }
+
     @Test void visibleBusyMarkerWinsEvenWhenTheExpectedProductAlsoExists() throws Exception {
         verify(200, product() + "<h3>" + AutoExSelectors.STORE_BUSY_MESSAGE + "</h3>", Mode.DOCUMENT, false, "queue full");
     }
+
     @Test void aHiddenMarkerDoesNotInvalidateAHealthyProduct() throws Exception {
         verify(200, product() + "<h3 hidden>" + AutoExSelectors.STORE_BUSY_MESSAGE + "</h3>", Mode.DOCUMENT, true, "HTTP 200");
     }
+
     @Test void aHealthyJsonApiCannotCertifyAnAbsentDocument() throws Exception {
         verify(200, product(), Mode.API_ONLY, false, "document");
     }
+
     @Test void aHealthyJsonApiCannotCertifyTheFailedHtmlDocument() throws Exception {
         verify(503, product(), Mode.API_THEN_DOCUMENT, false, "HTTP 503");
     }
+
     @Test void transportFailureIsExplicitAndDoesNotRepeatThePointer() throws Exception {
         verify(200, product(), Mode.ABORT_DOCUMENT, false, "Search transport failed");
     }
+
     @Test void aHealthyProductRetainsExactTextWhitespaceNormalization() throws Exception {
         verify(200, product().replace("Blue Top", "Blue&nbsp;\nTop"), Mode.DOCUMENT, true, "HTTP 200");
     }
+
     @Test void whitespaceInsideTheBusyMessageDoesNotTurnItIntoAProductTimeout() throws Exception {
         verify(200, "<h3>" + AutoExSelectors.STORE_BUSY_MESSAGE.replace("under heavy", "under\n  heavy") + "</h3>",
                 Mode.DOCUMENT, false, "queue full");
@@ -126,6 +136,7 @@ class AutoExSearchResponseComponentTest {
         Mode(String script) { this.script = script; }
     }
     private static String product() { return "<div class='features_items'><div class='productinfo'><p>Blue Top</p></div></div>"; }
+
     private static String causes(Throwable failure) {
         var out = new StringBuilder();
         for (Throwable next = failure; next != null; next = next.getCause()) out.append(next.getClass().getName()).append(':').append(next.getMessage()).append('\n');

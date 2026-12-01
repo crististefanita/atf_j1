@@ -62,7 +62,7 @@ motorului atunci când îmbunătățesc vizibil lizibilitatea etichetelor:
   `<details>`, nu prin markup de prezentare dependent de un singur viewer;
 - `DocumentationStyleGovernanceTest` protejează această regulă pentru toate
   README-urile și documentele normative Markdown desemnate, precum
-  `docs/ATF_Architecture.md`; explică dinamic fișierul, linia, regula și remedierea.
+  `docs/architecture/ATF_Architecture.md`; explică dinamic fișierul, linia, regula și remedierea.
 
 ## Edițiile lingvistice și ramurile de documentație
 
@@ -120,7 +120,7 @@ Documentația stabilă și feedback-ul au ritmuri diferite. README-ul ownerului
 descrie contractul validat; feedback-ul se schimbă dinamic pe măsură ce apar
 dovezi, se închid TODO-uri sau se modifică limita rămasă.
 
-[Regulile workspace-ului](ATF_Workspace_Rules.md) aparțin documentației din `docs` și sunt legate din index; rădăcina nu păstrează o copie `AGENTS.md`. Manifestul [provenienței bibliotecilor](../lib/library-provenance.json) aparține directorului `lib`, lângă perechile JAR/POM; mutarea lui păstrează octeții și sensul căilor înregistrate. Actualizează împreună cititorii, fixture-urile și linkurile, fără copii de compatibilitate în rădăcină sau în `docs`.
+[Regulile workspace-ului](../execution/ATF_Workspace_Rules.md) aparțin documentației din `docs` și sunt legate din index; rădăcina nu păstrează o copie `AGENTS.md`. Manifestul [provenienței bibliotecilor](../../lib/library-provenance.json) aparține directorului `lib`, lângă perechile JAR/POM; mutarea lui păstrează octeții și sensul căilor înregistrate. Actualizează împreună cititorii, fixture-urile și linkurile, fără copii de compatibilitate în rădăcină sau în `docs`.
 
 ### Precedența baseline-ului aprobat
 
@@ -193,8 +193,8 @@ secțiune cu codul, testul ownerului și README-ul normativ:
   activ, chiar dacă restul conținutului poate fi promovat ori eliminat;
 - nu închide, rescrie sau șterge un control `testChanges` doar pentru că a
   expirat ori a apărut un commit nou: compară schimbările față de baseline și
-  aplică procedura din [baseline-ul schimbărilor de teste](ATF_Test_Changes_Baseline.md)
-  și [guvernanța testelor](../atf-tests/README.md#guvernanța-schimbării-testelor).
+  aplică procedura din [baseline-ul schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md)
+  și [guvernanța testelor](../../atf-tests/README.md#guvernanța-schimbării-testelor).
 
 Testele de guvernanță rămân contract protejat. Dacă documentul țintă nu trece,
 se repară documentul; regula testului se schimbă numai prin feedback direct,
@@ -469,7 +469,7 @@ detalii, în loc să copiezi arborele complet în fiecare modul:
 `Setup evidence` rezumă check-urile, iar acțiunile și exchange-urile rămân dovezi
 tehnice separate sub checkpoint-ul cauzal. Într-un pas mixt, `UI validation` și
 `API validation` sunt frați ai aceleiași propoziții Gherkin. Contractul complet
-este deținut de [ATF Reporting Contract](ATF_Reporting_Contract.md); README-ul
+este deținut de [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md); README-ul
 consumerului explică numai modul său de configurare.
 
 ## Prezentarea proiectului și legături către proprietarii documentației
@@ -615,15 +615,15 @@ datate, istorice de rulări sau artifacte locale.
 
 | Dimensiune | Probă nativă | Ce mai cere review manual |
 |---|---|---|
-| Structură | [structura README-ului](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java) | primul ecran și traseul cititorului |
-| Perimetrul root-ului | [guvernanța README-ului principal](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) | încadrare local-first și nota finală cu indexul bibliotecilor |
-| Populația documentației | [guvernanța hărților și snapshot-urilor](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java) | fără hărți generale sau rapoarte datate/versionate |
-| Linkuri și fragmente | [toate documentele guvernate](../atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java) și [probe negative](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java) | sensul etichetei și afirmația de lângă link |
-| Stil și proză | [style](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java) și [prose](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java) | formularea exactă, densitatea utilă și primul ecran |
-| Diagrame și legende | [diagram governance](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) | randare, geometrie și păstrarea sensului |
-| Fidelitate factuală | cod/POM/test la owner, plus [harta modulelor](ATF_Architecture.md) | limita dintre comportament livrat, probă executată și propunere |
+| Structură | [structura README-ului](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java) | primul ecran și traseul cititorului |
+| Perimetrul root-ului | [guvernanța README-ului principal](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) | încadrare local-first și nota finală cu indexul bibliotecilor |
+| Populația documentației | [guvernanța hărților și snapshot-urilor](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java) | fără hărți generale sau rapoarte datate/versionate |
+| Linkuri și fragmente | [toate documentele guvernate](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java) și [probe negative](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java) | sensul etichetei și afirmația de lângă link |
+| Stil și proză | [style](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java) și [prose](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java) | formularea exactă, densitatea utilă și primul ecran |
+| Diagrame și legende | [diagram governance](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) | randare, geometrie și păstrarea sensului |
+| Fidelitate factuală | cod/POM/test la owner, plus [harta modulelor](../architecture/ATF_Architecture.md) | limita dintre comportament livrat, probă executată și propunere |
 
-Comanda de [guvernanță](../atf-tests/README.md#verificare-rapidă) se rulează în
+Comanda de [guvernanță](../../atf-tests/README.md#verificare-rapidă) se rulează în
 staging; artifactele Markdown randate se inspectează în TAB MCP. Rubrica
 editorială rămâne cea [de mai sus](#rubrica-reviziei-editoriale), fără praguri
 sau excepții introduse pentru o revizie particulară.
@@ -632,3 +632,10 @@ Indexul feedback-ului activ păstrează lacune deschise și linkuri către respo
 Elimină jurnalele rulărilor închise, rândurile datate de închidere și numărătorile acceptanței; păstrează
 dovezile originale în istoricul Git sau lângă artefactele proprii. Guvernanța documentară
 verifică ambele ediții, permițând datele din identificatorii constatărilor active.
+
+
+## Organizarea grupurilor și igiena feedback-ului
+
+Fiecare grup din docs are maximum opt intrări directe: documente Markdown, indexul README.md și subgrupuri cu documentație. Separă după responsabilitate și actualizează linkurile relative; nu crea dosare artificiale pentru a ocoli limita. DocumentationOrganizationGovernanceTest verifică limita și indexul fiecărui grup.
+
+Feedback-ul păstrează numai probleme deschise, proprietari și criterii de închidere. Mută contractele stabile în ghidurile lor și elimină secțiunile închise sau paginile fără probleme active, actualizând toate trimiterile. DocumentationContextArtifactGovernanceTest verifică secțiunile închise în întregul director feedback, cu exemple invalide și reparate.

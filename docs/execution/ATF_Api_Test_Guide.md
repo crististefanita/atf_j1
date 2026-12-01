@@ -5,8 +5,8 @@
 - scop: un test API determinist, semantic și reproductibil;
 - boundary: testul compune core, transportul configurat și validatorul;
 - raportul este verificat separat după contractul Extent;
-- arhitectură: [ATF_Architecture.md](ATF_Architecture.md);
-- raportare: [ATF_Reporting_Contract.md](ATF_Reporting_Contract.md).
+- arhitectură: [ATF_Architecture.md](../architecture/ATF_Architecture.md);
+- raportare: [ATF_Reporting_Contract.md](../reporting/ATF_Reporting_Contract.md).
 
 ## Pașii obligatorii
 
@@ -96,7 +96,7 @@ Nu se creează câte un nod pentru fiecare assertion. Tabelul este agregat pentr
 response-ul curent, astfel încât toate abaterile să fie vizibile împreună.
 
 Corelarea alege observația curentă înaintea evaluării statusului, conform
-[contractului dovezii](ATF_Evidence_Capture_Contract.md#alegerea-dovezii-înaintea-verdictului).
+[contractului dovezii](../reporting/ATF_Evidence_Capture_Contract.md#alegerea-dovezii-înaintea-verdictului).
 Un răspuns de eroare și lipsa capturii au diagnostice distincte; un 2xx mai vechi
 nu poate înlocui dovada operației evaluate.
 
@@ -113,7 +113,7 @@ Regula vizibilă este:
 
 Unitatea, geometria și paleta badge-urilor sunt contracte vizuale comune, nu
 reguli API; sursa normativă este
-[contractul Reporting Display](ATF_Reporting_Display_Contract.md#tokens-vizuale).
+[contractul Reporting Display](../reporting/ATF_Reporting_Display_Contract.md#tokens-vizuale).
 
 ## Separarea responsabilităților
 
@@ -160,8 +160,8 @@ endpoint validat de `ApiLiveTransportCatalog`. Configurația generică poate cit
 | Lansare | Gate curent | Owner |
 |---|---|---|
 | Catalog generic configurat | profil `live` și opt-in de transport | `atf-core` |
-| API AutoEx | opt-in-uri independente `atf.autoex.api.readonly.live.enabled` și `atf.autoex.api.live.enabled` | [AutoEx](../atf-test-auto-ex/README.md#api-direct-și-limita-evidence-ului-uiapi) |
-| API autentificat Shop | profil autentificat permis, fixture valid și mod API `LIVE` | [Shop](../atf-test-practice-shop/README.md#de-ce-raportul-api-nu-arată-ca-raportul-ui) |
+| API AutoEx | opt-in-uri independente `atf.autoex.api.readonly.live.enabled` și `atf.autoex.api.live.enabled` | [AutoEx](../../atf-test-auto-ex/README.md#api-direct-și-limita-evidence-ului-uiapi) |
+| API autentificat Shop | profil autentificat permis, fixture valid și mod API `LIVE` | [Shop](../../atf-test-practice-shop/README.md#de-ce-raportul-api-nu-arată-ca-raportul-ui) |
 
 În toate cazurile se păstrează:
 

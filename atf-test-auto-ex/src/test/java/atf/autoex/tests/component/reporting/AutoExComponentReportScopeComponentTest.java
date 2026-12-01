@@ -187,6 +187,7 @@ class AutoExComponentReportScopeComponentTest {
     @AtfReportPath(AtfReportPath.Policy.DISABLED)
     public static class FirstFixture {
         @Test void alpha() { assertEquals("alpha", "alpha"); }
+
         @Test void beta() { assertEquals("beta", "beta"); }
     }
 
@@ -199,19 +200,23 @@ class AutoExComponentReportScopeComponentTest {
     @AutoExComponentTest @EnabledIfSystemProperty(named = ENABLED, matches = "true")
     public static class MixedFixture {
         @Test void pass() { assertTrue(true); }
+
         @Test void fail() { assertEquals(1, 2, "controlled component failure"); }
+
         @Test void skip() { Assumptions.assumeTrue(false, "controlled assumption"); }
     }
 
     @AutoExComponentTest @EnabledIfSystemProperty(named = ENABLED, matches = "true")
     public static class BeforeAllFixture {
         @BeforeAll static void setup() { throw new IllegalStateException("controlled class setup"); }
+
         @Test void unreachable() { throw new AssertionError("must not run"); }
     }
 
     @AutoExComponentTest @EnabledIfSystemProperty(named = ENABLED, matches = "true")
     public static class AfterAllFixture {
         @Test void body() { assertTrue(true); }
+
         @AfterAll static void teardown() { throw new IllegalStateException("controlled class teardown"); }
     }
 

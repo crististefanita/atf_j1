@@ -48,10 +48,13 @@ public final class ShopApiRunReport implements ShopApiBusinessRun.Audit {
     }
 
     @Override public void observed(ApiExecutionResult execution) { executions.add(Objects.requireNonNull(execution)); }
+
     @Override public void requestFailed(ApiRequest request, Throwable error) {
         failedRequests.add(new FailedRequest(request, error));
     }
+
     @Override public void validation(ShopApiReportValidation validation) { validations.add(validation); }
+
     @Override public void failed(Throwable error) { if (failure == null) failure = error; }
 
     @Override public void close() {

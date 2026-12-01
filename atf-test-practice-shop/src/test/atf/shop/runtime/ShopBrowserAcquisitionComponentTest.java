@@ -25,6 +25,7 @@ class ShopBrowserAcquisitionComponentTest {
         assertTrue(probe.browser.page().isClosed());
         assertEquals(0, probe.primary.getSuppressed().length);
     }
+
     @ParameterizedTest @ValueSource(booleans={false,true})
     void runtimeAndErrorFailuresRetainTheDistinctCleanupError(boolean error) {
         Throwable primary = error ? new AssertionError("assembly") : new IllegalStateException("assembly");
@@ -34,11 +35,13 @@ class ShopBrowserAcquisitionComponentTest {
         assertSame(cleanup, observed.getSuppressed()[0]);
         assertEquals(1, probe.releases); assertEquals(1, probe.nativeCloses.get());
     }
+
     @Test void theSameThrowableNeverSuppressesItself() {
         var shared = new AssertionError("same primary and cleanup"); var probe = new Probe("captures", shared, shared);
         assertSame(shared, assertThrows(AssertionError.class, probe::open));
         assertEquals(0, shared.getSuppressed().length); assertEquals(1, probe.nativeCloses.get());
     }
+
     @Test void successfulAssemblyTransfersBrowserOwnershipToTheCaller() {
         var probe = new Probe("none", null, null); var acquired = probe.open();
         try {
@@ -50,6 +53,7 @@ class ShopBrowserAcquisitionComponentTest {
         assertEquals(1, probe.nativeCloses.get(), "The caller closes the transferred context once, including repeated close");
         assertEquals(0, probe.releases, "Acquisition no longer owns a successfully returned browser");
     }
+
     @Test void failureBeforeBrowserAcquisitionHasNothingToRelease() {
         var probe = new Probe("browser", new IllegalStateException("open"), null);
         assertSame(probe.primary, assertThrows(IllegalStateException.class, probe::open));
@@ -60,21 +64,28 @@ class ShopBrowserAcquisitionComponentTest {
         final String stage; final Throwable primary, cleanup; final AtomicInteger nativeCloses = new AtomicInteger();
         PlaywrightUiSession browser; int releases;
         Probe(String stage, Throwable primary, Throwable cleanup) { this.stage=stage;this.primary=primary;this.cleanup=cleanup; }
+
         ShopBrowserRuntime open() { return ShopBrowserRuntime.open(ShopConfigurationLoader.load(), AtfConsoleSink.noOp(), this); }
+
         @Override public PlaywrightUiSession browser(ShopConfiguration configuration, AtfConsoleSink console) {
             failAt("browser"); browser = ShopBrowserRuntime.Factory.super.browser(configuration, console);
             browser.page().context().onClose(ignored -> nativeCloses.incrementAndGet()); return browser;
         }
+
         @Override public ShopBrowserCaptureProvider captures(PlaywrightUiSession browser) {
             failAt("captures"); return ShopBrowserRuntime.Factory.super.captures(browser);
         }
+
         @Override public ShopApiNetworkJournal network(ShopConfiguration configuration, PlaywrightUiSession browser) {
             var network = ShopBrowserRuntime.Factory.super.network(configuration, browser); failAt("network"); return network;
         }
+
         @Override public void close(PlaywrightUiSession browser) {
             releases++; ShopBrowserRuntime.Factory.super.close(browser); raise(cleanup);
         }
+
         private void failAt(String point) { if (stage.equals(point)) raise(primary); }
+
         private static void raise(Throwable failure) {
             if (failure instanceof RuntimeException runtime) throw runtime;
             if (failure instanceof Error error) throw error;

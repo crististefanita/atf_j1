@@ -10,6 +10,7 @@ import java.util.Optional;
 /** AutoEx's typed failure adapter; no JUnit lifecycle or renderer implementation is needed. */
 public final class AutoExApiFailureEvidence {
     private AutoExApiFailureEvidence() { }
+
     public static Optional<String> publish(AtfReportPorts.Phase phase, Throwable failure, String diagnostic) {
         return ApiExecutionFailure.find(failure).map(snapshot -> {
             var request = snapshot.request();

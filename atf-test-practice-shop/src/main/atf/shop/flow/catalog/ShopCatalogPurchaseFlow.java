@@ -9,9 +9,13 @@ import java.util.function.Consumer;
 public final class ShopCatalogPurchaseFlow {
     public interface Port {
         ShopPurchaseCheckpoint openHome();
+
         ShopPurchaseCheckpoint inspectFilters();
+
         ShopPurchaseCheckpoint inspectProductGrid();
+
         ShopPurchaseCheckpoint openSelectedProduct();
+
         void addConfiguredQuantity();
     }
 

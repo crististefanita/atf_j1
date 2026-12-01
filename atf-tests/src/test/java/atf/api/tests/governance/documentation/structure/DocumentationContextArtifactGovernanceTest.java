@@ -45,9 +45,26 @@ public class DocumentationContextArtifactGovernanceTest {
     private static final Pattern PROVENANCE_SNAPSHOT_REFERENCE = Pattern.compile(
             "(?i)\"docs/[^\"\\r\\n]*(?:verification|acceptance)[^\"\\r\\n]*\\.md\"");
     private static final Pattern FEEDBACK_RESULT_JOURNAL = Pattern.compile(
-            "(?iu)(?:^#{1,6}\\s+(?:delivered\\s+(?:consumer\\s+)?evidence"
+            "(?iu)(?:^\\s*\\*\\*(?:Status|Stare|Stadiu):[^\\r\\n]*(?:closed|închis|rezolvat|finalizat)"
+                    + "|^#{1,6}\\s+(?:delivered\\s+(?:consumer\\s+)?evidence"
                     + "|dovezi\\s+(?:consumer\\s+)?livrate)\\s*$"
                     + "|^\\|.*\\[(?:closed|verified|închis|verificat)\\s+(?:on|la)\\s+20\\d{2}-\\d{2}-\\d{2}\\])");
+
+    @Test
+    void everyFeedbackOwnerRejectsClosedSectionsAndAcceptsTheirRemoval(@TempDir Path root) throws Exception {
+        Path feedback = Files.createDirectories(root.resolve("docs/feedback"));
+        Path owner = feedback.resolve("Owner.md");
+        for (String status : List.of("**Status: Verified and closed.**", "**Stare: Verificat și închis.**")) {
+            Files.writeString(owner, "# Feedback\n\n" + status + "\n");
+            var findings = inspect(root);
+            assertEquals(1, findings.size());
+            assertEquals("DOC-FEEDBACK-JOURNAL", findings.getFirst().code());
+            Files.writeString(owner, "# Feedback\n\n**Status: Open.** Reproduce the exact failure.\n");
+            assertEquals(List.of(), inspect(root));
+        }
+        Files.writeString(owner, "# Feedback\n\n~~~markdown\n**Status: Verified and closed.**\n~~~\n");
+        assertEquals(List.of(), inspect(root), "literal examples are not active findings");
+    }
 
     @Test
     void maintainedDocumentationContainsNoProjectMapsOrVerificationRecords() throws Exception {
@@ -125,13 +142,13 @@ public class DocumentationContextArtifactGovernanceTest {
     void relocatedRulesRejectMissingOwnersLegacyCopiesAndInvisibleNavigationAndAcceptRepairs(@TempDir Path root)
             throws Exception {
         Path docs = Files.createDirectories(root.resolve("docs"));
-        Path guide = docs.resolve("ATF_Workspace_Rules.md"), index = docs.resolve("README.md");
+        Path guide = Files.createDirectories(docs.resolve("execution")).resolve("ATF_Workspace_Rules.md"), index = docs.resolve("README.md");
         String content = "# Workspace rules\n\n[Sync](ATF_Workspace_Synchronization.md)\n"
-                + "[Safety](ATF_Build_And_Execution_Safety.md)\n[Provenance](../lib/library-provenance.json)\n";
-        String navigation = "# Documentation\n\n[Workspace rules](ATF_Workspace_Rules.md)\n";
+                + "[Safety](ATF_Build_And_Execution_Safety.md)\n[Provenance](../../lib/library-provenance.json)\n";
+        String navigation = "# Documentation\n\n[Workspace rules](execution/ATF_Workspace_Rules.md)\n";
         Files.writeString(guide, content); Files.writeString(index, navigation);
         assertEquals(List.of(), inspectLayout(root));
-        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md")) {
+        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md", "docs/ATF_Workspace_Rules.md")) {
             Path file = root.resolve(misplaced); Files.writeString(file, content);
             assertLayoutFinding(root, "DOC-WORKSPACE-RULES-LOCATION");
             Files.delete(file); assertEquals(List.of(), inspectLayout(root));
@@ -151,30 +168,30 @@ public class DocumentationContextArtifactGovernanceTest {
     }
 
     private static final List<String> RULE_OWNERS = List.of("ATF_Workspace_Synchronization.md",
-            "ATF_Build_And_Execution_Safety.md", "../lib/library-provenance.json");
+            "ATF_Build_And_Execution_Safety.md", "../../lib/library-provenance.json");
 
     private static List<DocumentationGovernanceSupport.Violation> inspectLayout(Path root) throws IOException {
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
-        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md")) {
+        for (String misplaced : List.of("AGENTS.md", "docs/AGENTS.md", "docs/ATF_Workspace_Rules.md")) {
             Path file = root.resolve(misplaced);
             if (Files.exists(file)) add(violations, "DOC-WORKSPACE-RULES-LOCATION", root, file, 1,
                     "workspace instructions remain at " + misplaced,
                     "one governed workspace-rule guide owns repository-wide maintenance instructions",
-                    "reconcile the rules into docs/ATF_Workspace_Rules.md and remove the duplicate");
+                    "reconcile the rules into docs/execution/ATF_Workspace_Rules.md and remove the duplicate");
         }
-        Path guide = root.resolve("docs/ATF_Workspace_Rules.md"), index = root.resolve("docs/README.md");
+        Path guide = root.resolve("docs/execution/ATF_Workspace_Rules.md"), index = root.resolve("docs/README.md");
         if (!Files.isRegularFile(guide)) {
             add(violations, "DOC-WORKSPACE-RULES-OWNER", root, guide, 1,
                     "the workspace-rule owner is missing or is not a regular document",
                     "maintenance instructions remain a governed document under docs",
-                    "restore docs/ATF_Workspace_Rules.md with current rules and owner links");
+                    "restore docs/execution/ATF_Workspace_Rules.md with current rules and owner links");
         } else for (String owner : RULE_OWNERS) {
             if (!hasVisibleLink(guide, owner)) add(violations, "DOC-WORKSPACE-RULES-LINK", root, guide, 1,
                     "workspace rules do not link to " + owner,
                     "workspace rules navigate to the synchronization, execution and library owners",
                     "restore the relative owner link outside comments and fenced examples");
         }
-        if (!Files.isRegularFile(index) || !hasVisibleLink(index, "ATF_Workspace_Rules.md"))
+        if (!Files.isRegularFile(index) || !hasVisibleLink(index, "execution/ATF_Workspace_Rules.md"))
             add(violations, "DOC-WORKSPACE-RULES-LINK", root, index, 1,
                     "the documentation index does not expose the workspace rules",
                     "repository-wide instructions are explicitly discoverable from docs/README.md",
@@ -224,7 +241,7 @@ public class DocumentationContextArtifactGovernanceTest {
         List<String> lines = Files.readAllLines(file);
         String relative = root.toAbsolutePath().normalize().relativize(file.toAbsolutePath().normalize())
                 .toString().replace('\\', '/');
-        if (relative.equals("docs/feedback/README.md")) {
+        if (relative.startsWith("docs/feedback/")) {
             var visible = MarkdownAnchorIndex.withoutFences(lines);
             for (int index = 0; index < visible.size(); index++) {
                 if (FEEDBACK_RESULT_JOURNAL.matcher(visible.get(index)).find())

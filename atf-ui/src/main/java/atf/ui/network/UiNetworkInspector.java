@@ -103,7 +103,9 @@ public final class UiNetworkInspector implements AutoCloseable {
     }
 
     public UiRequestIdentity requestMarker() { return requestStarts.marker(); }
+
     public UiRequestIdentity requestStarted() { return requestStarts.begin(); }
+
     private UiNetworkObservation started(UiNetworkObservation observation, Request request) {
         return observation.withRequestIdentity(requestStarts.identity(request).orElse(null));
     }

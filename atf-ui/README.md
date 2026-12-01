@@ -61,7 +61,7 @@ flowchart LR
 
 `atf-ui` nu importă executorul de audit și publisherul de secțiune: validarea
 statică și proiecția raportului aparțin `atf-reporting`, iar scenariile E2E sunt
-în [README-ul auditului browser](../docs/ATF_Reporting_Library_Atlas.md).
+în [README-ul auditului browser](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 Modulul UI nu publică Extent și nu emite assertions de secțiune.
 
 ## Traseul de integrare
@@ -119,7 +119,7 @@ generică. Nu este owner pentru `report.directory`, `apiSetup`, `audit` sau
 `filePrefix`; aceste setări sunt selectate de consumer și consumate de
 biblioteca Reporting. `atf-ui` nu le citește:
 
-[`Contractul bibliotecii Reporting`](../docs/ATF_Reporting_Library_Atlas.md)
+[`Contractul bibliotecii Reporting`](../docs/reporting/ATF_Reporting_Library_Atlas.md)
 
 ```yaml
 ui:
@@ -540,7 +540,7 @@ reporting, nu CSS în `atf-ui`.
 
 Separarea generică dintre flow mode, screenshot policy și capture source este
 documentată în
-[`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md).
+[`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md).
 `atf-ui` este providerul browser, nu owner-ul policy-ului, al YAML-ului consumerului
 sau al publisherului HTML.
 
@@ -556,7 +556,7 @@ acțiuni reale Playwright
 Nu se atașează aceeași imagine la fiecare assertion și nu se folosește un
 assert Java care ascunde acțiunea din raport. Contractul complet de cardinalitate,
 markup și randare este în
-[atlasul Reporting JAR](../docs/ATF_Reporting_Library_Atlas.md).
+[atlasul Reporting JAR](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 
 ### Audit comun al ecranului
 
@@ -606,7 +606,7 @@ flowchart LR
 Observația INFO are durata de rând zero; probe/backoff/total sunt măsurători
 explicite în metadata, iar totalul cumulativ nu se însumează peste fiecare rând.
 Durata explicită a fazei E2E rămâne distinctă de totalul scope-ului BE, conform
-[contractului timing typed](../docs/ATF_Reporting_Library_Atlas.md#timing-măsurat-de-caller).
+[contractului timing typed](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-măsurat-de-caller).
 Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
@@ -731,7 +731,7 @@ cauzele identice/distincte și callback-urile reținute.
 ## Inspectorul de rețea — limită generică de responsabilitate
 
 Fluxul cross-module și baseline-ul setup/causal au un singur owner în
-[diagrama arhitecturii](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection).
+[diagrama arhitecturii](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection).
 
 `UiNetworkInspector` este opt-in și restrâns la host-urile configurate:
 
@@ -954,9 +954,9 @@ Build și audit:
 - browserul Windows real nu se folosește.
 
 Pentru procesul de sync și siguranță vezi
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md);
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md);
 pentru contractul vizual vezi
-[atlasul Reporting JAR](../docs/ATF_Reporting_Library_Atlas.md).
+[atlasul Reporting JAR](../docs/reporting/ATF_Reporting_Library_Atlas.md).
 
 ## Verificare rapidă
 
@@ -969,7 +969,7 @@ pentru contractul vizual vezi
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-ui -am "-Dtest=UiNetworkInspectorComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

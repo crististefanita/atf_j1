@@ -151,7 +151,9 @@ public final class ShopApiClient implements AutoCloseable {
     }
 
     public ShopApiRequestFactory requests() { return requests; }
+
     public URI endpoint() { return endpoint; }
+
     public String bearerToken() { return bearerToken; }
 
     /**

@@ -51,9 +51,13 @@ public final class CoreGovernanceSurface {
         }
         assertStandalonePom();
     }
+
     public static CoreGovernanceSurface read(Path root) throws Exception { return new CoreGovernanceSurface(GovernanceDeployment.read(root)); }
+
     public boolean source() { return deployment.coreSource(); }
+
     public String pom() throws Exception { return Files.readString(pom); }
+
     public void assertStandalonePom() throws Exception {
         var project = GovernanceDeployment.xml(pom());
         require(GovernanceDeployment.child(project, "parent") == null, "GOV-CORE-PARENT");
@@ -64,14 +68,17 @@ public final class CoreGovernanceSurface {
             require(!GovernanceDeployment.text(dependency, "version").isBlank(), "GOV-CORE-DEPENDENCY-VERSION");
         }
     }
+
     public boolean owns(Path logicalSource) throws Exception {
         Path base = deployment.root().resolve("atf-core/src/main/java");
         if (source() || !logicalSource.normalize().startsWith(base)) return Files.isRegularFile(logicalSource);
         return entries().contains(base.relativize(logicalSource).toString().replace('\\', '/').replaceAll("\\.java$", ".class"));
     }
+
     private Set<String> entries() throws Exception {
         try (var archive = new JarFile(jar.toFile())) { return archive.stream().map(java.util.jar.JarEntry::getName).collect(Collectors.toUnmodifiableSet()); }
     }
+
     public void assertBinaryLayout() throws Exception {
         var entries = entries();
         require(entries.contains("atf/core/config/module/AtfModuleIds.class"), "GOV-CORE-API");
@@ -80,6 +87,7 @@ public final class CoreGovernanceSurface {
         Path loaded = Path.of(AtfModuleIds.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         require(Files.isRegularFile(loaded) && ReportingGovernanceSurface.hash(loaded).equals(ReportingGovernanceSurface.hash(jar)), "GOV-CORE-CODESOURCE");
     }
+
     public List<String> forbiddenReferences(List<String> namespaces) throws Exception {
         var output = new java.io.StringWriter(); var errors = new java.io.StringWriter();
         var tool = java.util.spi.ToolProvider.findFirst("jdeps").orElseThrow();
@@ -89,9 +97,11 @@ public final class CoreGovernanceSurface {
         return output.toString().lines().filter(line -> namespaces.stream()
                 .anyMatch(namespace -> line.matches(".*->\\s+" + java.util.regex.Pattern.quote(namespace) + "[.$].*"))).toList();
     }
+
     private void assertFlatLayout() throws Exception {
         try { atf.libraries.PlatformLibrarySurface.assertFlatLayout(deployment.root()); }
         catch (IllegalStateException invalid) { throw new IllegalStateException("GOV-CORE-FLAT-LIB", invalid); }
     }
+
     private static void require(boolean condition, String reason) { if (!condition) throw new IllegalStateException(reason); }
 }

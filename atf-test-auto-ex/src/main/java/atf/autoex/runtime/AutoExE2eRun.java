@@ -123,9 +123,13 @@ public final class AutoExE2eRun implements AutoExPurchaseSession {
     }
 
     public AutoExConfiguration configuration() { return configuration; }
+
     public atf.ui.playwright.recovery.UiBackendRecovery backendRecovery() { return backendRecovery; }
+
     public AutoExAccountLifecycle accountLifecycle() { return accountLifecycle; }
+
     public Page page() { return browser.page(); }
+
     @Override public com.microsoft.playwright.Download download(String selector, String expected) {
         prepareUiInteraction();
         return new atf.autoex.runtime.invoice.AutoExInvoiceDownload(page(), actions, configuration.baseUrl(),
@@ -433,6 +437,7 @@ public final class AutoExE2eRun implements AutoExPurchaseSession {
     public void markCausalApiTrafficBaseline() {
         causalNetworkBaseline = browser.networkInspector().observationCursor();
     }
+
     public AutoExPurchaseSession.CartMutationObservation awaitCartExchange(String productId) {
         if (!apiEnabled) throw new IllegalStateException("Cart exchange observation requires UI_API evidence");
         String route = AutoExRoutes.ADD_TO_CART.path() + productId;
@@ -505,6 +510,7 @@ public final class AutoExE2eRun implements AutoExPurchaseSession {
                 && route.equals(URI.create(observation.url()).getRawPath())
                 && (observation.resourceKind() == XHR || observation.resourceKind() == FETCH);
     }
+
     public boolean observesApiTraffic() { return apiEnabled; }
 
     /** An API-only GIVEN; direct preparation is never attributed to a browser action. */

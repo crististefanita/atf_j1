@@ -17,7 +17,7 @@ HTML/CSS.
 
 ## Diagramă de bază
 
-Diagrama urmărește evaluarea răspunsului și publicarea. Scopurile dependențelor directe sunt documentate în [ghidul de arhitectură](../docs/ATF_Architecture.md).
+Diagrama urmărește evaluarea răspunsului și publicarea. Scopurile dependențelor directe sunt documentate în [ghidul de arhitectură](../docs/architecture/ATF_Architecture.md).
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -293,7 +293,7 @@ Limitele implementării rămân explicite:
 
 - `AMBIGUOUS` există în enum, dar evaluatorul nu îl produce.
 - Run ledger, lifecycle, review/state, reporting și regression delta rămân în [feedback-ul AI](../docs/feedback/README_AI_Evaluation.md).
-- Modelele țintă și deciziile de boundary sunt în [designul AI](../docs/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
+- Modelele țintă și deciziile de boundary sunt în [designul AI](../docs/architecture/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
 - `REGEX_RESTRICTED` cere un matcher cu execuție limitată; scorul tehnic existent nu este încă o rubrică business configurabilă pe caz.
 
 ## Utilizare ca JAR
@@ -323,7 +323,7 @@ consumator de contracte să tragă în classpath rendererul sau asset-urile HTML
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-validation -am "-Dtest=ResponseContractTest,ValidationPreviewRedactionTest,AiEvaluationEvaluatorTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

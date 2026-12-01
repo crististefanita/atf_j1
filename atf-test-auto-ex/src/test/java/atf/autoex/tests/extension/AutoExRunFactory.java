@@ -36,6 +36,7 @@ final class AutoExRunFactory {
     private static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(AutoExRunFactory.class);
     private static final String SUITE_REPORT_KEY = "auto-ex-suite-report";
     private AutoExRunFactory() { }
+
     static AutoExE2eRun open(ExtensionContext context) {
         var launch = AutoExLaunchMetadata.capture(context);
         AutoExConfiguration configuration = AutoExConfigurationLoader.load();
@@ -102,11 +103,14 @@ final class AutoExRunFactory {
             paths.include(owner);
             session = AutoExReportSession.openWithEnvironment(output, name, paths, evidence, environment);
         }
+
         private void include(Class<?> owner, ReportEnvironmentSnapshot environment) {
             paths.include(owner);
             session.report().includeScenarioEnvironment(environment);
         }
+
         private UiExtentReportSession report() { return session.report(); }
+
         @Override public void close() { session.close(); }
     }
 }

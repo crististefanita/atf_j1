@@ -18,14 +18,17 @@ public record UiRecoveryConfiguration(boolean enabled, String profile, Set<Strin
         if (enabled && operations.isEmpty()) throw new IllegalArgumentException("Enabled recovery requires an explicit operation allowlist");
         source = Objects.requireNonNull(source, "source");
     }
+
     public static UiRecoveryConfiguration disabled() {
         return new UiRecoveryConfiguration(false, READ_ONLY_PROFILE, Set.of(), 1, Duration.ofSeconds(5), Duration.ofMillis(100), false, "YAML");
     }
+
     public UiRecoveryConfiguration restrict(boolean declarationAllows, String origin) {
         String resolvedSource = "YAML".equals(Objects.requireNonNull(origin)) ? "YAML" : "YAML; " + origin;
         return new UiRecoveryConfiguration(enabled && declarationAllows, profile, operations, maxAttempts,
                 totalTimeout, backoff, captureBackendSignals, resolvedSource);
     }
+
     public void requireKnownReadOnlyOperations(Set<String> readOnlyOperations) {
         var unknown = new TreeSet<>(operations); unknown.removeAll(readOnlyOperations);
         if (!unknown.isEmpty()) throw new IllegalArgumentException("Recovery contains unknown or mutating operations: " + unknown);

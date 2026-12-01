@@ -71,12 +71,19 @@ public final class ShopQuantityFixture implements AutoCloseable {
     }
 
     public ShopProductPage product() { return new ShopProductPage(page, locators, actions); }
+
     public Page page() { return page; }
+
     public ShopLocators locators() { return locators; }
+
     public PlaywrightActionSequence actions() { return actions; }
+
     public int fills() { return ((Number) page.evaluate("window.fills")).intValue(); }
+
     public int additions() { return ((Number) page.evaluate("window.adds")).intValue(); }
+
     public String addedQuantity() { return (String) page.evaluate("window.addedQuantity"); }
+
     public void removeStock() { page.evaluate("window.outOfStock()"); }
 
     @Override public void close() { page.close(); browser.close(); playwright.close(); }

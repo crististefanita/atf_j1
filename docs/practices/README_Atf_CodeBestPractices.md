@@ -127,7 +127,7 @@ primitivelor neutre care se repetă și pot fi testate fără browser sau site.
 - nu crea un modul nou pentru a ascunde un contract încă neclar.
 
 Boundary-ul neutru al infrastructurii comune este documentat în
-[README-ul Test Kit](../lib/README.TestKit.md#scope-și-integrare); source-set-ul și compoziția
+[README-ul Test Kit](../../lib/README.TestKit.md#scope-și-integrare); source-set-ul și compoziția
 concretă rămân în README-ul ownerului fiecărui consumer.
 
 ### Testul exprimă intenția, main deține capabilitatea
@@ -165,10 +165,10 @@ singură achiziția parțială, izolarea scope-ului sau păstrarea cauzei.
 Flow-ul business, flow-ul UI, acțiunile compuse și operația Playwright atomică
 au contracte diferite; validarea produce rezultate tipizate înaintea proiecției
 în raport. Boundary-urile și probele țintă sunt în
-[ghidul de testare](ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor).
+[ghidul de testare](../execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor).
 
-- Reutilizarea urmează limitele de ownership și dependență din [arhitectură](ATF_Architecture.md) și README-urile modulelor consumatoare.
-- [Acceptanța business a consumerilor](ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+- Reutilizarea urmează limitele de ownership și dependență din [arhitectură](../architecture/ATF_Architecture.md) și README-urile modulelor consumatoare.
+- [Acceptanța business a consumerilor](../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
   descrie dovada cerută înaintea reducerii selecției.
 
 ## Contracte protejate și schimbări controlate
@@ -327,7 +327,7 @@ Etichetele scurte păstrează următorul sens:
 
 `support` este zonă auxiliară, nu al cincilea nivel de test.
 Strategia de selecție, matricea module × layer și proof-ul potrivit fiecărui
-boundary sunt deținute de [ATF_Testing_Guide.md](ATF_Testing_Guide.md); această
+boundary sunt deținute de [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md); această
 secțiune păstrează convențiile de structură și lizibilitate a codului de test.
 
 ```text
@@ -438,7 +438,7 @@ Un test autentificat separă sursa contului de journey-ul pe care îl verifică:
   acțiuni, assertions și capturi.
 
 Detaliul contractului E2E aparține consumerului; forma generică a evidence-ului
-este deținută de [ATF Reporting Contract](ATF_Reporting_Contract.md#context-intern-și-diagnostic-al-scenariului).
+este deținută de [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#context-intern-și-diagnostic-al-scenariului).
 
 ## Configurare și căi
 
@@ -471,7 +471,7 @@ Testele modulelor, suportul și resursele lor se schimbă numai cu un control
 tehnic structurat, exceptând `atf-test-practice-shop`. Guvernanța verifică
 SHA-ul baseline-ului, controlul exact, starea, expirarea și comanda de probă;
 regula include testele de guvernanță înseși. Procedura și configurarea CI sunt
-în [README-ul atf-tests](../atf-tests/README.md#guvernanța-schimbării-testelor).
+în [README-ul atf-tests](../../atf-tests/README.md#guvernanța-schimbării-testelor).
 
 Regula de separare pentru consolă și reporting este:
 
@@ -577,14 +577,14 @@ Checklist obligatoriu pentru un modul de test:
 
 | Regulă | Owner executabil | Limita probei |
 |---|---|---|
-| Dependențe și namespace-uri | [ArchitectureModuleBoundaryTest](../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java) | validează boundary-ul declarat, nu utilitatea fiecărei abstracții |
-| Amplasarea responsabilităților | [ArchitectureOwnershipBoundaryTest](../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java) | excepțiile sunt explicite; verdictul business rămâne la consumer |
-| Coeziunea pachetelor | [AtfPackageCohesionGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) | limita de inventar nu justifică împărțirea mecanică a unei clase |
-| Layer și surse Java | [AtfTestLayerArchitectureTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | include rădăcinile din POM; nu demonstrează acoperirea funcțională |
-| Constante și lizibilitatea sursei | [ConstantsOwnershipGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java) și [AtfSourceReadabilityGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java) | protejează ownership-ul semantic și apelurile lizibile, nu fiecare alegere de naming |
-| Limba sursei scrise de dezvoltatori | [SourceLanguageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) cu scannerul Test Kit selectat | verifică identificatorii Java/MJS, comentariile și diagnosticele recunoscute; guard lexical controlat, nu traducere generală |
-| Sursa consumerilor și acoperirea suitelor | [ConsumerModuleArchitectureGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) și [ConsumerSuiteCoverageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) | guvernează boundary-urile sursei și selecția declarată, nu completitudinea business |
-| Înrolarea gate-urilor de cod | [CodeGovernanceSuiteCoverageTest](../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifică dacă suita reactorului păstrează gate-urile de cod obligatorii |
+| Dependențe și namespace-uri | [ArchitectureModuleBoundaryTest](../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java) | validează boundary-ul declarat, nu utilitatea fiecărei abstracții |
+| Amplasarea responsabilităților | [ArchitectureOwnershipBoundaryTest](../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java) | excepțiile sunt explicite; verdictul business rămâne la consumer |
+| Coeziunea pachetelor | [AtfPackageCohesionGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) | limita de inventar nu justifică împărțirea mecanică a unei clase |
+| Layer și surse Java | [AtfTestLayerArchitectureTest](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | include rădăcinile din POM; nu demonstrează acoperirea funcțională |
+| Constante și lizibilitatea sursei | [ConstantsOwnershipGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java) și [AtfSourceReadabilityGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java) | protejează ownership-ul semantic și apelurile lizibile, nu fiecare alegere de naming |
+| Limba sursei scrise de dezvoltatori | [SourceLanguageGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) cu scannerul Test Kit selectat | verifică identificatorii Java/MJS, comentariile și diagnosticele recunoscute; guard lexical controlat, nu traducere generală |
+| Sursa consumerilor și acoperirea suitelor | [ConsumerModuleArchitectureGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) și [ConsumerSuiteCoverageGovernanceTest](../../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) | guvernează boundary-urile sursei și selecția declarată, nu completitudinea business |
+| Înrolarea gate-urilor de cod | [CodeGovernanceSuiteCoverageTest](../../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifică dacă suita reactorului păstrează gate-urile de cod obligatorii |
 
 ### Regula limbii sursei
 
@@ -606,7 +606,7 @@ tehnice.
   engleză. Adaugă rădăcini, sintaxă și fixture-uri pozitive/negative înainte să
   declari acoperirea.
 
-[Comanda whole-ATF](../atf-tests/README.md#verificare-rapidă) rulează în staging.
+[Comanda whole-ATF](../../atf-tests/README.md#verificare-rapidă) rulează în staging.
 Testele unit/component ale ownerului verifică comportamentul schimbat;
 verdele guvernanței nu substituie aceste probe sau auditul de raport.
 
@@ -642,3 +642,10 @@ Reevaluarea folosește codul live după sync și probele executate în staging;
 nu promite automat puncte pentru închiderea unor checkbox-uri. Regula de
 [păstrare a scorurilor în canal](README_Atf_DocumentationBestPractices.md#rubrica-reviziei-editoriale)
 se aplică și acestei evaluări, fără scorecard datat în contractele proiectului.
+
+
+### Separarea declarațiilor
+
+Păstrează cel puțin o linie goală între metodele sau constructorii adiacenți, înaintea comentariilor și adnotărilor declarației următoare. AtfSourceReadabilityGovernanceTest folosește arborele sintactic JDK pentru toate sursele Java declarate în POM; JavaMethodSpacingTest verifică interfețe, înregistrări, clase anonime, comentarii și reparări reale. Pachetele de teste respectă limita de opt clase fără derogări de dimensiune.
+
+Excepția de producție Playwright este limitată la inventarul exact de nouă clase revizuite; adăugarea sau înlocuirea unei clase cere revizuirea limitei. Testele mutărilor nu necesită API-uri de producție mai largi.

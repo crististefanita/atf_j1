@@ -27,7 +27,7 @@ proveniența pachetelor.
 
 Versiunile de mai sus trebuie să corespundă proprietăților din POM-ul rădăcină
 și numelor de fișier din `lib`. Utilizarea bibliotecilor și limitele
-dependențelor sunt descrise în [indexul local al bibliotecilor](../lib/README.md).
+dependențelor sunt descrise în [indexul local al bibliotecilor](../../lib/README.md).
 
 ## Fluxul artefactelor
 
@@ -79,7 +79,7 @@ artifactului fizic. Shop și AutoEx nu depind de inspector.
 
 ## Configurația de execuție
 
-[config/atf.yaml](../config/atf.yaml) este configurația comună a proiectului. Core, Reporting, Console și Test Kit o descoperă din rădăcină sau dintr-un modul, inclusiv la lansarea directă din IntelliJ.
+[config/atf.yaml](../../config/atf.yaml) este configurația comună a proiectului. Core, Reporting, Console și Test Kit o descoperă din rădăcină sau dintr-un modul, inclusiv la lansarea directă din IntelliJ.
 
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%

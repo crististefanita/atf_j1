@@ -59,24 +59,31 @@ public final class ReportingGovernanceSurface {
         }
         assertStandalonePom();
     }
+
     public static ReportingGovernanceSurface read(Path root) throws Exception { return new ReportingGovernanceSurface(GovernanceDeployment.read(root)); }
+
     public boolean source() { return deployment.reportingSource(); }
+
     public String pom() throws Exception { return Files.readString(pom); }
+
     public void assertStandalonePom() throws Exception {
         var project = GovernanceDeployment.xml(pom());
         require(GovernanceDeployment.child(project, "parent") == null, "GOV-REPORTING-PARENT");
         require(GovernanceDeployment.children(GovernanceDeployment.child(project, "dependencies"), "dependency").stream()
                 .noneMatch(dependency -> GovernanceDeployment.text(dependency, "groupId").equals("atf.api")), "GOV-REPORTING-ATF-DEPENDENCY");
     }
+
     public Set<String> entries() throws Exception {
         try (var archive = new JarFile(jar.toFile())) { return archive.stream().map(java.util.jar.JarEntry::getName).collect(Collectors.toUnmodifiableSet()); }
     }
+
     public boolean owns(Path logicalSource) throws Exception {
         Path base = deployment.root().resolve("atf-reporting/src/main/java");
         if (source() || !logicalSource.normalize().startsWith(base)) return Files.isRegularFile(logicalSource);
         String entry = base.relativize(logicalSource).toString().replace('\\', '/').replaceAll("\\.java$", ".class");
         return entries().contains(entry);
     }
+
     public Set<String> nativeTestManifest() throws Exception {
         var paths = new java.util.HashSet<String>();
         for (var row : producerInputs.path("nativeTests")) {
@@ -84,6 +91,7 @@ public final class ReportingGovernanceSurface {
         }
         return Set.copyOf(paths);
     }
+
     public void assertBinaryLayout() throws Exception {
         var entries = entries();
         require(entries.contains("atf/reporting/contract/AtfReportPorts.class"), "GOV-BINARY-API");
@@ -91,6 +99,7 @@ public final class ReportingGovernanceSurface {
         Path loaded = Path.of(ReportingSettings.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         require(Files.isRegularFile(loaded) && hash(loaded).equals(hash(jar)), "GOV-BINARY-CODESOURCE");
     }
+
     public List<String> forbiddenReferences(List<String> namespaces) throws Exception {
         var output = new java.io.StringWriter(); var errors = new java.io.StringWriter();
         var tool = ToolProvider.findFirst("jdeps").orElseThrow(() -> new IllegalStateException("GOV-BINARY-JDK: jdeps unavailable"));
@@ -100,12 +109,15 @@ public final class ReportingGovernanceSurface {
         return output.toString().lines().filter(line -> namespaces.stream()
                 .anyMatch(namespace -> line.matches(".*->\\s+" + java.util.regex.Pattern.quote(namespace) + "[.$].*"))).toList();
     }
+
     public static String hash(Path path) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
     }
+
     static String hashJson(JsonNode node) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(node.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
     }
+
     private static void require(boolean condition, String reason) { if (!condition) throw new IllegalStateException(reason); }
 }

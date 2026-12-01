@@ -27,6 +27,7 @@ class ShopPostalLookupComponentTest {
             assertTrue(actions.snapshot().stream().anyMatch(a->a.operation().equals("Shop address lookup")&&a.status().name().equals("PASS")));
         }
     }
+
     @ParameterizedTest @ValueSource(strings={"missing","stale-only","wrong-query","http-error","malformed","blank","duplicate-query","foreign-origin","transport"})
     void oldOrUnconfirmedAddressNeverProducesAPass(String mode) throws Exception {
         try(var fixture=new ShopPostalLookupFixture(mode);var session=open(fixture)) {
@@ -42,6 +43,7 @@ class ShopPostalLookupComponentTest {
             assertFalse(actions.snapshot().toString().contains("PRIVATE_POSTCODE_CANARY"));
         }
     }
+
     private PlaywrightUiSession open(ShopPostalLookupFixture fixture) {
         return PlaywrightUiSession.open(new UiBrowserConfiguration(fixture.home(),"chromium",true,
                 Duration.ofSeconds(2),Duration.ofSeconds(5),1280,900,100,true),event->{

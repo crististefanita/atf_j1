@@ -275,9 +275,9 @@ nu demonstrează singur că fiecare adaptor selectează dovada potrivită.
 | cum publică reporting-ul policy-ul și HTML-ul? | [atlasul Reporting JAR](ATF_Reporting_Library_Atlas.md) |
 | Cum verifică J1 un contract de bibliotecă fără browser? | teste locale de componentă și guvernanța integrității artefactului |
 | Cum inspectează J1 un raport în browser? | test local al consumatorului și fluxul ATF Debug/Playwright |
-| cum furnizează browserul un payload neutru? | [`atf-ui/README.md`](../atf-ui/README.md) |
+| cum furnizează browserul un payload neutru? | [`atf-ui/README.md`](../../atf-ui/README.md) |
 | cum mapează un consumer propriul YAML și flow? | README-ul consumerului |
-| ce mai lipsește și cum se închide? | [`feedback/README.md`](feedback/README.md) și feedback-ul ownerului |
+| ce mai lipsește și cum se închide? | [`feedback/README.md`](../feedback/README.md) și feedback-ul ownerului |
 
 Nu se copiază această matrice în fiecare modul. README-ul local păstrează numai
 ownership-ul și linkul către contractul transversal.

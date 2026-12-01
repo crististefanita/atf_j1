@@ -28,6 +28,11 @@ public class AtfPackageCohesionGovernanceTest {
             "ReportJsonBody.java", "ReportJsonBodyFormatter.java", "ReportObservation.java", "ReportScreenshot.java",
             "ReportTagNormalizer.java");
 
+    private static final Set<String> REVIEWED_PLAYWRIGHT_BOUNDARY = Set.of(
+            "AtfLocator.java", "PlaywrightActionSequence.java", "PlaywrightBrowserActions.java",
+            "PlaywrightLocatorActions.java", "PlaywrightPagePreparation.java", "PlaywrightUiSession.java",
+            "UiActionRecorder.java", "UiActionTrace.java", "UiScreenValidation.java");
+
     @Test
     void productionPackageCohesionUsesAnExplicitReviewedExceptionList() throws Exception {
         Path root = locateProjectRoot();
@@ -38,6 +43,9 @@ public class AtfPackageCohesionGovernanceTest {
             if (count > PACKAGE_COHESION_LIMIT) overLimit.put(packageName, count);
         });
         Map<String, Integer> unreviewed = withoutReviewedEntries(overLimit, REVIEWED_COHESION_EXCEPTIONS);
+        List<String> playwright = inventory.getOrDefault("atf.ui.playwright", List.of());
+        if (playwright.size() > PACKAGE_COHESION_LIMIT && !reviewedPlaywrightBoundary(playwright))
+            unreviewed.put("atf.ui.playwright", playwright.size());
         if (reviewedModelBridge(inventory.getOrDefault("atf.reporting.model", List.of())))
             unreviewed.remove("atf.reporting.model");
 
@@ -62,6 +70,25 @@ public class AtfPackageCohesionGovernanceTest {
         assertFalse(reviewedModelBridge(inventory), "the same physical count cannot hide a different contract");
         var marker = ReportTagNormalizer.class.getAnnotation(Deprecated.class);
         assertTrue(marker != null && !marker.forRemoval(), "the sole extra type is an explicit retained binary bridge");
+    }
+
+    @Test
+    void reviewedPlaywrightBoundaryCannotSilentlyGrowOrSwapAClass() {
+        var inventory = new ArrayList<>(REVIEWED_PLAYWRIGHT_BOUNDARY);
+        assertEquals(PACKAGE_COHESION_LIMIT + 1, inventory.size());
+        assertTrue(reviewedPlaywrightBoundary(inventory));
+        inventory.add("UnrelatedAction.java");
+        assertFalse(reviewedPlaywrightBoundary(inventory));
+        inventory.remove("UiActionRecorder.java");
+        assertFalse(reviewedPlaywrightBoundary(inventory), "same-size substitution needs a boundary review");
+        inventory.remove("UnrelatedAction.java");
+        inventory.add("UiActionRecorder.java");
+        assertTrue(reviewedPlaywrightBoundary(inventory), "restoring the exact reviewed boundary repairs the violation");
+    }
+
+    private static boolean reviewedPlaywrightBoundary(List<String> inventory) {
+        return inventory.size() == PACKAGE_COHESION_LIMIT + 1
+                && Set.copyOf(inventory).equals(REVIEWED_PLAYWRIGHT_BOUNDARY);
     }
 
     private static boolean reviewedModelBridge(List<String> inventory) {
@@ -141,7 +168,7 @@ public class AtfPackageCohesionGovernanceTest {
     }
 
     @Test
-    void everyReactorModuleTestSourceSetRespectsTheEightClassCohesionLimitUnlessReviewed()
+    void everyReactorModuleTestSourceSetRespectsTheEightClassCohesionLimit()
             throws Exception {
         Path root = locateProjectRoot();
         Map<String, Integer> overLimit = new TreeMap<>();
@@ -155,13 +182,8 @@ public class AtfPackageCohesionGovernanceTest {
             packageClassInventory(sourceRoot).forEach((packageName, classes) ->
                     inventory.put(module + ":" + packageName, classes));
         }
-        Map<String, Integer> unreviewed = withoutReviewedEntries(overLimit, REVIEWED_TEST_COHESION_EXCEPTIONS);
-        assertTrue(unreviewed.isEmpty(),
-                () -> "New test-package cohesion hotspot requires an explicit review: "
-                        + describe(unreviewed, inventory));
-        assertTrue(REVIEWED_TEST_COHESION_EXCEPTIONS.keySet().stream()
-                        .allMatch(overLimit::containsKey),
-                () -> "Reviewed test-package allow-list is stale: " + overLimit);
+        assertTrue(overLimit.isEmpty(),
+                () -> "Test package exceeds the eight-class cohesion limit: " + describe(overLimit, inventory));
     }
 
     private static Map<String, Integer> withoutReviewedEntries(Map<String, Integer> counts,

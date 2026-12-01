@@ -116,28 +116,36 @@ class ShopCheckoutFlowComponentTest {
             events.add("observe cart");
             return observation(CART_LINE, ShopPurchaseTraceStep.CART);
         }
+
         @Override public void proceedFromCart() { events.add("proceed from cart"); }
+
         @Override public ShopCheckoutFlow.Observation<Void> observeIdentity(boolean authenticated) {
             events.add(authenticated ? "observe authenticated identity" : "observe guest identity");
             return observation(null, authenticated
                     ? ShopPurchaseTraceStep.AUTHENTICATED_CHECKOUT : ShopPurchaseTraceStep.GUEST_CHECKOUT);
         }
+
         @Override public void proceedToBilling(boolean authenticated) {
             events.add(authenticated ? "proceed to billing as authenticated" : "proceed to billing as guest");
         }
+
         @Override public ShopCheckoutFlow.Observation<Void> observeBilling() {
             events.add("observe billing");
             return observation(null, ShopPurchaseTraceStep.BILLING);
         }
+
         @Override public void proceedToPayment() { events.add("proceed to payment"); }
+
         @Override public ShopCheckoutFlow.Observation<String> observePaymentMethod() {
             events.add("observe payment method");
             return observation(PAYMENT_METHOD, ShopPurchaseTraceStep.PAYMENT_METHOD);
         }
+
         @Override public ShopCheckoutFlow.Observation<Void> checkPayment() {
             events.add("check payment");
             return observation(null, ShopPurchaseTraceStep.PAYMENT_CHECK);
         }
+
         @Override public ShopCheckoutFlow.Observation<String> confirmOrder() {
             events.add("confirm order");
             return observation(ORDER_CONFIRMATION, ShopPurchaseTraceStep.ORDER_CONFIRMATION);

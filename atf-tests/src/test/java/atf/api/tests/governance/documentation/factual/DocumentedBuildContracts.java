@@ -60,6 +60,7 @@ final class DocumentedBuildContracts {
     }
 
     private static List<String> tokens(String cell) { return Pattern.compile(",").splitAsStream(cell).map(String::strip).toList(); }
+
     private static String dependencyScope(Element project, String artifact) {
         for (var dependency : children(child(project, "dependencies"), "dependency")) {
             Element id = child(dependency, "artifactId");
@@ -70,6 +71,7 @@ final class DocumentedBuildContracts {
         }
         return "absent";
     }
+
     private static Element pom(Path path) throws Exception {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
@@ -78,17 +80,21 @@ final class DocumentedBuildContracts {
         factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
         return factory.newDocumentBuilder().parse(path.toFile()).getDocumentElement();
     }
+
     private static Element child(Element parent, String name) {
         var matches = children(parent, name); return matches.isEmpty() ? null : matches.getFirst();
     }
+
     private static List<Element> children(Element parent, String name) {
         var result = new ArrayList<Element>();
         if (parent != null) for (var node = parent.getFirstChild(); node != null; node = node.getNextSibling())
             if (node instanceof Element element && name.equals(element.getTagName())) result.add(element);
         return result;
     }
+
     private static int line(String document, int offset) { return (int) document.substring(0, offset).chars().filter(value -> value == '\n').count() + 1; }
+
     private static String diagnostic(int line, String claim, String declared, String actual, String source) {
-        return "DOC-FACT docs/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
+        return "DOC-FACT docs/architecture/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
     }
 }

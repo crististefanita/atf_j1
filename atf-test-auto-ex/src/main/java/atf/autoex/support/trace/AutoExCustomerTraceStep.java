@@ -23,5 +23,6 @@ public enum AutoExCustomerTraceStep implements AutoExTraceStep {
     AutoExCustomerTraceStep(AtfGherkinKeyword keyword, String title) { this.keyword = keyword; this.title = title; }
 
     @Override public AtfGherkinKeyword keyword() { return keyword; }
+
     @Override public String title() { return title; }
 }

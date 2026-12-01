@@ -39,6 +39,7 @@ final class AutoExAvailabilityFixture implements AutoCloseable {
     }
 
     URI uri(String path) { return origin.resolve(path); }
+
     List<String> calls() { return List.copyOf(calls); }
 
     @Override public void close() { if (!page.isClosed()) page.unroute(pattern, responder); }

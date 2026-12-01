@@ -10,7 +10,7 @@ Reactorul păstrează exact cele 5 module existente.
 - Core, Reporting, Console, Mock, Test Kit și Debug UI sunt consumate din perechile JAR/POM versionate din lib.
 - Debug UI rămâne deținut de producător și apare numai în classpath-ul de test al `atf-tests`; în J1 nu există un modul sursă Debug UI.
 - POM-ul rădăcină și POM-ul fiecărui modul sunt sursele normative pentru module, versiuni și scope-urile dependențelor.
-- [Sincronizarea bibliotecilor](ATF_Workspace_Synchronization.md#consumed-library-catalog) înregistrează artefactele selectate; [ghidurile bibliotecilor](../lib/README.md) descriu contractele folosite de consumatori.
+- [Sincronizarea bibliotecilor](../execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) înregistrează artefactele selectate; [ghidurile bibliotecilor](../../lib/README.md) descriu contractele folosite de consumatori.
 
 ## Modulele locale ale reactorului
 
@@ -144,7 +144,7 @@ Modulul UI întoarce observații neutre adaptorului aplicației. Shop și AutoEx
 
 Practice Shop și AutoEx dețin scenariile aplicațiilor lor. Testele locale de componentă și UI care generează rapoarte verifică adaptoarele J1, dovezile scenariilor, ieșirea Extent generată și comportamentul vizibil în browser selectat de suitele respective. Testele de componentă păstrează detaliile aserțiunilor în pași expandabili; verificările de browser inspectează raportul randat când scenariul o cere.
 
-Un test verde al unui consumator J1 este dovadă pentru fluxul local executat și versiunea de bibliotecă selectată. Nu dovedește că au fost exercitate toate contractele bibliotecilor sau toate fluxurile aplicației. Consultă [ghidul de testare](ATF_Testing_Guide.md), [ghidul consumatorului Reporting](ATF_Reporting_Consumer.md) și [feedback-ul activ](feedback/README.md).
+Un test verde al unui consumator J1 este dovadă pentru fluxul local executat și versiunea de bibliotecă selectată. Nu dovedește că au fost exercitate toate contractele bibliotecilor sau toate fluxurile aplicației. Consultă [ghidul de testare](../execution/ATF_Testing_Guide.md), [ghidul consumatorului Reporting](../reporting/ATF_Reporting_Consumer.md) și [feedback-ul activ](../feedback/README.md).
 
 ## Controlul modificărilor
 

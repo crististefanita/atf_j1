@@ -1,46 +1,14 @@
-# Verificare business în consumeri — lacune curente
+# Verificarea de business consumer — probleme curente
 
 ## Pe scurt
 
-Observația coșului public AutoEx rămâne deschisă. Constatările închise de mai jos
-păstrează legături stabile către contractele ownerilor și probele permanente.
-
-## Căutarea AutoEx — contract livrat
-
-[README-ul AutoEx](../../atf-test-auto-ex/README.md) deține corelarea GET,
-comparația cu DOM proaspăt și comportamentul terminal pentru coada plină.
-
-<a id="autoex-catalog-evidence-146"></a>
-## AUTOEX-CATALOG-EVIDENCE-146 — ownership-ul schimbului observat
-
-**Stare: Verificat și închis.** Componentele controlate și rapoartele generate
-prin suită, inspectate în browser, verifică o singură comparație sub GET-ul
-selectat, refuză capturile lipsă sau ambigue și păstrează dovezile expandabile.
-Preview-ul implicit rămâne de 240 de caractere.
-
-Probe permanente: AutoExRuntimeBoundaryComponentTest,
-AutoExCatalogReportPresentationE2eTest și AutoExE2eOverviewNarrativeComponentTest.
-Fixture-urile lor locale nu certifică traseul site-ului public.
-
-<a id="shop-billing-sanity"></a>
-## SHOP-BILLING-SANITY — stabilizarea măsurată a lookup-ului
-
-**Stare: Verificat și închis pentru criteriul măsurat.**
-ShopBillingSynchronizationComponentTest măsoară stabilizarea lookup-ului separat
-de pornirea/navigarea browserului și păstrează termenul de 1.100 ms, ownership-ul
-request-ului, valorile finale și verificările fără reintroducerea datelor.
-
-Evenimentul istoric de 122 de secunde rămâne neexplicat. Reverificările controlate
-certifică stabilizarea în bugetul fixture-ului, fără acceptanță pentru suita largă
-sau site-ul public.
+Registrul păstrează doar problemele deschise și criteriile lor de închidere. Contractele stabile aparțin ghidurilor și testelor locale.
 
 <a id="autoex-ui-cart-confirmation-2026-11-19"></a>
 ## AUTOEX-UI-CART-CONFIRMATION-2026-11-19 — confirmarea coșului public
 
-**Stare: Deschis; owner:** traseul de cumpărare AutoEx. O rulare publică a apăsat
-butonul coșului și a depășit termenul așteptând modalul ascuns, înaintea
-înregistrării sau checkout-ului. Componentele locale cu modal imediat/întârziat nu o reproduc.
+**Stare: Deschis (monitorizare; ultima rerulare focalizată nu a reprodus problema); owner:** traseul de cumpărare AutoEx. O rulare publică anterioară a apăsat butonul coșului și a depășit termenul așteptând modalul ascuns, înaintea înregistrării sau checkout-ului. Componentele locale cu modal imediat/întârziat nici ele nu reproduc problema.
 
-- [ ] Reproduceți într-un browser nou și capturați starea coșului și schimbul observat după click.
-- [ ] Distingeți comportamentul site-ului de defectele de locator/readiness înaintea schimbării traseului.
-- [ ] Păstrați raportul de eșec inspectabil și verificați cleanup-ul dacă se ajunge la înregistrare.
+- La 25.11.2026, o rulare într-un browser nou, limitată la `recalculatesAndRemovesCartProduct`, a trecut (1/1; corpul testului 64,1 s). Extent înregistrează confirmarea adăugării, căutarea catalogului cu HTTP 200 fără replay, cantitatea 3 la Rs. 500/bucată și totalul Rs. 1.500, apoi starea finală `Cart is empty!` după eliminare. Raportul Extent expandat este păstrat doar în dosarul TMP `atf-j1-docgov-20261125-194000/artifacts/reports/ui/auto-ex/`; această probă diagnostică nu califică suita.
+- Singura rerulare reușită nu stabilește dacă timeout-ul anterior a fost comportament tranzitoriu al site-ului public sau o cursă de readiness/locator. Nu s-au schimbat timeout-uri, aserțiuni sau comportamentul aplicației.
+- Următoarea dovadă se colectează doar dacă problema reapare: capturați vizibilitatea exactă a modalului coșului și schimbul de rețea la click-ul care eșuează într-un browser nou, apoi comparați urma cu raportul Extent reușit. Nu includeți crearea contului sau checkout-ul în această reproducere.

@@ -39,8 +39,8 @@ nu stabilește verdictul unui test.
 Nu deduce scope-ul din numele modulului sau din adnotare. Pentru o schimbare de
 ambalare, verifică simultan `pom.xml`, importurile din `src/main`/`src/test` și
 guard-ul de arhitectură; nu modifica scope-ul doar pentru a face tabelul să pară
-uniform. Harta dependențelor este în [ATF Architecture](ATF_Architecture.md),
-iar cazul Practice Shop este detaliat în [README-ul consumerului](../atf-test-practice-shop/README.md).
+uniform. Harta dependențelor este în [ATF Architecture](../architecture/ATF_Architecture.md),
+iar cazul Practice Shop este detaliat în [README-ul consumerului](../../atf-test-practice-shop/README.md).
 
 ## Compoziție și roluri
 
@@ -198,9 +198,9 @@ de același nivel sunt respinse.
   și suite; componentele nu primesc retry global.
 - `AtfUiRecoveryResolverTest` și probele `AutoExBackendRecoveryComponentTest` /
   `ShopBackendRecoveryComponentTest` protejează precedența și binding-ul YAML.
-- Cheile exacte și capturarea pasivă sunt la [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă),
-  [AutoEx](../atf-test-auto-ex/README.md#politica-be-a-catalogului) și
-  [Shop](../atf-test-practice-shop/README.md#politica-be-a-catalogului).
+- Cheile exacte și capturarea pasivă sunt la [UI](../../atf-ui/README.md#recuperare-be-prin-observație-pasivă),
+  [AutoEx](../../atf-test-auto-ex/README.md#politica-be-a-catalogului) și
+  [Shop](../../atf-test-practice-shop/README.md#politica-be-a-catalogului).
 
 </details>
 
@@ -250,7 +250,7 @@ Mapping-ul adnotării este responsabilitatea adaptorului consumer:
 
 - Adnotarea absentă lasă toate axele la configurația consumerului.
 - Mapping-ul și lifecycle-ul raportului partajat sunt documentate în
-  [README-ul Shop](../atf-test-practice-shop/README.md#raport-partajat--starea-consumerului).
+  [README-ul Shop](../../atf-test-practice-shop/README.md#raport-partajat--starea-consumerului).
 - `ShopE2eContextEvidenceProfileTest` verifică profilul explicit și agregarea fazelor;
   `ReportEvidenceProfileIntegrationTest` verifică izolarea generică a scenariilor.
 - Reducerea suitei live are criterii distincte în
@@ -297,7 +297,7 @@ iar `suite` trebuie declarat explicit. Numele clasei ori ID-ul textual JUnit nu 
 
 `ScopedTestValue.close()` uită valoarea, fără să închidă obiectul stocat sau să
 șteargă o resursă împrumutată. Contractul neutru și probele sunt la
-[Test Kit](../lib/README.TestKit.md#scope-și-integrare);
+[Test Kit](../../lib/README.TestKit.md#scope-și-integrare);
 consumerul păstrează politica resursei și limitele mutațiilor externe.
 `ScopedTestResource.close()` închide obiectul achiziționat o singură dată;
 acesta este contractul potrivit pentru sesiunea de raport deținută de clasă/suită.
@@ -376,8 +376,8 @@ Selecția canalelor este un contract închis: redeschide-o numai pentru un
 consumer nou sau o regresie. Testele consumer locale verifică doar integrările
 de raport pe care le execută; contractul Reporting selectat descrie comportamentul
 mai larg al bibliotecii. Controalele Git verificate sunt în
-[baseline](ATF_Test_Changes_Baseline.md#controale-tehnice-verificate).
+[baseline](../governance/ATF_Test_Changes_Baseline.md#controale-tehnice-verificate).
 
 Pentru dovezi și layout, contractele normative rămân
-[Reporting](ATF_Reporting_Contract.md), [display/layout](ATF_Reporting_Display_Contract.md)
-și [captura evidence](ATF_Evidence_Capture_Contract.md).
+[Reporting](../reporting/ATF_Reporting_Contract.md), [display/layout](../reporting/ATF_Reporting_Display_Contract.md)
+și [captura evidence](../reporting/ATF_Evidence_Capture_Contract.md).

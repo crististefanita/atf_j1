@@ -85,7 +85,9 @@ class UiRecoveryObserverLifecycleComponentTest {
             return null;
         });
         @SuppressWarnings("unchecked") Consumer<Request> requestCallback() { return (Consumer<Request>) callbacks.get("onRequest"); }
+
         Request unavailableRequest() { return fake(Request.class, (name,args) -> { reads++; throw new IllegalStateException("unavailable"); }); }
+
         UiRecoveryObserver open() {
             var origin = URI.create("http://localhost/");
             return new UiRecoveryObserver(page, new UiRecoveryOperation("catalog", UiRecoveryOperation.Safety.READ_ONLY,

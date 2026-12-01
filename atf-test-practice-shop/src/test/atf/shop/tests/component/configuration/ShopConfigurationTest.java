@@ -41,6 +41,7 @@ class ShopConfigurationTest {
         Files.writeString(yaml, "practiceShop:\n  baseUrl: https://fixture.test\n  checkout:\n    billingStrategy: 7\n");
         assertThrows(IllegalStateException.class, () -> ShopConfigurationLoader.load(yaml));
     }
+
     @Test
     @ResourceLock(ShopConfigurationLoader.CONFIG_PROPERTY)
     void explicitLaunchConfigurationIsUsedWithoutEditingThePackagedProfile(@TempDir Path temp) throws Exception {
@@ -66,6 +67,7 @@ class ShopConfigurationTest {
             else System.setProperty(ShopConfigurationLoader.CONFIG_PROPERTY, previous);
         }
     }
+
     @Test
     void yamlDefinesOwnedJourneyAndSyntheticFixtureInSourceResources(RecordedAssertions assertions) {
         var configuration = ShopConfigurationLoader.load();

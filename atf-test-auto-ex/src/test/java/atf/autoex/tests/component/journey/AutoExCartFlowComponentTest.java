@@ -65,6 +65,7 @@ class AutoExCartFlowComponentTest {
         var timeout = new IllegalStateException("observation timed out");
         var port = new AutoExCartPort() {
             @Override public AutoExOrderLine observe() { throw timeout; }
+
             @Override public void proceedToCheckout() { throw new AssertionError("unsafe checkout"); }
         };
         assertSame(timeout, assertThrows(IllegalStateException.class,
@@ -80,6 +81,7 @@ class AutoExCartFlowComponentTest {
     private static AutoExCartPort port(AutoExOrderLine actual, List<String> calls) {
         return new AutoExCartPort() {
             @Override public AutoExOrderLine observe() { calls.add("observe"); return actual; }
+
             @Override public void proceedToCheckout() { calls.add("checkout"); }
         };
     }

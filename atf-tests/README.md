@@ -79,7 +79,7 @@ Un gate structural verde certifică regulile pe care le implementează.
 Fidelitatea unei propoziții, verdictul unui raport și rezultatul aplicației
 cer și proba ownerului; comenzile `proof` din YAML se execută separat.
 
-Pentru IntelliJ și Maven folosește același [staging cu Git real](../docs/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor).
+Pentru IntelliJ și Maven folosește același [staging cu Git real](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor).
 Harta de [rădăcini Java](#inventarul-comun-al-surselor-java) explică layout-urile
 consumerilor înaintea oricărei mutări de teste.
 
@@ -170,7 +170,8 @@ fiecare consumer păstrează responsabilitatea scenariilor proprii:
   root POM;
   pragul este de maximum opt clase, iar diagnosticul identifică modulul,
   package-ul și clasele concrete pentru orice hotspot nou sau excepție stale;
-- `AtfSourceReadabilityGovernanceTest` — importuri duplicate în sursele Maven main/test și invocații ATF complet calificate în testele locale care folosesc Reporting; comentariile și literalii sunt excluși lexical;
+- `AtfSourceReadabilityGovernanceTest` — importuri duplicate și invocații ATF complet calificate în limita configurată; arborele sintactic JDK verifică linia goală dintre metodele și constructorii adiacenți. JavaMethodSpacingTest păstrează cazurile invalide și reparate, inclusiv înregistrări, interfețe și clase anonime.
+- `DocumentationOrganizationGovernanceTest` — maximum opt intrări directe în fiecare grup docs, inclusiv indexul și subgrupurile; verifică mutări reale și indexuri lipsă. [Fluxul de îmbunătățire](../docs/governance/README.md) explică diagnosticarea, repararea și revizia.
 - `SourceLanguageGovernanceTest` — aplică scannerul comun din Test Kit tuturor rădăcinilor Java declarate și `atf-tests/tools/*.mjs`; verifică diagnosticul fișier/linie/construcție și exclude valorile localizate din fixture-uri din verdictul limbii sursei;
 - `layers.AtfTestLayerArchitectureTest` — inventariază rădăcinile `sourceDirectory` și `testSourceDirectory` din POM (cu default Maven), apoi verifică nivelul fiecărei clase executabile; fixture-urile imbricate nu schimbă nivelul clasei exterioare;
 - `layers.ConsumerSuiteCoverageGovernanceTest` — exact trei suite principale per consumer, fără clase omise, selecții suprapuse sau amestec local/E2E/API live; citește declarația ownerului și selectorii executabili, fără comentarii ori fixture-uri nested promovate la gate. Probează și scope-ul explicit al rapoartelor componentelor;
@@ -182,13 +183,13 @@ fiecare consumer păstrează responsabilitatea scenariilor proprii:
 - `governance.documentation.structure.DocumentationReadmeStructureGovernanceTest` — un titlu,
   secțiune de orientare potrivită politicii (`At a glance` pe `main`, `Pe scurt`
   pe `main_RO`), `<details>` echilibrate și linkuri locale rezolvabile în toate
-  README-urile și în `docs/ATF_Architecture.md`;
+  README-urile și în `docs/architecture/ATF_Architecture.md`;
 - `governance.documentation.language.DocumentationLanguageGovernanceTest` — verifică limba
   prozei Markdown vizibile și a etichetelor Mermaid pentru toate documentele,
   păstrând identificatorii, comenzile și exemplele de cod;
 - `governance.documentation.relationship.DocumentationDirectRelationshipGovernanceTest` —
   verifică toate liniile Markdown curente, exemplele delimitate, baseline-ul și
-  [regulile workspace-ului](../docs/ATF_Workspace_Rules.md) pentru referințe în afara contractului local al bibliotecilor. Este
+  [regulile workspace-ului](../docs/execution/ATF_Workspace_Rules.md) pentru referințe în afara contractului local al bibliotecilor. Este
   permisă doar nota marcată cu sursa canonică din fiecare ghid direct din `lib`;
   rutele greșite, textul suplimentar despre alte proiecte și notele din alte locuri sunt respinse;
 - `governance.documentation.DocumentationStyleGovernanceTest` — stil semantic ATF:
@@ -231,7 +232,7 @@ stil, proză, diagrame, relocatabilitate și nume de artifacte.
 
 Declarația repeatable `DocumentationTarget` aparține
 `atf.testkit.documentation`; lista țintelor și validatorii rămân aici.
-[Contractul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md) explică
+[Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) explică
 ownership-ul și limitele de compoziție.
 
 Suita verifică regulile reactorului local și artifactele bibliotecilor
@@ -342,7 +343,7 @@ datate ori legate de versiunile bibliotecilor și pointerii provenance către
 rapoarte de rulare comise în repository. Fixture-ul negativ scrie numai în
 directorul temporar JUnit.
 
-Același gate cere un singur [ghid al regulilor workspace-ului](../docs/ATF_Workspace_Rules.md), accesibil din index, și respinge copiile `AGENTS.md` din rădăcină sau din `docs`. `PlatformLibraryIntegrityTest` cere manifestul de proveniență numai în `lib`; probele negative acoperă absența, copiile mutate/duplicate și repararea lor.
+Același gate cere un singur [ghid al regulilor workspace-ului](../docs/execution/ATF_Workspace_Rules.md), accesibil din index, și respinge copiile `AGENTS.md` din rădăcină sau din `docs`. `PlatformLibraryIntegrityTest` cere manifestul de proveniență numai în `lib`; probele negative acoperă absența, copiile mutate/duplicate și repararea lor.
 
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compară modulele și scope-ul Kit cu POM-urile reale.
@@ -377,11 +378,11 @@ Ambiguitățile prozei și afirmațiile neselectate păstrează review-ul manual
 |---|---|---|
 | Cerință funcțională | [feedback-ul ownerului](../docs/feedback/README.md) | lacună observabilă, responsabil, criteriu și dovadă lipsă |
 | Control tehnic activ | documentul feedback al ownerului din [`docs/feedback`](../docs/feedback/README.md) | numai intrări `ACTIVE` pentru diff-uri în lucru, alături de cerința pe care o autorizează |
-| Control tehnic verificat | [Registrul verificat](../docs/ATF_Test_Changes_Baseline.md) | context business, roluri, lifecycle și intrări `VERIFIED` colapsate |
+| Control tehnic verificat | [Registrul verificat](../docs/governance/ATF_Test_Changes_Baseline.md) | context business, roluri, lifecycle și intrări `VERIFIED` colapsate |
 | Comportament stabil | README-ul sau contractul ownerului | regula implementată și demonstrată |
 
 Parserul descoperă blocurile YAML în toate documentele Markdown din
-`docs/feedback` și în `docs/ATF_Test_Changes_Baseline.md`. Procedura proiectului
+`docs/feedback` și în `docs/governance/ATF_Test_Changes_Baseline.md`. Procedura proiectului
 ține controalele `ACTIVE` lângă feedback-ul ownerului și controalele `VERIFIED`
 în baseline; nu este necesar un registru activ separat.
 
@@ -412,7 +413,7 @@ Parserul descoperă blocurile YAML în toate documentele Markdown din
 
 1. Inspectează sursele live, criteriul funcțional și diferența față de baza revizuirii.
 2. Înregistrează controlul `ACTIVE` în feedback-ul ownerului, cu path-uri exacte, înaintea modificării protejate.
-3. Rulează proba relevantă și gate-ul în [staging extern cu Git real](../docs/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor); rendererul cere și verificarea randării.
+3. Rulează proba relevantă și gate-ul în [staging extern cu Git real](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor); rendererul cere și verificarea randării.
 4. Promovează contractul demonstrat la owner; elimină din feedback numai criteriul îndeplinit.
 5. Mută controlul în baseline-ul `VERIFIED` dacă diff-ul încă îl cere, păstrând ID-ul și eliminând blocul `ACTIVE` din feedback.
 6. Elimină controlul când baza folosită de gate nu mai raportează schimbările acoperite; verifică din nou corespondența diff–control.
@@ -481,7 +482,7 @@ Build-urile se fac într-un staging extern (`${ATF_STAGING_ROOT}/...`), fără a
 opri execuții active. Se sincronizează numai fișierele aprobate, după recitirea
 live și reconcilierea modificărilor paralele; nu se copiază `target`, `artifacts`
 sau cache-uri peste live. Procedura normativă este
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md).
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md).
 
 ## Regula responsabilităților
 
@@ -493,7 +494,7 @@ renderer / HTML / CSS / public reporting API → selected Reporting library
 ```
 
 Regulile generale OOP, locator boundary și layering sunt în
-[`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md), iar
+[`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md), iar
 statusul mutării este în [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 ### Linkuri README către secțiuni
@@ -520,7 +521,7 @@ urmează [convenția GitHub](https://docs.github.com/en/get-started/writing-on-g
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,DocumentationContextArtifactGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLanguageGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

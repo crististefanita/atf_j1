@@ -19,9 +19,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class PlaywrightSelectContinuityComponentTest {
     private SelectContinuityBrowser browser;
     @BeforeAll void openBrowser() { browser = new SelectContinuityBrowser(); }
+
     @AfterAll void closeBrowser() { if (browser != null) browser.close(); }
+
     private SelectContinuityFixture fixture(String mode) throws Exception { return fixture(mode, "top", false); }
+
     private SelectContinuityFixture fixture(String mode, String frame, boolean sensitive) throws Exception { return browser.open(mode, frame, sensitive); }
+
     @ParameterizedTest(name = "single native selection · {0}")
     @ValueSource(strings = {"replacement", "hidden-replacement", "option-replacement", "fieldset-replacement", "aria-replacement", "repeated-replacement"})
     void replacementIsObservedBeforeTheOnlyNativeActivation(String mode) throws Exception {

@@ -8,8 +8,8 @@ J1 selectează Reporting prin POM-ul rădăcină și consumă perechea JAR/POM
 versionată din `lib`. Ghidul descrie contractul publicat, integrarea locală și
 dovezile pe care J1 le poate verifica față de octeții selectați.
 
-**Legături rapide:** [ghidul bibliotecii Reporting](../lib/README.Reporting.md) ·
-[catalogul artefactelor](ATF_Workspace_Synchronization.md#consumed-library-catalog) ·
+**Legături rapide:** [ghidul bibliotecii Reporting](../../lib/README.Reporting.md) ·
+[catalogul artefactelor](../execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) ·
 [verificări component ale raportului](#component-report-acceptance).
 
 | Aspect | Regula J1 |
@@ -86,6 +86,6 @@ reproductibilă.
 4. Înregistrează scenariul, comportamentul așteptat și observat, coordonata și
    hash-urile JAR/POM relevante în feedback-ul local.
 
-Folosește [ghidul bibliotecii Reporting](../lib/README.Reporting.md) pentru
-suprafața publicată și [sincronizarea artefactelor](ATF_Workspace_Synchronization.md)
+Folosește [ghidul bibliotecii Reporting](../../lib/README.Reporting.md) pentru
+suprafața publicată și [sincronizarea artefactelor](../execution/ATF_Workspace_Synchronization.md)
 pentru regulile locale de instalare și proveniență.

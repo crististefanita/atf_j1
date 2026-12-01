@@ -189,6 +189,7 @@ class UiNetworkLifecycleComponentTest {
             if (failures.containsKey(name)) throw failures.get(name);
             return null;
         }); }
+
         Request request() { return proxy(Request.class, (name, args) -> {
             requestReads.incrementAndGet();
             return switch (name) {
@@ -200,6 +201,7 @@ class UiNetworkLifecycleComponentTest {
                 default -> null;
             };
         }); }
+
         Response response() { return proxy(Response.class, (name, args) -> switch (name) {
             case "url" -> "https://fixture.test/value";
             case "request" -> request();
@@ -208,6 +210,7 @@ class UiNetworkLifecycleComponentTest {
             case "body" -> { onBody.run(); yield "value".getBytes(java.nio.charset.StandardCharsets.UTF_8); }
             default -> null;
         }); }
+
         @SuppressWarnings("unchecked") private static Consumer<Request> callback(Object[] args) { return (Consumer<Request>) args[0]; }
     }
     @FunctionalInterface private interface Invocation { Object call(String name, Object[] args) throws Throwable; }

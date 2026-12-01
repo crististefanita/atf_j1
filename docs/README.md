@@ -1,18 +1,18 @@
 # Documentația ATF J1
 
-Acest index descrie reactorul J1 cu cinci module și cele șase biblioteci versionate pe care le consumă. Începe cu [Arhitectura](ATF_Architecture.md) pentru modulele locale și scope-ul dependențelor, apoi consultă ghidul relevant pentru detaliile de implementare.
+Acest index descrie reactorul J1 cu cinci module și cele șase biblioteci versionate pe care le consumă. Începe cu [Arhitectura](architecture/ATF_Architecture.md) pentru modulele locale și scope-ul dependențelor, apoi consultă ghidul relevant pentru detaliile de implementare.
 
 ## Pe scurt
 
 | Nevoie | Începe aici |
 |---|---|
-| Înțelegerea modulelor locale și a bibliotecilor selectate | [Arhitectura](ATF_Architecture.md), [catalogul bibliotecilor](ATF_Workspace_Synchronization.md#consumed-library-catalog) și POM-ul rădăcină |
-| Urmărirea unei cereri sau adăugarea unui scenariu API | [Ghidul testelor API](ATF_Api_Test_Guide.md), [ghidul Core](ATF_Core_Consumer.md) și README-ul modulului consumator |
-| Înțelegerea ieșirii UI, API și Extent | [Ghidul consumatorului Reporting](ATF_Reporting_Consumer.md), [contractul Reporting](ATF_Reporting_Contract.md) și [contractul de afișare](ATF_Reporting_Display_Contract.md) |
-| Alegerea nivelului de test și a suitei | [Ghidul de testare](ATF_Testing_Guide.md) și [adnotările de test](ATF_Test_Infrastructure_Annotations.md) |
-| Utilizarea artefactelor de bibliotecă selectate | [Indexul bibliotecilor](../lib/README.md) și [sincronizarea artefactelor](ATF_Workspace_Synchronization.md) |
+| Înțelegerea modulelor locale și a bibliotecilor selectate | [Arhitectura](architecture/ATF_Architecture.md), [catalogul bibliotecilor](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) și POM-ul rădăcină |
+| Urmărirea unei cereri sau adăugarea unui scenariu API | [Ghidul testelor API](execution/ATF_Api_Test_Guide.md), [ghidul Core](architecture/ATF_Core_Consumer.md) și README-ul modulului consumator |
+| Înțelegerea ieșirii UI, API și Extent | [Ghidul consumatorului Reporting](reporting/ATF_Reporting_Consumer.md), [contractul Reporting](reporting/ATF_Reporting_Contract.md) și [contractul de afișare](reporting/ATF_Reporting_Display_Contract.md) |
+| Alegerea nivelului de test și a suitei | [Ghidul de testare](execution/ATF_Testing_Guide.md) și [adnotările de test](execution/ATF_Test_Infrastructure_Annotations.md) |
+| Utilizarea artefactelor de bibliotecă selectate | [Indexul bibliotecilor](../lib/README.md) și [sincronizarea artefactelor](execution/ATF_Workspace_Synchronization.md) |
 | Consultarea unei lacune active sau a criteriului de închidere | [Registrul feedback-urilor](feedback/README.md) și documentul ownerului indicat |
-| Actualizarea sigură a documentației | [Bune practici pentru documentație](README_Atf_DocumentationBestPractices.md) și [siguranța build-ului](ATF_Build_And_Execution_Safety.md) |
+| Actualizarea sigură a documentației | [Bune practici pentru documentație](practices/README_Atf_DocumentationBestPractices.md) și [siguranța build-ului](execution/ATF_Build_And_Execution_Safety.md) |
 
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -32,29 +32,28 @@ POM-ul selectează artefactele binare și declară modulele locale. Testele modu
 
 POM-ul rădăcină este sursa normativă pentru reactor și versiunile dependențelor. POM-urile modulelor definesc scope-urile dependențelor directe; documentația explică utilizarea acestor dependențe și verificarea comportamentului local.
 
-## Ordine de lectură
+## Grupuri de documentație
 
-| Subiect | Documente |
+| Grup | Scop |
 |---|---|
-| Arhitectură | [Arhitectură](ATF_Architecture.md) · [README rădăcină](../README.md) |
-| Contractele bibliotecilor | [Core](ATF_Core_Consumer.md) · [Reporting](ATF_Reporting_Library_Atlas.md) · [Console](../lib/README.Console.md) · [Mock](../lib/README.Mock.md) · [Test Kit](../lib/README.TestKit.md) · [Debug UI](../lib/README.DebugUi.md) |
-| Consumatori | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) |
-| Dovezi și rapoarte randate | [Contractul dovezilor](ATF_Evidence_Capture_Contract.md) · [Consumatorul Reporting](ATF_Reporting_Consumer.md) · [Contractul Reporting](ATF_Reporting_Contract.md) · [Contractul de afișare](ATF_Reporting_Display_Contract.md) |
-| Proiectarea și execuția testelor | [Ghid API](ATF_Api_Test_Guide.md) · [Ghid de testare](ATF_Testing_Guide.md) · [adnotări](ATF_Test_Infrastructure_Annotations.md) · [siguranța build-ului](ATF_Build_And_Execution_Safety.md) |
-| Guvernanță și feedback | [ATF Tests](../atf-tests/README.md) · [feedback activ](feedback/README.md) · [controale pentru modificarea testelor](ATF_Test_Changes_Baseline.md) |
-| Bune practici și propuneri | [Bune practici](README_Atf_BestPractices.md) · [practici de cod](README_Atf_CodeBestPractices.md) · [practici de documentare](README_Atf_DocumentationBestPractices.md) · [designul evaluării AI](ATF_AI_Evaluation_Design.md) |
+| [Arhitectură și limitele bibliotecilor](architecture/README.md) | Module, porturi și dependențe. |
+| [Proiectarea testelor și execuție sigură](execution/README.md) | Niveluri de testare, configurare și staging. |
+| [Contracte de raportare și dovezi](reporting/README.md) | Scenarii, aserțiuni și randare Extent. |
+| [Practici pentru cod și documentație](practices/README.md) | OOP, revizie și stil documentar. |
+| [Guvernanță](governance/README.md) | Reguli automate și controale de schimbare. |
+| [Feedback](feedback/README.md) | Probleme active și criterii de închidere. |
 
 ## Regula de lucru pentru modificări
 
-Configurația comună a reactorului este [config/atf.yaml](../config/atf.yaml); [ghidul de sincronizare](ATF_Workspace_Synchronization.md#runtime-configuration) explică descoperirea și căile limitate la proiect.
+Configurația comună a reactorului este [config/atf.yaml](../config/atf.yaml); [ghidul de sincronizare](execution/ATF_Workspace_Synchronization.md#runtime-configuration) explică descoperirea și căile limitate la proiect.
 
-Aplică [regulile workspace-ului](ATF_Workspace_Rules.md) întregului reactor; procedurile detaliate rămân la ownerii lor.
+Aplică [regulile workspace-ului](execution/ATF_Workspace_Rules.md) întregului reactor; procedurile detaliate rămân la ownerii lor.
 
 ~~~text
 inspectează codul live și feedback-ul → pregătește cea mai mică modificare în staging → rulează verificările relevante de guvernanță și comportament → inspectează dovezile generate → reconciliază EN/RO → sincronizează selectiv
 ~~~
 
-Păstrează execuțiile active. Rapoartele generate, cache-urile și fișierele temporare de verificare rămân în afara directoarelor de surse. Procedura detaliată este în [Siguranța build-ului și a execuției](ATF_Build_And_Execution_Safety.md).
+Păstrează execuțiile active. Rapoartele generate, cache-urile și fișierele temporare de verificare rămân în afara directoarelor de surse. Procedura detaliată este în [Siguranța build-ului și a execuției](execution/ATF_Build_And_Execution_Safety.md).
 
 ## Reguli pentru documentație
 
@@ -95,4 +94,4 @@ node atf-tests/tools/documentation-editions.mjs compare <english-root> <romanian
 node atf-tests/tools/documentation-editions.test.mjs
 ~~~
 
-Suita de guvernanță verifică și catalogul bibliotecilor documentate, precum și relațiile directe din documentație. Consultă [README-ul ATF Tests](../atf-tests/README.md) pentru gate-urile exacte și [baseline-ul modificărilor de teste](ATF_Test_Changes_Baseline.md) pentru controalele testelor protejate.
+Suita de guvernanță verifică și catalogul bibliotecilor documentate, precum și relațiile directe din documentație. Consultă [README-ul ATF Tests](../atf-tests/README.md) pentru gate-urile exacte și [baseline-ul modificărilor de teste](governance/ATF_Test_Changes_Baseline.md) pentru controalele testelor protejate.

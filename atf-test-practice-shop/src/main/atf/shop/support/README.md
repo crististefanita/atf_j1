@@ -29,7 +29,7 @@ Fluxul urmărește apartenența dovezilor, fără o a doua execuție HTTP. Ident
 ## Intrări și responsabilități
 
 Conversia din [ShopApiEvidenceMapper](api/ShopApiEvidenceMapper.java) păstrează
-[query-ul typed](../../../../../../docs/ATF_Reporting_Library_Atlas.md#schimb-api-și-identitate)
+[query-ul typed](../../../../../../docs/reporting/ATF_Reporting_Library_Atlas.md#schimb-api-și-identitate)
 pentru identitatea agregatului; view-ul legacy rămâne separat. Perechile disponibile
 se păstrează integral. Pentru captura browser redactată, jurnalul și `withTrace`
 conservă numai amprenta opacă; nu reconstruiesc valori sau parametri din placeholder.
@@ -102,4 +102,4 @@ Contractele și probele celorlalte checkpoint-uri rămân în [contractul modulu
 Scope-ul reutilizabil are [contract la UI](../../../../../../atf-ui/README.md#scope-ul-listener-elor-de-observație).
 Lookup-ul observă traficul aplicației; nu execută un al doilea GET și nu suprascrie câmpurile generate.
 
-Continuă orientarea în [ghidul modulului Shop](../../../../../../atf-test-practice-shop/README.md).
+Continuă orientarea în [ghidul modulului Shop](../../../../../README.md).

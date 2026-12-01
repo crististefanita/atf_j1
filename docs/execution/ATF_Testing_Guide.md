@@ -2,7 +2,7 @@
 
 **Domeniu J1:** Reporting este consumat prin perechea JAR/POM versionată
 selectată. Ghidul acoperă testele din modulele J1 locale și dovezile de
-consumator produse de acestea. [Ghidul consumatorului Reporting](ATF_Reporting_Consumer.md)
+consumator produse de acestea. [Ghidul consumatorului Reporting](../reporting/ATF_Reporting_Consumer.md)
 explică selectarea artefactului și limitele acceptanței locale.
 
 ## Pe scurt
@@ -83,11 +83,11 @@ nu dețin randarea raportului; biblioteca Reporting selectată o furnizează.
 
 - `AuditedAssertions` și `RecordedAssertions` păstrează evaluarea JUnit unică;
   politica de rezultat, fazele și plafonul implicit de 240 de caractere sunt la
-  [Test Kit](../lib/README.TestKit.md#scope-and-integration).
+  [Test Kit](../../lib/README.TestKit.md#scope-and-integration).
 - Bugetul configurat se propagă din ownerul raportului în colector, inclusiv
   peste implicit; `Overview → System` arată valoarea efectivă. Probele consumerilor
   verifică lansarea individuală și prin suită, iar contractul comun este la
-  [Reporting](ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni).
+  [Reporting](../reporting/ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni).
 - Un test componentă reușit cere o verificare auditată; un diagnostic sau un pas
   HTTP fabricat nu înlocuiește comparația. Așteptările rămân independente de observații.
 - Comparațiile al căror sens nu rezultă din valori au mesaje declarative în
@@ -103,7 +103,7 @@ nu dețin randarea raportului; biblioteca Reporting selectată o furnizează.
   contorul DOM sincron numără activările native fără o confirmare RPC asincronă.
 - Lansarea individuală și suita folosesc același adaptor al aplicației;
   validările Extent/fallback și interacțiunea disclosure-ului sunt descrise în
-  [ghidul consumerului Reporting](./ATF_Reporting_Consumer.md).
+  [ghidul consumerului Reporting](../reporting/ATF_Reporting_Consumer.md).
 
 Sesiunea comună aparține clasei sau suitei declarate; scenariul, comparațiile
 și timing-ul măsurat rămân per invocare. Publicarea finală și notificarea căii
@@ -117,14 +117,14 @@ urmează închiderea ownerului, după existența artifactului.
 | Selectori executabili și comentarii excluse | Core + ATF Tests | `AtfJavaSourceReferencesTest`, `ConsumerSuiteCoverageGovernanceTest` |
 
 Contractul sesiunii și al thread-ului de publicare rămâne la
-[Reporting](ATF_Reporting_Library_Atlas.md#componente-și-raport-comun);
+[Reporting](../reporting/ATF_Reporting_Library_Atlas.md#componente-și-raport-comun);
 inventarul testelor și politica schimbării lor rămân la
-[ATF Tests](../atf-tests/README.md#guvernanța-schimbării-testelor).
+[ATF Tests](../../atf-tests/README.md#guvernanța-schimbării-testelor).
 
 ### Acceptanța business individual și prin suită
 
-Probele explicite pentru [Shop](../atf-test-practice-shop/README.md#acceptanța-failure-urilor-business)
-și [AutoEx](../atf-test-auto-ex/README.md#acceptanța-failure-urilor-business)
+Probele explicite pentru [Shop](../../atf-test-practice-shop/README.md#acceptanța-failure-urilor-business)
+și [AutoEx](../../atf-test-auto-ex/README.md#acceptanța-failure-urilor-business)
 rulează journey-urile și lifecycle-ul reale. Fault-ul modifică numai observația
 din fixture; expected-ul, operația și verdictul aplicației rămân independente.
 
@@ -165,7 +165,7 @@ totalurile Tests/Fails/Overview trebuie să corespundă execuției JUnit.
   selectată de caller; launcherul JUnit și browserul rămân la consumer.
 
 - `OTHER` nu devine o a doua navigare de ștergere AutoEx; două navigări reale
-  sunt refuzate. [Contractul de ștergere](../atf-test-auto-ex/README.md#delete-account--navigare-întreruptă)
+  sunt refuzate. [Contractul de ștergere](../../atf-test-auto-ex/README.md#delete-account--navigare-întreruptă)
   separă diagnosticul complet de permisul de continuare, fără efecte server-side inventate.
 - Preview-ul implicit 240, politica efectivă de captură și timeout-urile rămân
   cele ale ownerului; unit tests nu primesc artificial contractul E2E/componentă.
@@ -188,16 +188,16 @@ Celulele arată doar nivelurile care există în suitele executabile curente.
 | Modul | Unitate | Componentă | Integrare | E2E | Responsabil și scop principal |
 |---|:---:|:---:|:---:|:---:|---|
 | Biblioteca Core | — | — | — | — | contracte API consumate; testele sursei Core sunt în afara J1 |
-| [`atf-validation`](../atf-validation/README.md) | ✅ | ✅ | — | — | reguli de validare și rezultate tipizate |
+| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | reguli de validare și rezultate tipizate |
 | Biblioteca Console | — | — | — | — | ieșire diagnostică structurată, consumată de modulele locale |
 | Biblioteca Mock | — | — | — | — | transport fals determinist folosit de testele locale |
-| [`atf-ui`](../atf-ui/README.md) | ✅ | ✅ | — | — | politici și adaptor Playwright generic |
-| [Biblioteca Debug UI](../lib/README.DebugUi.md) | — | ✅ | — | — | inspector deținut de producător, numai pentru HTML existent și în scope-ul de test |
+| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | politici și adaptor Playwright generic |
+| [Biblioteca Debug UI](../../lib/README.DebugUi.md) | — | ✅ | — | — | inspector deținut de producător, numai pentru HTML existent și în scope-ul de test |
 | Biblioteca Reporting selectată | — | — | — | — | dependență binară versionată; testele sursei sunt în afara acestui reactor |
 | Dovezi J1 pentru consumul Reporting | — | ✅ | ✅ | ✅ | adaptoare, scenarii și comportamentul raportului randat local |
-| [`atf-test-practice-shop`](../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumator: contracte, API, fluxuri și parcurs în browser |
-| [`atf-test-auto-ex`](../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumator: parcurs de achiziție în profiluri UI distincte, probe componentă și API live cu opt-in |
-| [`atf-tests`](../atf-tests/README.md) | — | ✅ | ✅ | — | limită și guvernanța întregului reactor |
+| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumator: contracte, API, fluxuri și parcurs în browser |
+| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumator: parcurs de achiziție în profiluri UI distincte, probe componentă și API live cu opt-in |
+| [`atf-tests`](../../atf-tests/README.md) | — | ✅ | ✅ | — | limită și guvernanța întregului reactor |
 | Biblioteca Test Kit | — | — | — | — | adnotări de nivel și suport de testare consumate de suitele locale |
 
 Guard-ul reflectă ownerii fără a falsifica structura reactorului:
@@ -222,10 +222,10 @@ invariantul, nu fixture-ul și nici testul întreg:
 
 | Ce afirmă testul | Responsabil | Ce rămâne local la consumator |
 |---|---|---|
-| regulile aplicației, traseele UI/API, payload-ul și propagarea datelor | [`atf-test-practice-shop`](../atf-test-practice-shop/README.md#limita-dintre-testele-shop-și-biblioteca-reporting) / [`atf-test-auto-ex`](../atf-test-auto-ex/README.md#suite-și-variante-de-evidence) | toate probele business, inclusiv cele cu mock; mock-ul izolează transportul, nu schimbă owner-ul |
+| regulile aplicației, traseele UI/API, payload-ul și propagarea datelor | [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md#limita-dintre-testele-shop-și-biblioteca-reporting) / [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md#suite-și-variante-de-evidence) | toate probele business, inclusiv cele cu mock; mock-ul izolează transportul, nu schimbă owner-ul |
 | traducerea contractului aplicației în portul public Reporting | consumerul care deține adaptorul | intenția/titlul business, asocierea așteptării la exchange, statusul specific și politica locală de redactare |
 | contractul Reporting generic descris de biblioteca selectată | ghidul descrie contractul public; J1 verifică numai integrările locale ale consumatorilor | scenariile și adaptoarele rămân la Shop sau AutoEx |
-| API-uri și cicluri de viață reutilizabile, exclusiv pentru teste: adnotări, rezolvoare, clasificare și primitive generice | [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration) | aplicația păstrează fixture-ul, ciclul de viață și adaptarea de business; Kit-ul nu preia aserțiuni business sau teste de raportare |
+| API-uri și cicluri de viață reutilizabile, exclusiv pentru teste: adnotări, rezolvoare, clasificare și primitive generice | [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration) | aplicația păstrează fixture-ul, ciclul de viață și adaptarea de business; Kit-ul nu preia aserțiuni business sau teste de raportare |
 
 O probă poate rămâne deținută de consumator chiar și când publică un artefact și
 verifică contractul adaptorului local:
@@ -280,7 +280,7 @@ trei selecții. Suitele redundante se elimină, nu testele care arată un gap.
   mutați la owner proba generică și cazurile sale negative, cu fixture neutră.
 - Ștergeți o copie numai după identificarea probei echivalente și rularea
   ambelor granițe; pentru teste se aplică
-  [controlul schimbării](../atf-tests/README.md#guvernanța-schimbării-testelor).
+  [controlul schimbării](../../atf-tests/README.md#guvernanța-schimbării-testelor).
 - Numărați separat scenariile business, canalele și profilele de evidence.
   `UI_API` poate exercita o precondiție sau o corelare absentă din `UI`;
   simpla schimbare a capturii/grupării nu adaugă un caz business.
@@ -317,7 +317,7 @@ nu descrie o mutare deja aplicată harness-urilor curente.
   calitate; comparați assertions, ownership, failure-path și selecția efectivă.
 
 Contractul generic de evidence este în
-[ATF Evidence Capture](ATF_Evidence_Capture_Contract.md); condițiile de verificare înaintea mutărilor sunt în
+[ATF Evidence Capture](../reporting/ATF_Evidence_Capture_Contract.md); condițiile de verificare înaintea mutărilor sunt în
 [acceptanța business a consumerilor](#acceptanța-business-individual-și-prin-suită).
 
 ### Separarea flow-urilor business, UI și a validărilor
@@ -367,8 +367,8 @@ browserului, Reporting deține proiecția, iar Kit primește numai primitive neu
 fără vocabularul aplicației sau un motor generic de workflow.
 
 Contractele și probele curente sunt la
-[etapele AutoEx](../atf-test-auto-ex/README.md#etapele-purchase-și-adaptorul-ui) și
-[separarea flow-ului Shop](../atf-test-practice-shop/README.md#baseline-pentru-separarea-flow-ului).
+[etapele AutoEx](../../atf-test-auto-ex/README.md#etapele-purchase-și-adaptorul-ui) și
+[separarea flow-ului Shop](../../atf-test-practice-shop/README.md#baseline-pentru-separarea-flow-ului).
 Criteriile comune de verificare sunt în
 [acceptanța consumerilor](#acceptanța-business-individual-și-prin-suită).
 
@@ -425,7 +425,7 @@ mvn -pl atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=ShopComponentSuite,A
 ## Traseul UI/API și ce verifică testele
 
 Contractul checkpoint-ului mixt este deținut de
-[ATF Reporting Contract](ATF_Reporting_Contract.md#dovezile-unei-cereri):
+[ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#dovezile-unei-cereri):
 
 - o propoziție Gherkin are copii frați `UI validation` și `API validation`;
 - exchange-urile reale apar numai sub `API validation`;
@@ -500,11 +500,11 @@ SETUP
 - `AutoExPurchaseSession` rămâne API intern al runtime-ului consumer; nu este
   precedent pentru un port generic în Kit. Separarea sa în porturi locale mici
   este o țintă distinctă de mutarea source-set-ului deja livrată.
-- Boundary-ul AutoEx este descris în [README-ul Automation Exercise](../atf-test-auto-ex/README.md),
-  iar regula cross-consumer în [README-ul Test Kit](../lib/README.TestKit.md#scope-and-integration).
+- Boundary-ul AutoEx este descris în [README-ul Automation Exercise](../../atf-test-auto-ex/README.md),
+  iar regula cross-consumer în [README-ul Test Kit](../../lib/README.TestKit.md#scope-and-integration).
 
 Forma raportului și ownership-ul fiecărei dovezi sunt normative în
-[ATF Reporting Contract](ATF_Reporting_Contract.md#dovezile-configurării-inițiale).
+[ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md#dovezile-configurării-inițiale).
 
 ### Stabilitatea secțiunilor expandabile — verificare în browser
 
@@ -556,7 +556,7 @@ Etichetele scurte păstrează următorul sens:
 | browser pe artifact fresh | după normalizarea întârziată părintele rămâne deschis; redeschiderea scenariului nu deschide automat copiii |
 
 Detaliile normative și pașii browser-proof sunt în
-[contractul de raportare](ATF_Reporting_Contract.md). Acest gate se aplică
+[contractul de raportare](../reporting/ATF_Reporting_Contract.md). Acest gate se aplică
 schimbărilor de disclosure/navigare; nu justifică un E2E nou pentru fiecare
 variație de conținut.
 
@@ -568,8 +568,8 @@ variație de conținut.
 
 Aceste probe nu certifică automat toate proiecțiile sau verdictul local al
 fiecărui exchange. Matricea contractelor și probelor aparține
-[Ghidul consumerului Reporting](ATF_Reporting_Consumer.md); lacunele active rămân în
-[registrul feedback-urilor](feedback/README.md), separat de controalele tehnice.
+[Ghidul consumerului Reporting](../reporting/ATF_Reporting_Consumer.md); lacunele active rămân în
+[registrul feedback-urilor](../feedback/README.md), separat de controalele tehnice.
 
 ## Principii pentru teste scurte și plug-and-play
 
@@ -587,8 +587,8 @@ fiecărui exchange. Matricea contractelor și probelor aparține
 - codul `support` nu deține verdict executabil și nu introduce lifecycle ascuns.
 
 Regulile detaliate despre OOP, fixtures, importuri, package cohesion și
-anti-duplication sunt în [bunele practici de cod](README_Atf_CodeBestPractices.md).
-Contractele test-only și adnotările sunt în [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration).
+anti-duplication sunt în [bunele practici de cod](../practices/README_Atf_CodeBestPractices.md).
+Contractele test-only și adnotările sunt în [`atf-test-kit`](../../lib/README.TestKit.md#scope-and-integration).
 
 ## Rulare și dovada randată
 
@@ -609,7 +609,7 @@ opt-in-ul documentate de owner.
 | Afirmație | Dovada minimă |
 |---|---|
 | HTML, CSS, JavaScript, disclosure sau ordine vizuală | component test pentru markup și contract |
-| randare sau interacțiune | artifact fresh verificat în ATF Debug/TAB MCP, conform [gate-ului](README_Atf_BestPractices.md) |
+| randare sau interacțiune | artifact fresh verificat în ATF Debug/TAB MCP, conform [gate-ului](../practices/README_Atf_BestPractices.md) |
 | run vechi sau nume de artifact | nu reprezintă dovadă permanentă |
 
 ## Criterii de finalizare
@@ -627,9 +627,9 @@ opt-in-ul documentate de owner.
 
 | Întrebare | Document owner |
 |---|---|
-| care este boundary-ul unui modul? | [ATF Architecture](ATF_Architecture.md) |
+| care este boundary-ul unui modul? | [ATF Architecture](../architecture/ATF_Architecture.md) |
 | cum se adaugă un test API? | [ATF API Test Guide](ATF_Api_Test_Guide.md) |
-| ce formă are evidence-ul și raportul? | [ATF Reporting Contract](ATF_Reporting_Contract.md) |
-| unde sunt testate flows și config-ul Practice Shop? | [Practice Shop README](../atf-test-practice-shop/README.md) |
-| ce protejează suita whole-reactor? | [ATF Tests README](../atf-tests/README.md) |
+| ce formă are evidence-ul și raportul? | [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md) |
+| unde sunt testate flows și config-ul Practice Shop? | [Practice Shop README](../../atf-test-practice-shop/README.md) |
+| ce protejează suita whole-reactor? | [ATF Tests README](../../atf-tests/README.md) |
 | cum se execută build-ul fără a afecta rulări active? | [Build and Execution Safety](ATF_Build_And_Execution_Safety.md) |

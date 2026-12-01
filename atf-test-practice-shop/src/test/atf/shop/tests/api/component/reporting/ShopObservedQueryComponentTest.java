@@ -17,10 +17,12 @@ class ShopObservedQueryComponentTest {
         assertEquals(2,first.request().queryParameters().values().size());
         assertEquals("last",first.request().query().get("tag"));
     }
+
     private static ShopApiNetworkJournal.Exchange exchange(String query) {
         return new ShopApiNetworkJournal.Exchange("GET","/products","https://fixture.invalid/products?"+query,
                 200,"","{}",Map.of(),Map.of());
     }
+
     @Test void realJournalCarriesOpaqueIdentityAcrossTheConsumerCheckpointBoundary() {
         var journal=new ShopApiNetworkJournal(atf.shop.config.ShopValidationProfile.UI_API,
                     atf.shop.config.api.ShopApiEvidenceBinding.fromCsv(atf.shop.config.ShopValidationProfile.UI_API,"registration"));
@@ -38,6 +40,7 @@ class ShopObservedQueryComponentTest {
             assertEquals(64,first.request().queryFingerprint().length());
         }
     }
+
     private static atf.ui.network.UiNetworkObservation observed(String query,long sequence) {
         return new atf.ui.network.UiNetworkObservation(sequence,java.time.Instant.EPOCH,"POST",
                 "https://fixture.invalid/users/register?"+query,"/users/register",201,Map.of(),Map.of(),"{}","{}",

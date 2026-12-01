@@ -45,16 +45,27 @@ public final class AutoExPointerGeometryFixture implements AutoCloseable {
             throw new PointerRefused(refused);
         }
     }
+
     public void cover() { browser.page().evaluate("document.getElementById('cover').style.display='block'"); }
+
     public String clicks(String frame) { return value(frame, "#clicks"); }
+
     public String trusted(String frame) { return value(frame, "#trusted"); }
+
     private String value(String frame, String selector) { return browser.page().frameLocator("#" + frame).locator(selector).innerText(); }
+
     public int layoutWidth() { return browser.page().viewportSize().width; }
+
     public int layoutHeight() { return browser.page().viewportSize().height; }
+
     public double density() { return ((Number) browser.page().evaluate("devicePixelRatio")).doubleValue(); }
+
     public String rootZoom() { return (String) browser.page().evaluate("document.documentElement.style.zoom"); }
+
     public byte[] screenshot() { return browser.page().screenshot(); }
+
     public List<AtfUiActionRecord> records() { return actions.snapshot(); }
+
     @Override public void close() { browser.close(); }
 
     /** Only a native Playwright refusal is translated; fixture/programming errors cannot satisfy the negative test. */

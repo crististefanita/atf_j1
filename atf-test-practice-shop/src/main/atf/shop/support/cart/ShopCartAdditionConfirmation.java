@@ -70,7 +70,9 @@ public final class ShopCartAdditionConfirmation {
         matches++;
         if (owned == null) owned = request;
     }
+
     private void responded(Response response) { if (!closed && owned != null && response.request() == owned) status = response.status(); }
+
     private void failed(Request request) { if (!closed && owned != null && request == owned) networkFailure = Objects.toString(request.failure(), "request failed"); }
 
     private Throwable release(Throwable primary) {
@@ -80,6 +82,7 @@ public final class ShopCartAdditionConfirmation {
         if (failureHook) primary = remove(primary, () -> page.offRequestFailed(failed));
         return primary;
     }
+
     private static Throwable remove(Throwable primary, Runnable remove) {
         try { remove.run(); }
         catch (RuntimeException | Error failure) {
@@ -88,9 +91,11 @@ public final class ShopCartAdditionConfirmation {
         }
         return primary;
     }
+
     private static boolean sameOrigin(URI first, URI second) {
         return Objects.equals(first.getScheme(), second.getScheme()) && Objects.equals(first.getHost(), second.getHost())
                 && port(first) == port(second);
     }
+
     private static int port(URI uri) { return uri.getPort() >= 0 ? uri.getPort() : "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80; }
 }

@@ -14,7 +14,7 @@ Checkout-ul live deține sursele și criteriile de acceptanță; build-urile rul
   [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) înainte de modificarea sau livrarea codului.
 - Consumă Core, Reporting, Console, Mock, Test Kit și Debug UI prin perechile JAR/POM
   versionate din `lib`. Folosește POM-ul rădăcină pentru versiunile selectate și
-  [lib/library-provenance.json](../lib/library-provenance.json) pentru coordonate, hash-uri și proveniența înregistrată
+  [lib/library-provenance.json](../../lib/library-provenance.json) pentru coordonate, hash-uri și proveniența înregistrată
   a pachetelor. Nu copia sursa bibliotecilor în acest reactor.
 - Păstrează local fiecare adaptor J1, așteptare de domeniu, configurație și test
   de integrare. Descrie dependențele comune după numele bibliotecii, coordonata
@@ -57,4 +57,4 @@ Checkout-ul live deține sursele și criteriile de acceptanță; build-urile rul
 
 ## Verificare
 
-[Guvernanța](../atf-tests/README.md) verifică amplasarea unică a acestui ghid, navigarea din index și manifestul de proveniență din `lib`. Pentru stil, linkuri și edițiile EN/RO urmează [practicile documentației](README_Atf_DocumentationBestPractices.md); pentru execuție și promovare urmează procedurile de mai sus.
+[Guvernanța](../../atf-tests/README.md) verifică amplasarea unică a acestui ghid, navigarea din index și manifestul de proveniență din `lib`. Pentru stil, linkuri și edițiile EN/RO urmează [practicile documentației](../practices/README_Atf_DocumentationBestPractices.md); pentru execuție și promovare urmează procedurile de mai sus.

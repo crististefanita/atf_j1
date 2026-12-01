@@ -53,6 +53,7 @@ class ShopRequestStartComponentTest {
                 assertTrue(selected.getFirst().response().body().contains("current-order")); }
         }
     }
+
     static Stream<Arguments> delayedOrders() {
         return Stream.of(ShopApiRoutes.GUEST_INVOICE_CREATE, ShopApiRoutes.INVOICE_CREATE).flatMap(route ->
                 Stream.of(false, true).flatMap(generic -> Stream.of(0, 201, 500).map(status -> Arguments.of(route, generic, status))));
@@ -71,6 +72,7 @@ class ShopRequestStartComponentTest {
         inspector.capture(raw.withRequestIdentity(inspector.requestStarted()));
         assertTrue(journal.orderCreated(marker, CONFIRMATION, EXPECTED).stream().allMatch(row -> row.passed()));
     }
+
     private static ShopApiNetworkJournal journal() {
         return new ShopApiNetworkJournal(ShopValidationProfile.UI_API, ShopApiEvidenceBinding.fromCsv(ShopValidationProfile.UI_API, "order"));
     }

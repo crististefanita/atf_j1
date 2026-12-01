@@ -35,6 +35,7 @@ class ShopCatalogReadinessComponentTest {
                             && event.name().startsWith("Await visible ->")) active.readinessStarted();
                 });
     }
+
     @AfterAll void closeBrowser() { if (browser != null) browser.close(); }
 
     @ParameterizedTest @ValueSource(strings = {"GET", "QUERY"})
@@ -194,11 +195,13 @@ class ShopCatalogReadinessComponentTest {
     private PlaywrightActionSequence open(ShopCatalogReadinessFixture fixture, String method) {
         var actions = browser.newActionSequence();load(fixture, method, actions);return actions;
     }
+
     private void load(ShopCatalogReadinessFixture fixture, String method, PlaywrightActionSequence actions) {
         active = fixture;
         try {new ShopHomePage(browser.page(), locators, actions).open(fixture.home(method), fixture.endpoint());}
         finally {active = null;}
     }
+
     private static long refreshes(PlaywrightActionSequence actions) {
         return actions.snapshot().stream().filter(a -> a.operation().equals("Retry catalog home GET")).count();
     }

@@ -396,5 +396,6 @@ public record UiNetworkObservation(
     }
 
     private static String normalize(String value) { return value == null ? "" : value.trim(); }
+
     private static String normalizeBody(String value) { return value == null ? "" : value; }
 }

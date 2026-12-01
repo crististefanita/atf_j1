@@ -20,8 +20,11 @@ import static atf.autoex.api.AutoExApiFormField.SEARCH_PRODUCT;
 /** Pure form/query request construction for the consumer's documented API contract. */
 public final class AutoExApiRequestFactory {
     public ApiRequest productsList() { return get(AutoExApiRoute.PRODUCTS_LIST); }
+
     public ApiRequest postProductsList() { return form(HttpMethod.POST, AutoExApiRoute.PRODUCTS_LIST, Map.of()); }
+
     public ApiRequest brandsList() { return get(AutoExApiRoute.BRANDS_LIST); }
+
     public ApiRequest putBrandsList() { return form(HttpMethod.PUT, AutoExApiRoute.BRANDS_LIST, Map.of()); }
 
     public ApiRequest searchProduct(String term) {

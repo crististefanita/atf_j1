@@ -11,6 +11,7 @@ import java.util.*;
 public final class ShopBackendRecovery {
     public static final String CATALOG_READINESS = atf.shop.config.recovery.ShopRecoveryOperation.CATALOG_READINESS.key();
     private ShopBackendRecovery() { }
+
     public static UiBackendRecovery open(Page page, ShopConfiguration configuration, PlaywrightActionSequence actions) {
         var policy = configuration.browser().recovery();
         var operation = new UiRecoveryOperation(CATALOG_READINESS, UiRecoveryOperation.Safety.READ_ONLY,

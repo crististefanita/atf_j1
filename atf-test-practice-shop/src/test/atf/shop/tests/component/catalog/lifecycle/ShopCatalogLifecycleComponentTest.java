@@ -26,6 +26,7 @@ class ShopCatalogLifecycleComponentTest {
         assertEquals(Events.OFF, fixture.removed);
         catalog.close(); assertEquals(4, fixture.removed.size());
     }
+
     @Test void identicalErrorsNeverCauseSelfSuppressionOrSkipRemoval() {
         var fixture = new Events(); var shared = new AssertionError("shared");
         fixture.cleanup.put("offRequest", shared); fixture.cleanup.put("offResponse", shared);
@@ -33,6 +34,7 @@ class ShopCatalogLifecycleComponentTest {
         assertSame(shared, assertThrows(AssertionError.class, catalog::close));
         assertEquals(Events.OFF, fixture.removed); assertEquals(0, shared.getSuppressed().length);
     }
+
     @ParameterizedTest @ValueSource(ints={1,2,3,4})
     void eachPartialAcquisitionKeepsItsPrimaryAndEveryCleanupFailure(int failAt) {
         var fixture = new Events(); fixture.failAt=failAt;
@@ -42,6 +44,7 @@ class ShopCatalogLifecycleComponentTest {
         assertEquals(Events.OFF, fixture.removed);
         assertEquals(3, fixture.primary.getSuppressed().length);
     }
+
     @Test void retainedCallbacksNeverReadRequestsWhileAttachingOrAfterClose() {
         var fixture = new Events(); fixture.fireDuringAttach=true;
         var catalog = fixture.open(); assertEquals(0, fixture.reads);
@@ -73,7 +76,9 @@ class ShopCatalogLifecycleComponentTest {
             return null;
         });
         @SuppressWarnings("unchecked") Consumer<Request> callback(){return (Consumer<Request>)callbacks.get("onRequest");}
+
         Request unavailable(){return fake(Request.class,(name,args)->{reads++;throw new IllegalStateException("request unavailable");});}
+
         ShopCatalogReadiness open(){
             var home=URI.create("http://localhost/");
             return new ShopCatalogReadiness(page,home,home.resolve("products"),new PlaywrightActionSequence());

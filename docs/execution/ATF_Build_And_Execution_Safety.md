@@ -191,7 +191,7 @@ care nu este director refuză lotul fără modificări live. Preflight-ul nu cre
 părinții lipsă; directoarele se creează numai pentru fișierul executat.
 Execuția revalidează fiecare destinație; un eșec I/O ori drift apărut ulterior
 poate lăsa un lot parțial promovat. Atomicitatea rămâne per fișier, fără rollback
-al lotului; probele permanente sunt la [Core](ATF_Core_Consumer.md).
+al lotului; probele permanente sunt la [Core](../architecture/ATF_Core_Consumer.md).
 
 - Verificați și recitiți starea efectivă după orice eroare; nu interpretați
   excepția ca dovadă că niciun fișier nu s-a schimbat.
@@ -399,7 +399,7 @@ An intentional `PLAYWRIGHT_NODEJS_PATH` override is a separate environment exper
 | Native operation | retain its original deadline, strict actionability, trusted-event and negative oracles |
 | Resource failures | capture, startup and cleanup remain distinct from an unconfirmed business postcondition |
 
-[The UI owner README](../atf-ui/README.md) defines fixture preparation and
+[The UI owner README](../../atf-ui/README.md) defines fixture preparation and
 native input limits. A different runtime's result is not silently substituted
 for SDK-default Maven/IDE acceptance.
 

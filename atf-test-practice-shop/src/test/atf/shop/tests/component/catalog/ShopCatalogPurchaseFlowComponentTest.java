@@ -83,10 +83,15 @@ class ShopCatalogPurchaseFlowComponentTest {
             return new ShopPurchaseCheckpoint(step.keyword(), step.title(), List.of(
                     new AtfAssertion("Screen contract", "configured value", actual, "configured value".equals(actual))));
         }
+
         @Override public ShopPurchaseCheckpoint openHome() { return observe(0); }
+
         @Override public ShopPurchaseCheckpoint inspectFilters() { return observe(1); }
+
         @Override public ShopPurchaseCheckpoint inspectProductGrid() { return observe(2); }
+
         @Override public ShopPurchaseCheckpoint openSelectedProduct() { return observe(3); }
+
         @Override public void addConfiguredQuantity() { calls.add("add"); }
     }
 }

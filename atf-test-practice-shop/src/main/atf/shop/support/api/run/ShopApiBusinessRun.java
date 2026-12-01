@@ -33,13 +33,18 @@ public final class ShopApiBusinessRun {
     }
     public record Result(List<ShopApiReportValidation> validations) {
         public Result { validations = List.copyOf(validations); }
+
         public boolean passed() { return validations.stream().allMatch(ShopApiReportValidation::passed); }
     }
     public interface Audit extends AutoCloseable {
         void observed(ApiExecutionResult execution);
+
         void requestFailed(ApiRequest request, Throwable failure);
+
         void validation(ShopApiReportValidation validation);
+
         void failed(Throwable failure);
+
         @Override void close();
     }
     private final Supplier<ShopApiClient> clients;
@@ -135,10 +140,12 @@ public final class ShopApiBusinessRun {
         validations.add(validation);
         audit.validation(validation);
     }
+
     private static atf.shop.support.api.ShopApiNetworkJournal.Exchange exchange(
             ApiExecutionResult result, long sequence, String phase) {
         return ShopApiExecutionExchange.from(result, sequence, phase);
     }
+
     private static String categoryId(String body) {
         var json = ShopJsonEvidence.parse(body);
         String id = json == null ? "" : json.path(ShopApiJsonField.CATEGORY.wireValue())

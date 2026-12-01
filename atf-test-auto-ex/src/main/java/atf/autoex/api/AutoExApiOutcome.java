@@ -20,5 +20,6 @@ public enum AutoExApiOutcome {
     }
 
     public int responseCode() { return responseCode; }
+
     public String message() { return message; }
 }

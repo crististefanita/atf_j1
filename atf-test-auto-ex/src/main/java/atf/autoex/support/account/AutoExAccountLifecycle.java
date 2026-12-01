@@ -45,7 +45,9 @@ public final class AutoExAccountLifecycle {
     }
 
     public boolean creationWasAttempted() { return state != State.UNTRACKED; }
+
     public boolean creationWasConfirmed() { return state == State.CREATED; }
+
     public boolean deletionWasConfirmed() { return state == State.DELETED; }
 
     private enum State { UNTRACKED, CREATE_ATTEMPTED, CREATED, DELETE_STARTED, DELETED }

@@ -53,8 +53,10 @@ class AutoExCheckoutUiGateComponentTest {
         String registeredName;
         List<AtfAssertion> gateRows = List.of();
         Probe(String mode) { this.mode = mode; }
+
         AutoExPurchaseSession session() { return (AutoExPurchaseSession) Proxy.newProxyInstance(
                 AutoExPurchaseSession.class.getClassLoader(), new Class<?>[]{AutoExPurchaseSession.class}, this); }
+
         public Object invoke(Object proxy, Method method, Object[] args) {
             return switch (method.getName()) {
                 case "accountLifecycle" -> lifecycle;
@@ -76,6 +78,7 @@ class AutoExCheckoutUiGateComponentTest {
                 default -> throw new AssertionError("Unexpected page capability: " + method.getName());
             };
         }
+
         private String text(String selector) {
             if (selector.equals(AutoExSelectors.ACCOUNT_RESULT_HEADING)) return "ACCOUNT CREATED!";
             if (selector.equals(AutoExSelectors.LOGGED_IN_NAME)) return mode.equals("foreign") ? "other customer" : registeredName;

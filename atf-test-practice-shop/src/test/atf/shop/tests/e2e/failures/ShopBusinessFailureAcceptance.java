@@ -164,11 +164,14 @@ public abstract class ShopBusinessFailureAcceptance {
     }
     public abstract static class Failure {
         protected abstract Point point();
+
         @Test void businessFailure(atf.shop.tests.support.ShopE2eTestSupport.E2eHarness harness) { execute(point(),true,harness,getClass().getSimpleName()); }
     }
     public abstract static class Healthy {
         @Test @Order(1) void account(atf.shop.tests.support.ShopE2eTestSupport.E2eHarness harness) { execute(Point.ACCOUNT,false,harness,getClass().getSimpleName()+"-account"); }
+
         @Test @Order(2) void cart(atf.shop.tests.support.ShopE2eTestSupport.E2eHarness harness) { execute(Point.CART,false,harness,getClass().getSimpleName()+"-cart"); }
+
         @Test @Order(3) void purchase(atf.shop.tests.support.ShopE2eTestSupport.E2eHarness harness) { execute(Point.PURCHASE,false,harness,getClass().getSimpleName()+"-purchase"); }
     }
     public abstract static class HealthyBoundaries {
@@ -194,6 +197,7 @@ public abstract class ShopBusinessFailureAcceptance {
                 if(request.method().equals("DELETE") && path.startsWith("/users"))deletions.incrementAndGet();
             });
         }
+
         void rethrowUnexpectedFailure() {
             boolean intended=negative && injections==1 && primary!=null && primary.getClass()==IllegalStateException.class
                     && Objects.toString(primary.getMessage(),"").contains(point==Point.AFTER_SETUP?ShopBusinessFault.AFTER_SETUP_MESSAGE:"Page validation failed: "+expectedCheckpoint());
@@ -202,6 +206,7 @@ public abstract class ShopBusinessFailureAcceptance {
                 if(primary instanceof Error error)throw error;
             }
         }
+
         void verify() {
             rethrowUnexpectedFailure();
             assertEquals(1,nativeCloses.get(),point+": real context closes exactly once");
@@ -223,6 +228,7 @@ public abstract class ShopBusinessFailureAcceptance {
             int expectedOrders=accountOnly||negative&&point==Point.CART?0:1;
             assertEquals(expectedOrders,payments.get(),point+": confirmation cannot run past a failed cart gate");
         }
+
         String expectedCheckpoint() {
             return switch(point) {
                 case ACCOUNT -> "the owned account remains visible after setup";

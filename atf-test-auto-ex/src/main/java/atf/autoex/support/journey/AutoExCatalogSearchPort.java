@@ -10,5 +10,6 @@ import java.util.List;
 /** Catalog search journey capabilities; it cannot inspect or publish API exchanges. */
 public interface AutoExCatalogSearchPort extends AutoExHomePagePort, AutoExCatalogPagePort {
     String currentUrl();
+
     void checkpoint(AutoExTraceStep step, List<AtfAssertion> assertions);
 }

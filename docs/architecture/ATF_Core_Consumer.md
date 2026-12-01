@@ -72,7 +72,7 @@ flowchart LR
 
 Reporting controlează identitatea raportului, timpii capturați și publicați,
 aserțiunile și disclosures. Integrarea Core și acceptanța aplicației sunt
-distincte de contractul Reporting. [Atlasul bibliotecii Reporting](ATF_Reporting_Library_Atlas.md)
+distincte de contractul Reporting. [Atlasul bibliotecii Reporting](../reporting/ATF_Reporting_Library_Atlas.md)
 descrie contractul observabil.
 
 ## Documente JSON complete și dovezi fidele

@@ -31,10 +31,13 @@ final class DelayedOrderFixture implements AutoCloseable {
         });
         server.start();
     }
+
     String origin() { return "http://api.practicesoftwaretesting.com:" + server.getAddress().getPort(); }
+
     private static void send(com.sun.net.httpserver.HttpExchange exchange, int status, String type, String body) throws java.io.IOException {
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8); exchange.getResponseHeaders().set("Content-Type", type);
         exchange.sendResponseHeaders(status, bytes.length); exchange.getResponseBody().write(bytes); exchange.close();
     }
+
     public void close() { release.countDown(); server.stop(0); workers.close(); }
 }

@@ -88,10 +88,12 @@ public final class AutoExInvoiceDownload {
         var busy = page.locator(AutoExSelectors.STORE_BUSY_MESSAGE_LOCATOR);
         return busy.count() == 1 && busy.isVisible();
     }
+
     private static boolean sameOrigin(URI first, URI second) {
         return Objects.equals(first.getScheme(), second.getScheme()) && Objects.equals(first.getHost(), second.getHost())
                 && port(first) == port(second);
     }
+
     private static int port(URI uri) { return uri.getPort() >= 0 ? uri.getPort() : "https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80; }
     private record Receipt(String method, URI uri, int status) { }
 }

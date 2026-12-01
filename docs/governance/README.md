@@ -1,0 +1,41 @@
+# Guvernanță și îmbunătățire controlată
+
+## Pe scurt
+
+Guvernanța detectează abateri reproductibile; mentenanța decide corecția minimă. O suită verde dovedește criteriile executate, fără să certifice automat scenarii UI sau acceptarea în IntelliJ.
+
+~~~mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
+flowchart LR
+  Scan["Surse"] -->|verifică| Gate["Reguli"]
+  Gate -->|localizează| Finding["Abatere"]
+  Finding -->|ghidează| Repair["Corecție"]
+  Repair -->|validează| Proof["Probe"]
+  Proof -->|actualizează| Owner["Contracte"]
+~~~
+
+<details>
+<summary><strong>Legendă — de la abatere la contract verificat</strong></summary>
+
+Inventarul folosește sursele declarate în POM și documentele deținute de proiect. Un diagnostic indică fișierul, regula și remediul; testele păstrează un caz invalid și repararea lui reală. Revizia umană confirmă sensul, randarea unde este relevantă și promovarea selectivă.
+
+</details>
+
+## Reguli și verificări
+
+| Limită | Verificare permanentă |
+|---|---|
+| Maximum opt clase în fiecare pachet de teste | AtfPackageCohesionGovernanceTest; fără derogări de dimensiune în teste |
+| Maximum opt intrări directe în fiecare grup de documentație | DocumentationOrganizationGovernanceTest; documente, index și subgrupuri |
+| Linie goală între metode sau constructori adiacenți | AtfSourceReadabilityGovernanceTest și JavaMethodSpacingTest; analiză sintactică JDK |
+| Feedback activ fără secțiuni închise | DocumentationContextArtifactGovernanceTest; regulile stabile rămân la proprietar |
+| Reguli păstrate în suita standard | CodeGovernanceSuiteCoverageTest; eliminările deliberate sunt detectate |
+
+## Verificare și întreținere
+
+- Rulează [suita de guvernanță](../../atf-tests/README.md) în [staging izolat](../execution/ATF_Build_And_Execution_Safety.md).
+- Înregistrează schimbările de teste în [controalele explicite](ATF_Test_Changes_Baseline.md); păstrează oracolele existente.
+- Mută regulile stabile la proprietarul lor și păstrează în [feedback](../feedback/README.md) numai diferențele deschise și criteriile de închidere.
+- Limitele numerice nu înlocuiesc coeziunea OOP sau revizia semantică; nu genera automat refactorizări ori note de acceptare.
+
+[Indexul documentației](../README.md)

@@ -16,11 +16,11 @@ verificabilă.
 | Întrebarea | Document owner | Conține |
 |---|---|---|
 | Cum proiectez modulele, clasele și testele? | [README_Atf_CodeBestPractices.md](README_Atf_CodeBestPractices.md) | OOP, boundary-uri, modele, constante, CSS/JavaScript, layere de test |
-| Cum aleg layer-ul și dovedesc o schimbare? | [ATF_Testing_Guide.md](ATF_Testing_Guide.md) | matrice module × layer, proof UI/API și selecția testelor |
+| Cum aleg layer-ul și dovedesc o schimbare? | [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md) | matrice module × layer, proof UI/API și selecția testelor |
 | Cum scriu și mențin documentația? | [README_Atf_DocumentationBestPractices.md](README_Atf_DocumentationBestPractices.md) | structură, diagrame, tabele, naming, feedback și linkuri |
-| Ce gap-uri sunt încă active? | [feedback/README.md](feedback/README.md) | ToDo-uri, owneri și criterii de închidere |
-| Care este arhitectura modulelor? | [ATF_Architecture.md](ATF_Architecture.md) | module, dependențe și direcția boundary-urilor |
-| Cum se verifică build-ul și sincronizarea? | [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) | staging, build, browser gate și sync live |
+| Ce gap-uri sunt încă active? | [feedback/README.md](../feedback/README.md) | ToDo-uri, owneri și criterii de închidere |
+| Care este arhitectura modulelor? | [ATF_Architecture.md](../architecture/ATF_Architecture.md) | module, dependențe și direcția boundary-urilor |
+| Cum se verifică build-ul și sincronizarea? | [ATF_Build_And_Execution_Safety.md](../execution/ATF_Build_And_Execution_Safety.md) | staging, build, browser gate și sync live |
 
 ## Regula comună: contract stabil, feedback dinamic
 
@@ -67,10 +67,10 @@ afectat. Acest index trebuie să rămână scurt și stabil.
 
 | Ce schimbi | Probă de pornire | Limită |
 |---|---|---|
-| Cod și boundary | [WholeAtfGovernanceSuiteTest](../atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java) și [acoperirea gate-urilor de cod](../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifică regula guvernată, nu toate comportamentele aplicației |
-| README și legende | [gate-ul README principal](../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) și [validatorii documentari](README_Atf_DocumentationBestPractices.md#verificarea-editorială-la-owner) | structura validă cere în continuare confruntare cu sursa live |
-| Test protejat | [Politica testChanges](../atf-tests/README.md#guvernanța-schimbării-testelor) | o schimbare editorială nu autorizează relaxarea testului |
+| Cod și boundary | [WholeAtfGovernanceSuiteTest](../../atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java) și [acoperirea gate-urilor de cod](../../atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java) | verifică regula guvernată, nu toate comportamentele aplicației |
+| README și legende | [gate-ul README principal](../../atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java) și [validatorii documentari](README_Atf_DocumentationBestPractices.md#verificarea-editorială-la-owner) | structura validă cere în continuare confruntare cu sursa live |
+| Test protejat | [Politica testChanges](../../atf-tests/README.md#guvernanța-schimbării-testelor) | o schimbare editorială nu autorizează relaxarea testului |
 
-Gate-ul se execută în [TMP](ATF_Build_And_Execution_Safety.md), prin comanda
-[ATF Tests](../atf-tests/README.md#verificare-rapidă). Nu copiați checklist-ul
+Gate-ul se execută în [TMP](../execution/ATF_Build_And_Execution_Safety.md), prin comanda
+[ATF Tests](../../atf-tests/README.md#verificare-rapidă). Nu copiați checklist-ul
 în README-ul fiecărui modul; documentați acolo doar aplicarea lui concretă.

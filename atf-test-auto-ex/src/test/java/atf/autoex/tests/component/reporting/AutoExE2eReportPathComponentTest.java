@@ -84,6 +84,7 @@ class AutoExE2eReportPathComponentTest {
         assertTrue(html.contains("EFFECTIVE SELECTION COUNT"), "Real E2E reports include discovery metadata");
         assertFalse(html.contains("unavailable (no active TestPlan)"), "The Kit listener is active in the real composition");
     }
+
     private static Set<Path> reports(Path directory) throws Exception {
         try (var files = Files.walk(directory)) {
             return files.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".html"))
@@ -91,6 +92,7 @@ class AutoExE2eReportPathComponentTest {
                     .map(p -> p.toAbsolutePath().normalize()).collect(java.util.stream.Collectors.toCollection(HashSet::new));
         }
     }
+
     private static void restore(String key, String value) {
         if (value == null) System.clearProperty(key); else System.setProperty(key, value);
     }
@@ -99,6 +101,7 @@ class AutoExE2eReportPathComponentTest {
             String actual = run.currentUrl();
             run.checkpoint(new AutoExTraceStep() {
                 public AtfGherkinKeyword keyword() { return AtfGherkinKeyword.THEN; }
+
                 public String title() { return "local fixture remains on about:blank"; }
             }, List.of(new AtfAssertion("Local fixture", "about:blank", actual, "about:blank".equals(actual))));
         }

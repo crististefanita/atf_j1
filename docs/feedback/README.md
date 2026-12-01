@@ -11,7 +11,9 @@ reproducere locală.
 
 | Constatare | Responsabil local | Dovada următoare |
 |---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | reproduce confirmarea coșului public cu un browser nou |
+| [UI-PLAYWRIGHT-COHESION](ATF_Code_Quality_Feedback.md#ui-playwright-cohesion--nouă-clase-în-aceeași-limită-publică) | Adaptorul Playwright | separare semantică fără extinderea API-ului; păstrează testele de ciclu de viață și buget |
+| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | monitorizează; la reapariție compară modalul și urma de rețea cu rularea Extent focalizată în browser nou |
+| [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Limita suitei Shop | mută invariabilele fără pagină în componente; păstrează limita de 1.100 ms și califică toate cazurile browser |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Configurarea lansării consumerilor | rulează componentele recovery din IntelliJ și validează artefactele emise cu acceptanța browser existentă |
 
 ## Backlog de proiectare AI amânat
@@ -25,9 +27,9 @@ livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse
 | Contract | Responsabil |
 |---|---|
 | Identitatea bibliotecilor și acceptanța locală | [Catalogul bibliotecilor](../../lib/README.md) și testele modulelor |
-| Reporting și dovezile lansării | [Ghidul testării](../ATF_Testing_Guide.md) și README-urile modulelor consumer |
-| Dovezi screenshot complete | [Contractul de captură](../ATF_Evidence_Capture_Contract.md) |
-| Documentația și edițiile de limbă | [Standardul documentar](../README_Atf_DocumentationBestPractices.md) |
+| Reporting și dovezile lansării | [Ghidul testării](../execution/ATF_Testing_Guide.md) și README-urile modulelor consumer |
+| Dovezi screenshot complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
+| Documentația și edițiile de limbă | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
 
 ## Înregistrează o observație despre bibliotecă
 
@@ -42,5 +44,5 @@ livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse
 
 Mută regula stabilă în README-ul relevant și elimină o constatare numai după ce
 trece dovada de închidere. Controalele verificate ale testelor și bazele lor Git
-rămân în [baseline](../ATF_Test_Changes_Baseline.md); nu deduce o rulare nouă din
+rămân în [baseline](../governance/ATF_Test_Changes_Baseline.md); nu deduce o rulare nouă din
 copierea unui director sau redenumirea unui artefact.

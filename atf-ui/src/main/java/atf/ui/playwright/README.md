@@ -64,7 +64,7 @@ navigării, apoi pointer la 850 ms. Runtime-ul nu primește un warm-up implicit.
 | Contract | Probă de pornire |
 |---|---|
 | vocabular și înregistrarea acțiunilor | [PlaywrightActionSequenceTest](../../../../../test/java/atf/ui/playwright/PlaywrightActionSequenceTest.java) |
-| first-frame preparation and its independent deadline | [clock contracts](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java) / [native pixels and refusals](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java) |
+| first-frame preparation and its independent deadline | [clock contracts](../../../../../test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java) / [native pixels and refusals](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java) |
 | pointer trusted, focus, captură și refuz la 70% | [PlaywrightPointerGeometryComponentTest](../../../../../test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java) |
 | download, eveniment și cleanup | [PlaywrightDownloadComponentTest](../../../../../test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java) |
 | continuitatea selectului și refuzul replay-ului | [PlaywrightSelectContinuityComponentTest](../../../../../test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java) |
@@ -78,4 +78,4 @@ Callback-ul verifică `active()` înaintea oricărui acces la request/response/f
 Contractul scope-ului este la [UI](../../../../../../README.md#scope-ul-listener-elor-de-observație);
 inspectorul de rețea își păstrează separat ownership-ul și ordinea de release.
 
-Continuă orientarea în [ghidul modulului UI](../../../../../../../atf-ui/README.md).
+Continuă orientarea în [ghidul modulului UI](../../../../../../README.md).

@@ -12,8 +12,11 @@ import static atf.ui.recovery.UiRecoveryTrace.*;
 public final class UiRecoveryLoop {
     public interface Observation {
         boolean currentDocument();
+
         boolean conflictingRequest();
+
         Optional<UiRecoverySignal> signal();
+
         default Optional<Throwable> failure() { return Optional.empty(); }
     }
     @FunctionalInterface public interface Wait { void pause(Duration delay) throws InterruptedException; }
@@ -35,9 +38,11 @@ public final class UiRecoveryLoop {
         this.wallClock = Objects.requireNonNull(wallClock); this.wait = Objects.requireNonNull(wait); this.sink = Objects.requireNonNull(sink);
         started = ticks.getAsLong(); capturedAt = wallClock.instant();
     }
+
     public Duration remaining() {
         return Duration.ofNanos(Math.max(0, policy.totalTimeout().toNanos() - elapsed().toNanos()));
     }
+
     public UiRecoveryTrace await(Observation observation, Supplier<Dom> probe) {
         if (evaluated) throw new IllegalStateException("A recovery scope is single-use");
         evaluated = true;
@@ -104,6 +109,7 @@ public final class UiRecoveryLoop {
         }
         throw new IllegalStateException("Recovery attempt accounting failed");
     }
+
     private Duration retryAfter(UiRecoverySignal signal) {
         if (signal.kind() != UiRecoverySignal.Kind.RESPONSE || !Set.of(429, 502, 503, 504).contains(signal.status()) || signal.retryAfter().isEmpty()) return Duration.ZERO;
         String value = signal.retryAfter();
@@ -112,27 +118,34 @@ public final class UiRecoveryLoop {
         Duration delay = Duration.between(wallClock.instant(), until);
         return delay.isNegative() ? Duration.ZERO : delay;
     }
+
     private UiRecoveryTrace emit(UiRecoveryTrace trace) { sink.accept(trace); return trace; }
+
     private UiRecoveryException terminal(int attempt, Decision decision, Reason reason, Duration probe, Optional<UiRecoverySignal> signal) {
         var trace = trace(attempt, decision, reason, probe, Duration.ZERO, signal);
         var failure = new UiRecoveryException(trace);
         try { sink.accept(trace); } catch (RuntimeException | Error secondary) { failure.addSuppressed(secondary); }
         return failure;
     }
+
     private CancellationException interrupted(int attempt, Duration probe, Duration backoff, Optional<UiRecoverySignal> signal) {
         var failure = new CancellationException("BE recovery observation interrupted; no action replay");
         try { emit(trace(attempt, Decision.ABORTED, Reason.INTERRUPTED, probe, backoff, signal)); }
         catch (RuntimeException | Error secondary) { failure.addSuppressed(secondary); }
         return failure;
     }
+
     private UiRecoveryTrace trace(int attempt, Decision decision, Reason reason, Duration probe, Duration backoff, Optional<UiRecoverySignal> signal) {
         return new UiRecoveryTrace(operation.name(), attempt, decision, reason, signal, probe, backoff, elapsed(), policy.source());
     }
+
     private Duration elapsed() { return since(started); }
+
     private Duration since(long start) {
         long nanos = ticks.getAsLong() - start;
         if (nanos < 0) throw new IllegalStateException("Recovery monotonic clock moved backwards");
         return Duration.ofNanos(nanos);
     }
+
     private static Duration max(Duration a, Duration b) { return a.compareTo(b) >= 0 ? a : b; }
 }

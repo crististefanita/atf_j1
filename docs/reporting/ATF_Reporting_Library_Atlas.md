@@ -1,7 +1,7 @@
 # Reporting ca bibliotecă — atlasul integrării consumerului
 
 Coordonatele curente, hash-urile și acceptanța consumerului sunt înregistrate în
-[proveniența bibliotecii](../lib/library-provenance.json). Atlasul descrie contractul
+[proveniența bibliotecii](../../lib/library-provenance.json). Atlasul descrie contractul
 Reporting exercitat de J1 și limitele sale observabile de integrare.
 
 ## Pe scurt
@@ -19,8 +19,8 @@ sursa bibliotecii face parte din reactorul J1.
 
 ## Identitatea bibliotecii
 
-Versiunea este declarată în [POM-ul J1](../pom.xml); [lib](../lib) conține
-perechile Core și Reporting JAR/POM, direct în folder. [Proveniența](../lib/library-provenance.json) păstrează
+Versiunea este declarată în [POM-ul J1](../../pom.xml); [lib](../../lib) conține
+perechile Core și Reporting JAR/POM, direct în folder. [Proveniența](../../lib/library-provenance.json) păstrează
 hash-urile binarului/POM-ului, amprenta intrărilor și catalogul probelor native.
 
 Amprenta identifică inputurile pachetului fără a transporta sursa bibliotecii
@@ -66,8 +66,8 @@ flowchart LR
 |---|---|---|
 | `AtfReportPorts` | Session → Scenario → Phase → pași/request/validation | extensia JUnit și ownerul sesiunii |
 | `ExtentReportSession`, `HtmlReportSession` | două renderere peste faptele publicate | alegerea output-ului și finalizarea |
-| `UiExtentReportOptions`, `UiExtentReportSession` | checkpoint-uri și profil UI/API | [fabrica Shop](../atf-test-practice-shop/src/main/atf/shop/runtime/ShopRunReportFactory.java), [runtime AutoEx](../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) |
-| `AtfAssertion`, `AssertionAuditReport` | rezultate deja evaluate | [auditul Kit](../lib/README.TestKit.md#scope-și-integrare) |
+| `UiExtentReportOptions`, `UiExtentReportSession` | checkpoint-uri și profil UI/API | [fabrica Shop](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopRunReportFactory.java), [runtime AutoEx](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) |
+| `AtfAssertion`, `AssertionAuditReport` | rezultate deja evaluate | [auditul Kit](../../lib/README.TestKit.md#scope-și-integrare) |
 | `ReportRequest`, `ReportResponse`, `ReportExecutionEvidence` | exchange și execuție terminală | mapperul main al consumerului |
 | `ReportEnvironmentSnapshot`, `ReportingSettings` | metadata și limite de display | composition root și configurație |
 
@@ -139,7 +139,7 @@ Callerul evaluează comparația o singură dată, din expected independent și
 actual observat. Rendererul conservă FAIL/SKIP și nu reevaluează egalitatea
 din textul scurtat; un părinte PASS ori cleanup-ul reușit nu șterg un FAIL.
 
-[Auditul componentelor](ATF_Testing_Guide.md#auditul-componentelor-consumerilor)
+[Auditul componentelor](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor)
 păstrează comparația și pasul standard colapsabil. Unit tests au propriul
 contract, fără pași E2E artificiali.
 
@@ -151,7 +151,7 @@ comparația, lungimea sursei Java ori un prompt.
 
 `ReportEnvironmentSnapshot` furnizează System din câmpuri permise. Viewport-ul
 cerut și zoom-ul configurat nu substituie măsurarea CSS/DPR a browserului;
-consumerul adaptează [configurația sa](ATF_Test_Infrastructure_Annotations.md).
+consumerul adaptează [configurația sa](../execution/ATF_Test_Infrastructure_Annotations.md).
 
 ## Schimb API și identitate
 
@@ -179,8 +179,8 @@ Măsoară execuția, capturile și publicarea la ownerii lor; agregarea request-
 nu este automat durata E2E. Transportă timing-ul typed, păstrând necunoscutul
 distinct de zero; modelele și randarea lui provin din biblioteca selectată.
 
-[Runtime AutoEx](../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md)
-și [suportul Shop](../atf-test-practice-shop/src/main/atf/shop/support/README.md)
+[Runtime AutoEx](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md)
+și [suportul Shop](../../atf-test-practice-shop/src/main/atf/shop/support/README.md)
 arată adaptoarele locale.
 
 ## Diagnostice și navigare
@@ -220,7 +220,7 @@ Reporting primește faptele typed ori rândurile INFO adaptate; succesul observa
 nu rescrie un FAIL și nu autorizează replay-ul mutației.
 
 Operația, încercarea, cauza, bugetul și corelarea se conservă la adaptor.
-Proiecția neutră are [owner Reporting](feedback/ATF_Reporting_Feedback.md);
+Proiecția neutră are [owner Reporting](../feedback/ATF_Reporting_Feedback.md);
 J1 repară pierderea produsă de callerul său.
 
 ## Componente și raport comun
@@ -248,8 +248,8 @@ sursa bibliotecii și fișierele din JAR nu se repară în `lib`.
 
 ## Profil explicit și surse temporale
 
-[Ghidul bibliotecii Reporting](../lib/README.Reporting.md) separă intenția
+[Ghidul bibliotecii Reporting](../../lib/README.Reporting.md) separă intenția
 callerului de inspecția artefactului; apelul legacy rămâne Extent/HTTP.
-[Proveniența curentă a bibliotecii](../lib/library-provenance.json) identifică
+[Proveniența curentă a bibliotecii](../../lib/library-provenance.json) identifică
 binarul selectat și acceptanța consumerului; acest reactor descrie contractul
 bibliotecii și verifică folosirea octeților selectați.

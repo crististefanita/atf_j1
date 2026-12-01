@@ -22,6 +22,7 @@ class UiObservedQueryFingerprintComponentTest {
             assertEquals(2,inspector.signatureCounts().size());assertEquals(2,inspector.signatureCounts().get(first.requestSignature()));
         }
     }
+
     private static UiNetworkObservation observed(String query,long sequence) {
         return new UiNetworkObservation(sequence,Instant.EPOCH,"GET","https://fixture.invalid/products?"+query,
                 "/products",200,Map.of(),Map.of(),"","{}","none","none","fixture","UI_BROWSER","",true,"");

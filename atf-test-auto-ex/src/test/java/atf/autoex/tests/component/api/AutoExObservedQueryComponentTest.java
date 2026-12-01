@@ -23,6 +23,7 @@ class AutoExObservedQueryComponentTest {
             assertEquals("fixture",first.trace().service());
         }
     }
+
     private static UiNetworkObservation observed(String query,long sequence) {
         return new UiNetworkObservation(sequence,Instant.EPOCH,"GET","https://fixture.invalid/products?"+query,
                 "/products",200,Map.of(),Map.of(),"","{}","none","none","fixture","UI_BROWSER","",true,"");

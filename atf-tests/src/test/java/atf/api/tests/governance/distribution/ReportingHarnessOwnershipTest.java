@@ -18,6 +18,7 @@ public class ReportingHarnessOwnershipTest {
         var ownership = ReportingHarnessOwnership.read(live);
         ownership.inspect(() -> ownership.requireFile(live.resolve("atf-reporting-tests/pom.xml")));
     }
+
     @Test void declaredSourceAuditsRetainMissingFileAndOriginalFailureControls() throws Exception {
         DeploymentFixture.prepare(root, true);
         var ownership = ReportingHarnessOwnership.read(root);
@@ -28,6 +29,7 @@ public class ReportingHarnessOwnershipTest {
         Files.delete(file);
         assertThrows(AssertionError.class, () -> ownership.requireFile(file));
     }
+
     @ParameterizedTest @ValueSource(strings = {"atf-core", "atf-test-auto-ex"})
     void externalOwnershipRejectsCopiedHarnessPackages(String module) throws Exception {
         prepareExternal();
@@ -40,10 +42,12 @@ public class ReportingHarnessOwnershipTest {
         ownership.inspect(() -> fail("The harness is external"));
         ownership.requireFile(root.resolve("atf-reporting-tests/pom.xml"));
     }
+
     @Test void undeclaredHarnessCannotMasqueradeAsExternalOwnership() throws Exception {
         prepareExternal();Files.createDirectory(root.resolve("atf-reporting-tests"));
         assertThrows(IllegalStateException.class, () -> ReportingHarnessOwnership.read(root));
     }
+
     private void prepareExternal() throws Exception {
         DeploymentFixture.prepare(root, false);
         Path pom = root.resolve("pom.xml");

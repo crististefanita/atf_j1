@@ -27,19 +27,25 @@ public final class UiRequestTimeline implements AutoCloseable {
             throw failure;
         }
     }
+
     /** Explicit start seam for an adapter that already observed the request beginning. */
     public synchronized UiRequestIdentity begin() {
         if (closed) throw new IllegalStateException("Request timeline is closed");
         return new UiRequestIdentity(scope, ++started);
     }
+
     public synchronized UiRequestIdentity marker() {
         // A passive browser round trip drains earlier queued request-start events before the action fence.
         if (page != null) page.title();
         return new UiRequestIdentity(scope, started);
     }
+
     public synchronized Optional<UiRequestIdentity> identity(Request request) { return Optional.ofNullable(active.get(request)); }
+
     public synchronized void forget(Request request) { active.remove(request); }
+
     private synchronized void observe(Request request) { if (!closed && request != null) active.put(request, begin()); }
+
     @Override public synchronized void close() {
         if (closed) return;
         closed = true;

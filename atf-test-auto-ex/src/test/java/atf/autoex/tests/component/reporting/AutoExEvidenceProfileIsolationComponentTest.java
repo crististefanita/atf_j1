@@ -112,6 +112,7 @@ class AutoExEvidenceProfileIsolationComponentTest {
             String actual = observe(run.page(), getClass().getSimpleName().endsWith("Success"));
             run.checkpoint(new atf.autoex.support.trace.AutoExTraceStep() {
                 public AtfGherkinKeyword keyword() { return AtfGherkinKeyword.THEN; }
+
                 public String title() { return "Profile HTTP response"; }
             }, List.of(new AtfAssertion("Profile HTTP response", "200", actual, "200".equals(actual))));
         }

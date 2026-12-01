@@ -63,8 +63,12 @@ public final class ShopCatalogReadinessFixture implements AutoCloseable {
     }
 
     public URI home(String method) { return URI.create(origin() + "/?mode=" + mode + "&method=" + method); }
+
     public URI endpoint() { return URI.create(origin() + "/products"); }
+
     public void readinessStarted() { readinessStarted.countDown(); }
+
     private String origin() { return "http://127.0.0.1:" + server.getAddress().getPort(); }
+
     @Override public void close() { try {server.stop(0);} finally {workers.shutdownNow();} }
 }

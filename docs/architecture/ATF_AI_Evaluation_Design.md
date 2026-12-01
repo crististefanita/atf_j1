@@ -14,10 +14,10 @@ nu propun un modul Maven suplimentar.
 
 | Tip de informație | Sursă autoritară |
 |---|---|
-| API implementat și probe | [ATF Validation](../atf-validation/README.md#comparatorul-ai--contract-implementat) |
-| Gap, scor de readiness și următoarea probă | [Feedback AI](feedback/README_AI_Evaluation.md) |
+| API implementat și probe | [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat) |
+| Gap, scor de readiness și următoarea probă | [Feedback AI](../feedback/README_AI_Evaluation.md) |
 | Modele țintă, separări și condiții de adoptare | acest design |
-| Reguli generale deja executabile | [ATF Tests](../atf-tests/README.md), [ghidul de testare](ATF_Testing_Guide.md) |
+| Reguli generale deja executabile | [ATF Tests](../../atf-tests/README.md), [ghidul de testare](../execution/ATF_Testing_Guide.md) |
 
 Se preiau contracte observabile și pattern-uri, nu business, scoruri sau
 orchestrarea codebase-urilor de referință. Designul nu autorizează generare de
@@ -37,9 +37,9 @@ scheme în partea țintă nu înseamnă că API-ul este implementat.
 | Limita curentă | [41–42](#41-regula-de-recalibrare) | recalibrare față de codul live și distincția dintre design și implementare |
 
 Pentru comportamentul deja livrat, începe cu
-[ATF Validation](../atf-validation/README.md#comparatorul-ai--contract-implementat);
+[ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat);
 pentru prioritizare și lacune, citește separat
-[feedback-ul AI](feedback/README_AI_Evaluation.md).
+[feedback-ul AI](../feedback/README_AI_Evaluation.md).
 
 ## 1. Scop și limită
 
@@ -48,7 +48,7 @@ evaluarea AI la nivel auditabil, repetabil și extensibil.
 
 Schemele din capitolele 4–18 sunt modelul țintă, nu semnăturile complete ale
 API-ului livrat. Forma implementată este documentată în
-[ATF Validation](../atf-validation/README.md#comparatorul-ai--contract-implementat);
+[ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat);
 intent/review/state, valorile normalizate separate și registrul de run nu sunt
 declarate implementate prin simpla lor prezență în scheme.
 
@@ -707,12 +707,12 @@ Comparator → snapshot și referințe → lifecycle → proiecții → regresii
 
 Fiecare increment păstrează boundary-ul precedent și cere caz nominal și
 negativ. Starea și criteriile de livrare nu se dublează aici; sunt în
-[feedback-ul activ](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+[feedback-ul activ](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 ## 20. Starea evaluatorului
 
 Cerințele nelivrate și criteriile lor sunt exclusiv în
-[gap-urile evaluatorului](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+[gap-urile evaluatorului](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 <details>
 <summary>Workflow agentic — proposal, handoff, guard-uri și plan de validare propuse</summary>
@@ -1236,18 +1236,18 @@ extind guard-urile către restul reactorului.
 ## 31. Starea workflow-ului agentic
 
 Proposal, handoff, facts și separarea scorurilor sunt urmărite în
-[gap-urile workflow-ului](feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic).
+[gap-urile workflow-ului](../feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic).
 Acest design nu este autorizație pentru implementarea claselor sau a modulelor propuse.
 
 ## 32. Surse analizate pentru această extindere
 
 ATF Java:
 
-- [`atf-tests/README.md`](../atf-tests/README.md)
-- [`atf-test-kit/README.md`](../lib/README.TestKit.md#scope-și-integrare)
+- [`atf-tests/README.md`](../../atf-tests/README.md)
+- [`atf-test-kit/README.md`](../../lib/README.TestKit.md#scope-și-integrare)
 - [`ATF_Architecture.md`](ATF_Architecture.md)
-- [`ATF_Evidence_Capture_Contract.md`](ATF_Evidence_Capture_Contract.md)
-- [`ATF_Reporting_Contract.md`](ATF_Reporting_Contract.md)
+- [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
+- [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
 
 ATF1, folosit numai ca sursă de idei:
 
@@ -1267,10 +1267,10 @@ metodologie paralelă.
 ## 33. Surse contractuale ATF
 
 - [`ATF_Architecture.md`](ATF_Architecture.md)
-- [`ATF_Evidence_Capture_Contract.md`](ATF_Evidence_Capture_Contract.md)
-- [`ATF_Reporting_Contract.md`](ATF_Reporting_Contract.md)
-- [`ATF_Testing_Guide.md`](ATF_Testing_Guide.md)
-- [`atf-ui/README.md`](../atf-ui/README.md)
+- [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
+- [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
+- [`ATF_Testing_Guide.md`](../execution/ATF_Testing_Guide.md)
+- [`atf-ui/README.md`](../../atf-ui/README.md)
 
 Implementarea vertical slice analizată live:
 
@@ -1284,7 +1284,7 @@ Implementarea vertical slice analizată live:
 ## 34. Readiness și dovezi
 
 Scorurile, capabilitățile efective și limitele se calibrează numai în
-[scorecard-ul feedback-ului](feedback/README_AI_Evaluation.md#scorecard-executiv).
+[scorecard-ul feedback-ului](../feedback/README_AI_Evaluation.md#scorecard-executiv).
 Acest document nu păstrează un al doilea set de scoruri sau rezultate de rulare.
 
 <details>
@@ -1655,15 +1655,15 @@ este agent, evaluator AI și nu decide verdictul business.
 
 ### 40.1 Vertical slice implementat — network observation pentru UI
 
-Închis și promovat în [ATF UI](../atf-ui/README.md). Inspectorul dovedește
+Închis și promovat în [ATF UI](../../atf-ui/README.md). Inspectorul dovedește
 observația traficului; nu reprezintă evaluare AI și nu autorizează replay-ul
 mutațiilor. Nu mai există un ToDo AI pentru această capabilitate.
 
 ### 40.2 Felie verticală implementată — comparator AI și dovezi despre apel
 
 Contractul executabil și probele sunt promovate în
-[ATF Validation](../atf-validation/README.md#comparatorul-ai--contract-implementat).
-Munca rămasă este indexată numai în [gap-urile active](feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator),
+[ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat).
+Munca rămasă este indexată numai în [gap-urile active](../feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator),
 inclusiv clasificarea `AMBIGUOUS`, registrul de dovezi și publicarea.
 
 ### Respingem explicit
@@ -1682,11 +1682,11 @@ inclusiv clasificarea `AMBIGUOUS`, registrul de dovezi și publicarea.
 
 Codul și probele decid livrarea. Designul se modifică numai când se schimbă
 un contract sau o decizie arhitecturală; starea, scorurile și gap-urile rămân în
-[feedback-ul activ](feedback/README_AI_Evaluation.md).
+[feedback-ul activ](../feedback/README_AI_Evaluation.md).
 
 ## 42. Limita de implementare
 
 - Compoziția agentică și configurarea sa rămân propuneri test-only, opt-in și provider-neutral, în boundary-urile existente ale J1, cu Reporting extern.
 - Inspectorul de rețea și comparatorul existent nu sunt un agent sau un vertical slice AI end-to-end.
 - Primul pilot agentic cere fixture valid/invalid și diagnostic; nu cere provider, browser sau HTML.
-- Replay-ul mutațiilor cere un contract explicit de domeniu și idempotency, conform [ATF UI](../atf-ui/README.md).
+- Replay-ul mutațiilor cere un contract explicit de domeniu și idempotency, conform [ATF UI](../../atf-ui/README.md).

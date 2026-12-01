@@ -41,9 +41,13 @@ public final class ShopLegacyMarkerFixture implements AutoCloseable {
         });
         if (generic) { journal.attach(inspector); inspector.attach(page); } else journal.attach(page);
     }
+
     public ShopApiNetworkJournal journal() { return journal; }
+
     public int activations() { return activations; }
+
     public void pendingResponse() { queued = () -> complete(begin(), 201, "old-order"); }
+
     public Request begin() {
         var request = proxy(Request.class, (method, args) -> switch (method) {
             case "url" -> URL;
@@ -56,7 +60,9 @@ public final class ShopLegacyMarkerFixture implements AutoCloseable {
         listeners.getOrDefault("Request", List.of()).forEach(listener -> listener.accept(request));
         return request;
     }
+
     public void confirm(int status) { activations++; complete(begin(), status, "current-order"); }
+
     public void complete(Request request, int status, String id) {
         var response = proxy(Response.class, (method, args) -> switch (method) {
             case "request" -> request;
@@ -69,7 +75,9 @@ public final class ShopLegacyMarkerFixture implements AutoCloseable {
         if (generic) inspector.capture(response);
         else listeners.getOrDefault("Response", List.of()).forEach(listener -> listener.accept(response));
     }
+
     @Override public void close() { inspector.close(); }
+
     private static <T> T proxy(Class<T> type, java.util.function.BiFunction<String, Object[], Object> port) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (instance, method, args) ->
                 switch (method.getName()) {

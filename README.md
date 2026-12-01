@@ -41,7 +41,7 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 | Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
 | Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
 | Inspectarea rapoartelor | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Servește HTML-ul generat în mod read-only; verdictele și acceptanța randării rămân separate. |
-| Documentație | [Markdown · Mermaid](docs/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
+| Documentație | [Markdown · Mermaid](docs/practices/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
 | Întreținerea documentației | Node.js · [instrumentele edițiilor](atf-tests/tools/documentation-editions.mjs) | Rulează separat verificările parității EN/RO și [testele lor de regresie](atf-tests/tools/documentation-editions.test.mjs). |
 
 POM-urile indicate dețin versiunile și scope-urile dependențelor. Node.js rulează instrumentele independente de întreținere a documentației.
@@ -82,7 +82,7 @@ flowchart LR
 - Shop și AutoEx dețin rezultatele HTTP așteptate, starea paginii și rezultatul de business. Mapările de dovezi API și publicarea rapoartelor păstrează această responsabilitate.
 - `atf-ui` întoarce observații neutre. Capturile, traficul selectat și detaliile aserțiunilor respectă politica de dovezi a scenariului.
 - `atf-validation` este un modul reutilizabil separat, fără a fi o etapă automată în traseele API ale celor două aplicații. Contractul său este verificat independent.
-- Inspectorul read-only verifică HTML-ul generat; nu creează raportul și nu stabilește dacă elementele se randează sau se expandează corect. [Contractul de raportare](docs/ATF_Reporting_Contract.md)
+- Inspectorul read-only verifică HTML-ul generat; nu creează raportul și nu stabilește dacă elementele se randează sau se expandează corect. [Contractul de raportare](docs/reporting/ATF_Reporting_Contract.md)
 
 </details>
 
@@ -110,7 +110,7 @@ sequenceDiagram
 
 - Responsabilitatea rulării controlează închiderea sesiunii și publicarea fișierului. Metadatele de lansare identifică selecția reală; nu transformă un test neexecutat în dovadă.
 - Aserțiunile auditate de componentă sunt grupate sub **Component assertions**. Pașii aplicației și dovezile de eșec își păstrează structura scenariului.
-- Acceptanța raportului verifică artefactul generat și comportamentul randat, inclusiv controalele imbricate de expandare. [Ghidul de testare](docs/ATF_Testing_Guide.md) precizează nivelul necesar.
+- Acceptanța raportului verifică artefactul generat și comportamentul randat, inclusiv controalele imbricate de expandare. [Ghidul de testare](docs/execution/ATF_Testing_Guide.md) precizează nivelul necesar.
 
 </details>
 
@@ -135,7 +135,7 @@ Alege nivelul minim care observă contractul. Nivelul testului, canalul de execu
 
 ## Verificare
 
-Configurația comună este [config/atf.yaml](config/atf.yaml); [descoperirea și bazele căilor](docs/ATF_Workspace_Synchronization.md#runtime-configuration) păstrează aceleași ieșiri la lansarea din rădăcină sau dintr-un modul.
+Configurația comună este [config/atf.yaml](config/atf.yaml); [descoperirea și bazele căilor](docs/execution/ATF_Workspace_Synchronization.md#runtime-configuration) păstrează aceleași ieșiri la lansarea din rădăcină sau dintr-un modul.
 
 Folosește JDK 21 și Maven dintr-o copie izolată, cu directoare de ieșire și cache Maven proprii. Începe cu suita de guvernanță a întregului reactor; comanda include modulele necesare fără a cere aceeași suită modulelor care nu o dețin.
 
@@ -143,7 +143,7 @@ Folosește JDK 21 și Maven dintr-o copie izolată, cu directoare de ieșire și
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
 
-Apoi selectează modulul responsabil și suita necesară de componentă, API sau browser din ghidul său. Scenariile live cer endpointurile configurate și cerințele de browser; reușita guvernanței nu demonstrează singură acele scenarii. [Execuție sigură](docs/ATF_Build_And_Execution_Safety.md)
+Apoi selectează modulul responsabil și suita necesară de componentă, API sau browser din ghidul său. Scenariile live cer endpointurile configurate și cerințele de browser; reușita guvernanței nu demonstrează singură acele scenarii. [Execuție sigură](docs/execution/ATF_Build_And_Execution_Safety.md)
 
 ### O schimbare guvernată
 
@@ -169,7 +169,7 @@ flowchart LR
 
 - Guvernanța protejează limitele codului, convențiile testelor, linkurile, scopul local al documentației și paritatea EN/RO. Completează testele de comportament.
 - O corecție finalizată actualizează contractul responsabil unde aduce valoare durabilă. Feedback-ul păstrează lacune acționabile, fără jurnale de rulări încheiate.
-- Edițiile engleză și română păstrează aceleași căi, comenzi, topologie a diagramelor și informații tehnice. [Standardul de documentație](docs/README_Atf_DocumentationBestPractices.md)
+- Edițiile engleză și română păstrează aceleași căi, comenzi, topologie a diagramelor și informații tehnice. [Standardul de documentație](docs/practices/README_Atf_DocumentationBestPractices.md)
 
 </details>
 
@@ -180,9 +180,9 @@ flowchart LR
 
 | Întrebare | Ghid responsabil |
 |---|---|
-| Cum sunt compuse modulele și adaptoarele de dovezi? | [Arhitectură](docs/ATF_Architecture.md) |
-| Ce reguli de raportare și aserțiuni se aplică? | [Contract de raportare](docs/ATF_Reporting_Contract.md) · [Ghid de testare](docs/ATF_Testing_Guide.md) |
-| Cum trebuie să evolueze codul și ghidurile? | [Practici de cod](docs/README_Atf_CodeBestPractices.md) · [Practici de documentație](docs/README_Atf_DocumentationBestPractices.md) |
+| Cum sunt compuse modulele și adaptoarele de dovezi? | [Arhitectură](docs/architecture/ATF_Architecture.md) |
+| Ce reguli de raportare și aserțiuni se aplică? | [Contract de raportare](docs/reporting/ATF_Reporting_Contract.md) · [Ghid de testare](docs/execution/ATF_Testing_Guide.md) |
+| Cum trebuie să evolueze codul și ghidurile? | [Practici de cod](docs/practices/README_Atf_CodeBestPractices.md) · [Practici de documentație](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Unde sunt ghidurile detaliate și lacunele rămase? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |
 
 ## Indexul bibliotecilor consumate
