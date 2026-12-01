@@ -10,7 +10,7 @@ import java.util.function.BooleanSupplier;
 import java.util.Locale;
 import java.util.Objects;
 
-/** Collects one response's assertions and publishes them as one aggregate. */
+/** Collects one response's assertions and seals the collection when its outcome is decided. */
 public final class ValidationTable {
     public static final int DEFAULT_MAX_DISPLAYED_CHARACTERS = 240;
 
@@ -29,6 +29,15 @@ public final class ValidationTable {
         if (maxDisplayedCharacters <= 0) throw new IllegalArgumentException("display limit must be positive");
         this.maxDisplayedCharacters = maxDisplayedCharacters;
     }
+
+    private ValidationTable(ValidationTable source) {
+        this.maxDisplayedCharacters = source.maxDisplayedCharacters;
+        rows.addAll(source.rows);
+        names.addAll(source.names);
+        finished = true;
+    }
+
+    ValidationTable snapshot() { return new ValidationTable(this); }
 
     public void check(String name, String expected, String actual, BooleanSupplier predicate) {
         ensureWritable();
@@ -85,9 +94,10 @@ public final class ValidationTable {
         return (warningMode ? ValidationOutcomePolicy.warning() : ValidationOutcomePolicy.strict()).decide(this);
     }
 
+    /** Collection completion, independent of whether a reporting sink has published the decision. */
     public boolean finished() { return finished; }
 
-    void publish() {
+    void seal() {
         ensureWritable();
         finished = true;
     }

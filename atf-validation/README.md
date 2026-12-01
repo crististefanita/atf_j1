@@ -24,8 +24,8 @@ flowchart LR
     Response["ApiResponse"] -->|provides values| Evaluate["Evaluation"]
     Rules["ResponseContract"] -->|declares rules| Evaluate
     Evaluate -->|captures| Decision["ValidationDecision"]
-    Decision -->|publishes through| Sink["ValidationSink"]
-    Sink -->|adapts evidence| Consumer["Consumer adapter"]
+    Decision -->|supplies| Reporter["Contract reporter"]
+    Reporter -->|publishes| Sink["ValidationSink"]
 ```
 
 <details>
@@ -112,6 +112,17 @@ area, receives all rows in an aggregate table, publishes the calculated status,
 and closes deterministically. The consumer can adapt this evidence to its
 reporting port; `atf-reporting` does not import this module or receive
 `ValidationDecision` directly.
+
+### Detached decision evidence
+
+Evaluation seals the collection before producing its decision; `finished()` describes collection completion, not a successful write to a sink. `ResponseContractReporter` owns publication, completion and closure exactly once.
+
+- The four-argument `ValidationDecision` constructor retains only the supplied value and has no legacy table.
+- The five-argument compatibility constructor copies the supplied table into a detached, sealed view; it does not seal or retain the caller's collector.
+- The deprecated `table()` accessor cannot mutate or decide that view again.
+- Collected FAIL rows remain FAIL in the compatibility view even when the decision projects them as WARNING; preview limits and original comparisons remain intact.
+
+[Snapshot regressions](src/test/java/atf/validation/evaluation/ValidationDecisionSnapshotTest.java) reject aliasing and late mutation. [Publication protocol](src/test/java/atf/validation/protocol/ValidationProtocolTest.java) checks one publication of PASS, WARNING and nonthrowing FAIL, with unchanged cause and closure handling.
 
 ### Primary cause and rejection before evaluation
 

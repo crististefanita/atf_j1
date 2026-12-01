@@ -15,6 +15,24 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @AtfUnitTest
 class ValidationProtocolTest {
+    @Test
+    @SuppressWarnings("deprecation")
+    void capturedPassWarningAndNonthrowingFailPublishExactlyOnce() {
+        for (var expected : List.of(AtfReportStatus.PASS, AtfReportStatus.WARNING, AtfReportStatus.FAIL)) {
+            var scope = new Scope();
+            var decision = validate(scope, expected == AtfReportStatus.PASS ? 200 : 503,
+                    expected == AtfReportStatus.WARNING, false);
+            assertEquals(expected, decision.status());
+            assertEquals(expected, scope.status);
+            assertEquals(decision.rows(), scope.rows);
+            assertEquals(1, scope.publications);
+            assertEquals(1, scope.completions);
+            assertEquals(1, scope.closes);
+            assertThrows(IllegalStateException.class, () -> decision.table().add("late", "x", "x", true));
+            assertEquals(decision.rows(), scope.rows);
+        }
+    }
+
     @Test void closingFailureIsSuppressedOnTheOriginalStrictVerdict() {
         var scope = new Scope(); scope.closeFailure = new IllegalStateException("close unavailable");
         var failure = assertThrows(ApiValidationException.class, () -> validate(scope, 503, false, true));
@@ -92,9 +110,10 @@ class ValidationProtocolTest {
         RuntimeException closeFailure, publishFailure, completeFailure;
         int publications, completions, closes;
         List<AtfAssertion> rows = List.of();
+        AtfReportStatus status;
         public void assertions(Collection<AtfAssertion> value) { publications++; if (publishFailure != null) throw publishFailure; rows = List.copyOf(value); }
 
-        public void complete(AtfReportStatus status) { completions++; if (completeFailure != null) throw completeFailure; }
+        public void complete(AtfReportStatus status) { completions++; if (completeFailure != null) throw completeFailure; this.status = status; }
 
         public void close() { closes++; if (closeFailure != null) throw closeFailure; }
     }

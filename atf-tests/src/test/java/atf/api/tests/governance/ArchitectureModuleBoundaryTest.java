@@ -224,4 +224,29 @@ public class ArchitectureModuleBoundaryTest {
         }
         assertTrue(violations.isEmpty(), () -> "Mutable static state found: " + violations);
     }
+
+    @Test
+    void browserRuntimeUsesThePublicSdkInsteadOfPrivateCancellationHooks() throws Exception {
+        var violations = new ArrayList<String>();
+        for (Path source : sourceRoots(locateProjectRoot(), AtfModuleIds.UI, false)) {
+            if (Files.isDirectory(source)) assertNoForbidden(source, List.of("com.microsoft.playwright.impl"), violations);
+        }
+        assertTrue(violations.isEmpty(), () -> "Browser runtime depends on private SDK internals: " + violations);
+    }
+
+    @Test
+    void privateSdkReferencesAreRejectedAndPublicApiRepairsTheSameSource() throws Exception {
+        Path source = fixtureRoot.resolve("BrowserRuntime.java");
+        for (String code : List.of("import com.microsoft.playwright.impl.PlaywrightImpl; class BrowserRuntime {}",
+                "class BrowserRuntime { com.microsoft.playwright.impl.Connection connection; }")) {
+            Files.writeString(source, code);
+            var violations = new ArrayList<String>();
+            assertNoForbidden(fixtureRoot, List.of("com.microsoft.playwright.impl"), violations);
+            assertEquals(1, violations.size());
+        }
+        Files.writeString(source, "import com.microsoft.playwright.Playwright; class BrowserRuntime { Playwright sdk; }");
+        var violations = new ArrayList<String>();
+        assertNoForbidden(fixtureRoot, List.of("com.microsoft.playwright.impl"), violations);
+        assertTrue(violations.isEmpty());
+    }
 }

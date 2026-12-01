@@ -30,9 +30,10 @@ Close after page-free invariants, retained browser cases and the complete ShopCo
 
 ## UI-RUNTIME-PREPARATION — bound native SDK acquisition
 
-**Status: Open. Priority: P1. Owner:** the atf-ui runtime boundary.
+**Status: Open. Priority: P1. Owner:** the atf-ui runtime boundary and consumer composition.
 
-- `Playwright.create()` can wait before browser acquisition, outside the action/navigation budgets. The native regression has independent phase guards; production acquisition still lacks an owned cancellation deadline.
-- Close through an SDK-supported acquisition/cancellation boundary that releases every acquired process, retains the original cause and the failed Extent preparation step, and preserves SDK Node selection and existing business budgets.
+- `com.microsoft.playwright:playwright:1.49.0` can leave Node and transport threads active after its initialization wait is interrupted; no public instance exists yet for `close()`. The current inline `Page` contract cannot supply process cancellation.
+- The native fixture proves interruption is insufficient and releases its isolated worker/Node before browser launch. Its fixed topology does not qualify atomic containment for production or a remote browser adapter.
+- Close after a worker owns the entire browser task, an atomic process group contains children created during cancellation, and a typed result/failure bridge lets the host publish the original cause facts and Extent preparation failure. Verify stalls, crashes, late results and healthy Shop/AutoEx behavior with unchanged SDK Node selection and action/navigation budgets.
 
-[Runtime owner](../../atf-ui/src/main/java/atf/ui/playwright/README.md) · [Native regression](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java)
+[Isolation contract](../../atf-ui/src/main/java/atf/ui/playwright/README.md#initialization-cancellation-boundary) · [Native fixture](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java)

@@ -4,6 +4,7 @@ import atf.core.reporting.contract.AtfReportStatus;
 
 import java.util.List;
 
+/** Immutable outcome; the legacy table accessor exposes detached, sealed collection evidence only. */
 public record ValidationDecision(
         List<AtfAssertion> rows,
         AtfReportStatus status,
@@ -16,7 +17,12 @@ public record ValidationDecision(
 
     public ValidationDecision {
         rows = List.copyOf(rows);
+        table = table == null ? null : table.snapshot();
     }
+
+    /** Compatibility view of collected checks; publication belongs to the reporting port. */
+    @Deprecated(forRemoval = false)
+    public ValidationTable table() { return table; }
 
     /** Returns the compact explanation for the failed contract rows. */
     public ValidationFailureEvidence failureEvidence() {
