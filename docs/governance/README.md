@@ -7,11 +7,11 @@ Guvernanța detectează abateri reproductibile; mentenanța decide corecția min
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":28,"padding":8}}}%%
 flowchart LR
-  Scan["Surse"] -->|verifică| Gate["Reguli"]
+  Scan["Surse"] -->|alimentează| Gate["Reguli"]
   Gate -->|localizează| Finding["Abatere"]
   Finding -->|ghidează| Repair["Corecție"]
-  Repair -->|validează| Proof["Probe"]
-  Proof -->|actualizează| Owner["Contracte"]
+  Repair -->|trece prin| Proof["Probe"]
+  Proof -->|informează| Owner["Autori"]
 ~~~
 
 <details>
