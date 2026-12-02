@@ -180,10 +180,8 @@ flowchart LR
 
 - The consumer supplies the configuration; `UiViewportScale` resolves the geometry.
 - `PlaywrightUiSession` applies the values to the context before pages are created.
-- Shop/AutoEx adapters publish a description of the same geometry in System;
-  Reporting retains ownership of rendering.
-- The page and iframe receive native input in their CSS space; there is no
-  second zoom applied to the child and no manual coordinate correction.
+- Shop/AutoEx adapters publish a description of the same geometry in System; Reporting retains ownership of rendering.
+- The page and iframe receive native input in their CSS space; there is no second zoom applied to the child and no manual coordinate correction.
 
 </details>
 
@@ -231,27 +229,13 @@ flowchart LR
 <details>
 <summary><strong>Legend — preparation, deadline, and independent oracles</strong></summary>
 
-- [PointerGeometryFixture.openReady](src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java)
-  consumes the remainder of the same monotonic 5 s budget for navigation,
-  document initialization, three equal observations of iframe rectangles at
-  `requestAnimationFrame` cadence, and PNG capture; no stage gets another 5 s.
-- Fixture initialization is explicit and verifiable. Preparation does not
-  activate, focus, or pre-scroll the target; the browser counter remains zero
-  before the single native click.
-- The click retains native actionability, hit testing, and auto-scroll at 850 ms.
-  An overlay, disabled control, or removed frame remains a rejection; no trial
-  click, DOM activation, `force`, or mutation replay is used for preparation.
-- [PointerGeometryPreparationComponentTest](src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java)
-  checks initialization longer than the pointer limit at 70/100% and shared
-  navigation-budget exhaustion while layout is still moving, with zero
-  activations on failure even when document markers are ready.
-- The existing matrix retains all frames, scales, and engines, independent
-  pixels, masks, keyboard, and scrolling. The preparation PNG is evidence of
-  the captured viewport, not proof that an iframe outside it was already shown.
-  Original standards/quirks-mode documents are retained and checked in a browser.
-- A later native timeout remains FAIL and does not authorize replay. The
-  investigation retains the first activation's trace and real counters; a green
-  retry alone does not establish the cause of an earlier failure.
+- [PointerGeometryFixture.openReady](src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java) consumes the remainder of the same monotonic 5 s budget for navigation, document initialization, three equal observations of iframe rectangles at `requestAnimationFrame` cadence, and PNG capture; no stage gets another 5 s.
+- Fixture initialization is explicit and verifiable. Preparation does not activate, focus, or pre-scroll the target; the browser counter remains zero before the single native click.
+- The click retains native actionability, hit testing, and auto-scroll at 850 ms. An overlay, disabled control, or removed frame remains a rejection; no trial click, DOM activation, `force`, or mutation replay is used for preparation.
+- [PointerGeometryPreparationComponentTest](src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java) checks initialization longer than the pointer limit at 70/100% and shared navigation-budget exhaustion while layout is still moving, with zero activations on failure even when document markers are ready.
+- The existing matrix retains all frames, scales, and engines, independent pixels, masks, keyboard, and scrolling. The preparation PNG is evidence of the captured viewport, not proof that an iframe outside it was already shown.
+- Original standards/quirks-mode documents are retained and checked in a browser.
+- A later native timeout remains FAIL and does not authorize replay. The investigation retains the first activation's trace and real counters; a green retry alone does not establish the cause of an earlier failure.
 
 </details>
 
@@ -346,25 +330,13 @@ flowchart LR
 <details>
 <summary><strong>Legend — resolution before activation</strong></summary>
 
-- The delegated contract is [Playwright actionability](https://playwright.dev/java/docs/actionability),
-  with uniqueness and checks specific to each operation.
-- `PlaywrightLocatorReadinessComponentTest` uses a browser and local documents:
-  delayed target, permanently missing target, ambiguity, new document, and
-  replaced target.
-- `PlaywrightSelectContinuityComponentTest` separately counts native calls,
-  input/change events, and activations of the old control. It covers replacement,
-  delayed/missing options, ambiguity, same/cross-origin frame, document,
-  label/multiple select, consumed budget, unknown result, and sensitive data.
-- The fixture browser belongs to the test class, and each case receives a new
-  context and page; startup is outside the selection deadline. Checks do not
-  increase the budget when the browser or application is slow.
-- No observation changes the value or dispatches events. The pinned driver
-  remains the same; a replacement during the native call can remain an
-  unconfirmed FAIL, without replay. Business preconditions stay with the consumer.
-- Sensitive actions preserve the recorder's safe diagnostic without the raw
-  cause that could reveal the label. The non-sensitive check verifies the
-  identity of the native cause.
-The short labels have the following meanings:
+- The delegated contract is [Playwright actionability](https://playwright.dev/java/docs/actionability), with uniqueness and checks specific to each operation.
+- `PlaywrightLocatorReadinessComponentTest` uses a browser and local documents: delayed target, permanently missing target, ambiguity, new document, and replaced target.
+- `PlaywrightSelectContinuityComponentTest` separately counts native calls, input/change events, and activations of the old control. It covers replacement, delayed/missing options, ambiguity, same/cross-origin frame, document, label/multiple select, consumed budget, unknown result, and sensitive data.
+- The fixture browser belongs to the test class, and each case receives a new context and page; startup is outside the selection deadline. Checks do not increase the budget when the browser or application is slow.
+- No observation changes the value or dispatches events. The pinned driver remains the same; a replacement during the native call can remain an unconfirmed FAIL, without replay.
+- Business preconditions stay with the consumer.
+- Sensitive actions preserve the recorder's safe diagnostic without the raw cause that could reveal the label. The non-sensitive check verifies the identity of the native cause.
 
 | In diagram | Full meaning |
 |---|---|
@@ -403,13 +375,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — activation versus state confirmation</strong></summary>
 
-The composition is explicit and does not change `click` for other actions.
-The adapter uses the pinned driver's navigation option, according to the
-[Playwright contract](https://playwright.dev/java/docs/api/class-locator#locator-click-option-no-wait-after).
-It does not interpret native logs as proof of success or grant the postcondition
-a second full budget. `PlaywrightClickPostconditionComponentTest` checks an
-uncommitted subframe, a missing postcondition, and absent/ambiguous targets.
-The short labels have the following meanings:
+- The composition is explicit and does not change `click` for other actions. The adapter uses the pinned driver's navigation option, according to the [Playwright contract](https://playwright.dev/java/docs/api/class-locator#locator-click-option-no-wait-after).
+- It does not interpret native logs as proof of success or grant the postcondition a second full budget. `PlaywrightClickPostconditionComponentTest` checks an uncommitted subframe, a missing postcondition, and absent/ambiguous targets.
 
 | In diagram | Full meaning |
 |---|---|
@@ -589,22 +556,12 @@ flowchart LR
 <details>
 <summary><strong>Legend — shared deadline and observation limits</strong></summary>
 
-- `UiRecoveryConfiguration` is immutable; `enabled=false` and capture OFF are
-  defaults, and the accepted profile is `read-only`.
-- `begin(operation)` starts the monotonic deadline before the action.
-  `remaining()` lets the original wait be limited to the budget remaining.
-- The first evaluation consumes one attempt; observations and backoff consume
-  the same deadline. Success after the deadline counts as exhaustion.
-- Reobservation does not receive a click, request, or journey callback; it does
-  not send BE calls. It adds no global retry for setup, cleanup, or components.
-- `UiRetryPolicy` and existing settlement retain their contracts; this
-  controller does not chain new budgets or replay automatically.
-
-The INFO observation has zero row duration; observation/backoff/total are
-explicit measurements in metadata, and cumulative total is not summed across
-each row. Explicit E2E phase duration remains separate from total BE scope
-duration, according to the [typed timing contract](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
-The short labels have the following meanings:
+- `UiRecoveryConfiguration` is immutable; `enabled=false` and capture OFF are defaults, and the accepted profile is `read-only`.
+- `begin(operation)` starts the monotonic deadline before the action. `remaining()` lets the original wait be limited to the budget remaining.
+- The first evaluation consumes one attempt; observations and backoff consume the same deadline. Success after the deadline counts as exhaustion.
+- Reobservation does not receive a click, request, or journey callback; it does not send BE calls. It adds no global retry for setup, cleanup, or components.
+- `UiRetryPolicy` and existing settlement retain their contracts; this controller does not chain new budgets or replay automatically.
+- The INFO observation has zero row duration; observation/backoff/total are explicit measurements in metadata, and cumulative total is not summed across each row. Explicit E2E phase duration remains separate from total BE scope duration, according to the [typed timing contract](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-measured-by-the-caller).
 
 | In diagram | Full meaning |
 |---|---|
@@ -704,10 +661,8 @@ flowchart LR
 <summary><strong>Legend — atomic callback attachment and withdrawal</strong></summary>
 
 - Declarations pin attach/detach pairs before browser effects.
-- Partial attachment is not active; rollback and close withdraw every declared
-  pair, with callbacks already inactive.
-- The first cause remains primary, and later distinct causes are suppressed;
-  reusing the same instance does not cause self-suppression.
+- Partial attachment is not active; rollback and close withdraw every declared pair, with callbacks already inactive.
+- The first cause remains primary, and later distinct causes are suppressed; reusing the same instance does not cause self-suppression.
 
 </details>
 
@@ -762,34 +717,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — scope, budget, and cursor</strong></summary>
 
-- `UiNetworkCapturePolicy.asynchronous()` selects XHR/fetch regardless of route
-  prefix or Content-Type; static resources do not consume the journal.
-- `includingDocuments()` explicitly includes navigations and forms;
-  `forPaths(...)` optionally narrows the consumer's scope. The host allowlist
-  remains mandatory. Earlier constructors retain `allResources()` for
-  compatibility; API consumers configure the async policy explicitly.
-- `UiNetworkObservation.resourceKind()` retains Playwright classification;
-  `OTHER` preserves compatibility with earlier typed fixtures without
-  reclassifying known browser resources as API traffic.
-- `statistics()` separates accepted, retained, excluded, and dropped;
-  `inFlight` counts capture reservations in progress, not all browser requests.
-  `limitReached` indicates rejection at the limit, not merely reaching capacity.
-- `captureSummary()` retains the compatible projection of earlier counters;
-  `statistics()` is the extended snapshot.
-- Capture is complete within the scope at snapshot time only if there are no
-  lost observations or in-progress captures; it does not certify future traffic.
-- `observationsSince(cursor)` preserves append-only order and delimits capture
-  windows. Presentation collapse does not move the cursor; receipt time does
-  not prove when a request started.
-- Cookie/Set-Cookie, auth headers, and credentials with known keys/paths are
-  redacted before subscribers; redirects and Referer do not publish queries or
-  fragments. HTTP/2 pseudo-headers do not duplicate the raw URL in
-  headers/replay. Application-specific PII policy remains with the consumer.
-
-`UiNetworkInspectorComponentTest` also checks, in a local browser with controlled
-intercepted traffic, asset filtering, successful/failed fetches, and overflow.
-The checks do not depend on a public store or Reporting.
-The short labels have the following meanings:
+- `UiNetworkCapturePolicy.asynchronous()` selects XHR/fetch regardless of route prefix or Content-Type; static resources do not consume the journal.
+- `includingDocuments()` explicitly includes navigations and forms; `forPaths(...)` optionally narrows the consumer's scope. The host allowlist remains mandatory.
+- Earlier constructors retain `allResources()` for compatibility; API consumers configure the async policy explicitly.
+- `UiNetworkObservation.resourceKind()` retains Playwright classification; `OTHER` preserves compatibility with earlier typed fixtures without reclassifying known browser resources as API traffic.
+- `statistics()` separates accepted, retained, excluded, and dropped; `inFlight` counts capture reservations in progress, not all browser requests. `limitReached` indicates rejection at the limit, not merely reaching capacity.
+- `captureSummary()` retains the compatible projection of earlier counters; `statistics()` is the extended snapshot.
+- Capture is complete within the scope at snapshot time only if there are no lost observations or in-progress captures; it does not certify future traffic.
+- `observationsSince(cursor)` preserves append-only order and delimits capture windows. Presentation collapse does not move the cursor; receipt time does not prove when a request started.
 
 | In diagram | Full meaning |
 |---|---|
@@ -800,6 +735,17 @@ The short labels have the following meanings:
 | Observation | Typed observation |
 | Adapter | Subscriber / reporting adapter |
 | redacts | reads and redacts |
+
+</details>
+
+<details>
+<summary><strong>Details — scope, budget, and cursor</strong></summary>
+
+- Cookie/Set-Cookie, auth headers, and credentials with known keys/paths are redacted before subscribers; redirects and Referer do not publish queries or fragments. HTTP/2 pseudo-headers do not duplicate the raw URL in headers/replay.
+
+- Application-specific PII policy remains with the consumer.
+
+- `UiNetworkInspectorComponentTest` also checks, in a local browser with controlled intercepted traffic, asset filtering, successful/failed fetches, and overflow. The checks do not depend on a public store or Reporting.
 
 </details>
 
@@ -865,12 +811,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — attachment and closure</strong></summary>
 
-- Attachment becomes active only after the final registration; a premature
-  capture does not consume the journal or reach subscribers.
-- The scope closes before withdrawals. A cleanup error does not reopen it or
-  authorize repeating a withdrawal with an unknown result.
-- A delivery snapshot that has already started completes; a capture still being
-  built at close is dropped. The session continues to own the page/context.
+- Attachment becomes active only after the final registration; a premature capture does not consume the journal or reach subscribers.
+- The scope closes before withdrawals. A cleanup error does not reopen it or authorize repeating a withdrawal with an unknown result.
+- A delivery snapshot that has already started completes; a capture still being built at close is dropped. The session continues to own the page/context.
 
 </details>
 

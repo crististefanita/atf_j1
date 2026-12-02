@@ -452,15 +452,10 @@ flowchart LR
 <summary><strong>Legend — acceptance, transfer, and removal</strong></summary>
 
 - ACTIVE tracks work in progress in the owner document feedback.
-- Relevant tests verify the change scope; promote the demonstrated contract
-  before removing the corresponding feedback gap.
-- VERIFIED retains only a verified increment control that still appears
-  in the diff; transfer does not automatically close the entire functional requirement.
-- If the diff no longer requires the control, remove the entry directly;
-  VERIFIED is not a required archive stage.
+- Relevant tests verify the change scope; promote the demonstrated contract before removing the corresponding feedback gap.
+- VERIFIED retains only a verified increment control that still appears in the diff; transfer does not automatically close the entire functional requirement.
+- If the diff no longer requires the control, remove the entry directly; VERIFIED is not a required archive stage.
 - Stable documentation remains with the owner after the technical entry is removed.
-
-Short labels have the following meanings:
 
 | In diagram | Full meaning |
 |---|---|
@@ -5595,6 +5590,26 @@ testChanges:
       - atf-ui/src/test/java/atf/ui/worker/WorkerFixture.java
       - atf-ui/src/test/java/atf/ui/worker/WorkerHostFixture.java
       - atf-ui/src/test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Verified control — schematic diagram legends</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SCHEMATIC-LEGENDS-20261202
+    status: VERIFIED
+    evidenceSha256: f196996fe896f4ec3f3b1e511bfccf7b37ee5e3339f050b7c083efaf2c8b2fdd
+    base: 8b6b6eda11fcf5441b8eefd98f1ab7f59d521a21
+    expires: 2026-12-31
+    reason: The explicit documentation review requires collapsed schematic bullet legends throughout J1; strengthen structural and density checks with independent rejection and repair fixtures, while preserving diagram semantics and source-owned contracts.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=8b6b6eda11fcf5441b8eefd98f1ab7f59d521a21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
 ```
 
 </details>

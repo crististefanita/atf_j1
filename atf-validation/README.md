@@ -197,7 +197,6 @@ sequenceDiagram
 - the test executes the operation and sends the response to the evaluator;
 - the evaluator composes one assertion table and an aggregate verdict;
 - the sink receives renderer-neutral evidence, which reporting only projects.
-The short labels have the following meanings:
 
 | In diagram | Full meaning |
 |---|---|

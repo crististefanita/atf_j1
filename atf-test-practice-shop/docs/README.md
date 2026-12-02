@@ -24,6 +24,6 @@ flowchart LR
 <details>
 <summary>Legend — contract ownership</summary>
 
-The arrows select documentation; they do not impose an execution order. Each guide retains the relevant source, configuration, acceptance and evidence limits.
+- The arrows select documentation; they do not impose an execution order. Each guide retains the relevant source, configuration, acceptance and evidence limits.
 
 </details>

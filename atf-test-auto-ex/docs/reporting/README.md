@@ -23,25 +23,13 @@ flowchart LR
 <details>
 <summary><strong>Legend — effective configuration, without treating the first scenario as the default</strong></summary>
 
-- The kit resolves the channel and evidence declaration; the AutoEx adapter
-  combines them with the YAML before resources are created. The snapshot receives
-  the explicitly declared environment.
-- `Client` is `Playwright browser`; `Browser` includes engine, headless/headed,
-  viewport, and zoom in the same format as Shop.
-- `Viewport` separately shows the requested output, CSS viewport, and DPR through
-  the shared UI calculation. [AutoExPointerGeometryComponentTest](../../src/test/java/atf/autoex/tests/component/geometry/AutoExPointerGeometryComponentTest.java)
-  verifies this projection and the trusted pointer in a local headless browser,
-  without claiming that a headed profile or external journey was executed.
-- The host, profile, UI/navigation timings, retry, and effective policies for
-  capture, layout, and action details are published.
-- UI_API adds the endpoint, transport, precondition, inspector, body capture,
-  and observation limit. The browser handles the HTTP request; the observation
-  wait is not presented as the request timeout.
-- UI-only omits API fields. A shared report receives each scenario's snapshot
-  through `includeScenarioEnvironment`; differences and fields missing from a
-  sibling scenario become `Mixed — varies by scenario`.
-- Origins omit user info, path, query, and fragment. System retains operational
-  configuration; account, card, flow, and body data remain outside it.
+- The kit resolves the channel and evidence declaration; the AutoEx adapter combines them with the YAML before resources are created. The snapshot receives the explicitly declared environment.
+- `Client` is `Playwright browser`; `Browser` includes engine, headless/headed, viewport, and zoom in the same format as Shop.
+- `Viewport` separately shows the requested output, CSS viewport, and DPR through the shared UI calculation. [AutoExPointerGeometryComponentTest](../../src/test/java/atf/autoex/tests/component/geometry/AutoExPointerGeometryComponentTest.java) verifies this projection and the trusted pointer in a local headless browser, without claiming that a headed profile or external journey was executed.
+- The host, profile, UI/navigation timings, retry, and effective policies for capture, layout, and action details are published.
+- UI_API adds the endpoint, transport, precondition, inspector, body capture, and observation limit. The browser handles the HTTP request; the observation wait is not presented as the request timeout.
+- UI-only omits API fields. A shared report receives each scenario's snapshot through `includeScenarioEnvironment`; differences and fields missing from a sibling scenario become `Mixed — varies by scenario`.
+- Origins omit user info, path, query, and fragment. System retains operational configuration; account, card, flow, and body data remain outside it.
 
 </details>
 

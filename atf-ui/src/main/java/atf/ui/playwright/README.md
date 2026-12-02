@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legend — scope, ownership and evidence</summary>
 
-This flow describes mutating interactions that allow one native dispatch. Read-only readiness may observe again within the same remaining budget; an exception after dispatch does not authorize replay. The consumer separately checks the application effect and chooses evidence.
+- This flow describes mutating interactions that allow one native dispatch. Read-only readiness may observe again within the same remaining budget; an exception after dispatch does not authorize replay.
+- The consumer separately checks the application effect and chooses evidence.
 
 </details>
 

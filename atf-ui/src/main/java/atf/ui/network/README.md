@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legend — scope, ownership and evidence</summary>
 
-The browser session owns the page and the inspector owns its listeners. Start identity, arrival order and journal retention are distinct; the consumer owns business selection and verdicts. Closed or partially attached listeners remain inert before touching browser objects.
+- The browser session owns the page and the inspector owns its listeners. Start identity, arrival order and journal retention are distinct; the consumer owns business selection and verdicts.
+- Closed or partially attached listeners remain inert before touching browser objects.
 
 </details>
 

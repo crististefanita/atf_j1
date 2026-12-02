@@ -109,16 +109,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — root for relative output paths</strong></summary>
 
+- An absolute path is retained; when the module is absent from the ancestors, the standalone fallback in the table is used. Configuration resolution does not create directories.
+
 | In diagram | Full meaning |
 |---|---|
 | Working directory | reactor, module, or subdirectory captured when configuration is loaded |
 | Shop POM | consumer module marker found through Core |
 | Reactor | parent of the Shop module; Reporting's source/JAR form does not affect the choice |
 | UI / API output | configured relative path, resolved against the same base |
-
-An absolute path is retained; when the module is absent from the ancestors, the
-standalone fallback in the table is used. Configuration resolution does not
-create directories.
 
 </details>
 

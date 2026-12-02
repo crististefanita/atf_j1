@@ -33,14 +33,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — how to read the path</strong></summary>
 
-- choose the level based on the boundary that must be proved, not the package or
-  class name;
+- choose the level based on the boundary that must be proved, not the package or class name;
 - setup is a fixture, typed config, fake, or explicit adapter;
 - the test asserts an observable result at the owner's public API;
-- browser proof is needed only for DOM, layout, navigation, or interaction
-  behavior; it does not replace lower-level tests.
-
-The short labels have the following meanings:
+- browser proof is needed only for DOM, layout, navigation, or interaction behavior; it does not replace lower-level tests.
 
 | In diagram | Full meaning |
 |---|---|
@@ -523,8 +519,6 @@ flowchart LR
 - interaction with a child keeps the parent open;
 - closing the scenario closes its descendants;
 - reopening shows only the container until an explicit click.
-
-The short labels have the following meanings:
 
 | In diagram | Full meaning |
 |---|---|

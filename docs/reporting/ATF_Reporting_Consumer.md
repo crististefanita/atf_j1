@@ -52,10 +52,8 @@ flowchart LR
 <summary><strong>Legend — dependency and consumer evidence</strong></summary>
 
 - The root POM selects the coordinate and version used by the local reactor.
-- `mvn validate` installs the adjacent JAR/POM pair into the selected Maven
-  repository; the consumer resolves those bytes.
-- Consumer acceptance covers only the modules and scenarios selected by that
-  run. It does not imply tests outside this reactor were executed.
+- `mvn validate` installs the adjacent JAR/POM pair into the selected Maven repository; the consumer resolves those bytes.
+- Consumer acceptance covers only the modules and scenarios selected by that run. It does not imply tests outside this reactor were executed.
 
 </details>
 

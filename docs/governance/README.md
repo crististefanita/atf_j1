@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — from a deviation to a verified contract</strong></summary>
 
-The inventory uses POM-declared sources and project-owned documents. A diagnostic names the file, rule and repair; tests preserve an invalid case and its real repair. Human review confirms meaning, rendering where relevant and selective promotion.
+- The inventory uses POM-declared sources and project-owned documents. A diagnostic names the file, rule and repair; tests preserve an invalid case and its real repair.
+- Human review confirms meaning, rendering where relevant and selective promotion.
 
 </details>
 

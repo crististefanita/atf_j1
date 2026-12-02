@@ -71,44 +71,31 @@ flowchart LR
 <details>
 <summary><strong>Legend — bounded repeated read and original evidence</strong></summary>
 
-- `Await visible` retains the configured 20 s grid budget: the `Retry-After`
-  pause, document GET, and final observation consume the same remaining time.
-  Initial navigation and search waiting retain their existing contracts.
-- Only the current request's response, from the main frame and the exact
-  `/products` endpoint, can authorize a reload. Eligible conditions are 429/502/503/504
-  and a Chromium-confirmed connection reset/close, network change, or transport
-  timeout. An absent response or unknown error does not authorize a retry.
-- The reload is a GET of the home page. The application performs its native
-  `GET`/`QUERY` read again, with the original method and body; no substitute API
-  GET is sent. The business search, product click, cart, checkout, and order are
-  not retried.
-- HTTP 200 does not replace product visibility. A permanent rejection, second
-  error, `Retry-After` beyond the budget, or different document stops loading.
-  An external reload at the same URL is still a different document; the scope
-  cannot receive a new deadline.
-- `Catalog response`, `Retry catalog home GET`, and terminal diagnostics are
-  INFO observations. The final verdict belongs to the DOM check; the original
-  cause and FAIL are preserved. Diagnostics include the URL, document, product
-  count, observed requests, and last response, without the body or authentication
-  headers. With no HTTP response, the status is `unavailable`, separate from
-  the transport error.
-- Listeners close before the business gates. This explicit home-loading
-  protocol is separate from the passive BE controller below; it does not change
-  its opt-in or enable global retry or an API client in UI-only mode.
+- `Await visible` retains the configured 20 s grid budget: the `Retry-After` pause, document GET, and final observation consume the same remaining time. Initial navigation and search waiting retain their existing contracts.
+- Only the current request's response, from the main frame and the exact `/products` endpoint, can authorize a reload. Eligible conditions are 429/502/503/504 and a Chromium-confirmed connection reset/close, network change, or transport timeout.
+- An absent response or unknown error does not authorize a retry.
+- The reload is a GET of the home page. The application performs its native `GET`/`QUERY` read again, with the original method and body; no substitute API GET is sent.
+- The business search, product click, cart, checkout, and order are not retried.
+- HTTP 200 does not replace product visibility. A permanent rejection, second error, `Retry-After` beyond the budget, or different document stops loading.
+- An external reload at the same URL is still a different document; the scope cannot receive a new deadline.
+- `Catalog response`, `Retry catalog home GET`, and terminal diagnostics are INFO observations. The final verdict belongs to the DOM check; the original cause and FAIL are preserved.
 
-`ShopCatalogReadinessComponentTest` verifies GET and QUERY over real loopback
-HTTP: delayed success, 503→200, reset connection, exhaustion, 200 with no
-products, 403, `Retry-After`, shared budget, replaced document, and ineligible
-routes/methods. Comparisons use the standard `Component assertions` step,
-collapsed by default, with the configured budget, 240 by default. The artificial
-fixture and test-owned server remain in test.
+</details>
 
-Live verification compares the same class individually and through a filtered
-`ShopE2eSuite`, with one HTML report per launch. A sampled PASS does not prove
-continuous availability and does not retrospectively attribute the old
-incident to a 503; that artifact did not contain the required classification.
-The new diagnostics let the owner make this distinction without increasing the
-timeout or fabricating a PASS verdict.
+<details>
+<summary><strong>Details — bounded repeated read and original evidence</strong></summary>
+
+- Diagnostics include the URL, document, product count, observed requests, and last response, without the body or authentication headers. With no HTTP response, the status is `unavailable`, separate from the transport error.
+
+- Listeners close before the business gates. This explicit home-loading protocol is separate from the passive BE controller below; it does not change its opt-in or enable global retry or an API client in UI-only mode.
+
+- `ShopCatalogReadinessComponentTest` verifies GET and QUERY over real loopback HTTP: delayed success, 503→200, reset connection, exhaustion, 200 with no products, 403, `Retry-After`, shared budget, replaced document, and ineligible routes/methods. Comparisons use the standard `Component assertions` step, collapsed by default, with the configured budget, 240 by default.
+
+- The artificial fixture and test-owned server remain in test.
+
+- Live verification compares the same class individually and through a filtered `ShopE2eSuite`, with one HTML report per launch. A sampled PASS does not prove continuous availability and does not retrospectively attribute the old incident to a 503; that artifact did not contain the required classification.
+
+- The new diagnostics let the owner make this distinction without increasing the timeout or fabricating a PASS verdict.
 
 </details>
 
@@ -140,12 +127,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — observation, publication, and transition</strong></summary>
 
-`ShopCatalogPurchaseFlowComponentTest` checks each screen with an incorrect or
-missing value, timeout, and publication failure: no retry, add-to-cart, or next
-observation occurs after an error. The checkpoint keeps UI and API separate;
-validators, configured expectations, and traffic ordering are not reconstructed
-in the coordinator. A timeout before observation does not invent a checkpoint
-with nonexistent data. The short labels have these meanings:
+- `ShopCatalogPurchaseFlowComponentTest` checks each screen with an incorrect or missing value, timeout, and publication failure: no retry, add-to-cart, or next observation occurs after an error. The checkpoint keeps UI and API separate; validators, configured expectations, and traffic ordering are not reconstructed in the coordinator.
+- A timeout before observation does not invent a checkpoint with nonexistent data. The short labels have these meanings:
 
 | In diagram | Full meaning |
 |---|---|
@@ -376,18 +359,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — two strategies, same scope</strong></summary>
 
-- **Debounce + pending** consumes the application's 300 ms protocol and
-  completion of owned requests within the existing deadline; it adds no timeout.
-- `configured-fields` also waits for the loading indicator to disappear, then
-  enters street/city/state once; no lookup is legitimate.
-- `postal-lookup` requires the complete current response and matching DOM. Old
-  identical values are accepted only after that proof, without typing over autofill.
-- Callbacks capture metadata; the body is read outside them. The native
-  predicate is monotonic, then the scope checks pending requests and response
-  identity again before returning.
-- `ShopBillingSynchronizationComponentTest` also reproduces the race that
-  duplicated state on the old source, duplicate/delayed requests, document
-  replacement, and manual entry without lookup. Do not relax the expected value
-  or replay input.
+- **Debounce + pending** consumes the application's 300 ms protocol and completion of owned requests within the existing deadline; it adds no timeout.
+- `configured-fields` also waits for the loading indicator to disappear, then enters street/city/state once; no lookup is legitimate.
+- `postal-lookup` requires the complete current response and matching DOM. Old identical values are accepted only after that proof, without typing over autofill.
+- Callbacks capture metadata; the body is read outside them. The native predicate is monotonic, then the scope checks pending requests and response identity again before returning.
+- `ShopBillingSynchronizationComponentTest` also reproduces the race that duplicated state on the old source, duplicate/delayed requests, document replacement, and manual entry without lookup. Do not relax the expected value or replay input.
 
 </details>

@@ -91,7 +91,8 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-Arrows run from a dependency to its consumer and carry the declared Maven scope. Dotted edges identify test dependencies of the governance module; they do not turn library implementations into local reactor modules. The POMs remain the factual source.
+- Arrows run from a dependency to its consumer and carry the declared Maven scope. Dotted edges identify test dependencies of the governance module; they do not turn library implementations into local reactor modules.
+- The POMs remain the factual source.
 
 </details>
 
@@ -132,7 +133,8 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The UI module returns neutral observations to the application adapter. Shop and AutoEx own expectations, comparisons and scenario evidence; Reporting renders their supplied model, and selected consumer tests inspect the resulting artifact. These are runtime/evidence relationships rather than dependency arrows.
+- The UI module returns neutral observations to the application adapter. Shop and AutoEx own expectations, comparisons and scenario evidence; Reporting renders their supplied model, and selected consumer tests inspect the resulting artifact.
+- These are runtime/evidence relationships rather than dependency arrows.
 
 </details>
 

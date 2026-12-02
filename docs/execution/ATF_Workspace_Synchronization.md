@@ -45,12 +45,9 @@ flowchart LR
 <summary><strong>Legend — coordinates, bytes, and consumer proof</strong></summary>
 
 - The root POM selects the library versions used by this reactor.
-- The adjacent JAR/POM files are the resolved artifacts; consumer tests use those
-  published bytes, not copied library source.
-- Provenance identifies each artifact with coordinates and hashes and retains
-  package-origin evidence.
-- Consumer acceptance proves only the local integrations and scenarios that
-  were executed. It does not claim a separate library test run.
+- The adjacent JAR/POM files are the resolved artifacts; consumer tests use those published bytes, not copied library source.
+- Provenance identifies each artifact with coordinates and hashes and retains package-origin evidence.
+- Consumer acceptance proves only the local integrations and scenarios that were executed. It does not claim a separate library test run.
 
 </details>
 
@@ -92,7 +89,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — discovery and paths bounded by the project</strong></summary>
 
-The libraries check each directory and then its `config` child before moving to the parent; explicit paths retain priority. J1 keeps one shared YAML under `config`, with no root `atf.yaml` or `atf.yml` copies.
+- The libraries check each directory and then its `config` child before moving to the parent; explicit paths retain priority. J1 keeps one shared YAML under `config`, with no root `atf.yaml` or `atf.yml` copies.
+- `ConsoleDefaultsGovernanceTest` checks the actual discovered file from every module, Reporting and Test Kit bases, misplaced copies and repairs. These checks consume the POM-selected binary pairs without parallel library source.
 
 | Setting | J1 contract |
 |---|---|
@@ -100,8 +98,6 @@ The libraries check each directory and then its `config` child before moving to 
 | `testKit.baseDirectory: project` | Keeps source and resource paths relative to the project. |
 | Path boundaries | Parent escapes remain rejected; do not move reports under `config` to bypass validation. |
 | Explicit configuration | Loader properties and environment variables retain precedence; paths remain YAML-relative by default. |
-
-`ConsoleDefaultsGovernanceTest` checks the actual discovered file from every module, Reporting and Test Kit bases, misplaced copies and repairs. These checks consume the POM-selected binary pairs without parallel library source.
 
 </details>
 

@@ -56,14 +56,10 @@ flowchart LR
 <summary><strong>Legend — who decides and who executes</strong></summary>
 
 - TestKit owns the vocabulary and resolves the selection.
-- The consumer supplies the project root, UI base, API catalog, and available
-  capabilities; it opens and closes resources.
+- The consumer supplies the project root, UI base, API catalog, and available capabilities; it opens and closes resources.
 - The test verifies the observed result through the domain contracts.
 - Reporting projects the evidence and verdicts received through its ports.
-- Annotations do not grant permission for registration, purchase, or live calls;
-  these policies remain explicit in the consumer.
-
-The short labels have the following meanings:
+- Annotations do not grant permission for registration, purchase, or live calls; these policies remain explicit in the consumer.
 
 | In diagram | Full meaning |
 |---|---|

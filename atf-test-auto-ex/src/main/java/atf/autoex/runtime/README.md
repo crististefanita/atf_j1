@@ -22,7 +22,8 @@ flowchart LR
 <details>
 <summary>Legend — scope, ownership and evidence</summary>
 
-The runtime composes acquired resources and observation. AutoEx supplies expected values and evidence mapping; the lifecycle port keeps runner-specific finalization outside main. The source and starting tests below define acquisition, cleanup and cause preservation.
+- The runtime composes acquired resources and observation. AutoEx supplies expected values and evidence mapping; the lifecycle port keeps runner-specific finalization outside main.
+- The source and starting tests below define acquisition, cleanup and cause preservation.
 
 </details>
 

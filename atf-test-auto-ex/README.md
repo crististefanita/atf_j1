@@ -36,16 +36,11 @@ flowchart LR
 <details>
 <summary><strong>Legend — consumer scope</strong></summary>
 
-- `YAML + selection` fixes configuration and opt-in; read-only API access and
-  API access with a synthetic account have separate selections.
-- The `AutoEx consumer` owns site data and rules; UI provides the browser and
-  Reporting provides publication.
-- `UI / UI_API journey` preserves the same business behavior; UI_API adds
-  browser observations and API preconditions explicitly declared by the journey.
-- `Live API contract` uses the application's request factory and explicit live
-  transport; `Offline components` use local fixtures.
-- The `Extent report` is individual or shared by a suite; sharing a report does
-  not implicitly share the browser or account identity.
+- `YAML + selection` fixes configuration and opt-in; read-only API access and API access with a synthetic account have separate selections.
+- The `AutoEx consumer` owns site data and rules; UI provides the browser and Reporting provides publication.
+- `UI / UI_API journey` preserves the same business behavior; UI_API adds browser observations and API preconditions explicitly declared by the journey.
+- `Live API contract` uses the application's request factory and explicit live transport; `Offline components` use local fixtures.
+- The `Extent report` is individual or shared by a suite; sharing a report does not implicitly share the browser or account identity.
 
 </details>
 

@@ -59,47 +59,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — gate and lifecycle without page ownership</strong></summary>
 
-- `AutoExCartFlow` does not import browser, JUnit, configuration, or Reporting.
-  It reads a snapshot, compares product/price/quantity/total, and allows checkout
-  only after a PASS gate and result publication. Missing observation fails.
-- `AutoExCartUiFlow` implements the port through `CartPage`; the evidence mapper
-  retains the four assertions and existing checkpoint. Timeout or failed
-  publication does not authorize continuation or repeating the mutation.
-- `AutoExAccountLifecycle` belongs to `AutoExE2eRun`. All `AccountPage`
-  instances and cleanup see the same identity and deletion state. Uncertain
-  creation remains tracked; a different identity or borrowed account is not
-  eligible for deletion. A deletion started without confirmation is not repeated.
-- After registration, `AutoExCheckoutFlow` rereads the current identity and
-  cart before checkout. The expected identity is `signupName()` of the account
-  created by this test; the expected cart comes from product configuration.
-  `AutoExCheckoutAccess` publishes five comparisons in `CHECKOUT_PRECONDITIONS`:
-  customer, product, price, quantity, and total. A missing/foreign account, a
-  difference, or failed publication blocks the single activation; the
-  account/cart are not recreated.
-- The business gate does not import browser, configuration, or Reporting. The
-  `AutoExCheckoutUiFlow` adapter observes pages, while the mapper retains full
-  comparisons before the configured preview. Business failure remains the
-  primary cause even if publication fails; the publication cause is suppressed.
-- `AutoExCheckoutAccessComponentTest` and `AutoExCheckoutUiGateComponentTest`
-  probe the model and real public review stage, including rejections; purchase
-  vocabulary retains all 14 distinct checkpoints.
-- `AccountPage.awaitLoggedInName()` uses `AutoExCustomerIdentityObservation`:
-  a read-only observation of one visible identity with non-empty text, within
-  the existing native budget. The locator waits for non-empty text through
-  Playwright, including after document replacement; it does not poll with
-  `count()` reads during the transition. Expected customer identity remains
-  exclusively in the business gate.
-- Permanent absence, empty text, or an ambiguous selector stops observation;
-  diagnostics retain URL, cardinality, visibility, last text, and native cause.
-  A visible foreign customer is rejected by the gate, without checkout.
-- `loggedInNameIfPresent()` remains an immediate observation for its callers;
-  checkout review uses the bounded capability. The local browser proof
-  `AutoExCustomerIdentityObservationComponentTest` goes through the page and
-  adapter; fixtures cover delayed, immediately/eventually foreign, absent,
-  empty, ambiguous identity, delayed text, and replaced document. Visibility
-  after the deadline does not extend the budget or allow checkout after rejection.
-
-The short labels retain these meanings:
+- `AutoExCartFlow` does not import browser, JUnit, configuration, or Reporting. It reads a snapshot, compares product/price/quantity/total, and allows checkout only after a PASS gate and result publication.
+- Missing observation fails.
+- `AutoExCartUiFlow` implements the port through `CartPage`; the evidence mapper retains the four assertions and existing checkpoint. Timeout or failed publication does not authorize continuation or repeating the mutation.
+- `AutoExAccountLifecycle` belongs to `AutoExE2eRun`. All `AccountPage` instances and cleanup see the same identity and deletion state.
+- Uncertain creation remains tracked; a different identity or borrowed account is not eligible for deletion. A deletion started without confirmation is not repeated.
+- After registration, `AutoExCheckoutFlow` rereads the current identity and cart before checkout. The expected identity is `signupName()` of the account created by this test; the expected cart comes from product configuration.
+- `AutoExCheckoutAccess` publishes five comparisons in `CHECKOUT_PRECONDITIONS`: customer, product, price, quantity, and total. A missing/foreign account, a difference, or failed publication blocks the single activation; the account/cart are not recreated.
+- The business gate does not import browser, configuration, or Reporting. The `AutoExCheckoutUiFlow` adapter observes pages, while the mapper retains full comparisons before the configured preview.
 
 | In diagram | Full meaning |
 |---|---|
@@ -110,6 +77,25 @@ The short labels retain these meanings:
 | Assertions | AutoExCheckoutAssertions |
 | operates | reads and acts |
 | publishes | publishes the result |
+
+</details>
+
+<details>
+<summary><strong>Details — gate and lifecycle without page ownership</strong></summary>
+
+- Business failure remains the primary cause even if publication fails; the publication cause is suppressed.
+
+- `AutoExCheckoutAccessComponentTest` and `AutoExCheckoutUiGateComponentTest` probe the model and real public review stage, including rejections; purchase vocabulary retains all 14 distinct checkpoints.
+
+- `AccountPage.awaitLoggedInName()` uses `AutoExCustomerIdentityObservation`: a read-only observation of one visible identity with non-empty text, within the existing native budget. The locator waits for non-empty text through Playwright, including after document replacement; it does not poll with `count()` reads during the transition.
+
+- Expected customer identity remains exclusively in the business gate.
+
+- Permanent absence, empty text, or an ambiguous selector stops observation; diagnostics retain URL, cardinality, visibility, last text, and native cause. A visible foreign customer is rejected by the gate, without checkout.
+
+- `loggedInNameIfPresent()` remains an immediate observation for its callers; checkout review uses the bounded capability. The local browser proof `AutoExCustomerIdentityObservationComponentTest` goes through the page and adapter; fixtures cover delayed, immediately/eventually foreign, absent, empty, ambiguous identity, delayed text, and replaced document.
+
+- Visibility after the deadline does not extend the budget or allow checkout after rejection.
 
 </details>
 
@@ -150,14 +136,9 @@ flowchart LR
 
 - Order remains product → add → cart → registration → review → payment → order → invoice → cleanup.
 - Cart retains `AutoExCartFlow` and its business exception, including publication cause.
-- UI/API retain the same checkpoint, passive observation after add, and UI
-  confirmation: a rejected/unobserved response does not wait for the success
-  modal; modal timeout after 2xx produces a failed UI comparison at the checkpoint.
-- `AutoExPurchaseFlowComponentTest` checks stopping without retry at every
-  stage; `AutoExPurchaseUiAdapterComponentTest` probes real pages/adapter with
-  an instrumented port, including missing values and transport without confirmation.
+- UI/API retain the same checkpoint, passive observation after add, and UI confirmation: a rejected/unobserved response does not wait for the success modal; modal timeout after 2xx produces a failed UI comparison at the checkpoint.
+- `AutoExPurchaseFlowComponentTest` checks stopping without retry at every stage; `AutoExPurchaseUiAdapterComponentTest` probes real pages/adapter with an instrumented port, including missing values and transport without confirmation.
 - No extraction alone proves equivalence of all remote profiles.
-The short labels retain these meanings:
 
 | In diagram | Full meaning |
 |---|---|
@@ -192,70 +173,29 @@ flowchart LR
 <details>
 <summary><strong>Legend — deadline, rejection, and evidence</strong></summary>
 
-- **Document** means the method, status, and URL of the main response;
+- **Document** means the method, status, and URL of the main response; an apparently correct heading in a 403 response does not authorize continuation.
+- If the vignette appears after the pointer action, the existing handler can activate the visible `Close` control once, within the same budget. Explicit DOM activation remains distinct from pointer input; the product click is not repeated, and the vignette is not bypassed by direct navigation.
+- Missing or ambiguous Close retains FAIL.
+- The child `Google vignette Close` fact is INFO and includes the observed duration; it is already included in `Click` and is not added to timing again.
+- **Exact GET** reuses AutoEx policy and the same action budget; the scope retains the attempt count between observations. A backoff that does not fit is rejected; POST and a foreign origin are not recovered.
+- **Configured name** is compared independently with the visible heading. A wrong name, incomplete or replaced document, and exhausted attempts retain FAIL.
+- Purchase adapter overloads implement the typed intent `openFirstProduct(expectedProduct)`, not the old lower-level click. Rejection of this transition preserves the same exception and stops both the later business checkpoint and add-to-cart.
+- **Deterministic deadline** is tested through the real `clickAndAwait` owner, with a controlled clock in UI's `ObservationBudgetComponentTest`: pointer, observations, and final check consume the same 1100 ms budget. Exhaustion does not publish PASS or repeat the pointer action.
 
-  an apparently correct heading in a 403 response does not authorize continuation.
+</details>
 
-- If the vignette appears after the pointer action, the existing handler can activate
+<details>
+<summary><strong>Details — deadline, rejection, and evidence</strong></summary>
 
-  the visible `Close` control once, within the same budget. Explicit DOM activation
+- **Bounded observation** natively awaits the heading or queue-full message and reads DOM identity and the resolved locator's text in a single snapshot, without parsing the message or a separate visibility read. the already confirmed URL is not awaited again; the document GET is checked before observation and product acceptance, within the same deadline.
 
-  remains distinct from pointer input; the product click is not repeated, and the
+- **Browser fixture** prepares the document and render capture within the existing 3-second navigation budget, without activations or product requests. The functional action retains 1100 ms; the test no longer infers deadline compliance from browser wall-clock time or two slow GETs.
 
-  vignette is not bypassed by direct navigation. Missing or ambiguous Close retains FAIL.
+- `AutoExReadOnlyBudgetBoundaryComponentTest` measures timeouts passed to the browser adapter for two real GET recoveries: both borrow the remaining budget, and the second receives less than the first. An independent counter confirms one pointer and three GETs total; a renewed timeout is rejected.
 
-- The child `Google vignette Close` fact is INFO and includes the observed duration;
+- **Audit** includes the single activation and confirmation duration, original cause, and observed method/status/path. GET recovery does not double the duration with a second timed action and does not repeat the click, account, cart, or payment.
 
-  it is already included in `Click` and is not added to timing again.
-
-- **Exact GET** reuses AutoEx policy and the same action budget;
-
-  the scope retains the attempt count between observations. A backoff that does not
-
-  fit is rejected; POST and a foreign origin are not recovered.
-
-- **Configured name** is compared independently with the visible heading. A
-
-  wrong name, incomplete or replaced document, and exhausted attempts retain FAIL.
-
-- **Bounded observation** natively awaits the heading or queue-full message and
-  reads DOM identity and the resolved locator's text in a single snapshot,
-  without parsing the message or a separate visibility read.
-  the already confirmed URL is not awaited again; the document GET is checked
-  before observation and product acceptance, within the same deadline.
-- Purchase adapter overloads implement the typed intent
-  `openFirstProduct(expectedProduct)`, not the old lower-level click. Rejection
-  of this transition preserves the same exception and stops both the later
-  business checkpoint and add-to-cart.
-- **Deterministic deadline** is tested through the real `clickAndAwait` owner, with
-  a controlled clock in UI's `ObservationBudgetComponentTest`: pointer,
-  observations, and final check consume the same 1100 ms budget.
-  Exhaustion does not publish PASS or repeat the pointer action.
-- **Browser fixture** prepares the document and render capture within the
-  existing 3-second navigation budget, without activations or product requests.
-  The functional action retains 1100 ms; the test no longer infers deadline
-  compliance from browser wall-clock time or two slow GETs.
-`AutoExReadOnlyBudgetBoundaryComponentTest` measures timeouts passed to the
-browser adapter for two real GET recoveries: both borrow the remaining budget,
-and the second receives less than the first. An independent counter confirms
-one pointer and three GETs total; a renewed timeout is rejected.
-
-- **Audit** includes the single activation and confirmation duration, original cause, and
-
-  observed method/status/path. GET recovery does not double the duration with a
-
-  second timed action and does not repeat the click, account, cart, or payment.
-
-- `AutoExProductTransitionComponentTest` checks the nominal case, delayed heading,
-
-  recoverable 520/525/queue-full, including delayed queue-full with whitespace
-  normalized by the locator, persistent 520/525, POST 525, 403, wrong or ambiguous product, missing document,
-
-  unsafe target, and POST. It also probes
-
-  the post-click vignette: delayed/missing/ambiguous Close, no dismissal, and
-
-  continuation to 520→200, with independent native counters.
+`AutoExProductTransitionComponentTest` checks the nominal case, delayed heading, recoverable 520/525/queue-full, including delayed queue-full with whitespace normalized by the locator, persistent 520/525, POST 525, 403, wrong or ambiguous product, missing document, unsafe target, and POST. It also probes the post-click vignette: delayed/missing/ambiguous Close, no dismissal, and continuation to 520→200, with independent native counters.
 
 </details>
 
@@ -322,6 +262,9 @@ flowchart LR
 
 <details>
 <summary><strong>Legend — observation, syntax, and verdict</strong></summary>
+
+- The observer captures browser facts; the readiness check evaluates the expected product state. A successful response alone does not confirm the journey.
+
 
 | In diagram | Full meaning |
 |---|---|
@@ -445,16 +388,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — recovery without payment replay</strong></summary>
 
-- The trigger is a document outside the configured host or the exact visible
-  `queue full` message; the POST route is not reloaded.
-- Home uses the existing bounded GET policy. Recovery failure is secondary to
-  the business cause; it does not authorize another registration or payment.
-- A different identity or deletion already started blocks the mutation.
-  Confirmation requires the URL, heading, and one deletion navigation, as in
-  the nominal flow.
-- `AutoExAccountCleanupRecoveryComponentTest` checks real browser documents
-  with controlled local responses; it does not certify public service availability.
-The short labels retain these meanings:
+- The trigger is a document outside the configured host or the exact visible `queue full` message; the POST route is not reloaded.
+- Home uses the existing bounded GET policy. Recovery failure is secondary to the business cause; it does not authorize another registration or payment.
+- A different identity or deletion already started blocks the mutation. Confirmation requires the URL, heading, and one deletion navigation, as in the nominal flow.
+- `AutoExAccountCleanupRecoveryComponentTest` checks real browser documents with controlled local responses; it does not certify public service availability.
 
 | In diagram | Full meaning |
 |---|---|

@@ -60,12 +60,9 @@ flowchart LR
 <summary><strong>Legend — artifact resolution and local evidence</strong></summary>
 
 - The root POM pins the Core coordinate used by J1.
-- Maven and IntelliJ resolve the physical pair from the selected local
-  repository.
-- Consumer acceptance covers only Core behavior exercised through J1 modules;
-  Reporting has separate coordinates and provenance.
-- The diagram shows dependency resolution, not a dependency on a source
-  workspace.
+- Maven and IntelliJ resolve the physical pair from the selected local repository.
+- Consumer acceptance covers only Core behavior exercised through J1 modules; Reporting has separate coordinates and provenance.
+- The diagram shows dependency resolution, not a dependency on a source workspace.
 
 </details>
 

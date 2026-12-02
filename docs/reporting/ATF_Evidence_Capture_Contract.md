@@ -43,8 +43,6 @@ flowchart LR
 - `Publisher` publishes HTML; it does not replay browser actions;
 - `Fixtures` prove policy and publisher behavior without an external endpoint or browser.
 
-Short labels carry the following meanings:
-
 | In the diagram | Full meaning |
 |---|---|
 | Config | typed profile and configuration |
@@ -141,15 +139,11 @@ flowchart LR
 
 - `test-kit` defines reusable configuration and allowed composition;
 - the consumer defines semantic flows, the final target, and locators;
-- `atf-ui` executes browser operations; the consumer adapter implements
-  `ReportEvidenceCaptureProvider` and returns a neutral payload;
+- `atf-ui` executes browser operations; the consumer adapter implements `ReportEvidenceCaptureProvider` and returns a neutral payload;
 - `atf-reporting` normalizes and publishes the received evidence;
-- Practice Shop and AutoEx verify the local report integrations they exercise;
-  these consumer checks do not replace the selected library contract;
+- Practice Shop and AutoEx verify the local report integrations they exercise; these consumer checks do not replace the selected library contract;
 - Practice Shop demonstrates consumption but does not own the cross-cutting contract;
 - no publisher should import a page object or application endpoint.
-
-The short labels have the following meaning:
 
 | In the diagram | Full meaning |
 |---|---|
@@ -187,8 +181,6 @@ flowchart LR
 - the browser adapter verifies only real capture on a local static HTML page;
 - consumer E2E confirms integration, not generic support;
 - a policy or markup defect must fail before E2E.
-
-The short labels have the following meaning:
 
 | In the diagram | Full meaning |
 |---|---|

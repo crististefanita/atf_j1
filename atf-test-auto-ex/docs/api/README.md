@@ -42,16 +42,11 @@ flowchart LR
 <details>
 <summary><strong>Legend — choosing the API/UI path</strong></summary>
 
-- `UI_API` observes browser-generated traffic and links it to checkpoints; direct
-  account preparation is not attributed to those actions;
-- `AutoExComponentSuite` verifies models and adapters using local fixtures,
-  without the public service;
-- `AutoExApiReadOnlyLiveContractTest` sends direct requests, including `POST`
-  for search, but does not create or modify an account;
-- `AutoExApiLiveSuite` is separate because it creates and updates a synthetic
-  account, then attempts cleanup;
+- `UI_API` observes browser-generated traffic and links it to checkpoints; direct account preparation is not attributed to those actions;
+- `AutoExComponentSuite` verifies models and adapters using local fixtures, without the public service;
+- `AutoExApiReadOnlyLiveContractTest` sends direct requests, including `POST` for search, but does not create or modify an account;
+- `AutoExApiLiveSuite` is separate because it creates and updates a synthetic account, then attempts cleanup;
 - UI and API reports have separate sessions and directories.
-The short labels have the following meanings:
 
 | Diagram label | Full meaning |
 |---|---|
@@ -121,11 +116,9 @@ flowchart LR
 <summary><strong>Legend — sessions and evidence</strong></summary>
 
 - the UI session is shared by the suite and publishes browser evidence;
-- the API suite explicitly declares `suite` scope; active classes publish
-  exchanges and JSON assertions in one session, with separate owners;
+- the API suite explicitly declares `suite` scope; active classes publish exchanges and JSON assertions in one session, with separate owners;
 - an individually launched API class retains `class` scope and its own report;
-- both sessions read shared Reporting settings, but the API does not publish UI
-  steps or browser captures.
+- both sessions read shared Reporting settings, but the API does not publish UI steps or browser captures.
 
 </details>
 
@@ -212,29 +205,13 @@ flowchart LR
 <summary><strong>Legend — AutoEx component audit</strong></summary>
 
 - Edges show data flow and ownership, not Maven dependencies: Kit does not import Reporting.
-- A JUnit handler cannot hide an error already captured by the audit. FAIL/SKIP,
-  cause, and timing stay aligned with the report, both individually and in the suite.
-- PASS comparisons are not presented as the cause of a later exception;
-  diagnostics without transport do not fabricate a request or HTTP duration.
-- Phase duration includes inherited and parameterized callbacks for the
-  invocation; resource acquisition and publishing are excluded. Expansion
-  preserves execution time.
-- Phase/scenario sums are not suite wall-clock time; a measured zero remains
-  valid. Successful class fixtures are not distributed across scenarios.
-- `AssertionAuditRun` closes the shared session at the owner; each invocation
-  receives the configured `reporting.assertionMaxDisplayCharacters` budget from
-  that owner before collection, including values above the default of 240. The effective
-  value appears in `Overview → System`, under `Assertion preview`.
-- Each invocation closes only its own scenario. Two suites have separate owners,
-  even in the same launcher.
-- [Kit](../../../lib/README.TestKit.md#scope-and-integration) owns delegation,
-  per-invocation collection, and result reconciliation; the consumer injects
-  redaction and configuration.
-- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-and-assertions) owns
-  the node, publishing lifecycle, and Extent/fallback rendering.
-- Inherited methods, parameterization, and lifecycle use the same policy; scope
-  is not implicitly propagated to other threads.
-The short labels have the following meanings:
+- A JUnit handler cannot hide an error already captured by the audit. FAIL/SKIP, cause, and timing stay aligned with the report, both individually and in the suite.
+- PASS comparisons are not presented as the cause of a later exception; diagnostics without transport do not fabricate a request or HTTP duration.
+- Phase duration includes inherited and parameterized callbacks for the invocation; resource acquisition and publishing are excluded. Expansion preserves execution time.
+- Phase/scenario sums are not suite wall-clock time; a measured zero remains valid. Successful class fixtures are not distributed across scenarios.
+- `AssertionAuditRun` closes the shared session at the owner; each invocation receives the configured `reporting.assertionMaxDisplayCharacters` budget from that owner before collection, including values above the default of 240. The effective value appears in `Overview → System`, under `Assertion preview`.
+- Each invocation closes only its own scenario. Two suites have separate owners, even in the same launcher.
+- [Kit](../../../lib/README.TestKit.md#scope-and-integration) owns delegation, per-invocation collection, and result reconciliation; the consumer injects redaction and configuration.
 
 | Diagram label | Full meaning |
 |---|---|
@@ -247,6 +224,15 @@ The short labels have the following meanings:
 | transports | safe rows + phase timing |
 | borrows | borrows the session |
 | publishes | publishes collapsed |
+
+</details>
+
+<details>
+<summary><strong>Details — AutoEx component audit</strong></summary>
+
+- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-and-assertions) owns the node, publishing lifecycle, and Extent/fallback rendering.
+
+- Inherited methods, parameterization, and lifecycle use the same policy; scope is not implicitly propagated to other threads.
 
 </details>
 
@@ -299,17 +285,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — search responsibilities</strong></summary>
 
-The page object expresses intent, the runtime owns the browser and product
-semantics, and UI performs the instrumented action. The UI+API profile observes
-the same operation; it does not implement a different search.
-The short labels have the following meanings:
+- The page object expresses intent, the runtime owns the browser and product semantics, and UI performs the instrumented action. The UI+API profile observes the same operation; it does not implement a different search.
 
 | Diagram label | Full meaning |
 |---|---|
 | Page port | AutoExCatalogPagePort |
 | Search | AutoExCatalogSearch |
 | Single click | Strict pointer |
-| Confirmare | Owned GET 2xx + exact query + fresh DOM + configured first product |
+| Confirmation | Owned GET 2xx + exact query + fresh DOM + configured first product |
 | requests | requests through the port |
 | delegates | delegates to main |
 | activates | activates once |
@@ -612,21 +595,12 @@ flowchart LR
 <details>
 <summary><strong>Legend — opt-in and explicit use</strong></summary>
 
-- The recovery block belongs to the AutoEx browser; the storeAvailability policy
-  remains separate.
-- The JUnit extension applies `AtfUiRecoveryResolver` before resources are
-  created. The annotation can narrow the policy without enabling YAML OFF or
-  adding routes.
-- `run.backendRecovery()` provides the controller;
-  `begin(CATALOG_READINESS)` precedes the single action, then `await` receives
-  only read-only DOM evidence. Opening the run does not add retries to journeys.
-- Scope and listeners close before the browser, including on failure. Signup,
-  account, cart, checkout, payment, and cleanup are not replayed.
-- The BE signal is metadata-only and independent of UI/UI_API presentation;
-  UI-only does not activate extra API calls or API preconditions.
-- Published decisions are INFO: policy, source, budget, attempt, reason,
-  receipt, and separate timings. A published FAIL does not become PASS.
-The short labels have the following meanings:
+- The recovery block belongs to the AutoEx browser; the storeAvailability policy remains separate.
+- The JUnit extension applies `AtfUiRecoveryResolver` before resources are created. The annotation can narrow the policy without enabling YAML OFF or adding routes.
+- `run.backendRecovery()` provides the controller; `begin(CATALOG_READINESS)` precedes the single action, then `await` receives only read-only DOM evidence. Opening the run does not add retries to journeys.
+- Scope and listeners close before the browser, including on failure. Signup, account, cart, checkout, payment, and cleanup are not replayed.
+- The BE signal is metadata-only and independent of UI/UI_API presentation; UI-only does not activate extra API calls or API preconditions.
+- Published decisions are INFO: policy, source, budget, attempt, reason, receipt, and separate timings. A published FAIL does not become PASS.
 
 | Diagram label | Full meaning |
 |---|---|
@@ -696,9 +670,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — recovery-report flow</strong></summary>
 
-The consumer maps typed attempts locally; K3 publishes the separate assertion
-and trace steps in `TEST BODY`, Reporting renders HTML, and opt-in acceptance
-opens that artifact.
+- The consumer maps typed attempts locally; K3 publishes the separate assertion and trace steps in `TEST BODY`, Reporting renders HTML, and opt-in acceptance opens that artifact.
 
 </details>
 

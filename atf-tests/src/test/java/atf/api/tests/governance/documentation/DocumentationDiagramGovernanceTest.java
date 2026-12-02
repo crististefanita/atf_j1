@@ -1,6 +1,7 @@
 package atf.api.tests.governance.documentation;
 
 import atf.testkit.AtfComponentTest;
+import atf.api.tests.governance.documentation.legend.DiagramLegendRules;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -47,7 +48,7 @@ public class DocumentationDiagramGovernanceTest {
             assertTrue(violations.stream().anyMatch(v -> v.code().equals("DOC-DIAG-EDGE")), marker);
             assertTrue(violations.stream().anyMatch(v -> v.code().equals("DOC-DIAG-LEGEND")), marker);
             Files.writeString(file, marker + "mermaid\nflowchart LR\n A -->|checks| B\n" + marker + "\n\n"
-                    + "<details>\n<summary>Legend — boundary</summary>\n\nOne observed contract.\n</details>\n");
+                    + "<details>\n<summary>Legend — boundary</summary>\n\n- One observed contract.\n</details>\n");
             violations.clear();
             validate(file, root, violations);
             assertEquals(List.of(), violations, marker);
@@ -67,10 +68,76 @@ public class DocumentationDiagramGovernanceTest {
         assertTrue(violations.stream().anyMatch(v -> v.code().equals("DOC-DIAG-FENCE")));
     }
 
+    @Test
+    void legendStructureRejectsIndependentInvalidFormsAndAdmitsRepairs(@TempDir Path root) throws Exception {
+        String valid = "<details>\n<summary>Legend — boundary</summary>\n\n- The owner checks the boundary.\n\n</details>\n";
+        for (String invalid : List.of(valid.replace("<details>", "<details open>"),
+                valid.replace("- The owner checks the boundary.", "A free paragraph."),
+                valid.replace("- The owner checks the boundary.", "| Owner | Boundary |\n|---|---|\n| A | B |"),
+                valid.replace("- The owner checks the boundary.", "- A boundary.\n\nA detached paragraph."),
+                valid.replace("- The owner checks the boundary.", "- A boundary.\n\n<details>\n<summary>More</summary>\nHidden prose.\n</details>"),
+                valid.replace("- The owner checks the boundary.", "### Hidden heading\n- A boundary."),
+                valid.replace("- The owner checks the boundary.", "```text\n- A fake bullet.\n```"),
+                valid.replace("- The owner checks the boundary.", "1. An ordered item."),
+                valid.replace("- The owner checks the boundary.", "- "),
+                valid.replace("- The owner checks the boundary.", "- A boundary.\n  1. A nested procedure."),
+                valid.replace("- The owner checks the boundary.", "- A boundary.\n".repeat(9)))) {
+            Path file = root.resolve("README.md");
+            Files.writeString(file, invalid);
+            assertTrue(!DiagramLegendRules.validate(Files.readAllLines(file), root, file).isEmpty(), invalid);
+            Files.writeString(file, valid);
+            assertEquals(List.of(), DiagramLegendRules.validate(Files.readAllLines(file), root, file));
+        }
+    }
+
+    @Test
+    void legendDensityHasExplicitBoundariesAndIndependentRepairs(@TempDir Path root) {
+        Path file = root.resolve("README.md");
+        for (String invalid : List.of("First. Second. Third.", "word ".repeat(51))) {
+            var failures = DiagramLegendRules.validate(legend(invalid), root, file);
+            assertTrue(failures.stream().anyMatch(v -> v.code().equals("DOC-LEGEND-DENSE")));
+            assertTrue(failures.stream().allMatch(v -> v.line() > 0 && !v.fix().isBlank()));
+            assertEquals(List.of(), DiagramLegendRules.validate(legend("First. Second."), root, file));
+            assertEquals(List.of(), DiagramLegendRules.validate(legend("word ".repeat(50)), root, file));
+        }
+        assertEquals(List.of(), DiagramLegendRules.validate(legend("Use `a.b.C` with [the owner](https://example.test/a.b)."), root, file));
+    }
+
+    @Test
+    void literalExamplesCannotHideOrSatisfyARealLegend(@TempDir Path root) {
+        Path file = root.resolve("README.md");
+        for (String marker : List.of("```", "~~~", "````", "~~~~")) {
+            var literal = new java.util.ArrayList<>(List.of(marker + "text"));
+            literal.addAll(legend("A literal boundary."));
+            literal.add(marker);
+            assertEquals(List.of(), DiagramLegendRules.validate(literal, root, file));
+            literal.addAll(legend("A real boundary."));
+            literal.addAll(legend("First. Second. Third."));
+            assertTrue(DiagramLegendRules.validate(literal, root, file).stream().anyMatch(v -> v.code().equals("DOC-LEGEND-DENSE")));
+            literal.set(literal.size() - 3, "- An independently repaired boundary.");
+            assertEquals(List.of(), DiagramLegendRules.validate(literal, root, file));
+        }
+    }
+
+    @Test
+    void wrappedBulletsAndSupportingTablesKeepTheirBoundaries(@TempDir Path root) {
+        Path file = root.resolve("README.md");
+        var valid = legend("The owner checks\n  the boundary.\n\n  The reader checks the result.\n\n| Owner | Rule |\n|---|---|\n| A | B |");
+        assertEquals(List.of(), DiagramLegendRules.validate(valid, root, file));
+        var invalid = legend("The owner checks a boundary.\n\nA detached paragraph.");
+        assertTrue(DiagramLegendRules.validate(invalid, root, file).stream().anyMatch(v -> v.code().equals("DOC-LEGEND-SCHEMATIC")));
+        assertEquals(List.of(), DiagramLegendRules.validate(legend("The owner checks a boundary."), root, file));
+    }
+
+    private static List<String> legend(String bullet) {
+        return ("<details>\n<summary>Legend — boundary</summary>\n\n- " + bullet + "\n\n</details>\n").lines().toList();
+    }
+
     static void validate(Path path, Path root,
                          List<DocumentationGovernanceSupport.Violation> violations) {
         try {
             List<String> lines = Files.readAllLines(path);
+            violations.addAll(DiagramLegendRules.validate(lines, root, path));
             for (int index = 0; index < lines.size(); index++) {
                 Matcher fence = FENCE.matcher(lines.get(index));
                 if (!fence.matches()) continue;

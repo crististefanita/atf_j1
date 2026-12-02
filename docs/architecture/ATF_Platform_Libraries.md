@@ -45,11 +45,8 @@ flowchart LR
 
 - The arrows describe dependency resolution and consumer acceptance.
 - J1 tests execute against the physical library JARs selected by the root POM.
-- Governance verifies coordinates, POM/JAR consistency, hashes, dependency
-  boundaries, and the flat `lib` inventory.
-- Native library source and tests are not included in this reactor. Provenance
-  may record package evidence, but a J1 consumer run does not imply those tests
-  were executed here.
+- Governance verifies coordinates, POM/JAR consistency, hashes, dependency boundaries, and the flat `lib` inventory.
+- Native library source and tests are not included in this reactor. Provenance may record package evidence, but a J1 consumer run does not imply those tests were executed here.
 
 </details>
 

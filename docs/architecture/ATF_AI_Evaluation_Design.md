@@ -898,7 +898,6 @@ flowchart LR
 - `Agent proposal` is the proposed change, not proof that the change is correct.
 - `Whole-ATF governance` validates the contract, layer, tests, and documentation.
 - `AI evaluation` measures output quality and remains separate from the workflow score.
-Short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|
@@ -1299,6 +1298,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — what the .NET code demonstrates</strong></summary>
 
+- Typed observations separate transport, validation, and report projection. The comparison identifies design lessons; it does not establish delivered Java behavior.
+
 | Observed seam | Live source | Transferable lesson for ATF Java |
 |---|---|---|
 | transport-edge read model | `AIExtractionReviewEvidence`, `AIExtractionReviewDiffRow`, `AIQuoteResolutionContracts` | parse JSON once; steps and evaluator consume typed models, not repeated JSON searches |
@@ -1312,8 +1313,6 @@ flowchart LR
 | hard gate versus advisory | `VoyageBusinessEvidencePolicy`, `PdfSemanticValidationPolicy` | warning is allowed only on an explicit lane; contractual regression cannot pass with `WARN + return` |
 | workflow without HTML | capability workflows and `AIExtractionReviewValidator` | workflow produces typed observations; reporting adapter decides HTML form |
 | architecture contracts | `VoyageArchitectureContractTests` | ownership/registration rules and absence of `CreateNode`/HTML in workflow can be governed automatically |
-
-Short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|
@@ -1384,6 +1383,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — what the ATF1 code and documents demonstrate</strong></summary>
 
+- Lifecycle state owns scenario identity and buffered evidence; reporting projects those facts. The comparison informs the proposed design without importing another runtime.
+
 | Observed seam | Live source | Lesson for ATF Java |
 |---|---|---|
 | lifecycle state | `TestListener`, `TestExecutionState`, `TestContext`, `LifecycleFlusher` | setup, body, teardown, and flow mode need explicit, tested state |
@@ -1398,8 +1399,6 @@ flowchart LR
 | claim-to-proof chain | `execute-and-understand-run.md`, `reporting.md` | claim → diff → artifact → report must be reopenable |
 | application-first graph | `business-flow-graph-rubric.md` | business graph must not be replaced with a list of classes or runs |
 | score cap | `score-overview-reference.md` | good reporting does not compensate for absence of the business object |
-
-Short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|
@@ -1459,11 +1458,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — separating workflow from AI quality</strong></summary>
 
-Workflow score measures whether the agent's change is governed correctly. AI
-quality score measures the AI output. Both publish facts to the same evidence,
-which reporting only projects.
-
-Short labels have the following meanings:
+- Workflow score measures whether the agent's change is governed correctly. AI quality score measures the AI output.
+- Both publish facts to the same evidence, which reporting only projects.
 
 | In the diagram | Full meaning |
 |---|---|
@@ -1506,14 +1502,9 @@ flowchart LR
 
 - Edges describe conceptual collaboration, not new Maven dependencies.
 - Kit owns only neutral declarations, without Core, Validation, or Reporting imports.
-- `atf-tests` owns proposal/handoff and test-change controls;
-  consumers compose evaluation without moving business YAML or the browser into Kit.
-- Validation owns the AI verdict; Reporting projects the snapshot through
-  its contracts, and a local consumer check verifies the rendered output for
-  the selected scenario; this does not establish library-wide parity.
+- `atf-tests` owns proposal/handoff and test-change controls; consumers compose evaluation without moving business YAML or the browser into Kit.
+- Validation owns the AI verdict; Reporting projects the snapshot through its contracts, and a local consumer check verifies the rendered output for the selected scenario; this does not establish library-wide parity.
 - All of this remains design; the absence of an additional module is not a gap.
-
-Short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|

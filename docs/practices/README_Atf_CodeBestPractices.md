@@ -29,7 +29,6 @@ flowchart LR
 - intent starts in the test, but the boundary determines the owner;
 - the typed model enters a pure policy before reaching an external adapter;
 - evidence is verifiable output, not logic hidden in the renderer.
-The short labels have the following meanings:
 
 | In diagram | Full meaning |
 |---|---|
@@ -296,11 +295,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — assets and visual contract</strong></summary>
 
-- Java composes and exposes tokens; CSS and JavaScript remain native assets
-  organized by responsibility;
+- Java composes and exposes tokens; CSS and JavaScript remain native assets organized by responsibility;
 - the semantic model is the shared source for HTML, CSS, and JavaScript;
 - the component contract checks assets, while E2E checks the effect in a browser.
-The short labels have the following meanings:
 
 | In diagram | Full meaning |
 |---|---|

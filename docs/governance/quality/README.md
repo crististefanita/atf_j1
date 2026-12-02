@@ -16,7 +16,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — complete input precedes defect triage</strong></summary>
 
-PMD inspects selected source rules; CPD finds token duplication; SpotBugs inspects compiled behavior; JDK jdeps checks compiled ownership. Admission requires fresh original XML, unchanged source/class digests and complete SpotBugs class inventory. Missing, stale, empty or unresolved scope fails even when a tool exits successfully.
+- PMD inspects selected source rules; CPD finds token duplication; SpotBugs inspects compiled behavior; JDK jdeps checks compiled ownership. Admission requires fresh original XML, unchanged source/class digests and complete SpotBugs class inventory.
+- Missing, stale, empty or unresolved scope fails even when a tool exits successfully.
 
 </details>
 

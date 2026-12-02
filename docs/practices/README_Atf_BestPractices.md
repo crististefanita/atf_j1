@@ -39,10 +39,8 @@ flowchart LR
 - live code and tests are the source of truth;
 - the owner's README describes stable behavior;
 - the test or guard protects the claim;
-- feedback records only what remains to be decided or implemented and can be
-  updated, narrowed, or closed dynamically;
-- existing normative READMEs and gate tests are not changed incidentally;
-  changing them requires a requirement, approval, reason, and new evidence;
+- feedback records only what remains to be decided or implemented and can be updated, narrowed, or closed dynamically;
+- existing normative READMEs and gate tests are not changed incidentally; changing them requires a requirement, approval, reason, and new evidence;
 - run results do not become permanent documentation.
 
 </details>

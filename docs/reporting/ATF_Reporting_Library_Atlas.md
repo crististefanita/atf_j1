@@ -52,10 +52,8 @@ flowchart LR
 <summary><strong>Legend — binary contract and local integration</strong></summary>
 
 - The caller owns HTTP, the browser, expected values, and business policy.
-- The models belong to the library; the adapter preserves identity and values,
-  without Playwright or Core objects as the default protocol.
-- The selected JAR defines the projection; compare rendered output after a
-  library version change.
+- The models belong to the library; the adapter preserves identity and values, without Playwright or Core objects as the default protocol.
+- The selected JAR defines the projection; compare rendered output after a library version change.
 - Edges represent data and verification, not additional source modules.
 
 </details>

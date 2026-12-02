@@ -45,10 +45,8 @@ flowchart LR
 <summary><strong>Legend — local artifact evidence</strong></summary>
 
 - The POM defines local modules and the six selected library versions.
-- Governance verifies artifact coordinates, bytes, dependency boundaries, and
-  loaded identity without reading an adjacent workspace.
-- A native-test catalog in provenance records package evidence; it does not
-  claim that those tests ran in J1.
+- Governance verifies artifact coordinates, bytes, dependency boundaries, and loaded identity without reading an adjacent workspace.
+- A native-test catalog in provenance records package evidence; it does not claim that those tests ran in J1.
 - Consumer acceptance covers only the J1 scenarios that were selected and run.
 
 </details>

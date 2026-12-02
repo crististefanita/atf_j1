@@ -157,19 +157,13 @@ flowchart LR
 <details>
 <summary><strong>Legend — when each area changes</strong></summary>
 
-- **Live code + POM + tests**: establish what actually exists and which
-  boundary is protected;
-- **Owner README**: receives the stable rule, ownership, and usage
-  after evidence is sufficient;
+- **Live code + POM + tests**: establish what actually exists and which boundary is protected;
+- **Owner README**: receives the stable rule, ownership, and usage after evidence is sufficient;
 - **test/guard**: protects the claim and defines the reproducible criterion;
-- **active feedback**: records only the gap, owner, priority, closure criterion,
-  and missing evidence; it can be updated, reorganized, or closed;
-- **evidence** does not automatically become a contract: a report, screenshot,
-  or run log remains execution evidence;
-- do not change a normative README or existing gate test incidentally;
-  changes require a requirement, approval, reason, and new evidence;
-- if a governance test fails, fix the target document first; change the test
-  only when direct feedback changes the governed rule.
+- **active feedback**: records only the gap, owner, priority, closure criterion, and missing evidence; it can be updated, reorganized, or closed;
+- **evidence** does not automatically become a contract: a report, screenshot, or run log remains execution evidence;
+- do not change a normative README or existing gate test incidentally; changes require a requirement, approval, reason, and new evidence;
+- if a governance test fails, fix the target document first; change the test only when direct feedback changes the governed rule.
 
 </details>
 
@@ -401,7 +395,7 @@ condenses the decision for each section:
 
 Do not use a block of text to describe a list, relationship, or comparison
 that can be expressed schematically. If an explanation goes beyond immediate
-orientation, move it to the collapsed legend or the owner's README; do not
+orientation, move it to a separate detail block or the owner's README; do not
 overload the first screen to avoid a link.
 
 - [ ] columns are short and semantic: `Owner`, `Input`, `Output`, `Gate`,
@@ -441,6 +435,23 @@ For module diagrams:
 - plugins and extensions are not presented as runtime dependencies;
 - validate semantics by comparing with the relevant POMs, not with a test that
   rigidly matches the diagram's free-form wording.
+
+### Schematic collapsed legends
+
+Every real diagram legend follows the same reading contract, including root,
+module and normative documentation:
+
+- use one default-collapsed `<details>` with a `Legend` summary immediately after the diagram;
+- explain relationships, ownership, limits or verification in 1–8 flat `-` bullets;
+- keep each bullet within two sentences and 50 visible words; wrapped lines remain one bullet;
+- use a supporting table only alongside meaningful bullets, never as their replacement;
+- move procedures, headings, code examples and nested disclosures to the nearest owning section or a separate, clearly named detail block;
+- retain technical conditions, links and limitations when moving content; do not pad a legend with a table introduction or repeat every diagram label.
+
+`DocumentationDiagramGovernanceTest` applies these rules to all governed Markdown.
+Independent invalid and repaired fixtures cover density, empty/nested content,
+fenced examples and wrapped lines. Its diagnostics identify the file, line,
+rule and minimum fix; rendering and factual accuracy still require review.
 
 ### Documenting evidence by purpose
 

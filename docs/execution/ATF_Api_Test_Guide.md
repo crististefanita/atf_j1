@@ -56,12 +56,9 @@ flowchart LR
 - the solid line shows `API TEST → plan → SETUP → TEST BODY → TEARDOWN`;
 - dotted branches show only evidence local to that phase;
 - `SETUP` prepares only preconditions that exist in the scenario;
-- `TEST BODY` keeps contract validation nested under the request whose response
-  it verifies;
+- `TEST BODY` keeps contract validation nested under the request whose response it verifies;
 - `TEARDOWN` appears only when there is real cleanup or read-back;
 - the assertions table is the semantic verdict, not a duplicate phase summary.
-
-The short labels have the following meanings:
 
 | In the diagram | Full meaning |
 |---|---|

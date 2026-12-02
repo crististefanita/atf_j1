@@ -27,15 +27,11 @@ flowchart LR
 <details>
 <summary><strong>Legend — boundary and ownership</strong></summary>
 
-- **Semantic model**: decides role, order, status, and evidence; it does not decide
-  CSS or browser interaction.
-- **Typed markup**: projects the HTML structure and accessibility attributes;
-  it does not infer roles from titles or business strings.
-- **Native CSS + JavaScript**: own layout and interactions; sources remain
-  readable `.css`/`.js` files, while Java is only the composition/facade seam.
+- **Semantic model**: decides role, order, status, and evidence; it does not decide CSS or browser interaction.
+- **Typed markup**: projects the HTML structure and accessibility attributes; it does not infer roles from titles or business strings.
+- **Native CSS + JavaScript**: own layout and interactions; sources remain readable `.css`/`.js` files, while Java is only the composition/facade seam.
 - **Artifact**: is self-contained and inspectable offline.
-- **Proof**: checks the semantic contract first, then the DOM, computed style,
-  and interaction; a global `contains` check does not replace this path.
+- **Proof**: checks the semantic contract first, then the DOM, computed style, and interaction; a global `contains` check does not replace this path.
 
 </details>
 

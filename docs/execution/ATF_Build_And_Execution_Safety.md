@@ -35,8 +35,6 @@ flowchart LR
 - review compares sources and evidence before any synchronization back;
 - the final edge is selective: only approved and reconciled files are promoted.
 
-Short labels carry the following meanings:
-
 | In the diagram | Full meaning |
 |---|---|
 | Live | Checkout live |
@@ -76,9 +74,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — configuration captured at the composition root</strong></summary>
 
-Reporting configuration is captured once at the composition root. A relative YAML path resolves against the captured `startDirectory`, while output is bounded by the selected base: the YAML directory by default, or the project root for `outputDirectoryBase: project` in a file under `config`. The shared J1 `config/atf.yaml` selects the project base, preserving `artifacts/reports` and rejection of paths that escape that base.
-
-The short labels have the following meanings:
+- Reporting configuration is captured once at the composition root. A relative YAML path resolves against the captured `startDirectory`, while output is bounded by the selected base: the YAML directory by default, or the project root for `outputDirectoryBase: project` in a file under `config`.
+- The shared J1 `config/atf.yaml` selects the project base, preserving `artifacts/reports` and rejection of paths that escape that base.
 
 | In the diagram | Full meaning |
 |---|---|
@@ -114,6 +111,19 @@ flowchart LR
 - **Reconcile**: compare staging with live again; synchronize approved files only.
 - **Close**: update the owner README; close feedback only when there is observable evidence.
 
+| In the diagram | Full meaning |
+|---|---|
+| Live code | live code · README + feedback |
+| Baseline | baseline · inspect + capture |
+| Staging | isolated staging · approved sources |
+| Change | bounded increment · nominal + failure test |
+| Verification | build + tests · new artifact |
+| TAB audit | TAB MCP · UI + negative path |
+| Reconciliation | live resync · drift check |
+| Documentation | feedback + owner README · observable evidence |
+
+</details>
+
 <details>
 <summary><strong>Operational details — staging, artifact, and publication</strong></summary>
 
@@ -137,21 +147,6 @@ check the links.
 
 </details>
 
-The short labels have the following meanings:
-
-| In the diagram | Full meaning |
-|---|---|
-| Live code | live code · README + feedback |
-| Baseline | baseline · inspect + capture |
-| Staging | isolated staging · approved sources |
-| Change | bounded increment · nominal + failure test |
-| Verification | build + tests · new artifact |
-| TAB audit | TAB MCP · UI + negative path |
-| Reconciliation | live resync · drift check |
-| Documentation | feedback + owner README · observable evidence |
-
-</details>
-
 ### Software guard for live↔staging sync
 
 ```mermaid
@@ -169,40 +164,29 @@ flowchart LR
 - **Staging**: the build and tests run separately from the live checkout.
 - **Guard**: drift found during baseline prevalidation stops the batch before the first file; the destination is also revalidated on every copy.
 - **Sync**: replacement is atomic per approved file; the batch is not transactional and does not implement rollback or implicit deletion.
+- The protocol above also has an executable mechanism, not just an operational convention. Before editing, the composition root captures approved files with `AtfPromotionManifest.capture(liveRoot, approvedFiles)` and can write the JSON manifest for process auditing.
+- After the staging gate, `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` checks for parallel drift and atomically replaces each file in the manifest. A change or creation detected during the initial check stops the batch before the first file; a path absent from the baseline is the only explicit approval to create a new file.
+- There is no unapproved overwrite, reset, or implicit deletion. The manifest stores only relative paths, presence, sizes, and digests, not absolute local paths, and is not included in the HTML report.
+- The guard prevalidates the entire plan before the first write: sources must be regular, eligible, readable files whose paths reconcile with the manifest. A later source that is absent or ineligible, or an existing destination parent that is not a directory, causes the batch to be rejected without live changes.
 
-The protocol above also has an executable mechanism, not just an operational
-convention. Before editing, the composition root captures approved files with
-`AtfPromotionManifest.capture(liveRoot, approvedFiles)` and can write the JSON
-manifest for process auditing. After the staging gate,
-`AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` checks for parallel
-drift and atomically replaces each file in the manifest. A change or creation
-detected during the initial check stops the batch before the first file; a path
-absent from the baseline is the only explicit approval to create a new file.
-There is no unapproved overwrite, reset, or implicit deletion. The manifest
-stores only relative paths, presence, sizes, and digests, not absolute local
-paths, and is not included in the HTML report.
+</details>
 
-The guard prevalidates the entire plan before the first write: sources must be
-regular, eligible, readable files whose paths reconcile with the manifest.
-A later source that is absent or ineligible, or an existing destination parent
-that is not a directory, causes the batch to be rejected without live changes.
-Preflight does not create missing parents; directories are created only for the
-file being executed. Execution revalidates every destination; an I/O failure or
-later drift may leave a partially promoted batch. Atomicity remains per file,
-without batch rollback; permanent probes are in [Core library guide](../architecture/ATF_Core_Consumer.md).
+<details>
+<summary><strong>Details — manifest, drift, and promotion</strong></summary>
 
-- Verify and reread the actual state after any error; do not interpret
-  an exception as proof that no files changed.
-- Keep the digests and approved list for reconciliation; any retry
-  requires a baseline that matches the current state, with no implicit overwrite.
-- The lock coordinates promoters that use it; per-file revalidation does not
-  make external editors participants in a transaction.
+- Preflight does not create missing parents; directories are created only for the file being executed. Execution revalidates every destination; an I/O failure or later drift may leave a partially promoted batch.
 
-The evidence order is: live code → tests → HTML artifact → TAB MCP interaction
-→ documentation. If two sources conflict, do not declare success until the
-difference has been investigated and reconciled.
+- Atomicity remains per file, without batch rollback; permanent probes are in [Core library guide](../architecture/ATF_Core_Consumer.md).
 
-PowerShell example, with paths supplied by the operator:
+- Verify and reread the actual state after any error; do not interpret an exception as proof that no files changed.
+
+- Keep the digests and approved list for reconciliation; any retry requires a baseline that matches the current state, with no implicit overwrite.
+
+- The lock coordinates promoters that use it; per-file revalidation does not make external editors participants in a transaction.
+
+- The evidence order is: live code → tests → HTML artifact → TAB MCP interaction → documentation. If two sources conflict, do not declare success until the difference has been investigated and reconciled.
+
+- PowerShell example, with paths supplied by the operator:
 
 ```powershell
 $source = '.'
@@ -213,10 +197,9 @@ robocopy $source $stage /E /XD '.git' 'target' 'artifacts' 'spark' 'bin' 'obj' /
 mvn -o -f "$stage\pom.xml" test
 ```
 
-For Java execution, keep the same rule in staging external to the
-checkout, for example `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Resynchronize
-sources before the build; `target`, reports, and dumps remain
-excluded from sync. J1 report-producing tests accept -Datf.test.reportDirectory=<stage>/artifacts/reports; configured scenarios may also use -Datf.report.config=<stage>/config/atf.yaml. Check the owning module README for supported properties and keep generated reports under the selected stage, independent of the IDE or Maven working directory.
+- For Java execution, keep the same rule in staging external to the checkout, for example `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Resynchronize sources before the build; `target`, reports, and dumps remain excluded from sync.
+
+- J1 report-producing tests accept -Datf.test.reportDirectory=<stage>/artifacts/reports; configured scenarios may also use -Datf.report.config=<stage>/config/atf.yaml. Check the owning module README for supported properties and keep generated reports under the selected stage, independent of the IDE or Maven working directory.
 
 </details>
 
@@ -269,7 +252,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The consumer check exercises selected local behavior; artifact integrity independently verifies the chosen binary pair. Report output is evidence for the exercised scenarios and does not establish an independent producer test run.
+- The consumer check exercises selected local behavior; artifact integrity independently verifies the chosen binary pair. Report output is evidence for the exercised scenarios and does not establish an independent producer test run.
 
 </details>
 
@@ -312,42 +295,11 @@ flowchart LR
 <details>
 <summary><strong>Legend — resuming a ToDo and isolating output</strong></summary>
 
-Whenever resuming a ToDo, start from the live checkout, recreate
-staging, and copy sources only; `target`, HTML reports, captures, and
-dumps are not sources of truth and are not synchronized back. After the build,
-tie the evidence to the synchronized code using three identifiers: the working
-commit/snapshot, the timestamped artifact, and interactive verification in TAB MCP. If
-an agent works elsewhere, repeat the same sequence before
-each build; do not accept an old artifact as evidence for live code.
-
-Publication to the same final path is serialized by a per-path lock in
-the process temporary directory; the lock is not written beside the report and does not
-change the session's private staging area.
-
-Each Extent staging area is marked with a versioned file and held under an
-exclusive lease while the session is active. After a forced interruption,
-the operator can explicitly run the bounded sweeper in
-`atf.reporting.publication.ReportStagingWorkspace`, de exemplu:
-
-```java
-var result = ReportStagingWorkspace.sweep(
-        reportDirectory,
-        Duration.ofHours(1));
-```
-
-The sweeper inspects only marked `.atf-extent-session-*` directories directly
-under `reportDirectory`, preserves fresh, active, malformed, or unmarked workspaces,
-and returns the `scanned/deleted/skipped/failures` counts.
-By default it processes at most 256 candidates; for operational use, the overload
-with `maxCandidates` can be used, and `limitReached=true` makes the limit
-observable in tests and diagnostics.
-
-<id> is unique to the current session. If there are locally modified files,
-check before synchronization so they are not overwritten. Any external project
-running in parallel redirects its output to its own staging directories;
-the ATF Java build uses its own `target` and artifacts separately.
-
-The short labels have the following meanings:
+- If an agent works elsewhere, repeat the same sequence before each build; do not accept an old artifact as evidence for live code.
+- Publication to the same final path is serialized by a per-path lock in the process temporary directory; the lock is not written beside the report and does not change the session's private staging area.
+- Each Extent staging area is marked with a versioned file and held under an exclusive lease while the session is active. After a forced interruption, the operator can explicitly run the bounded sweeper in `atf.reporting.publication.ReportStagingWorkspace`.
+- `<id>` is unique to the current session. If there are locally modified files, check before synchronization so they are not overwritten.
+- Any external project running in parallel redirects its output to its own staging directories; the ATF Java build uses its own `target` and artifacts separately.
 
 | In the diagram | Full meaning |
 |---|---|
@@ -356,6 +308,21 @@ The short labels have the following meanings:
 | Verification | build + artifact + TAB MCP |
 | Documentation | feedback / owner README |
 | Promotion | selective sync |
+
+</details>
+
+<details>
+<summary><strong>Details — resuming a ToDo and isolating output</strong></summary>
+
+Whenever resuming a ToDo, start from the live checkout, recreate staging, and copy sources only; `target`, HTML reports, captures, and dumps are not sources of truth and are not synchronized back. After the build, tie the evidence to the synchronized code using three identifiers: the working commit/snapshot, the timestamped artifact, and interactive verification in TAB MCP.
+
+```java
+var result = ReportStagingWorkspace.sweep(
+        reportDirectory,
+        Duration.ofHours(1));
+```
+
+The sweeper inspects only marked `.atf-extent-session-*` directories directly under `reportDirectory`, preserves fresh, active, malformed, or unmarked workspaces, and returns the `scanned/deleted/skipped/failures` counts. By default it processes at most 256 candidates; for operational use, the overload with `maxCandidates` can be used, and `limitReached=true` makes the limit observable in tests and diagnostics.
 
 </details>
 

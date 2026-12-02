@@ -29,38 +29,29 @@ flowchart LR
 <details>
 <summary>Legend — process ownership and report boundaries</summary>
 
-- JNA 5.19.1 binds Windows job and process APIs. `PROC_THREAD_ATTRIBUTE_JOB_LIST`
-  assigns containment during process creation; no later PID attachment or
-  descendant snapshot supplies the guarantee. The restricted inherited handle
-  list contains only standard streams, never the job handle.
-  The host verifies membership in the exact job; the child checks containment
-  without opening a job handle that could keep the group alive after host death.
-- The host starts the initialization clock before worker boot. Each later
-  `INITIALIZING` acquisition starts a fresh initialization clock; a separate
-  whole-task clock bounds execution after readiness. Existing browser launch,
-  action, navigation and consumer observation budgets retain their values.
-- The worker rejects a factory result at or after its own acquisition deadline
-  before publishing READY. A late timeout remains terminal even after
-  aggregate JUnit failure.
-- Timeout, interruption, crash, malformed status or cleanup failure cannot be
-  PASS. The host terminates the job and waits up to 10 seconds for zero active
-  members. An interrupted caller retains its interrupt flag after cleanup.
-  Monotonic worker elapsed time includes native cleanup and is supplied to
-  Reporting as phase execution time.
-- Original exception type/message and bounded cause facts cross as redacted
-  text, not Throwable identity. Pages, locators and SDK implementation objects
-  never cross. No runtime dependency on JUnit or Reporting is introduced.
-  An already rejected SDK outcome remains primary if publication also fails;
-  the publication error is retained as a secondary cause (`suppressed`).
-- The healthy worker publishes the existing journey/component report. The host
-  always publishes `worker-boundary_<timestamp>.html` with an expandable completion assertion
-  and failure evidence. It does not merge HTML or invent completed test steps.
-- Abrupt host death closes its job handle and releases members. A killed host
-  cannot publish a final report; this OS lifetime guarantee is separate from
-  ordinary cancellation reporting.
-- Forced termination ends the worker without Java cleanup callbacks. External
-  application data remains owned by the consumer fixture; process containment
-  does not roll back actions already sent to an application.
+- JNA 5.19.1 binds Windows job and process APIs. `PROC_THREAD_ATTRIBUTE_JOB_LIST` assigns containment during process creation; no later PID attachment or descendant snapshot supplies the guarantee.
+- The restricted inherited handle list contains only standard streams, never the job handle. The host verifies membership in the exact job; the child checks containment without opening a job handle that could keep the group alive after host death.
+- The host starts the initialization clock before worker boot. Each later `INITIALIZING` acquisition starts a fresh initialization clock; a separate whole-task clock bounds execution after readiness.
+- Existing browser launch, action, navigation and consumer observation budgets retain their values.
+- The worker rejects a factory result at or after its own acquisition deadline before publishing READY. A late timeout remains terminal even after aggregate JUnit failure.
+- Timeout, interruption, crash, malformed status or cleanup failure cannot be PASS. The host terminates the job and waits up to 10 seconds for zero active members.
+- An interrupted caller retains its interrupt flag after cleanup. Monotonic worker elapsed time includes native cleanup and is supplied to Reporting as phase execution time.
+- Original exception type/message and bounded cause facts cross as redacted text, not Throwable identity. Pages, locators and SDK implementation objects never cross.
+
+</details>
+
+<details>
+<summary><strong>Details — process ownership and report boundaries</strong></summary>
+
+- No runtime dependency on JUnit or Reporting is introduced. An already rejected SDK outcome remains primary if publication also fails; the publication error is retained as a secondary cause (`suppressed`).
+
+- The healthy worker publishes the existing journey/component report. The host always publishes `worker-boundary_<timestamp>.html` with an expandable completion assertion and failure evidence.
+
+- It does not merge HTML or invent completed test steps.
+
+- Abrupt host death closes its job handle and releases members. A killed host cannot publish a final report; this OS lifetime guarantee is separate from ordinary cancellation reporting.
+
+- Forced termination ends the worker without Java cleanup callbacks. External application data remains owned by the consumer fixture; process containment does not roll back actions already sent to an application.
 
 </details>
 

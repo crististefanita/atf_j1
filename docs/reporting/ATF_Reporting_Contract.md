@@ -35,7 +35,7 @@ or execution evidence.
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":6,"diagramPadding":20}}}%%
 flowchart LR
     Config["Configuration"] -->|maps| Snapshot["Typed snapshot"]
-    Snapshot -->|allowlist| Safe["Valori permise"]
+    Snapshot -->|allowlist| Safe["Allowed values"]
     Safe -->|redacts| System["Overview / System"]
     Identity["Scenario identity"] -->|belongs to| Tests[Tests]
     Exchange["HTTP exchange"] -->|belongs to| Evidence["Step evidence"]
@@ -46,8 +46,7 @@ flowchart LR
 
 - `Snapshot` preserves typed settings; allowlisting and redaction happen before publication;
 - `System` is the operational summary in flat `label · value` format;
-- scenario identity and results belong in `Tests`, while transport data
-  stays with the exchange that produced it.
+- scenario identity and results belong in `Tests`, while transport data stays with the exchange that produced it.
 
 </details>
 
@@ -121,12 +120,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — surfaces and navigation rules</strong></summary>
 
-- `Tests` is the authoritative source for classes, scenarios, status, duration, and
-  selectable evidence;
+- `Tests` is the authoritative source for classes, scenarios, status, duration, and selectable evidence;
 - `Category` and `Overview` are projections, not alternative verdicts;
 - `Fails` preserves each individual failure and links to `Tests`;
-- `Overview` opens by default on load/refresh, but does not move ahead of
-  `Tests` in semantic order;
+- `Overview` opens by default on load/refresh, but does not move ahead of `Tests` in semantic order;
 - hashes and clicks must reach the same surface.
 
 | Surface | Contents |
@@ -155,14 +152,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — visual hierarchy of a test</strong></summary>
 
-- the solid column shows the lifecycle; phases are created only when they contain
-  real content;
+- the solid column shows the lifecycle; phases are created only when they contain real content;
 - dotted branches group local evidence and do not introduce new steps;
-- `SETUP` may publish setup evidence, while `TEST BODY` publishes a request and
-  response-contract validation when a contract was evaluated;
-- in a direct API report, contract validation is a child of the request
-  that owns the exchange; in a UI report, UI/API validation remain semantic children
-  of the same Gherkin checkpoint;
+- `SETUP` may publish setup evidence, while `TEST BODY` publishes a request and response-contract validation when a contract was evaluated;
+- in a direct API report, contract validation is a child of the request that owns the exchange; in a UI report, UI/API validation remain semantic children of the same Gherkin checkpoint;
 - `TEARDOWN` publishes only real cleanup/read-back;
 - the aggregate table belongs to validation, not the request or phase;
 - a failure is displayed once, in the area that produces it.
@@ -401,18 +394,10 @@ flowchart LR
 <summary><strong>Legend — provenance and evidence</strong></summary>
 
 - the main column reads `HTTP request → request details → response details`;
-- `ResponseEvidence` and `ExecutionContext` are local visual groups that
-  avoid long arrows and do not introduce new disclosures;
-- JSON and trace are local request/response details, while retry,
-  provenance, replay, and assertions are local execution details;
-- `Request details`, `Response details`, and `Execution evidence` are
-  separate disclosures in the artifact; the schema connects them with a compact spine.
-  In a UI trace with multiple exchanges, the same spine repeats for each
-  exchange under one Gherkin node. The node has separate semantic children for
-  `UI validation` and `API validation`; a second card with the same Gherkin
-  statement duplicates intent and is not the canonical contract. Concatenating
-  every row into one shared `API 1/API 2` table is not the canonical
-  contract;
+- `ResponseEvidence` and `ExecutionContext` are local visual groups that avoid long arrows and do not introduce new disclosures;
+- JSON and trace are local request/response details, while retry, provenance, replay, and assertions are local execution details;
+- `Request details`, `Response details`, and `Execution evidence` are separate disclosures in the artifact; the schema connects them with a compact spine. In a UI trace with multiple exchanges, the same spine repeats for each exchange under one Gherkin node.
+- The node has separate semantic children for `UI validation` and `API validation`; a second card with the same Gherkin statement duplicates intent and is not the canonical contract. Concatenating every row into one shared `API 1/API 2` table is not the canonical contract;
 - `TECHNICAL TRACE` describes response context; it does not replace the response;
 - provenance and replay explain transport without claiming that a mock made real traffic;
 - assertions remain linked to the request and validation that produced them.
@@ -574,9 +559,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — published value and verdict</strong></summary>
 
-The verdict uses the full value. Renderers and the Fails projection receive
-only safe, limited text; expansion and the backlink do not reconstruct the
-raw value. The typed diagnostic prioritizes the failed action and measured time.
+- The verdict uses the full value. Renderers and the Fails projection receive only safe, limited text; expansion and the backlink do not reconstruct the raw value.
+- The typed diagnostic prioritizes the failed action and measured time.
 
 </details>
 
@@ -672,12 +656,14 @@ flowchart LR
 - **Link**: stable internal anchor, independent of the Windows path or artifact name.
 - **Detail pane**: index-only projection; it does not clone `test-contents` or create another evidence tree.
 - **Open in Tests**: navigates to the original node without changing verdict or evidence ownership.
-- **UI/API owner**: typed validation metadata, not the title or table shape.
-  An API failure retains its owning `REQUEST` and Gherkin checkpoint; a UI failure
-  retains `STEP`. A sibling PASS exchange does not replace the failed request.
-  Invalid API correlation with PASS exchanges appears as `API correlation`, without
-  an artificially assigned response duration.
+- **UI/API owner**: typed validation metadata, not the title or table shape. An API failure retains its owning `REQUEST` and Gherkin checkpoint; a UI failure retains `STEP`.
+- A sibling PASS exchange does not replace the failed request. Invalid API correlation with PASS exchanges appears as `API correlation`, without an artificially assigned response duration.
 - **Complete evidence**: request/response JSON, trace, response details, and assertions remain in `Tests`.
+
+</details>
+
+<details>
+<summary><strong>Details — Fails is an index; Tests is the source</strong></summary>
 
 ### Failure semantics in the API lifecycle
 
@@ -716,6 +702,7 @@ Navigation works by clicking the tab or using a direct hash:
 The runtime synchronizes the initial hash and `hashchange` events; otherwise an
 offline artifact may show an empty view even when data is present in the document.
 
+
 </details>
 
 ## Overview and aggregation
@@ -737,12 +724,17 @@ flowchart LR
 - **Category + tags**: navigation and filtering; they do not change verdicts or clone nodes.
 - **Fails**: a controlled index into concrete evidence in `Tests`.
 - **Scanning**: the list shows names, status, and duration; avoid pills and decorative metadata.
-
-Rendering rules for the scenario card:
-
+- Rendering rules for the scenario card:
 - the title and annotations stay on the same left axis;
 - the title + annotation group is centered only vertically in the header;
+
+</details>
+
+<details>
+<summary><strong>Details — aggregation without duplication</strong></summary>
+
 - expansion and duration/status toolbars remain in separate columns;
+
 - the rule holds for long names, multiple tags, and durations in `ms`.
 
 </details>
@@ -875,8 +867,7 @@ flowchart LR
 - `Staging + tests` combines the isolated copy and unit/component/integration checks;
 - `MCP audit` combines read-only serving through ATF Debug and verification in Chromium/Playwright;
 - input is the report generated by the current run or an explicitly configured static file;
-- verify tabs, deep links, disclosures, clicks, computed style,
-  wrapping, screenshot, console, and page errors;
+- verify tabs, deep links, disclosures, clicks, computed style, wrapping, screenshot, console, and page errors;
 - comparison is semantic: vocabulary + model → markup/CSS/JavaScript → DOM + accessibility → interaction;
 - any deviation first becomes a component/contract or E2E test, not a relaxed test;
 - sync to live happens only after reconciling sources and artifact.

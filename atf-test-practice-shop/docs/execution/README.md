@@ -148,9 +148,7 @@ flowchart LR
 - Kit observes public launcher callbacks; it starts no tests, browser, or report.
 - The consumer owns the immutable report projection and its selector facade.
 - Launcher selectors retain source identity; display titles and filenames do not define selection.
-- `ShopLaunchMetadataComponentTest` verifies direct class/method and canonical
-  or tag-filtered suites, duplicate titles, repeated launches, exact counts,
-  original selectors, selected sources, and browser expansion of every field.
+- `ShopLaunchMetadataComponentTest` verifies direct class/method and canonical or tag-filtered suites, duplicate titles, repeated launches, exact counts, original selectors, selected sources, and browser expansion of every field.
 
 </details>
 

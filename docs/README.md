@@ -26,7 +26,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The POM selects binary artifacts and declares local modules. Module tests supply evidence for their selected scenarios; governance checks documentation and boundaries, while rendered acceptance belongs to the test that owns the artifact.
+- The POM selects binary artifacts and declares local modules. Module tests supply evidence for their selected scenarios; governance checks documentation and boundaries, while rendered acceptance belongs to the test that owns the artifact.
 
 </details>
 

@@ -23,13 +23,10 @@ flowchart LR
 
 - the root POM and module graph are included in the whole-reactor gate;
 - atf-tests verifies boundaries; it does not implement application flows;
-- Practice Shop and AutoEx are local application consumers; the libraries they
-  use are selected as versioned binary dependencies;
+- Practice Shop and AutoEx are local application consumers; the libraries they use are selected as versioned binary dependencies;
 - `Checks` groups architecture, scope, and runtime-safety checks;
 - the dotted edge shows a guard applied to consumers, not ownership transferred to governance;
-- consumers use libraries through explicit dependencies, and governance verifies
-  that direction without becoming part of runtime.
-Short labels carry the following meanings:
+- consumers use libraries through explicit dependencies, and governance verifies that direction without becoming part of runtime.
 
 | In the diagram | Full meaning |
 |---|---|
@@ -62,7 +59,8 @@ flowchart LR
 <details>
 <summary>Legend — governance observes local contracts</summary>
 
-The gate checks reactor membership, source boundaries, documentation and selected artifact identity. A diagnostic names the violated contract and its owner; behavior and rendered-report acceptance remain with their own tests. Negative fixtures establish that malformed or misleading inputs are rejected.
+- The gate checks reactor membership, source boundaries, documentation and selected artifact identity. A diagnostic names the violated contract and its owner; behavior and rendered-report acceptance remain with their own tests.
+- Negative fixtures establish that malformed or misleading inputs are rejected.
 
 </details>
 
@@ -141,6 +139,7 @@ src/test/java/atf/api/tests/governance/
 │   ├── factual/      POM, workspace, and consumer-configuration evidence
 │   ├── links/        Markdown heading and HTML anchor index
 │   ├── relationship/ direct J1 documentation relationship boundary
+│   ├── legend/       collapsed schematic bullets, density and literal-example boundaries
 │   ├── DocumentationDiagramGovernanceTest.java
 │   ├── DocumentationProseGovernanceTest.java
 │   ├── DocumentationAnchorGovernanceTest.java
@@ -214,8 +213,8 @@ keeps ownership of its application scenarios:
   with `@DocumentationTarget("atf-test-practice-shop/README.md")`; the same class
   can validate any README across all documentation modules;
 - `governance.documentation.DocumentationDiagramGovernanceTest` — `LR` orientation,
-  immediate legend, balanced fences, and labeled relationships in non-root
-  READMEs;
+  balanced fences, labeled relationships and immediate legends throughout governed Markdown;
+  each legend is collapsed with 1–8 flat bullets, at most two sentences and 50 visible words per bullet, with independent invalid/repair controls;
 - `governance.documentation.DocumentationGovernanceSupport` — shared vocabulary for
   diagnostics: code, file, line, rule, and fix. It does not hide exceptions or
   turn feedback into “pass.”
@@ -287,8 +286,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — implemented source inventory</strong></summary>
 
-- POM + defaults: direct `build/sourceDirectory` and
-  `build/testSourceDirectory` declarations, with Maven defaults when absent.
+- POM + defaults: direct `build/sourceDirectory` and `build/testSourceDirectory` declarations, with Maven defaults when absent.
 - Inventory: distinct, ordered Java files, even when roots overlap.
 - Guards: the same sources for architecture and duplicate-import checks.
 - Diagnostic: the file/rule or POM that declares an invalid root.

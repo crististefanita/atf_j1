@@ -22,7 +22,8 @@ flowchart LR
 <details>
 <summary>Legend — scope, ownership and evidence</summary>
 
-The flow follows evidence membership, not a second HTTP execution. Request start identity and the checkpoint boundary select the response; Shop compares independent expected values before publication. A late response or toast alone cannot establish a new successful mutation.
+- The flow follows evidence membership, not a second HTTP execution. Request start identity and the checkpoint boundary select the response; Shop compares independent expected values before publication.
+- A late response or toast alone cannot establish a new successful mutation.
 
 </details>
 
