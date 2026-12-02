@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Java 21 și Maven; șase JAR-uri subțiri, cu dependențele tranzitive declarate
+Java 21 și Maven; șapte JAR-uri subțiri, cu dependențele tranzitive declarate
 în fiecare POM. Aceste ghiduri descriu artifactele și contractele observabile
 fără a cere sursa bibliotecilor.
 
@@ -14,6 +14,7 @@ fără a cere sursa bibliotecilor.
 | [Mock](README.Mock.md) | `atf-mock` | Componente și contracte HTTP offline. |
 | [Test Kit](README.TestKit.md) | `atf-test-kit` | Clasificare JUnit, comparații și suport pentru teste. |
 | [Debug UI](README.DebugUi.md) | `atf-debug-ui` | Inspectare locală, read-only, a unui raport HTML existent; numai în scope-ul de test. |
+| [Governance Kit](README.Governance.md) | `atf-governance-kit` | Algoritmi portabili de documentație și surse; politică locală. |
 
 ## Integrare
 

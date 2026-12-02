@@ -86,7 +86,7 @@ consumerilor înaintea oricărei mutări de teste.
 | Suprafață | Sursa locală de adevăr | Dovezi de guvernanță |
 |---|---|---|
 | Reactorul J1 | POM-ul Maven rădăcină și cele cinci module declarate | verificări de module și limite ale dependențelor |
-| Biblioteci consumate | șase perechi JAR/POM versionate în `lib` | coordonate, octeți fizici, proveniență și identitatea clasei încărcate |
+| Biblioteci consumate | șapte perechi JAR/POM versionate în `lib` | coordonate, octeți fizici, proveniență și identitatea clasei încărcate |
 | Acceptanță Reporting | scenarii component și UI J1 selectate | structura aserțiunilor, randarea HTML și navigarea raportului |
 
 Lipsa unui modul local declarat este o eroare; profilele nu se deduc din
@@ -363,7 +363,7 @@ Același gate cere un singur [ghid al regulilor workspace-ului](../docs/executio
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compară modulele și scope-ul Kit cu POM-urile reale.
 [DocumentedLibraryCatalogTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java)
-compară coordonatele celor șase biblioteci și căile perechilor JAR/POM
+compară coordonatele celor șapte biblioteci și căile perechilor JAR/POM
 documentate cu root POM, fișierele fizice și ghidurile locale. Mutanții de
 versiune, cale de artifact și inventar de ghiduri trebuie respinși. Nu cere
 checkout-uri învecinate.
@@ -564,3 +564,19 @@ implementare este în ownerul semantic ReportTags.
 ## Calitate nativă și închidere executată
 
 [Profilul opțional quality-review](../docs/governance/quality/README.md) compilează ambele seturi de surse, rulează analizoare native cu versiuni fixate și verifică responsabilitățile compilate și completitudinea rezultatelor. Controalele VERIFIED noi leagă instantaneul sursă propus și octeții rezultatelor native originale de o arhivă externă de execuție. Autorizarea ACTIVE și înregistrările VERIFIED istorice nu înlocuiesc această calificare.
+
+## Motor comun și politică locală
+
+Wrapper-ele existente folosesc `atf-governance-kit` pentru stil, densitate,
+structură, diagrame, ancore și linkuri. Inventarul, limba, regulile factuale și
+selecția JUnit rămân explicite la consumer.
+
+| Responsabilitate | Contract |
+|---|---|
+| algoritmi și mesaje comune | [librăria de guvernanță](../docs/ATF_Governance_Library.md) |
+| extensii locale și remedii | [politica wrapper-elor](src/test/java/atf/api/tests/governance/library/README.md) |
+| identitatea publicației | [ghidul JAR/POM](../lib/README.Governance.md) |
+
+`GovernanceLibraryAdoptionTest` execută regula importată și verifică originea
+clasei încărcate. `ProjectSourceScopeGovernanceTest` dovedește prin selecția
+JUnit nativă că rădăcinile necunoscute și intrările obligatorii goale nu trec.

@@ -45,3 +45,4 @@ Mută regula stabilă în README-ul relevant și elimină o constatare numai dup
 trece dovada de închidere. Controalele verificate ale testelor și bazele lor Git
 rămân în [baseline](../governance/ATF_Test_Changes_Baseline.md); nu deduce o rulare nouă din
 copierea unui director sau redenumirea unui artefact.
+

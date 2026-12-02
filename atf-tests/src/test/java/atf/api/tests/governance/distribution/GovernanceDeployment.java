@@ -3,8 +3,6 @@ package atf.api.tests.governance.distribution;
 import atf.core.config.module.AtfModuleIds;
 import atf.core.files.AtfJavaSourceReferences;
 import org.w3c.dom.Element;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -125,11 +123,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
     }
 
     public static Element xml(String source) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
+        return atf.governance.maven.MavenProject.parseDocument(source).getDocumentElement();
     }
 
     public static List<Element> children(Element parent, String name) {
