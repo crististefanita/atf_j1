@@ -32,7 +32,7 @@ public final class DiagramLegendRules {
             var opening = OPEN.matcher(lines.get(index));
             if (!opening.find()) continue;
             int summaryEnd = summaryEnd(lines, index);
-            if (summaryEnd < 0 || !String.join(" ", lines.subList(index, summaryEnd + 1)).toLowerCase(java.util.Locale.ROOT).contains("legend")) continue;
+            if (summaryEnd < 0 || !isLegendSummary(lines, index, summaryEnd)) continue;
             if (!opening.group().equals("<details>")) add(violations, root, file, index,
                     "DOC-LEGEND-COLLAPSED", "legend is not closed by default", "use <details> without open or presentation attributes");
             int closing = closingDetails(lines, index);
@@ -44,6 +44,14 @@ public final class DiagramLegendRules {
             index = closing;
         }
         return List.copyOf(violations);
+    }
+
+    public static boolean isLegendSummary(List<String> lines, int start, int end) {
+        var summary = Pattern.compile("(?is)<summary\\b[^>]*>(.*?)</summary>")
+                .matcher(String.join(" ", lines.subList(start, end + 1)));
+        if (!summary.find()) return false;
+        String label = summary.group(1).replaceAll("<[^>]*>", "").trim();
+        return label.matches("(?iu)legend(?:ă|a)?(?:\\s|[—:–-]|$).*");
     }
 
     private static int summaryEnd(List<String> lines, int start) {

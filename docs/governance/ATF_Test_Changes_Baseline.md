@@ -5601,7 +5601,7 @@ testChanges:
 testChanges:
   - id: J1-SCHEMATIC-LEGENDS-20261202
     status: VERIFIED
-    evidenceSha256: f196996fe896f4ec3f3b1e511bfccf7b37ee5e3339f050b7c083efaf2c8b2fdd
+    evidenceSha256: a69f8a4e2ddb9448018935ca5fd19b4313e3202c0f1409830acc6eab34530fc8
     base: 8b6b6eda11fcf5441b8eefd98f1ab7f59d521a21
     expires: 2026-12-31
     reason: The explicit documentation review requires collapsed schematic bullet legends throughout J1; strengthen structural and density checks with independent rejection and repair fixtures, while preserving diagram semantics and source-owned contracts.
