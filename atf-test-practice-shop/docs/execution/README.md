@@ -458,3 +458,34 @@ claim that the entire module passed. A capture received after the marker alone
 does not prove that the current request started after it.
 
 </details>
+
+<a id="isolated-ui-execution"></a>
+## Isolated UI execution
+
+[ShopIsolatedUiLauncher](../../src/test/atf/shop/tests/support/worker/ShopIsolatedUiLauncher.java) runs the complete selected JUnit suite
+or no-argument method in the [contained worker](../../../atf-ui/src/main/java/atf/ui/worker/README.md).
+The canonical E2E suite remains the default; its selectors, shared state and
+extensions are unchanged.
+
+External journeys still require explicit
+`-Datf.practice.shop.e2e.enabled=true`. Disabled, empty, skipped-only and failed selections cannot pass.
+
+```powershell
+mvn -pl atf-test-practice-shop -am -Pisolated-ui -DskipTests "-Datf.ui.selection=atf.shop.tests.component.geometry.ShopPointerGeometryComponentTest#anOverlayCannotBeBypassedToMakeGeometryPass" verify
+```
+
+- The example uses an existing local browser component. Provision the browser
+  first; `atf.ui.playwright.executablePath` selects an installed executable.
+- Maven forwards the selection, isolation settings, consumer config, E2E opt-in
+  and browser path. Java main additionally accepts the host's ATF overrides.
+- IntelliJ uses this main class with the module test classpath and working
+  directory. Ordinary direct JUnit launches remain inline.
+
+| Artifact | Owner and meaning |
+|---|---|
+| `target/isolated-ui/worker-<run>/worker-boundary_<timestamp>.html` | Host; expandable completion assertion and failure cause facts. |
+| Existing detailed consumer report | Worker; original configured destination, actual test steps and application verdicts. |
+
+The host does not claim successful test-body steps after a timeout. Defaults
+are 90 seconds per initialization, 1,200 seconds for the complete task and up
+to 10 seconds for process-group release.

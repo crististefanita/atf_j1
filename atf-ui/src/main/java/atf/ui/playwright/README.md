@@ -93,27 +93,8 @@ The nine production classes are a reviewed, frozen package boundary: public oper
 
 ## Initialization cancellation boundary
 
-The current inline API returns SDK-owned `Page` objects. Public `Playwright.create()` has no creation timeout or cancellation handle before it returns. Interruption can end the Java wait while the native Node and transport threads remain alive; it is not resource cleanup.
-
-The required isolation design keeps the entire browser task in a worker process. It is an architectural constraint for a future adapter, not an implemented replacement for the inline API.
-
-~~~mermaid
-flowchart LR
-  Host["Host"] -->|starts| Worker["Worker JVM"]
-  Worker -->|owns| Native["SDK + browser"]
-  Worker -->|returns facts| Report["Host report"]
-  Deadline["Init deadline"] -->|cancels group| Worker
-~~~
-
-<details>
-<summary>Legend — isolation, typed results and ownership</summary>
-
-- The worker receives a known task and explicit configuration; `Page`, locators and callbacks stay inside its JVM. The host receives immutable outcome/failure facts and owned evidence references, rather than a remote mirror of the SDK.
-- The host owns the initialization deadline and Extent preparation failure. It retains original failure facts and existing action/navigation budgets; a worker crash or forced cancellation must not fabricate a completed browser acquisition.
-- Production needs an atomic OS process group or equivalent containment, including children created during cancellation, bounded release and tested late-result rejection. A snapshot of JVM descendants is insufficient for that guarantee.
-- [Native fixture](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java) stalls the SDK-selected Node before browser launch, demonstrates the interrupted wait and releases the owned worker/Node. It qualifies that fixed fixture topology only. [Prepared-browser cohort](../../../../../test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java) separately checks successful worker-local input and normal release.
-- Private SDK implementation imports are rejected by [architecture governance](../../../../../../../atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java). The fixture's intentional `NODE_OPTIONS` preload is controlled failure injection; production Node selection remains unchanged.
-
-</details>
-
-[Public creation API](https://playwright.dev/java/docs/api/class-playwright#create) · [Selected SDK initialization](https://github.com/microsoft/playwright-java/blob/v1.49.0/playwright/src/main/java/com/microsoft/playwright/impl/PlaywrightImpl.java)
+Direct inline calls still cannot cancel public SDK creation before an instance
+exists. The [production worker](../worker/README.md) now isolates complete
+consumer selections in a Windows job, supervises each acquisition and returns
+typed results for host-owned Extent evidence. It preserves the inline Page API
+inside the worker and the original action/navigation budgets.

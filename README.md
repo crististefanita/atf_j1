@@ -36,6 +36,7 @@ The [root POM](pom.xml) declares five local modules. The table describes local o
 | Runtime and build | [Java 21 · Maven](pom.xml) | Compiles the five local modules; Maven Surefire runs the selected tests. |
 | Tests and suites | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declares test cases and selects suites and individual tests. |
 | Browser automation | [Playwright for Java](atf-ui/pom.xml) | Owns browser sessions, UI actions, traffic observations and viewport captures. |
+| SDK process containment | [JNA](atf-ui/pom.xml) | Assigns isolated UI workers to Windows jobs at creation and releases their native descendants. |
 | API transport | [ATF Core](lib/atf-core-1.0.0-c5.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
 | Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c5.pom) | Loads configuration and maps request, response and evidence data. |
 | Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Classifies tests, captures launch context and records component assertions. |

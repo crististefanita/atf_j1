@@ -28,12 +28,19 @@ Keep this finding open until both IDE-generated artifacts pass.
 
 Close after page-free invariants, retained browser cases and the complete ShopComponentSuite pass with the original limits, then inspect the verdict and expanded evidence in that exact run’s Extent report. Keep exploratory output in TMP; do not publish an aggregate report as qualified before that proof.
 
-## UI-RUNTIME-PREPARATION — bound native SDK acquisition
+<a id="j1-worker-probe-startup-20261202"></a>
+## J1-WORKER-PROBE-STARTUP-20261202 — native probe admission under load
 
-**Status: Open. Priority: P1. Owner:** the atf-ui runtime boundary and consumer composition.
+**Status: Open. Priority: P3. Owner:** native worker component fixtures.
 
-- `com.microsoft.playwright:playwright:1.49.0` can leave Node and transport threads active after its initialization wait is interrupted; no public instance exists yet for `close()`. The current inline `Page` contract cannot supply process cancellation.
-- The native fixture proves interruption is insufficient and releases its isolated worker/Node before browser launch. Its fixed topology does not qualify atomic containment for production or a remote browser adapter.
-- Close after a worker owns the entire browser task, an atomic process group contains children created during cancellation, and a typed result/failure bridge lets the host publish the original cause facts and Extent preparation failure. Verify stalls, crashes, late results and healthy Shop/AutoEx behavior with unchanged SDK Node selection and action/navigation budgets.
+Parallel edition qualification reached the storm probe's 15-second limit before
+the actual SDK Node wrote its receipt. Identical sources passed when the native
+edition runs were separated; the production 90-second limit was unchanged.
 
-[Isolation contract](../../atf-ui/src/main/java/atf/ui/playwright/README.md#initialization-cancellation-boundary) · [Native fixture](../../atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java)
+- Make descendant-creation admission readiness-driven, with a separate hard
+  startup ceiling. Retain the real SDK, creation during cancellation, zero-live-member
+  and late-result rejection oracles.
+
+Close after loaded and unloaded probes both observe native descendant creation
+and release. A timeout before the receipt remains rejected and cannot qualify
+containment. [Fixture owner](../../atf-ui/src/test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java).

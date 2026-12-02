@@ -109,8 +109,8 @@ public final class PlaywrightUiSession implements AutoCloseable {
     private static Playwright preparedDriver(UiBrowserConfiguration configuration, Optional<Path> executable) {
         var rollback = new OwnedResources();
         try {
-            Playwright driver = Playwright.create(new Playwright.CreateOptions()
-                    .setEnv(Map.of("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1")));
+            Playwright driver = atf.ui.worker.SdkAcquisition.acquire(() -> Playwright.create(new Playwright.CreateOptions()
+                    .setEnv(Map.of("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1"))));
             rollback.add(driver::close);
             BrowserType type = switch (configuration.browser()) {
                 case "chromium" -> driver.chromium();

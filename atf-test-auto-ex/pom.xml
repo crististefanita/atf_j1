@@ -54,4 +54,37 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <profiles>
+        <profile>
+            <id>isolated-ui</id>
+            <properties>
+                <atf.ui.selection>atf.autoex.tests.suites.AutoExE2eSuite</atf.ui.selection>
+                <atf.ui.isolation.initializationSeconds>90</atf.ui.isolation.initializationSeconds>
+                <atf.ui.isolation.executionSeconds>1200</atf.ui.isolation.executionSeconds>
+                <atf.ui.isolation.output>${project.build.directory}/isolated-ui</atf.ui.isolation.output>
+                <atf.autoex.config></atf.autoex.config>
+                <atf.autoex.e2e.enabled>false</atf.autoex.e2e.enabled>
+                <atf.ui.playwright.executablePath></atf.ui.playwright.executablePath>
+            </properties>
+            <build><plugins><plugin>
+                <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+                <executions><execution><id>isolated-ui-worker</id><phase>integration-test</phase><goals><goal>exec</goal></goals>
+                    <configuration>
+                        <executable>${java.home}/bin/java</executable><workingDirectory>${project.basedir}</workingDirectory>
+                        <classpathScope>test</classpathScope><arguments>
+                            <argument>-Datf.ui.selection=${atf.ui.selection}</argument>
+                            <argument>-Datf.ui.isolation.initializationSeconds=${atf.ui.isolation.initializationSeconds}</argument>
+                            <argument>-Datf.ui.isolation.executionSeconds=${atf.ui.isolation.executionSeconds}</argument>
+                            <argument>-Datf.ui.isolation.output=${atf.ui.isolation.output}</argument>
+                            <argument>-Datf.autoex.config=${atf.autoex.config}</argument>
+                            <argument>-Datf.autoex.e2e.enabled=${atf.autoex.e2e.enabled}</argument>
+                            <argument>-Datf.ui.playwright.executablePath=${atf.ui.playwright.executablePath}</argument>
+                            <argument>-cp</argument><classpath/>
+                            <argument>atf.autoex.tests.component.worker.AutoExIsolatedUiLauncher</argument>
+                        </arguments>
+                    </configuration>
+                </execution></executions>
+            </plugin></plugins></build>
+        </profile>
+    </profiles>
 </project>

@@ -114,6 +114,7 @@ final class RootReadmeSections {
         return List.of(new Technology("Java 21", List.of("pom.xml")),
                 new Technology("JUnit 5", List.of("atf-tests/pom.xml")),
                 new Technology("Playwright", List.of("atf-ui/pom.xml")),
+                new Technology("JNA", List.of("atf-ui/pom.xml")),
                 new Technology("ATF Core", List.of(library(pom, "core", "atf-core"))),
                 new Technology("Jackson", List.of(library(pom, "core", "atf-core"))),
                 new Technology("ATF Test Kit", List.of(library(pom, "testkit", "atf-test-kit"))),

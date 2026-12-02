@@ -5569,3 +5569,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Verified control — isolated UI execution</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-PRODUCTION-UI-WORKER-20261201
+    status: VERIFIED
+    evidenceSha256: 56b401ef6fa2d16ea8da634a4a25968110495e31beed3e69347d1cf626be74f6
+    base: bddf953c0fd35cd3d48fc6e07f938c9c353b293f
+    expires: 2026-12-31
+    reason: Introduce creation-time Windows containment for complete UI selections, retain SDK and action budgets, publish typed host failures in Extent, and verify native cancellation plus independent boundary and selector rejection controls without weakening existing oracles.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-ui,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,UiWorkerProtocolTest,UiWorkerContainmentComponentTest,WindowsJobLifetimeComponentTest,ShopWorkerReportComponentTest,AutoExWorkerReportComponentTest" "-Datf.governance.testChanges.baseRef=bddf953c0fd35cd3d48fc6e07f938c9c353b293f" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-ui/pom.xml
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExIsolatedUiLauncher.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExUiWorkerMain.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExWorkerReportComponentTest.java
+      - atf-ui/src/test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java
+      - atf-ui/src/test/java/atf/ui/worker/UiWorkerProtocolTest.java
+      - atf-ui/src/test/java/atf/ui/worker/WorkerFixture.java
+      - atf-ui/src/test/java/atf/ui/worker/WorkerHostFixture.java
+      - atf-ui/src/test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java
+```
+
+</details>

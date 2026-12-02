@@ -45,6 +45,78 @@ public class ConsumerModuleArchitectureGovernanceTest {
         }
     }
 
+
+    @Test
+    void isolatedRuntimeKeepsReportingAndJUnitAtTheConsumerBoundary() throws Exception {
+        Path runtime = module("atf-ui").resolve("src/main/java/atf/ui/worker");
+        assertTrue(Files.isDirectory(runtime), "The production containment owner must exist");
+        for (Path source : javaFiles(runtime)) {
+            assertTrue(workerBoundaryViolations(Files.readString(source)).isEmpty(), source.toString());
+        }
+        for (String name : List.of("Shop", "AutoEx")) {
+            String moduleName = name.equals("Shop") ? "atf-test-practice-shop" : "atf-test-auto-ex";
+            if (!consumer(moduleName)) continue;
+            Path tests = module(moduleName).resolve(name.equals("Shop") ? "src/test/atf/shop/tests" : "src/test/java/atf/autoex/tests");
+            Path owner = tests.resolve(name.equals("Shop") ? "support/worker" : "component/worker");
+            String launcher = Files.readString(owner.resolve(name + "IsolatedUiLauncher.java"));
+            String worker = Files.readString(owner.resolve(name + "UiWorkerMain.java"));
+            String suite = Files.readString(tests.resolve("suites/" + name + "E2eSuite.java"));
+            var namespace = java.util.regex.Pattern.compile("package\\s+([\\w.]+);").matcher(suite);
+            assertTrue(namespace.find());
+            assertTrue(launcher.contains("DEFAULT_SELECTION = \"" + namespace.group(1) + "." + name + "E2eSuite\""),
+                    "Default selection must name the real canonical suite, not a copied class roster");
+            assertTrue(workerSelectionViolations(worker).isEmpty(), name + " must execute the original JUnit selector");
+            String pom = Files.readString(module(moduleName).resolve("pom.xml"));
+            assertTrue(pom.contains("<id>isolated-ui</id>") && pom.contains("<phase>integration-test</phase>")
+                    && pom.contains("<goal>exec</goal>") && pom.contains(name + "IsolatedUiLauncher"),
+                    "The advertised production path must execute a native Java host with test dependencies");
+            assertTrue(pom.contains("-Datf.ui.selection=${atf.ui.selection}"), "Maven must forward the selected suite or method");
+        }
+    }
+
+    @Test
+    void workerBoundaryAndSelectorGuardsRejectIndependentMutantsThenAdmitRepairs() {
+        for (String invalid : List.of("import atf.reporting.ui.UiExtentReportSession;",
+                "class Bad { org.junit.platform.launcher.Launcher value; }",
+                "class Bad { com.microsoft.playwright.impl.PlaywrightImpl value; }",
+                "class Bad { void cancel() { ProcessHandle.allProcesses(); } }",
+                "class Bad { void keepJobAlive() { api.OpenJobObjectW(); } }")) {
+            assertTrue(!workerBoundaryViolations(invalid).isEmpty(), invalid);
+            assertTrue(workerBoundaryViolations("// import atf.reporting.Example;\nclass Fixed {}").isEmpty());
+        }
+        String valid = "DiscoverySelectors.selectClass(selection); DiscoverySelectors.selectMethod(selection); .selectors(selector)";
+        assertTrue(workerSelectionViolations(valid).isEmpty());
+        for (String invalid : List.of(valid.replace("selectClass(selection)", "selectClass(Other.class)"),
+                valid + ".filters(TagFilter.excludeTags(\"slow\"))", valid + "DiscoverySelectors.selectPackage(\"hidden\")")) {
+            assertTrue(!workerSelectionViolations(invalid).isEmpty(), invalid);
+            assertTrue(workerSelectionViolations(valid).isEmpty());
+        }
+    }
+
+    private static List<String> workerBoundaryViolations(String source) {
+        var violations = new ArrayList<String>();
+        for (String namespace : List.of("atf.reporting", "org.junit", "com.microsoft.playwright.impl")) {
+            if (AtfJavaSourceReferences.containsNamespace(source, namespace)) violations.add("UI-WORKER-OWNER: " + namespace);
+        }
+        String code = AtfJavaSourceReferences.codeOnly(source);
+        for (String forbidden : List.of("ProcessHandle.allProcesses", "ProcessBuilder", "AssignProcessToJobObject", "destroyForcibly", "OpenJobObject")) {
+            if (code.contains(forbidden)) violations.add("UI-WORKER-ATOMIC: " + forbidden);
+        }
+        return List.copyOf(violations);
+    }
+
+    private static List<String> workerSelectionViolations(String source) {
+        String code = AtfJavaSourceReferences.codeOnly(source).replaceAll("\\s+", "");
+        var violations = new ArrayList<String>();
+        for (String required : List.of("DiscoverySelectors.selectClass(selection)", "DiscoverySelectors.selectMethod(selection)", ".selectors(selector)")) {
+            if (!code.contains(required)) violations.add("UI-WORKER-SELECTION: missing " + required);
+        }
+        for (String forbidden : List.of(".filters(", "DiscoverySelectors.selectPackage(", "getDeclaredMethods(")) {
+            if (code.contains(forbidden)) violations.add("UI-WORKER-SELECTION: hidden scope " + forbidden);
+        }
+        return List.copyOf(violations);
+    }
+
     private static final String JAVA_SUFFIX = ".java";
 
     @Test

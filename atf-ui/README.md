@@ -1035,3 +1035,10 @@ The duration reported by the recorder remains measured in real time,
 independently of the check's clock. Browser checks verify state and activation
 after fixture preparation; they do not infer deadline propagation from a
 system wall-clock threshold.
+
+## Isolated SDK execution
+
+The [worker contract](src/main/java/atf/ui/worker/README.md) defines Windows 10+
+atomic process containment through JNA 5.19.1, per-acquisition deadlines and a
+typed result. Consumer launchers own JUnit and Extent; the UI runtime remains
+independent of both. Direct inline launches retain their documented limitation.
