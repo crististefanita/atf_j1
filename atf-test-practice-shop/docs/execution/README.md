@@ -456,3 +456,34 @@ Comanda selectează proba numită și construiește dependențele; nu declară
 trecerea întregului modul. Captura recepționată după marcaj nu dovedește singură începutul cererii curente.
 
 </details>
+
+<a id="isolated-ui-execution"></a>
+## Execuție UI izolată
+
+[ShopIsolatedUiLauncher](../../src/test/atf/shop/tests/support/worker/ShopIsolatedUiLauncher.java) rulează suita JUnit completă selectată
+sau metoda fără argumente în [procesul de lucru izolat](../../../atf-ui/src/main/java/atf/ui/worker/README.md).
+Suita E2E canonică rămâne implicită; selectorii, starea comună și extensiile sale
+rămân neschimbate.
+
+Călătoriile externe necesită în continuare activarea explicită
+`-Datf.practice.shop.e2e.enabled=true`. Selecțiile dezactivate, goale, numai omise sau eșuate nu pot trece.
+
+```powershell
+mvn -pl atf-test-practice-shop -am -Pisolated-ui -DskipTests "-Datf.ui.selection=atf.shop.tests.component.geometry.ShopPointerGeometryComponentTest#anOverlayCannotBeBypassedToMakeGeometryPass" verify
+```
+
+- Exemplul folosește o componentă existentă cu browser local. Pregătiți browserul
+  înainte; `atf.ui.playwright.executablePath` selectează un executabil instalat.
+- Maven transmite selecția, setările izolării, configurarea consumerului,
+  activarea E2E și calea browserului. Java main acceptă suplimentar suprascrierile ATF ale gazdei.
+- IntelliJ folosește această clasă main cu classpath-ul de test și directorul de
+  lucru al modulului. Lansările JUnit directe obișnuite rămân în același proces.
+
+| Artefact | Responsabil și semnificație |
+|---|---|
+| `target/isolated-ui/worker-<run>/worker-boundary_<timestamp>.html` | Gazda; aserțiune expandabilă a finalizării și faptele cauzei eșecului. |
+| Raportul detaliat existent al consumerului | Procesul de lucru; destinația configurată originală, pași reali ai testului și verdicte ale aplicației. |
+
+Gazda nu pretinde pași reușiți ai corpului testului după depășirea termenului.
+Valorile implicite sunt 90 de secunde per inițializare, 1.200 de secunde pentru
+sarcina completă și cel mult 10 secunde pentru eliberarea grupului de procese.

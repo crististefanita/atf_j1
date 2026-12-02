@@ -36,6 +36,7 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 | Execuție și build | [Java 21 · Maven](pom.xml) | Compilează cele cinci module locale; Maven Surefire rulează testele selectate. |
 | Teste și suite | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declară cazurile de test și selectează suite și teste individuale. |
 | Automatizarea browserului | [Playwright pentru Java](atf-ui/pom.xml) | Deține sesiunile de browser, acțiunile UI, observațiile traficului și capturile viewport-ului. |
+| Izolarea proceselor SDK | [JNA](atf-ui/pom.xml) | Atribuie procesele UI izolate unor grupuri Windows la creare și eliberează descendenții lor nativi. |
 | Transport API | [ATF Core](lib/atf-core-1.0.0-c5.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
 | Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c5.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
 | Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |

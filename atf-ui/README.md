@@ -1033,3 +1033,11 @@ rămân package-private; execuția obișnuită folosește `System.nanoTime`.
 Durata raportată de recorder rămâne măsurată real, separat de ceasul probei.
 Probele browser verifică starea și activarea după pregătirea fixture-ului;
 nu deduc propagarea deadline-ului dintr-un prag wall-clock al sistemului.
+
+## Execuție SDK izolată
+
+[Contractul procesului de lucru](src/main/java/atf/ui/worker/README.md) definește
+izolarea atomică a proceselor Windows 10+ prin JNA 5.19.1, termene per achiziție
+și un rezultat tipizat. Lansatoarele consumerilor dețin JUnit și Extent; execuția
+UI rămâne independentă de ambele. Lansările directe din același proces păstrează
+limitarea documentată.
