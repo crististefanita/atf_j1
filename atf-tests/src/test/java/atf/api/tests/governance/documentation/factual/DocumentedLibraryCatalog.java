@@ -3,9 +3,6 @@ package atf.api.tests.governance.documentation.factual;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
-import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,7 +17,8 @@ final class DocumentedLibraryCatalog {
             new Library("Console", "atf-console", "atf.console.version", "README.Console.md"),
             new Library("Mock", "atf-mock", "atf.mock.version", "README.Mock.md"),
             new Library("Test Kit", "atf-test-kit", "atf.testkit.version", "README.TestKit.md"),
-            new Library("Debug UI", "atf-debug-ui", "atf.debugui.version", "README.DebugUi.md"));
+            new Library("Debug UI", "atf-debug-ui", "atf.debugui.version", "README.DebugUi.md"),
+            new Library("Governance Kit", "atf-governance-kit", "atf.governancekit.version", "README.Governance.md"));
 
     private DocumentedLibraryCatalog() { }
 
@@ -77,14 +75,7 @@ final class DocumentedLibraryCatalog {
     }
 
     private static Element parse(String xml) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setNamespaceAware(true);
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder()
-                .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8))).getDocumentElement();
+        return atf.governance.maven.MavenProject.parseDocument(xml).getDocumentElement();
     }
 
     private static Element child(Element parent, String name) {

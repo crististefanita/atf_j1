@@ -27,7 +27,7 @@ public class DocumentationDirectRelationshipGovernanceTest {
     private static final String SOURCE_MARKER = "<a id=\"shared-library-source\"></a>";
     private static final List<String> LIBRARY_GUIDES = List.of(
             "README.md", "README.Core.md", "README.Reporting.md", "README.Console.md",
-            "README.Mock.md", "README.TestKit.md", "README.DebugUi.md");
+            "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "README.Governance.md");
     private static final List<String> IGNORED_DIRECTORIES = List.of(
             ".git", "target", "artifacts", ".idea", "migration-copy-rejected",
             "migration-quarantine", ".presentation-build", "node_modules", "dist");

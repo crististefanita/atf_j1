@@ -31,6 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @AtfComponentTest
 public class CodeGovernanceSuiteCoverageTest {
     private static final Set<Class<?>> REQUIRED_CODE_GATES = Set.of(
+            atf.api.tests.governance.library.GovernanceLibraryAdoptionTest.class,
             ArchitectureModuleBoundaryTest.class,
             ArchitectureOwnershipBoundaryTest.class,
             AtfPackageCohesionGovernanceTest.class,
@@ -67,7 +68,7 @@ public class CodeGovernanceSuiteCoverageTest {
 
     @Test
     void omissionMutantsAreDetectedForEveryRequiredCodeGate() {
-        assertEquals(14, REQUIRED_CODE_GATES.size());
+        assertEquals(15, REQUIRED_CODE_GATES.size());
         for (Class<?> required : REQUIRED_CODE_GATES) {
             var mutant = new HashSet<>(REQUIRED_CODE_GATES);
             mutant.remove(required);

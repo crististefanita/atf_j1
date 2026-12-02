@@ -56,6 +56,28 @@ public class DocumentedLibraryCatalogTest {
                 failure.contains("lib/README.md: Mock guide rows=0; expected=1")));
     }
 
+    @Test
+    void governancePublicationAndGuideCannotBeOmittedOrSubstituted() throws Exception {
+        Path root = locateProjectRoot();
+        String current = catalog(root); String index = libraryIndex(root);
+        String version = atf.libraries.PlatformLibrarySurface.version(root, "governance-kit");
+        String coordinate = "atf.api:atf-governance-kit:" + version;
+        String jar = "lib/atf-governance-kit-" + version + ".jar";
+        assertEquals(List.of(), inspect(root, current, index), "The selected seven-library catalog must be valid first");
+        assertTrue(current.contains(coordinate) && current.contains(jar), "The selected governance publication must be documented");
+        for (String changed : List.of(current.replace(coordinate, "atf.api:atf-governance-kit:unselected"),
+                current.lines().filter(line -> !line.contains(coordinate)).collect(java.util.stream.Collectors.joining("\n")),
+                current.replace(jar, "lib/atf-governance-kit-unselected.jar"))) {
+            var failures = inspect(root, changed, index);
+            assertEquals(1, failures.size(), "Each independent mutation must fail only its governing contract");
+            assertTrue(failures.getFirst().contains("atf-governance-kit"), failures::toString);
+        }
+        var missingGuide = inspect(root, current, index.replace("README.Governance.md", "README.Omitted.md"));
+        assertEquals(1, missingGuide.size());
+        assertTrue(missingGuide.getFirst().contains("Governance Kit guide rows=0; expected=1"));
+        assertEquals(List.of(), inspect(root, current, index), "The repaired catalog and guide must pass the same rules");
+    }
+
     private static List<String> inspect(Path root, String catalog, String libraryIndex) throws Exception {
         return DocumentedLibraryCatalog.inspect(root, catalog, libraryIndex);
     }

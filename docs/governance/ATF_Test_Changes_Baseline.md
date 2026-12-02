@@ -5613,3 +5613,48 @@ testChanges:
 ```
 
 </details>
+
+## GOV-LIBRARY-ADOPTION-20261202 — shared governance, native qualification
+
+Portable algorithms are supplied by the common library; wrappers, inventories and project rules remain local. Qualification retains negative controls and native identities.
+
+<details>
+<summary>Verified control — Git base and exact paths</summary>
+
+```yaml
+testChanges:
+  - id: GOV-LIBRARY-ADOPTION-20261202
+    status: VERIFIED
+    evidenceSha256: 9447b42def9eb390c6edf5af46253df38264d06c3f5c3513939b1dbdb049c86e
+    base: 0e11afb27ad7d9b77e1ebbd5437eae5a388e08a6
+    expires: 2026-12-16
+    reason: Replace duplicated portable governance with shared algorithms while preserving native controls and local policies.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=GovernanceLibraryAdoptionTest,ArchitectureModuleBoundaryTest,AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,CoreGovernanceSurfaceTest,DocumentationStyleGovernanceTest,DocumentationProseGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationReadmeStructureGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDirectRelationshipGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationTargetGovernanceTest,DocumentedLibraryCatalogTest,CodeGovernanceSuiteCoverageTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLocalLinks.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/MarkdownAnchorIndex.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - pom.xml
+```
+
+</details>

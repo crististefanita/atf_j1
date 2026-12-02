@@ -86,7 +86,7 @@ layouts before moving any tests.
 | Surface | Local source of truth | Governing evidence |
 |---|---|---|
 | J1 reactor | root Maven POM and five declared modules | module and dependency-boundary checks |
-| Consumed libraries | six versioned JAR/POM pairs in `lib` | coordinates, physical bytes, provenance, and loaded identity |
+| Consumed libraries | seven versioned JAR/POM pairs in `lib` | coordinates, physical bytes, provenance, and loaded identity |
 | Reporting acceptance | selected J1 component and UI scenarios | assertion structure, HTML rendering, and report navigation |
 
 A declared local module that is missing is an error; profiles are not inferred
@@ -379,7 +379,7 @@ The same gate requires one [workspace-rule guide](../docs/execution/ATF_Workspac
 [DocumentedBuildContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java)
 compares the modules and Kit scope with the actual POMs.
 [DocumentedLibraryCatalogTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java)
-compares the six documented library coordinates and JAR/POM paths with the root POM, physical files, and local library guides. Mutants in version, artifact path, and guide inventory must be rejected. It requires no neighboring checkout.
+compares the seven documented library coordinates and JAR/POM paths with the root POM, physical files, and local library guides. Mutants in version, artifact path, and guide inventory must be rejected. It requires no neighboring checkout.
 [DocumentedUiGeometryContractTest](src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java)
 extends the same factual boundary to selected numeric geometry, without
 Reporting sources. These checks are explicitly selected by
@@ -579,3 +579,19 @@ ReportTagNormalizer, whose implementation is in the semantic owner ReportTags.
 ## Native quality and executed closure
 
 The optional [quality-review profile](../docs/governance/quality/README.md) compiles both source sets, runs pinned native analyzers and checks compiled ownership and output completeness. New VERIFIED controls bind the proposed source snapshot and original native result bytes to an external execution archive. ACTIVE authorization and historical VERIFIED records do not substitute for that qualification.
+
+## Common engine and local policy
+
+Existing wrappers use `atf-governance-kit` for style, density, structure,
+diagrams, anchors and links. Inventory, language, factual rules and JUnit
+selection remain explicit consumer responsibilities.
+
+| Responsibility | Contract |
+|---|---|
+| shared algorithms and diagnostics | [governance library](../docs/ATF_Governance_Library.md) |
+| local extensions and repair hints | [wrapper policy](src/test/java/atf/api/tests/governance/library/README.md) |
+| publication identity | [JAR/POM guide](../lib/README.Governance.md) |
+
+`GovernanceLibraryAdoptionTest` executes the imported rule and checks loaded
+class origin. `ProjectSourceScopeGovernanceTest` proves through native JUnit
+selection that unknown roots and empty mandatory inputs cannot pass.

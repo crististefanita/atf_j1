@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Java 21 and Maven; six thin JARs, with transitive dependencies declared in
+Java 21 and Maven; seven thin JARs, with transitive dependencies declared in
 each POM. These guides describe the artifacts and their observable contracts
 without requiring library source.
 
@@ -14,6 +14,7 @@ without requiring library source.
 | [Mock](README.Mock.md) | `atf-mock` | Components and offline HTTP contracts. |
 | [Test Kit](README.TestKit.md) | `atf-test-kit` | JUnit classification, comparisons, and test support. |
 | [Debug UI](README.DebugUi.md) | `atf-debug-ui` | Read-only local inspection of an existing HTML report; test scope only. |
+| [Governance Kit](README.Governance.md) | `atf-governance-kit` | Portable documentation and source algorithms; local policy. |
 
 ## Integration
 

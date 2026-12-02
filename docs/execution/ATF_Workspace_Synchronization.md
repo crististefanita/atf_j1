@@ -1,6 +1,6 @@
 # ATF J1 — library artifact synchronization
 
-This guide records how this J1 reactor selects, installs, and verifies its six
+This guide records how this J1 reactor selects, installs, and verifies its seven
 consumed libraries. The reactor and its acceptance criteria remain local to this
 checkout; dependencies are identified by Maven coordinates and artifact bytes.
 
@@ -18,6 +18,7 @@ records artifact hashes and package origin.
 | Library | Maven coordinate | JAR | POM |
 |---|---|---|---|
 | Core | `atf.api:atf-core:1.0.0-c5` | `lib/atf-core-1.0.0-c5.jar` | `lib/atf-core-1.0.0-c5.pom` |
+| Governance Kit | `atf.api:atf-governance-kit:1.0.0-g1` | `lib/atf-governance-kit-1.0.0-g1.jar` | `lib/atf-governance-kit-1.0.0-g1.pom` |
 | Reporting | `atf.api:atf-reporting:1.0.0-j27` | `lib/atf-reporting-1.0.0-j27.jar` | `lib/atf-reporting-1.0.0-j27.pom` |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` | `lib/atf-console-1.0.0-c3.pom` |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` | `lib/atf-mock-1.0.0-m3.pom` |
