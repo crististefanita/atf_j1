@@ -5658,3 +5658,23 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Verified control — release Linguist exclusion</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-RELEASE-LINGUIST-GUARD-20261202
+    status: VERIFIED
+    evidenceSha256: 4834618ebc1bd85a62e29edb5cffe7286022fe9f762de6a9d6c83f68acf269ef
+    base: c0f0081635c1b62c3bcda79dba1ace5d9924f904
+    expires: 2026-12-31
+    reason: Protect the explicitly requested release Linguist exclusion with native Git attribute checks, independent invalid and repaired fixtures, and required whole-suite enrollment; preserve source classification outside release.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=c0f0081635c1b62c3bcda79dba1ace5d9924f904" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/release/ReleaseLinguistGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>

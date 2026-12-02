@@ -31,6 +31,7 @@ import atf.api.tests.governance.documentation.factual.DocumentedUiGeometryContra
 import atf.api.tests.governance.documentation.DynamicPathDocumentationArchitectureTest;
 import atf.api.tests.governance.consumers.ConsumerModuleArchitectureGovernanceTest;
 import atf.api.tests.governance.quality.CodeGovernanceSuiteCoverageTest;
+import atf.api.tests.governance.release.ReleaseLinguistGovernanceTest;
 import atf.api.tests.governance.layers.AtfTestLayerArchitectureTest;
 import atf.api.tests.governance.layers.ConsumerSuiteCoverageGovernanceTest;
 import org.junit.platform.suite.api.SelectClasses;
@@ -77,6 +78,7 @@ import org.junit.platform.suite.api.Suite;
         DocumentedUiGeometryContractTest.class,
         ConsumerModuleArchitectureGovernanceTest.class,
         CodeGovernanceSuiteCoverageTest.class,
+        ReleaseLinguistGovernanceTest.class,
         AtfTestLayerArchitectureTest.class,
         ConsumerSuiteCoverageGovernanceTest.class
 })

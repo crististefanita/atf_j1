@@ -70,6 +70,7 @@ flowchart LR
 |---|---|---|
 | README, map, or feedback | [documentation](#documents-and-responsibilities) | links, structure, diagrams, prose, and factual claims covered by the guard |
 | protected test changed | [Git control](#test-change-governance) | one eligible owner per path and base; no oracle relaxation |
+| Release metadata or retained artifacts | [Release Linguist guard](src/test/java/atf/api/tests/governance/release/ReleaseLinguistGovernanceTest.java) | requires `release/** -linguist-detectable` in root `.gitattributes`; checks effective Git attributes and preserves source detection |
 | dependency, package, or source set | [Whole-ATF](#whole-atf-suite-and-compatibility-residue) | the reactor's executable boundary |
 | business outcome or rendering | the owning module's test | actual behavior, in addition to governance |
 
