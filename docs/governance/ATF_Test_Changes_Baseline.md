@@ -5666,3 +5666,23 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control verificat — excluderea Linguist pentru release</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-RELEASE-LINGUIST-GUARD-20261202
+    status: VERIFIED
+    evidenceSha256: c6736510d8431a2d1013e3595aef1567d6eb834709e4cf39ddbab43b858459fa
+    base: 653f9b0283decba39cda737d245d94f26ff8737c
+    expires: 2026-12-31
+    reason: Protejează excluderea Linguist cerută explicit pentru release prin verificarea nativă a atributelor Git, fixture-uri independente invalide și reparate și includerea obligatorie în suita completă; păstrează clasificarea surselor din afara release.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=653f9b0283decba39cda737d245d94f26ff8737c" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/release/ReleaseLinguistGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>

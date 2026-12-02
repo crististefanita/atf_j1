@@ -70,6 +70,7 @@ flowchart LR
 |---|---|---|
 | README, hartă sau feedback | [documentație](#documente-și-responsabilități) | link, structură, diagramă, proză și afirmațiile factuale implementate de guard |
 | test protejat modificat | [control Git](#guvernanța-schimbării-testelor) | un owner eligibil per path și bază; fără relaxarea oracolului |
+| Metadate release sau artefacte păstrate | [Guard Linguist pentru release](src/test/java/atf/api/tests/governance/release/ReleaseLinguistGovernanceTest.java) | cere `release/** -linguist-detectable` în `.gitattributes` din rădăcină; verifică atributele Git efective și păstrează detectarea surselor |
 | dependență, package ori source-set | [whole-ATF](#suita-whole-atf-și-reziduul-de-compatibilitate) | boundary-ul executabil al reactorului |
 | rezultat business sau randare | testul modulului owner | comportamentul efectiv, suplimentar față de guvernanță |
 
