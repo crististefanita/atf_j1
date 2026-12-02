@@ -5577,10 +5577,10 @@ testChanges:
 testChanges:
   - id: J1-PRODUCTION-UI-WORKER-20261201
     status: VERIFIED
-    evidenceSha256: 56b401ef6fa2d16ea8da634a4a25968110495e31beed3e69347d1cf626be74f6
+    evidenceSha256: 27d62e371c815dc904e78de251f7201b02e1de70ecc0ad8a6e04689fb7cf0cfb
     base: bddf953c0fd35cd3d48fc6e07f938c9c353b293f
     expires: 2026-12-31
-    reason: Introduce creation-time Windows containment for complete UI selections, retain SDK and action budgets, publish typed host failures in Extent, and verify native cancellation plus independent boundary and selector rejection controls without weakening existing oracles.
+    reason: Contain complete UI selections atomically, reject late SDK readiness before publication even without host polling, preserve typed timeouts and original causes, and qualify readiness-driven descendant cancellation with unchanged production and browser budgets.
     proof: mvn -o -B -ntp -pl atf-tests,atf-ui,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,UiWorkerProtocolTest,UiWorkerContainmentComponentTest,WindowsJobLifetimeComponentTest,ShopWorkerReportComponentTest,AutoExWorkerReportComponentTest" "-Datf.governance.testChanges.baseRef=bddf953c0fd35cd3d48fc6e07f938c9c353b293f" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-test-auto-ex/pom.xml

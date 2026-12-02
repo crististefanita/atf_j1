@@ -27,20 +27,3 @@ Keep this finding open until both IDE-generated artifacts pass.
 - Separate request identity, current/stale ordering, duplicates and cleanup only against the same oracles. Keep parsing and DOM application in the smallest cases requiring a real browser, the 1,100 ms observation limit and every negative check.
 
 Close after page-free invariants, retained browser cases and the complete ShopComponentSuite pass with the original limits, then inspect the verdict and expanded evidence in that exact run’s Extent report. Keep exploratory output in TMP; do not publish an aggregate report as qualified before that proof.
-
-<a id="j1-worker-probe-startup-20261202"></a>
-## J1-WORKER-PROBE-STARTUP-20261202 — native probe admission under load
-
-**Status: Open. Priority: P3. Owner:** native worker component fixtures.
-
-Parallel edition qualification reached the storm probe's 15-second limit before
-the actual SDK Node wrote its receipt. Identical sources passed when the native
-edition runs were separated; the production 90-second limit was unchanged.
-
-- Make descendant-creation admission readiness-driven, with a separate hard
-  startup ceiling. Retain the real SDK, creation during cancellation, zero-live-member
-  and late-result rejection oracles.
-
-Close after loaded and unloaded probes both observe native descendant creation
-and release. A timeout before the receipt remains rejected and cannot qualify
-containment. [Fixture owner](../../atf-ui/src/test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java).

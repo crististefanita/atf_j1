@@ -55,6 +55,8 @@ public final class IsolatedUiWorker {
         WorkerWire.Event latest = null;
         while (true) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedException("Host cancellation");
+            UiWorkerResult expired = deadline(request, phaseStarted, started, initializing, run, directory);
+            if (expired != null) return expired;
             WorkerWire.Event event;
             try { event = wire.read(); }
             catch (Exception invalid) {
@@ -69,23 +71,23 @@ public final class IsolatedUiWorker {
                         phaseStarted = System.nanoTime();
                         initializing = true;
                     } else if (event.state() == WorkerWire.State.READY || event.state() == WorkerWire.State.FINISHED
-                            || event.state() == WorkerWire.State.FAILED) initializing = false;
+                            || event.state() == WorkerWire.State.FAILED || event.state() == WorkerWire.State.INITIALIZATION_TIMEOUT) initializing = false;
                     latest = event;
                     sequence = event.sequence();
                     acquisition = event.acquisition();
                 }
             }
-            long now = System.nanoTime();
-            if (latest != null && latest.state() == WorkerWire.State.FAILED)
-                return result(run, Status.FAILED, job.exited() ? job.exitCode() : -1, latest.diagnostic(), directory);
-            if (initializing && now - phaseStarted >= request.initializationTimeout().toNanos())
-                return result(run, Status.INITIALIZATION_TIMEOUT, -1, "UI-WORKER-INITIALIZATION-TIMEOUT: SDK acquisition exceeded " + request.initializationTimeout(), directory);
-            if (now - started >= request.executionTimeout().toNanos())
-                return result(run, Status.EXECUTION_TIMEOUT, -1, "UI-WORKER-EXECUTION-TIMEOUT: task exceeded " + request.executionTimeout(), directory);
+            if (latest != null && (latest.state() == WorkerWire.State.FAILED || latest.state() == WorkerWire.State.INITIALIZATION_TIMEOUT))
+                return result(run, latest.state() == WorkerWire.State.INITIALIZATION_TIMEOUT ? Status.INITIALIZATION_TIMEOUT : Status.FAILED,
+                        job.exited() ? job.exitCode() : -1, latest.diagnostic(), directory);
+            expired = deadline(request, phaseStarted, started, initializing, run, directory);
+            if (expired != null) return expired;
             if (job.exited()) {
                 // Exit can race the last atomic publication; read after observing termination.
                 latest = wire.read();
                 int exit = job.exitCode();
+                if (latest != null && latest.state() == WorkerWire.State.INITIALIZATION_TIMEOUT)
+                    return result(run, Status.INITIALIZATION_TIMEOUT, exit, latest.diagnostic(), directory);
                 if (latest != null && latest.state() == WorkerWire.State.FINISHED && latest.acquisition() > 0 && exit == 0)
                     return result(run, Status.PASSED, exit, "UI task completed", directory);
                 String diagnostic = latest == null || latest.diagnostic().isBlank()
@@ -96,10 +98,20 @@ public final class IsolatedUiWorker {
         }
     }
 
+    private static UiWorkerResult deadline(UiWorkerRequest request, long phaseStarted, long started, boolean initializing, String run, Path directory) {
+        long now = System.nanoTime();
+        if (initializing && now - phaseStarted >= request.initializationTimeout().toNanos())
+            return result(run, Status.INITIALIZATION_TIMEOUT, -1, "UI-WORKER-INITIALIZATION-TIMEOUT: SDK acquisition exceeded " + request.initializationTimeout(), directory);
+        if (now - started >= request.executionTimeout().toNanos())
+            return result(run, Status.EXECUTION_TIMEOUT, -1, "UI-WORKER-EXECUTION-TIMEOUT: task exceeded " + request.executionTimeout(), directory);
+        return null;
+    }
+
     private static Path arguments(UiWorkerRequest request, Path directory, String run, String job) throws Exception {
         var args = new ArrayList<String>();
         request.properties().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
                 .forEach(entry -> args.add("-D" + entry.getKey() + "=" + entry.getValue()));
+        args.add("-Datf.ui.worker.initializationNanos=" + request.initializationTimeout().toNanos());
         args.addAll(List.of("-Djava.io.tmpdir=" + directory.resolve("tmp"), "-Djna.tmpdir=" + directory.resolve("tmp"),
                 "-Datf.ui.worker.directory=" + directory, "-Datf.ui.worker.run=" + run, "-Datf.ui.worker.job=" + job,
                 "-cp", request.classPath(), UiWorkerBootstrap.class.getName(), request.mainClass()));

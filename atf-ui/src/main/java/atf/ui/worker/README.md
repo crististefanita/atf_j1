@@ -39,6 +39,9 @@ flowchart LR
   `INITIALIZING` acquisition starts a fresh initialization clock; a separate
   whole-task clock bounds execution after readiness. Existing browser launch,
   action, navigation and consumer observation budgets retain their values.
+- The worker rejects a factory result at or after its own acquisition deadline
+  before publishing READY. A late timeout remains terminal even after
+  aggregate JUnit failure.
 - Timeout, interruption, crash, malformed status or cleanup failure cannot be
   PASS. The host terminates the job and waits up to 10 seconds for zero active
   members. An interrupted caller retains its interrupt flag after cleanup.
@@ -93,7 +96,7 @@ browser-download prohibition remain unchanged.
 | Check | Evidence |
 |---|---|
 | real browser and repeated acquisition | [native worker components](../../../../../test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java) |
-| SDK stall, child creation during cancellation, crash, late result and interruption | same native components; real SDK Node with fixture-only preload |
+| SDK stall, child creation during cancellation, crash, late result and interruption | same native components; real SDK Node with fixture-only preload; descendant cancellation waits for observed native readiness under a hard startup ceiling |
 | abrupt host death and unrelated peer survival | [job lifetime components](../../../../../test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java) |
 | foreign state, ordering, cause retention and redaction | [protocol tests](../../../../../test/java/atf/ui/worker/UiWorkerProtocolTest.java) |
 | unchanged selector and dependency direction | [consumer architecture governance](../../../../../../../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) |

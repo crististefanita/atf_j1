@@ -25,8 +25,10 @@ class UiWorkerContainmentComponentTest {
 
     @Test
     void aStalledSdkAndChildrenCreatedDuringCancellationCannotEscape(@TempDir Path temp) throws Exception {
-        var result = execute(temp, "storm", 15, 90);
-        assertEquals(UiWorkerResult.Status.INITIALIZATION_TIMEOUT, result.status(), result::diagnostic);
+        var interrupted = interruptAfterNativeReceipt(temp, "storm", 3);
+        var result = interrupted.result();
+        assertEquals(UiWorkerResult.Status.INTERRUPTED, result.status(), result::diagnostic);
+        assertTrue(interrupted.signal());
         Path receipt = result.artifacts().resolve("node.pids");
         assertTrue(Files.isRegularFile(receipt), "The actual SDK Node must have reached its controlled stall");
         var pids = Files.readAllLines(receipt);
@@ -70,28 +72,41 @@ class UiWorkerContainmentComponentTest {
 
     @Test
     void hostInterruptionReleasesTheGroupAndPreservesTheSignal(@TempDir Path temp) throws Exception {
+        var interrupted = interruptAfterNativeReceipt(temp, "stall", 1);
+        assertEquals(UiWorkerResult.Status.INTERRUPTED, interrupted.result().status());
+        assertTrue(interrupted.signal());
+        released(interrupted.result());
+    }
+
+    private static InterruptedWorker interruptAfterNativeReceipt(Path temp, String mode, int minimumPids) throws Exception {
         var result = new AtomicReference<UiWorkerResult>();
         var signal = new AtomicReference<Boolean>();
-        Thread host = new Thread(() -> { result.set(execute(temp, "stall", 90, 150)); signal.set(Thread.currentThread().isInterrupted()); });
+        Thread host = new Thread(() -> { result.set(execute(temp, mode, 90, 150)); signal.set(Thread.currentThread().isInterrupted()); });
         host.start();
         try {
-            long deadline = System.nanoTime() + Duration.ofSeconds(60).toNanos();
-            while (true) {
-                try (var files = Files.list(temp)) { if (files.anyMatch(p -> Files.isRegularFile(p.resolve("node.pids")))) break; }
-                assertTrue(host.isAlive() && System.nanoTime() < deadline, "Native SDK stall not reached");
-                TimeUnit.MILLISECONDS.sleep(50);
+            long started = System.nanoTime();
+            boolean ready = false;
+            while (!ready) {
+                try (var files = Files.list(temp)) {
+                    for (Path worker : files.toList()) {
+                        Path receipt = worker.resolve("node.pids");
+                        if (Files.isRegularFile(receipt) && Files.readAllLines(receipt).size() >= minimumPids) ready = true;
+                    }
+                }
+                assertTrue(host.isAlive() && System.nanoTime() - started < Duration.ofSeconds(90).toNanos(), "Native SDK readiness not reached");
+                if (!ready) TimeUnit.MILLISECONDS.sleep(20);
             }
             host.interrupt();
             host.join(15000);
             assertFalse(host.isAlive());
-            assertEquals(UiWorkerResult.Status.INTERRUPTED, result.get().status());
-            assertEquals(Boolean.TRUE, signal.get());
-            released(result.get());
+            return new InterruptedWorker(result.get(), Boolean.TRUE.equals(signal.get()));
         } finally {
             host.interrupt();
             host.join(15000);
         }
     }
+
+    private record InterruptedWorker(UiWorkerResult result, boolean signal) { }
 
     private static UiWorkerResult execute(Path temp, String mode, int initialization, int execution) {
         var defaults = UiWorkerLaunchSettings.request(WorkerFixture.class, mode, temp);
