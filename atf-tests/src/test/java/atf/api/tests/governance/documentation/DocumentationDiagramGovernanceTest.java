@@ -129,6 +129,32 @@ public class DocumentationDiagramGovernanceTest {
         assertEquals(List.of(), DiagramLegendRules.validate(legend("The owner checks a boundary."), root, file));
     }
 
+    @Test
+    void nonLegendDisclosuresMayMentionLegendsWithoutBecomingOne(@TempDir Path root) throws Exception {
+        Path file = root.resolve("README.md");
+        for (String title : List.of("Verified control — schematic diagram legends", "Details about a legend", "Legendary examples")) {
+            var technical = new java.util.ArrayList<>(List.of("<details>", "<summary>" + title + "</summary>",
+                    "", "A technical explanation.", "", "</details>"));
+            assertEquals(List.of(), DiagramLegendRules.validate(technical, root, file), title);
+            String diagram = "```mermaid\nflowchart LR\n A -->|checks| B\n```\n\n";
+            Files.writeString(file, diagram + String.join("\n", technical));
+            var misplaced = new java.util.ArrayList<DocumentationGovernanceSupport.Violation>();
+            validate(file, root, misplaced);
+            assertTrue(misplaced.stream().anyMatch(v -> v.code().equals("DOC-DIAG-LEGEND")), title);
+            Files.writeString(file, diagram + String.join("\n", legend("The owner checks its boundary.")));
+            misplaced.clear();
+            validate(file, root, misplaced);
+            assertEquals(List.of(), misplaced, title);
+            technical.addAll(legend("First. Second. Third."));
+            assertTrue(DiagramLegendRules.validate(technical, root, file).stream().anyMatch(v -> v.code().equals("DOC-LEGEND-DENSE")));
+            technical.set(technical.size() - 3, "- The real legend explains its boundary.");
+            assertEquals(List.of(), DiagramLegendRules.validate(technical, root, file), title);
+        }
+        assertTrue(DiagramLegendRules.validate(legend("First. Second. Third.").stream()
+                .map(line -> line.replace("Legend —", "Legendă —")).toList(), root, file).stream()
+                .anyMatch(v -> v.code().equals("DOC-LEGEND-DENSE")));
+    }
+
     private static List<String> legend(String bullet) {
         return ("<details>\n<summary>Legend — boundary</summary>\n\n- " + bullet + "\n\n</details>\n").lines().toList();
     }
@@ -280,14 +306,8 @@ public class DocumentationDiagramGovernanceTest {
                     "move the diagram legend directly below the closing Mermaid fence"));
             return;
         }
-        int summaryEnd = Math.min(lines.size(), next + 4);
-        boolean hasLegendSummary = false;
-        for (int index = next; index < summaryEnd; index++) {
-            if (lines.get(index).toLowerCase().contains("legend")) {
-                hasLegendSummary = true;
-                break;
-            }
-        }
+        boolean hasLegendSummary = DiagramLegendRules.isLegendSummary(
+                lines, next, Math.min(lines.size() - 1, next + 3));
         if (!hasLegendSummary) {
             violations.add(DocumentationGovernanceSupport.violation(
                     "DOC-DIAG-LEGEND", root, path, next + 1,

@@ -5609,7 +5609,7 @@ testChanges:
 testChanges:
   - id: J1-SCHEMATIC-LEGENDS-20261202
     status: VERIFIED
-    evidenceSha256: e928b88dce31f728931bd3337670835d75e5bc910dee751cdff845a2bab56cde
+    evidenceSha256: c6463622c0932c02ab2d370b18aa3dd0bb5b3e8fddca0a6e7e49ca08ed863bb2
     base: 3c8db2e253e15a73ffadc70630388775edcad146
     expires: 2026-12-31
     reason: Revizia explicită a documentației cere legende colapsate cu bullets schematice în întregul J1; întărește verificările de structură și densitate prin fixture-uri independente de respingere și reparare, păstrând semantica diagramelor și contractele deținute de surse.
