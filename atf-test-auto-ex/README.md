@@ -36,16 +36,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — scope-ul consumerului</strong></summary>
 
-- `YAML + selecție` fixează configurația și activarea explicită; API doar pentru citire și API cu
-  cont sintetic au selecții distincte.
-- `Consumer AutoEx` deține datele și regulile site-ului; browserul este oferit de
-  UI, iar publicarea este oferită de Reporting.
-- `Journey UI / UI_API` păstrează același business; UI_API adaugă observațiile
-  browserului și precondițiile API declarate explicit de journey.
-- `Contract API live` folosește request factory-ul aplicației și transportul
-  live explicit; `Componente offline` folosește fixture-uri locale.
-- `Raport Extent` este individual ori comun suitei; partajarea raportului nu
-  partajează implicit browserul sau identitatea unui cont.
+- `YAML + selecție` fixează configurația și activarea explicită; API doar pentru citire și API cu cont sintetic au selecții distincte.
+- `Consumer AutoEx` deține datele și regulile site-ului; browserul este oferit de UI, iar publicarea este oferită de Reporting.
+- `Journey UI / UI_API` păstrează același business; UI_API adaugă observațiile browserului și precondițiile API declarate explicit de journey.
+- `Contract API live` folosește request factory-ul aplicației și transportul live explicit; `Componente offline` folosește fixture-uri locale.
+- `Raport Extent` este individual ori comun suitei; partajarea raportului nu partajează implicit browserul sau identitatea unui cont.
 
 </details>
 

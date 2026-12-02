@@ -57,14 +57,10 @@ flowchart LR
 <summary><strong>Legendă — cine decide și cine execută</strong></summary>
 
 - TestKit deține vocabularul și rezolvarea selecției.
-- Consumatorul furnizează rădăcina proiectului, baza UI, catalogul API și
-  capabilitățile disponibile; deschide și închide resursele.
+- Consumatorul furnizează rădăcina proiectului, baza UI, catalogul API și capabilitățile disponibile; deschide și închide resursele.
 - Testul verifică rezultatul observat prin contractele domeniului.
 - Reporting proiectează dovezile și verdictele primite prin porturile sale.
-- Adnotările nu acordă permisiuni pentru registration, purchase sau apeluri
-  live; aceste politici rămân explicite la consumator.
-
-Etichetele scurte păstrează următorul sens:
+- Adnotările nu acordă permisiuni pentru registration, purchase sau apeluri live; aceste politici rămân explicite la consumator.
 
 | În schemă | Sens complet |
 |---|---|

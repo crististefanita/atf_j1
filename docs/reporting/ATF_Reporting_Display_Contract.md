@@ -27,15 +27,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — boundary și ownership</strong></summary>
 
-- **Model semantic**: decide rolul, ordinea, statusul și evidence-ul; nu decide
-  CSS sau interacțiunea browserului.
-- **Markup typed**: proiectează structura HTML și atributele de accesibilitate;
-  nu deduce roluri din titluri sau din string-uri de business.
-- **CSS + JavaScript native**: dețin layout-ul și interacțiunile; sursele rămân
-  fișiere `.css`/`.js` lizibile, iar Java este doar composition/facade seam.
+- **Model semantic**: decide rolul, ordinea, statusul și evidence-ul; nu decide CSS sau interacțiunea browserului.
+- **Markup typed**: proiectează structura HTML și atributele de accesibilitate; nu deduce roluri din titluri sau din string-uri de business.
+- **CSS + JavaScript native**: dețin layout-ul și interacțiunile; sursele rămân fișiere `.css`/`.js` lizibile, iar Java este doar composition/facade seam.
 - **Artifact**: este autonom și inspectabil fără rețea.
-- **Proof**: verifică mai întâi contractul semantic, apoi DOM-ul, stilul efectiv
-  și interacțiunea; un `contains` global nu înlocuiește acest traseu.
+- **Proof**: verifică mai întâi contractul semantic, apoi DOM-ul, stilul efectiv și interacțiunea; un `contains` global nu înlocuiește acest traseu.
 
 </details>
 

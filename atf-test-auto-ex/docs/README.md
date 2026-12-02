@@ -24,6 +24,6 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitatea contractelor</summary>
 
-Săgețile selectează documentația; nu impun o ordine de execuție. Fiecare ghid păstrează sursele, configurarea, acceptanța și limitele dovezilor relevante.
+- Săgețile selectează documentația; nu impun o ordine de execuție. Fiecare ghid păstrează sursele, configurarea, acceptanța și limitele dovezilor relevante.
 
 </details>

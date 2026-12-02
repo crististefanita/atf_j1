@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — de la abatere la contract verificat</strong></summary>
 
-Inventarul folosește sursele declarate în POM și documentele deținute de proiect. Un diagnostic indică fișierul, regula și remediul; testele păstrează un caz invalid și repararea lui reală. Revizia umană confirmă sensul, randarea unde este relevantă și promovarea selectivă.
+- Inventarul folosește sursele declarate în POM și documentele deținute de proiect. Un diagnostic indică fișierul, regula și remediul; testele păstrează un caz invalid și repararea lui reală.
+- Revizia umană confirmă sensul, randarea unde este relevantă și promovarea selectivă.
 
 </details>
 

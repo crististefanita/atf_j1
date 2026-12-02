@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legendă — domeniu, responsabilitate și dovezi</summary>
 
-Fluxul descrie interacțiunile cu mutație care permit o singură execuție nativă. Pregătirea doar pentru citire poate observa din nou în același buget rămas; o excepție după execuție nu autorizează repetarea. Aplicația verifică separat efectul de business și alege dovezile.
+- Fluxul descrie interacțiunile cu mutație care permit o singură execuție nativă. Pregătirea doar pentru citire poate observa din nou în același buget rămas; o excepție după execuție nu autorizează repetarea.
+- Aplicația verifică separat efectul de business și alege dovezile.
 
 </details>
 

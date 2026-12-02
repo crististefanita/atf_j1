@@ -22,7 +22,8 @@ flowchart LR
 <details>
 <summary>Legendă — domeniu, responsabilitate și dovezi</summary>
 
-Runtime-ul compune resursele achiziționate și observația. AutoEx oferă valorile așteptate și maparea dovezilor; portul ciclului de viață păstrează finalizarea specifică runnerului în afara codului main. Sursele și testele de mai jos definesc achiziția, cleanup-ul și păstrarea cauzei.
+- Runtime-ul compune resursele achiziționate și observația. AutoEx oferă valorile așteptate și maparea dovezilor; portul ciclului de viață păstrează finalizarea specifică runnerului în afara codului main.
+- Sursele și testele de mai jos definesc achiziția, cleanup-ul și păstrarea cauzei.
 
 </details>
 

@@ -46,11 +46,8 @@ flowchart LR
 
 - Săgețile descriu rezolvarea dependențelor și acceptanța consumerului.
 - Testele J1 rulează cu JAR-urile fizice selectate în POM-ul rădăcină.
-- Guvernanța verifică coordonatele, coerența POM/JAR, hash-urile, limitele
-  dependențelor și inventarul plat din `lib`.
-- Sursa și testele native ale bibliotecilor nu sunt incluse în acest reactor.
-  Proveniența poate înregistra dovezi despre pachet, dar o rulare J1 nu implică
-  executarea acelor teste aici.
+- Guvernanța verifică coordonatele, coerența POM/JAR, hash-urile, limitele dependențelor și inventarul plat din `lib`.
+- Sursa și testele native ale bibliotecilor nu sunt incluse în acest reactor. Proveniența poate înregistra dovezi despre pachet, dar o rulare J1 nu implică executarea acelor teste aici.
 
 </details>
 

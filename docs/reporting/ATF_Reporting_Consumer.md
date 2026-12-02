@@ -52,10 +52,8 @@ flowchart LR
 <summary><strong>Legendă — dependență și dovezi ale consumerului</strong></summary>
 
 - POM-ul rădăcină selectează coordonata și versiunea folosite de reactorul local.
-- `mvn validate` instalează perechea JAR/POM alăturată în repository-ul Maven
-  selectat; consumerul rezolvă acei octeți.
-- Acceptanța consumerului acoperă doar modulele și scenariile alese de acea
-  rulare. Nu implică executarea unor teste din afara acestui reactor.
+- `mvn validate` instalează perechea JAR/POM alăturată în repository-ul Maven selectat; consumerul rezolvă acei octeți.
+- Acceptanța consumerului acoperă doar modulele și scenariile alese de acea rulare. Nu implică executarea unor teste din afara acestui reactor.
 
 </details>
 

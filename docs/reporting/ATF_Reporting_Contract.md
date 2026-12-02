@@ -46,8 +46,7 @@ flowchart LR
 
 - `Snapshot` păstrează setări typed; allowlist-ul și redaction-ul preced publicarea;
 - `System` este rezumatul operațional, în format plat `label · value`;
-- identitatea și rezultatele scenariilor merg în `Tests`, iar datele transportului
-  rămân lângă exchange-ul care le-a produs.
+- identitatea și rezultatele scenariilor merg în `Tests`, iar datele transportului rămân lângă exchange-ul care le-a produs.
 
 </details>
 
@@ -121,12 +120,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — suprafețe și reguli de navigare</strong></summary>
 
-- `Tests` este sursa autoritativă pentru clase, scenarii, status, durată și
-  evidence selectabilă;
+- `Tests` este sursa autoritativă pentru clase, scenarii, status, durată și evidence selectabilă;
 - `Category` și `Overview` sunt proiecții, nu verdicturi alternative;
 - `Fails` păstrează fiecare failure individual și oferă legătura către `Tests`;
-- `Overview` se deschide implicit la load/refresh, dar nu se mută înaintea lui
-  `Tests` în ordinea semantică;
+- `Overview` se deschide implicit la load/refresh, dar nu se mută înaintea lui `Tests` în ordinea semantică;
 - hash-urile și click-urile trebuie să ajungă la aceeași suprafață.
 
 | Suprafață | Conținut |
@@ -155,14 +152,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — ierarhia vizuală a unui test</strong></summary>
 
-- coloana solidă arată lifecycle-ul; fazele sunt create numai când au conținut
-  real;
+- coloana solidă arată lifecycle-ul; fazele sunt create numai când au conținut real;
 - ramificațiile punctate grupează local evidence-ul și nu introduc pași noi;
-- `SETUP` poate publica setup evidence, iar `TEST BODY` publică request și
-  response-contract validation când există un contract evaluat;
-- în raportul API direct, validation-ul contractului este copilul request-ului
-  care deține schimbul; în raportul UI, UI/API validation rămân copii semantici
-  ai aceluiași checkpoint Gherkin;
+- `SETUP` poate publica setup evidence, iar `TEST BODY` publică request și response-contract validation când există un contract evaluat;
+- în raportul API direct, validation-ul contractului este copilul request-ului care deține schimbul; în raportul UI, UI/API validation rămân copii semantici ai aceluiași checkpoint Gherkin;
 - `TEARDOWN` publică numai cleanup/read-back real;
 - tabelul agregat aparține validation-ului, nu request-ului și nu fazei;
 - failure-ul se afișează o singură dată, în zona care îl produce.
@@ -401,18 +394,10 @@ flowchart LR
 <summary><strong>Legendă — provenance și evidence</strong></summary>
 
 - coloana principală citește `HTTP request → request details → response details`;
-- `ResponseEvidence` și `ExecutionContext` sunt grupări vizuale locale pentru a
-  evita săgețile lungi și nu introduc disclosure-uri noi;
-- JSON-ul și trace-ul sunt detalii locale ale request/response, iar retry,
-  provenance, replay și assertions sunt detalii locale ale execuției;
-- `Request details`, `Response details` și `Execution evidence` sunt
-  disclosure-uri separate în artifact; schema le leagă printr-un spine compact.
-  Într-un UI trace cu mai multe exchange-uri, același spine se repetă per
-  exchange sub un singur nod Gherkin. Nodul are copii semantici separați pentru
-  `UI validation` și `API validation`; un al doilea card cu aceeași propoziție
-  Gherkin este duplicare de intent și nu este contract canonical. Concatenarea
-  tuturor rândurilor într-un tabel comun `API 1/API 2` nu este contract
-  canonical;
+- `ResponseEvidence` și `ExecutionContext` sunt grupări vizuale locale pentru a evita săgețile lungi și nu introduc disclosure-uri noi;
+- JSON-ul și trace-ul sunt detalii locale ale request/response, iar retry, provenance, replay și assertions sunt detalii locale ale execuției;
+- `Request details`, `Response details` și `Execution evidence` sunt disclosure-uri separate în artifact; schema le leagă printr-un spine compact. Într-un UI trace cu mai multe exchange-uri, același spine se repetă per exchange sub un singur nod Gherkin.
+- Nodul are copii semantici separați pentru `UI validation` și `API validation`; un al doilea card cu aceeași propoziție Gherkin este duplicare de intent și nu este contract canonical. Concatenarea tuturor rândurilor într-un tabel comun `API 1/API 2` nu este contract canonical;
 - `TECHNICAL TRACE` descrie response context, nu înlocuiește response-ul;
 - provenance și replay-ul explică transportul, fără să pretindă că mock-ul a făcut trafic real;
 - assertions rămân legate de request-ul și validation-ul care le-au produs.
@@ -574,9 +559,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — valoarea publicată și verdictul</strong></summary>
 
-Verdictul folosește valoarea integrală. Rendererele și proiecția Fails primesc
-numai text sigur, limitat; expandarea și backlink-ul nu reconstruiesc valoarea
-brută. Diagnosticul typed prioritizează acțiunea eșuată și timpul măsurat.
+- Verdictul folosește valoarea integrală. Rendererele și proiecția Fails primesc numai text sigur, limitat; expandarea și backlink-ul nu reconstruiesc valoarea brută.
+- Diagnosticul typed prioritizează acțiunea eșuată și timpul măsurat.
 
 </details>
 
@@ -672,12 +656,14 @@ flowchart LR
 - **Link**: anchor intern stabil, independent de path-ul Windows sau de numele artifactului.
 - **Detail pane**: proiecție index-only; nu clonează `test-contents` și nu creează alt evidence tree.
 - **Open in Tests**: navighează la nodul original, fără să schimbe verdictul sau ownership-ul evidence-ului.
-- **Owner UI/API**: metadata tipizată a validării, nu titlul sau forma tabelului.
-  Un eșec API păstrează `REQUEST` și checkpoint-ul Gherkin proprietar; unul UI
-  păstrează `STEP`. Un exchange-soră PASS nu înlocuiește request-ul eșuat.
-  Corelarea API invalidă cu exchange-uri PASS apare ca `API correlation`, fără
-  durată de response atribuită artificial.
+- **Owner UI/API**: metadata tipizată a validării, nu titlul sau forma tabelului. Un eșec API păstrează `REQUEST` și checkpoint-ul Gherkin proprietar; unul UI păstrează `STEP`.
+- Un exchange-soră PASS nu înlocuiește request-ul eșuat. Corelarea API invalidă cu exchange-uri PASS apare ca `API correlation`, fără durată de response atribuită artificial.
 - **Evidence complet**: request/response JSON, trace, response details și assertions rămân în `Tests`.
+
+</details>
+
+<details>
+<summary><strong>Detalii — Fails este index, Tests este sursa</strong></summary>
 
 ### Semantica eșecului în ciclul de viață API
 
@@ -716,6 +702,7 @@ Navigarea funcționează prin click pe tab și prin hash direct:
 Runtime-ul sincronizează hash-ul inițial și evenimentele `hashchange`; altfel un
 artifact offline poate afișa un view gol deși datele există în document.
 
+
 </details>
 
 ## Prezentare generală și agregări
@@ -737,12 +724,17 @@ flowchart LR
 - **Category + tags**: navigare și filtrare; nu schimbă verdictul și nu clonează noduri.
 - **Fails**: index controlat către evidence-ul concret din `Tests`.
 - **Scanare**: lista afișează nume, status și durată; evită pills și metadate decorative.
-
-Regulile de randare pentru cardul scenariului sunt:
-
+- Regulile de randare pentru cardul scenariului sunt:
 - titlul și adnotările rămân pe aceeași axă stângă;
 - grupul titlu + adnotări este centrat numai vertical în header;
+
+</details>
+
+<details>
+<summary><strong>Detalii — agregare fără duplicare</strong></summary>
+
 - expandarea și toolbar-ul durată/status rămân în coloane separate;
+
 - regula rămâne valabilă pentru nume lungi, tag-uri multiple și durata în `ms`.
 
 </details>
@@ -876,8 +868,7 @@ flowchart LR
 - `Staging + teste` reunește copia izolată și probele unit/component/integration;
 - `Audit MCP` reunește servirea read-only prin ATF Debug și verificarea în Chromium/Playwright;
 - inputul este raportul generat de run-ul curent sau un fișier static configurat explicit;
-- se verifică tab-uri, deep-link-uri, disclosure-uri, click, computed-style,
-  wrapping, screenshot, consolă și page errors;
+- se verifică tab-uri, deep-link-uri, disclosure-uri, click, computed-style, wrapping, screenshot, consolă și page errors;
 - comparația este semantică: vocabular + model → markup/CSS/JavaScript → DOM + accessibility → interaction;
 - orice abatere devine mai întâi test de componentă/contract sau E2E, nu o relaxare a testului;
 - sincronizarea în live se face numai după reconcilierea surselor și a artifactului.

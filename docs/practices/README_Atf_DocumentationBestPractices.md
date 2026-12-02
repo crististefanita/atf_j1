@@ -158,19 +158,13 @@ flowchart LR
 <details>
 <summary><strong>Legendă — când se schimbă fiecare zonă</strong></summary>
 
-- **Cod + POM + teste live**: stabilesc ce există efectiv și ce boundary este
-  protejat;
-- **README owner**: primește regula stabilă, ownership-ul și modul de folosire
-  după ce dovada este suficientă;
+- **Cod + POM + teste live**: stabilesc ce există efectiv și ce boundary este protejat;
+- **README owner**: primește regula stabilă, ownership-ul și modul de folosire după ce dovada este suficientă;
 - **test/guard**: protejează afirmația și definește criteriul reproductibil;
-- **feedback activ**: păstrează numai gap-ul, ownerul, prioritatea, criteriul
-  de închidere și dovada lipsă; poate fi actualizat, reorganizat sau închis;
-- **evidence** nu devine automat contract: un raport, screenshot sau log al
-  unui run rămâne dovadă de execuție;
-- un README normativ sau un test-gate existent nu se modifică incidental;
-  schimbarea cere cerință, aprobare, motiv și dovadă nouă.
-- dacă un test de guvernanță pică, se repară documentul țintă înaintea testului;
-  testul se schimbă numai când feedback-ul direct schimbă regula guvernată.
+- **feedback activ**: păstrează numai gap-ul, ownerul, prioritatea, criteriul de închidere și dovada lipsă; poate fi actualizat, reorganizat sau închis;
+- **evidence** nu devine automat contract: un raport, screenshot sau log al unui run rămâne dovadă de execuție;
+- un README normativ sau un test-gate existent nu se modifică incidental; schimbarea cere cerință, aprobare, motiv și dovadă nouă.
+- dacă un test de guvernanță pică, se repară documentul țintă înaintea testului; testul se schimbă numai când feedback-ul direct schimbă regula guvernată.
 
 </details>
 
@@ -410,7 +404,7 @@ bine decizia:
 
 Nu folosim un bloc de text pentru a descrie o listă, o relație sau o comparație
 care poate fi exprimată schematic. Dacă o explicație depășește orientarea
-imediată, o mutăm în legenda colapsată sau în README-ul ownerului; nu încărcăm
+imediată, o mutăm într-un bloc separat de detalii sau în README-ul ownerului; nu încărcăm
 primul ecran ca să evităm un link.
 
 - [ ] coloanele sunt scurte și semantice: `Owner`, `Input`, `Output`, `Gate`,
@@ -450,6 +444,23 @@ Pentru diagramele de module:
 - plugin-urile și extensiile nu sunt prezentate ca dependențe de runtime;
 - validarea semantică se face prin compararea cu POM-urile relevante, nu printr-un
   test care potrivește rigid formularea liberă a diagramei.
+
+### Legende colapsate și schematice
+
+Fiecare legendă reală urmează același contract de lectură, inclusiv în documentația
+principală, de modul și normativă:
+
+- folosește un singur `<details>` colapsat implicit, cu sumar `Legendă` imediat după diagramă;
+- explică relațiile, responsabilitățile, limitele sau verificarea în 1–8 bullets plate `-`;
+- păstrează fiecare bullet în limita a două propoziții și 50 de cuvinte vizibile; liniile continuate rămân un singur bullet;
+- folosește un tabel suplimentar numai alături de bullets cu sens, niciodată în locul lor;
+- mută procedurile, titlurile, exemplele de cod și blocurile colapsate imbricate în secțiunea responsabilă cea mai apropiată sau într-un bloc separat, denumit clar;
+- păstrează condițiile tehnice, linkurile și limitările când muți conținutul; nu umple legenda cu introducerea tabelului și nu repeta fiecare etichetă a diagramei.
+
+`DocumentationDiagramGovernanceTest` aplică aceste reguli tuturor documentelor Markdown guvernate.
+Fixture-uri invalide și reparate independente acoperă densitatea, conținutul gol sau imbricat,
+exemplele delimitate și liniile continuate. Diagnosticul identifică fișierul, linia,
+regula și corecția minimă; randarea și corectitudinea factuală necesită în continuare revizie.
 
 ### Documentarea dovezilor în funcție de scop
 

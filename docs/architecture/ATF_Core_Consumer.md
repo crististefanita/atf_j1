@@ -62,8 +62,7 @@ flowchart LR
 
 - POM-ul rădăcină fixează coordonata Core folosită de J1.
 - Maven și IntelliJ rezolvă perechea fizică din repository-ul local selectat.
-- Acceptanța consumerului acoperă numai comportamentul Core exercitat prin
-  modulele J1; Reporting are coordonate și proveniență separate.
+- Acceptanța consumerului acoperă numai comportamentul Core exercitat prin modulele J1; Reporting are coordonate și proveniență separate.
 - Diagrama arată rezolvarea dependenței, nu o dependență de un workspace cu surse.
 
 </details>

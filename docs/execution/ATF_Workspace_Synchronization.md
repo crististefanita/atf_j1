@@ -46,12 +46,9 @@ flowchart LR
 <summary><strong>Legendă — coordonate, octeți și dovada consumerului</strong></summary>
 
 - POM-ul rădăcină selectează versiunile bibliotecilor folosite de acest reactor.
-- Fișierele JAR/POM alăturate sunt artifactele rezolvate; testele consumerului
-  folosesc acești octeți publicați, nu sursă de bibliotecă copiată.
-- Proveniența identifică fiecare artifact prin coordonate și hash-uri și
-  păstrează dovezile originii pachetului.
-- Acceptanța consumerului dovedește numai integrările și scenariile locale care
-  au fost executate. Nu afirmă că aici s-au rulat teste separate ale bibliotecii.
+- Fișierele JAR/POM alăturate sunt artifactele rezolvate; testele consumerului folosesc acești octeți publicați, nu sursă de bibliotecă copiată.
+- Proveniența identifică fiecare artifact prin coordonate și hash-uri și păstrează dovezile originii pachetului.
+- Acceptanța consumerului dovedește numai integrările și scenariile locale care au fost executate. Nu afirmă că aici s-au rulat teste separate ale bibliotecii.
 
 </details>
 
@@ -93,7 +90,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — descoperire și căi limitate la proiect</strong></summary>
 
-Bibliotecile verifică fiecare director și apoi subdirectorul său `config`, înainte de a urca spre părinte; căile explicite păstrează prioritatea. J1 păstrează un singur YAML comun în `config`, fără copii `atf.yaml` sau `atf.yml` în rădăcină.
+- Bibliotecile verifică fiecare director și apoi subdirectorul său `config`, înainte de a urca spre părinte; căile explicite păstrează prioritatea. J1 păstrează un singur YAML comun în `config`, fără copii `atf.yaml` sau `atf.yml` în rădăcină.
+- `ConsoleDefaultsGovernanceTest` verifică fișierul efectiv descoperit din fiecare modul, baza rapoartelor și a Test Kit, copiile greșite și reparările. Verificările folosesc perechile binare selectate de POM, fără surse paralele ale bibliotecilor.
 
 | Configurație | Contract J1 |
 |---|---|
@@ -101,8 +99,6 @@ Bibliotecile verifică fiecare director și apoi subdirectorul său `config`, î
 | `testKit.baseDirectory: project` | Păstrează căile surselor și resurselor relative la proiect. |
 | Limitele căilor | Ieșirile prin `..` rămân respinse; nu muta rapoartele sub `config` pentru a ocoli validarea. |
 | Configurații explicite | Proprietățile și variabilele de mediu ale loaderului păstrează precedența; implicit, căile rămân relative la YAML. |
-
-`ConsoleDefaultsGovernanceTest` verifică fișierul efectiv descoperit din fiecare modul, baza rapoartelor și a Test Kit, copiile greșite și reparările. Verificările folosesc perechile binare selectate de POM, fără surse paralele ale bibliotecilor.
 
 </details>
 

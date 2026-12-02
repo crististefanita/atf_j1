@@ -23,24 +23,13 @@ flowchart LR
 <details>
 <summary><strong>Legendă — configurație efectivă, fără primul scenariu ca implicit</strong></summary>
 
-- Kit rezolvă canalul și declarația de evidence; adaptorul AutoEx o compune cu
-  YAML-ul înaintea resurselor. Snapshot-ul primește environment-ul explicit.
-- `Client` este `Playwright browser`; `Browser` include engine, headless/headed,
-  viewport și zoom în același format ca Shop.
-- `Viewport` arată separat ieșirea cerută, viewport-ul CSS și DPR, prin calculul
-  comun UI. [AutoExPointerGeometryComponentTest](../../src/test/java/atf/autoex/tests/component/geometry/AutoExPointerGeometryComponentTest.java)
-  verifică această proiecție și pointerul trusted în browser headless local,
-  fără a declara profilul headed sau un journey extern executat.
-- Sunt publicate host-ul, profilul, timpii UI/navigare, retry-ul și politicile
-  efective pentru captură, layout și detalii de acțiune.
-- UI_API adaugă endpoint-ul, transportul, precondiția, inspectorul, captura body
-  și limita de observare. Browserul gestionează request-ul HTTP; timpul de
-  așteptare al observației nu este prezentat drept timeout al request-ului.
-- UI-only omite câmpurile API. Un raport comun primește snapshot-ul fiecărui
-  scenariu prin `includeScenarioEnvironment`; diferențele și câmpurile absente
-  la un frate devin `Mixed — varies by scenario`.
-- Originile omit user info, path, query și fragment. System păstrează
-  configurație operațională; datele de cont, card, flow și body rămân în afara lui.
+- Kit rezolvă canalul și declarația de evidence; adaptorul AutoEx o compune cu YAML-ul înaintea resurselor. Snapshot-ul primește environment-ul explicit.
+- `Client` este `Playwright browser`; `Browser` include engine, headless/headed, viewport și zoom în același format ca Shop.
+- `Viewport` arată separat ieșirea cerută, viewport-ul CSS și DPR, prin calculul comun UI. [AutoExPointerGeometryComponentTest](../../src/test/java/atf/autoex/tests/component/geometry/AutoExPointerGeometryComponentTest.java) verifică această proiecție și pointerul trusted în browser headless local, fără a declara profilul headed sau un journey extern executat.
+- Sunt publicate host-ul, profilul, timpii UI/navigare, retry-ul și politicile efective pentru captură, layout și detalii de acțiune.
+- UI_API adaugă endpoint-ul, transportul, precondiția, inspectorul, captura body și limita de observare. Browserul gestionează request-ul HTTP; timpul de așteptare al observației nu este prezentat drept timeout al request-ului.
+- UI-only omite câmpurile API. Un raport comun primește snapshot-ul fiecărui scenariu prin `includeScenarioEnvironment`; diferențele și câmpurile absente la un frate devin `Mixed — varies by scenario`.
+- Originile omit user info, path, query și fragment. System păstrează configurație operațională; datele de cont, card, flow și body rămân în afara lui.
 
 </details>
 

@@ -23,13 +23,10 @@ flowchart LR
 
 - root POM și graph-ul de module intră în gate-ul whole-reactor;
 - atf-tests verifică limitele, nu implementează flow-uri de aplicație;
-- Practice Shop și AutoEx sunt consumatori locali de aplicații; bibliotecile
-  folosite sunt dependențe binare versionate;
+- Practice Shop și AutoEx sunt consumatori locali de aplicații; bibliotecile folosite sunt dependențe binare versionate;
 - `Checks` grupează verificările de arhitectură, scope și siguranță runtime;
 - muchia punctată arată guard-ul aplicat consumatorilor, nu ownership transferat către governance;
-- consumatorii folosesc bibliotecile prin dependințe explicite, iar governance-ul
-  verifică această direcție fără să devină runtime.
-Etichetele scurte păstrează următorul sens:
+- consumatorii folosesc bibliotecile prin dependințe explicite, iar governance-ul verifică această direcție fără să devină runtime.
 
 | În schemă | Sens complet |
 |---|---|
@@ -62,7 +59,8 @@ flowchart LR
 <details>
 <summary>Legendă — guvernanța observă contractele locale</summary>
 
-Gate-ul verifică apartenența la reactor, limitele codului, documentația și identitatea artefactelor selectate. Diagnosticul numește contractul încălcat și responsabilul său; acceptanța comportamentului și a raportului randat rămân la testele proprii. Fixture-urile negative demonstrează respingerea intrărilor incorecte sau înșelătoare.
+- Gate-ul verifică apartenența la reactor, limitele codului, documentația și identitatea artefactelor selectate. Diagnosticul numește contractul încălcat și responsabilul său; acceptanța comportamentului și a raportului randat rămân la testele proprii.
+- Fixture-urile negative demonstrează respingerea intrărilor incorecte sau înșelătoare.
 
 </details>
 
@@ -140,6 +138,7 @@ src/test/java/atf/api/tests/governance/
 │   ├── factual/      probe POM, workspace și configurație de consumer
 │   ├── links/        indexul heading-urilor Markdown și al ancorelor HTML
 │   ├── relationship/ limita relațiilor directe din documentația J1
+│   ├── legend/       bullets schematice colapsate, densitate și limitele exemplelor literale
 │   ├── DocumentationDiagramGovernanceTest.java
 │   ├── DocumentationProseGovernanceTest.java
 │   ├── DocumentationAnchorGovernanceTest.java
@@ -203,8 +202,8 @@ fiecare consumer păstrează responsabilitatea scenariilor proprii:
   plug-and-play cu `@DocumentationTarget("atf-test-practice-shop/README.md")`; aceeași clasă
   poate valida orice README prin toate modulele de documentație;
 - `governance.documentation.DocumentationDiagramGovernanceTest` — orientare `LR`,
-  legendă imediată, fence-uri echilibrate și relații etichetate în README-urile
-  non-root;
+  fence-uri echilibrate, relații etichetate și legende imediate în toate documentele Markdown guvernate;
+  fiecare legendă este colapsată, cu 1–8 bullets plate, cel mult două propoziții și 50 de cuvinte vizibile per bullet, cu verificări invalid/reparat independente;
 - `governance.documentation.DocumentationGovernanceSupport` — vocabular comun pentru
   diagnostice: cod, fișier, linie, regulă și remediere. Nu ascunde excepții și nu
   transformă un feedback în „pass”.
@@ -276,8 +275,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — inventarul implementat al surselor</strong></summary>
 
-- POM + defaults: declarațiile directe `build/sourceDirectory` și
-  `build/testSourceDirectory`, cu valorile implicite Maven când lipsesc.
+- POM + defaults: declarațiile directe `build/sourceDirectory` și `build/testSourceDirectory`, cu valorile implicite Maven când lipsesc.
 - Inventar: fișiere Java distincte și ordonate, chiar când rădăcinile se suprapun.
 - Guard-uri: aceleași surse pentru arhitectură și importuri duplicate.
 - Diagnostic: fișierul/regula ori POM-ul care declară o rădăcină invalidă.

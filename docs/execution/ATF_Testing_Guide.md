@@ -33,14 +33,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — cum se citește traseul</strong></summary>
 
-- nivelul se alege după boundary-ul care trebuie dovedit, nu după pachet sau
-  numele clasei;
+- nivelul se alege după boundary-ul care trebuie dovedit, nu după pachet sau numele clasei;
 - setup-ul este un fixture, config typed, fake sau adapter explicit;
 - testul afirmă un rezultat observabil la API-ul public al ownerului;
-- proof-ul în browser este necesar numai pentru comportamente de DOM, layout,
-  navigation ori interacțiune; nu înlocuiește testele lower-level.
-
-Etichetele scurte păstrează următorul sens:
+- proof-ul în browser este necesar numai pentru comportamente de DOM, layout, navigation ori interacțiune; nu înlocuiește testele lower-level.
 
 | În schemă | Sens complet |
 |---|---|
@@ -529,8 +525,6 @@ flowchart LR
 - interacțiunea cu un copil păstrează părintele deschis;
 - închiderea scenariului închide descendenții;
 - redeschiderea arată doar containerul, până la un click explicit.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

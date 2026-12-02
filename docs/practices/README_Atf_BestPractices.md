@@ -40,10 +40,8 @@ flowchart LR
 - codul și testele live sunt sursa de adevăr;
 - README-ul ownerului descrie comportamentul stabil;
 - testul sau guard-ul protejează afirmația;
-- feedback-ul păstrează numai ce mai trebuie decis sau implementat și se poate
-  actualiza, restrânge sau închide dinamic;
-- README-urile normative și testele-gate existente nu se schimbă incidental;
-  schimbarea lor cere cerință, aprobare, motiv și dovadă nouă;
+- feedback-ul păstrează numai ce mai trebuie decis sau implementat și se poate actualiza, restrânge sau închide dinamic;
+- README-urile normative și testele-gate existente nu se schimbă incidental; schimbarea lor cere cerință, aprobare, motiv și dovadă nouă;
 - rezultatele unui run nu devin documentație permanentă.
 
 </details>

@@ -29,7 +29,6 @@ flowchart LR
 - intenția pornește din test, dar boundary-ul stabilește ownerul;
 - modelul typed intră într-o policy pură înainte de adapterul extern;
 - evidence-ul este output verificabil, nu logică ascunsă în renderer.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -301,7 +300,6 @@ flowchart LR
 - Java compune și expune token-uri; CSS și JavaScript rămân asset-uri native pe responsabilități;
 - modelul semantic este sursa comună pentru HTML, CSS și JavaScript;
 - contractul component verifică asset-urile, iar E2E verifică efectul în browser.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

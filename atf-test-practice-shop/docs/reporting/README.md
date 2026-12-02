@@ -108,15 +108,14 @@ flowchart LR
 <details>
 <summary><strong>Legendă — rădăcina output-ului relativ</strong></summary>
 
+- O cale absolută se păstrează; lipsa modulului în strămoși folosește fallback-ul standalone din tabel. Rezolvarea configurației nu creează directoarele.
+
 | În schemă | Sens complet |
 |---|---|
 | Working directory | reactor, modul sau subdirector capturat la încărcarea configurației |
 | POM Shop | markerul modulului consumer, găsit prin Core |
 | Reactor | părintele modulului Shop; forma sursă/JAR a Reporting nu participă la alegere |
 | UI / API output | calea relativă configurată, rezolvată față de aceeași bază |
-
-O cale absolută se păstrează; lipsa modulului în strămoși folosește fallback-ul
-standalone din tabel. Rezolvarea configurației nu creează directoarele.
 
 </details>
 

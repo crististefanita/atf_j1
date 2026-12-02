@@ -16,7 +16,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — intrările complete preced trierea defectelor</strong></summary>
 
-PMD verifică regulile selectate pentru surse; CPD identifică duplicarea de tokenuri; SpotBugs verifică comportamentul compilat; JDK jdeps verifică responsabilitățile compilate. Admiterea cere XML original recent, amprente neschimbate pentru surse/clase și inventarul complet al claselor în SpotBugs. Intrările lipsă, vechi, goale sau nerezolvate produc eșec chiar dacă instrumentul se încheie cu succes.
+- PMD verifică regulile selectate pentru surse; CPD identifică duplicarea de tokenuri; SpotBugs verifică comportamentul compilat; JDK jdeps verifică responsabilitățile compilate. Admiterea cere XML original recent, amprente neschimbate pentru surse/clase și inventarul complet al claselor în SpotBugs.
+- Intrările lipsă, vechi, goale sau nerezolvate produc eșec chiar dacă instrumentul se încheie cu succes.
 
 </details>
 

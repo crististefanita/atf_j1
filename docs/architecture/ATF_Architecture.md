@@ -91,7 +91,8 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Săgețile pleacă de la dependență spre consumator și poartă scopul Maven declarat. Muchiile punctate identifică dependențe de test ale modulului de guvernanță; nu transformă implementările bibliotecilor în module locale ale reactorului. POM-urile rămân sursa factuală.
+- Săgețile pleacă de la dependență spre consumator și poartă scopul Maven declarat. Muchiile punctate identifică dependențe de test ale modulului de guvernanță; nu transformă implementările bibliotecilor în module locale ale reactorului.
+- POM-urile rămân sursa factuală.
 
 </details>
 
@@ -132,7 +133,8 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Modulul UI întoarce observații neutre adaptorului aplicației. Shop și AutoEx dețin așteptările, comparațiile și dovezile scenariului; Reporting randează modelul primit, iar testele selectate ale aplicației inspectează artefactul rezultat. Aceste relații descriu execuția și dovezile, fără a reprezenta dependențe.
+- Modulul UI întoarce observații neutre adaptorului aplicației. Shop și AutoEx dețin așteptările, comparațiile și dovezile scenariului; Reporting randează modelul primit, iar testele selectate ale aplicației inspectează artefactul rezultat.
+- Aceste relații descriu execuția și dovezile, fără a reprezenta dependențe.
 
 </details>
 

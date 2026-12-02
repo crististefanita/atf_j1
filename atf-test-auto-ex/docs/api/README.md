@@ -43,16 +43,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — alegerea traseului API/UI</strong></summary>
 
-- `UI_API` observă traficul pe care îl produce browserul și îl leagă de
-  checkpoint-uri; pregătirea directă a contului nu este atribuită acelor acțiuni;
-- `AutoExComponentSuite` verifică modele și adaptoare cu fixture-uri locale,
-  fără serviciul public;
-- `AutoExApiReadOnlyLiveContractTest` trimite request-uri directe, inclusiv `POST`
-  pentru căutare, dar nu creează și nu modifică un cont;
-- `AutoExApiLiveSuite` este separat deoarece creează și actualizează un cont
-  sintetic, apoi încearcă cleanup-ul;
+- `UI_API` observă traficul pe care îl produce browserul și îl leagă de checkpoint-uri; pregătirea directă a contului nu este atribuită acelor acțiuni;
+- `AutoExComponentSuite` verifică modele și adaptoare cu fixture-uri locale, fără serviciul public;
+- `AutoExApiReadOnlyLiveContractTest` trimite request-uri directe, inclusiv `POST` pentru căutare, dar nu creează și nu modifică un cont;
+- `AutoExApiLiveSuite` este separat deoarece creează și actualizează un cont sintetic, apoi încearcă cleanup-ul;
 - rapoartele UI și API au sesiuni și directoare distincte.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -121,11 +116,9 @@ flowchart LR
 <summary><strong>Legendă — sesiuni și evidence</strong></summary>
 
 - sesiunea UI este partajată pe suită și publică evidence-ul browserului;
-- suita API declară explicit scope `suite`; clasele active publică exchange-urile
-  și aserțiunile JSON într-o singură sesiune, cu ownerii separați;
+- suita API declară explicit scope `suite`; clasele active publică exchange-urile și aserțiunile JSON într-o singură sesiune, cu ownerii separați;
 - o clasă API lansată individual păstrează scope `class` și raport propriu;
-- ambele sesiuni citesc setările Reporting comune, dar API nu publică pași UI sau
-  capturi de browser.
+- ambele sesiuni citesc setările Reporting comune, dar API nu publică pași UI sau capturi de browser.
 
 </details>
 
@@ -208,27 +201,13 @@ flowchart LR
 <summary><strong>Legendă — auditul componentelor AutoEx</strong></summary>
 
 - Muchiile sunt flux de date și ownership, nu dependențe Maven: Kit nu importă Reporting.
-- Un handler JUnit nu poate ascunde o eroare deja capturată de audit. FAIL/SKIP,
-  cauza și timing-ul rămân aliniate cu raportul, individual și prin suită.
-- Comparațiile PASS nu sunt prezentate drept cauză pentru o excepție ulterioară;
-  diagnosticul fără transport nu fabrică request ori durată HTTP.
-- Durata fazei include callback-urile moștenite și parametrizate ale invocării;
-  achiziția resursei și publicarea sunt excluse. Expandarea păstrează timpul execuției.
-- Sumele fazelor/scenariilor nu sunt wall-clock al suitei; zero măsurat rămâne valid.
-  Fixture-urile de clasă reușite nu sunt distribuite între scenarii.
-- `AssertionAuditRun` închide sesiunea comună la owner; fiecare invocare
-  primește de la acel owner bugetul configurat `reporting.assertionMaxDisplayCharacters`,
-  înaintea colectării, inclusiv peste implicitul 240. Valoarea efectivă apare în
-  `Overview → System`, la `Assertion preview`.
-- Fiecare invocare închide numai scenariul său. Două suite au owneri separați
-  chiar în același launcher.
-- [Kit](../../../lib/README.TestKit.md#scope-și-integrare) deține delegarea,
-  colectarea pe invocare și reconcilierea rezultatului; consumerul injectează redacția și configurația.
-- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni) deține
-  nodul, lifecycle-ul publicării și randările Extent/fallback.
-- Metodele moștenite, parametrizarea și lifecycle-ul folosesc aceeași politică;
-  scope-ul nu se propagă implicit pe alte thread-uri.
-Etichetele scurte păstrează următorul sens:
+- Un handler JUnit nu poate ascunde o eroare deja capturată de audit. FAIL/SKIP, cauza și timing-ul rămân aliniate cu raportul, individual și prin suită.
+- Comparațiile PASS nu sunt prezentate drept cauză pentru o excepție ulterioară; diagnosticul fără transport nu fabrică request ori durată HTTP.
+- Durata fazei include callback-urile moștenite și parametrizate ale invocării; achiziția resursei și publicarea sunt excluse. Expandarea păstrează timpul execuției.
+- Sumele fazelor/scenariilor nu sunt wall-clock al suitei; zero măsurat rămâne valid. Fixture-urile de clasă reușite nu sunt distribuite între scenarii.
+- `AssertionAuditRun` închide sesiunea comună la owner; fiecare invocare primește de la acel owner bugetul configurat `reporting.assertionMaxDisplayCharacters`, înaintea colectării, inclusiv peste implicitul 240. Valoarea efectivă apare în `Overview → System`, la `Assertion preview`.
+- Fiecare invocare închide numai scenariul său. Două suite au owneri separați chiar în același launcher.
+- [Kit](../../../lib/README.TestKit.md#scope-și-integrare) deține delegarea, colectarea pe invocare și reconcilierea rezultatului; consumerul injectează redacția și configurația.
 
 | În schemă | Sens complet |
 |---|---|
@@ -241,6 +220,15 @@ Etichetele scurte păstrează următorul sens:
 | transportă | rânduri sigure + timing pe faze |
 | împrumută | împrumută sesiunea |
 | publică | publică colapsat |
+
+</details>
+
+<details>
+<summary><strong>Detalii — auditul componentelor AutoEx</strong></summary>
+
+- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni) deține nodul, lifecycle-ul publicării și randările Extent/fallback.
+
+- Metodele moștenite, parametrizarea și lifecycle-ul folosesc aceeași politică; scope-ul nu se propagă implicit pe alte thread-uri.
 
 </details>
 
@@ -296,10 +284,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilitățile căutării</strong></summary>
 
-Page object-ul exprimă intenția, runtime-ul deține browserul și semantica
-produsului, iar UI execută acțiunea instrumentată. Profilul UI+API observă
-aceeași operație; nu implementează altă căutare.
-Etichetele scurte păstrează următorul sens:
+- Page object-ul exprimă intenția, runtime-ul deține browserul și semantica produsului, iar UI execută acțiunea instrumentată. Profilul UI+API observă aceeași operație; nu implementează altă căutare.
 
 | În schemă | Sens complet |
 |---|---|
@@ -602,18 +587,11 @@ flowchart LR
 <summary><strong>Legendă — opt-in și folosire explicită</strong></summary>
 
 - Blocul recovery aparține browserului AutoEx; politica storeAvailability rămâne separată.
-- Extensia JUnit aplică `AtfUiRecoveryResolver` înaintea resurselor.
-  Adnotarea poate restrânge, fără a activa YAML OFF sau a adăuga rute.
-- `run.backendRecovery()` oferă controllerul;
-  `begin(CATALOG_READINESS)` precedă acțiunea unică, apoi `await` primește numai
-  o probă DOM read-only. Deschiderea run-ului nu introduce retry în journey-uri.
-- Scope-ul și listener-ele se închid înaintea browserului, inclusiv pe eșec.
-  Nu sunt reluate signup, cont, coș, checkout, payment sau cleanup.
-- Semnalul BE este metadata-only, independent de prezentarea UI/UI_API;
-  UI-only nu activează apeluri API suplimentare sau precondiții API.
-- Deciziile publicate sunt INFO: politică, sursă, buget, încercare, motiv,
-  receipt și timpi separați. Un FAIL deja publicat nu devine PASS.
-Etichetele scurte păstrează următorul sens:
+- Extensia JUnit aplică `AtfUiRecoveryResolver` înaintea resurselor. Adnotarea poate restrânge, fără a activa YAML OFF sau a adăuga rute.
+- `run.backendRecovery()` oferă controllerul; `begin(CATALOG_READINESS)` precedă acțiunea unică, apoi `await` primește numai o probă DOM read-only. Deschiderea run-ului nu introduce retry în journey-uri.
+- Scope-ul și listener-ele se închid înaintea browserului, inclusiv pe eșec. Nu sunt reluate signup, cont, coș, checkout, payment sau cleanup.
+- Semnalul BE este metadata-only, independent de prezentarea UI/UI_API; UI-only nu activează apeluri API suplimentare sau precondiții API.
+- Deciziile publicate sunt INFO: politică, sursă, buget, încercare, motiv, receipt și timpi separați. Un FAIL deja publicat nu devine PASS.
 
 | În schemă | Sens complet |
 |---|---|
@@ -681,9 +659,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — fluxul raportului recovery</strong></summary>
 
-Consumerul proiectează local încercările tipizate; K3 publică pașii separați ai
-aserțiunilor și trace-ului în `TEST BODY`, Reporting randează HTML-ul, iar
-acceptanța opt-in deschide artefactul.
+- Consumerul proiectează local încercările tipizate; K3 publică pașii separați ai aserțiunilor și trace-ului în `TEST BODY`, Reporting randează HTML-ul, iar acceptanța opt-in deschide artefactul.
 
 </details>
 

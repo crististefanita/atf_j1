@@ -35,8 +35,6 @@ flowchart LR
 - review-ul compară sursele și dovezile înainte de orice sync-back;
 - ultima muchie este selectivă: promovează numai fișiere aprobate și reconciliate.
 
-Etichetele scurte păstrează următorul sens:
-
 | În schemă | Sens complet |
 |---|---|
 | Live | Checkout live |
@@ -77,9 +75,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — configurație capturată la composition root</strong></summary>
 
-Configurația de raportare este capturată o singură dată, la composition root. O cale YAML relativă se rezolvă față de `startDirectory`-ul capturat, iar ieșirea este limitată la baza selectată: implicit directorul YAML, sau rădăcina proiectului pentru `outputDirectoryBase: project` într-un fișier din `config`. Configurația comună J1 din `config/atf.yaml` selectează baza proiectului, păstrând `artifacts/reports` și respingerea căilor care ies din bază.
-
-Etichetele scurte păstrează următorul sens:
+- Configurația de raportare este capturată o singură dată, la composition root. O cale YAML relativă se rezolvă față de `startDirectory`-ul capturat, iar ieșirea este limitată la baza selectată: implicit directorul YAML, sau rădăcina proiectului pentru `outputDirectoryBase: project` într-un fișier din `config`.
+- Configurația comună J1 din `config/atf.yaml` selectează baza proiectului, păstrând `artifacts/reports` și respingerea căilor care ies din bază.
 
 | În schemă | Sens complet |
 |---|---|
@@ -115,6 +112,19 @@ flowchart LR
 - **Reconcile**: compară din nou staging-ul cu live-ul; sincronizează numai fișiere aprobate.
 - **Close**: actualizează owner README-ul; în feedback închide doar ce are dovadă observabilă.
 
+| În schemă | Sens complet |
+|---|---|
+| Cod live | cod live · README + feedback |
+| Baseline | baseline · inspect + capture |
+| Staging | staging izolat · surse aprobate |
+| Schimbare | increment delimitat · test nominal + failure |
+| Verificare | build + teste · artifact nou |
+| Audit TAB | TAB MCP · UI + negative path |
+| Reconciliere | re-sync live · drift check |
+| Documentație | feedback + owner README · dovadă observabilă |
+
+</details>
+
 <details>
 <summary><strong>Detalii operaționale — staging, artifact și publicare</strong></summary>
 
@@ -139,21 +149,6 @@ fișierele atinse și se verifică linkurile.
 
 </details>
 
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Cod live | cod live · README + feedback |
-| Baseline | baseline · inspect + capture |
-| Staging | staging izolat · surse aprobate |
-| Schimbare | increment delimitat · test nominal + failure |
-| Verificare | build + teste · artifact nou |
-| Audit TAB | TAB MCP · UI + negative path |
-| Reconciliere | re-sync live · drift check |
-| Documentație | feedback + owner README · dovadă observabilă |
-
-</details>
-
 ### Guard software pentru sync live↔staging
 
 ```mermaid
@@ -171,40 +166,29 @@ flowchart LR
 - **Staging**: build-ul și testele rulează separat de checkout-ul live.
 - **Guard**: drift-ul prezent la prevalidarea baseline-ului oprește lotul înainte de primul fișier; destinația este revalidată și la fiecare copiere.
 - **Sync**: înlocuirea este atomică per fișier aprobat; lotul nu este tranzacțional și nu implementează rollback sau ștergere implicită.
+- Protocolul de mai sus are și un mecanism executabil, nu doar o convenție operațională. Înainte de editare, composition root-ul capturează fișierele aprobate prin `AtfPromotionManifest.capture(liveRoot, approvedFiles)` și poate scrie manifestul JSON pentru auditul procesului.
+- După gate-ul din staging, `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` verifică drift-ul paralel și înlocuiește atomic fiecare fișier din manifest. O modificare sau creare detectată la verificarea inițială oprește lotul înainte de primul fișier; o cale absentă în baseline este singura aprobare explicită pentru crearea unui fișier nou.
+- Nu se face overwrite neaprobat, reset sau ștergere implicită. Manifestul stochează numai căi relative, prezență, dimensiuni și digest-uri, nu căi locale absolute și nu este inclus în raportul HTML.
+- Guard-ul prevalidează întregul plan înaintea primei scrieri: surse regulate, eligibile și deschizabile pentru citire, cu căile reconciliate cu manifestul. O sursă ulterioară absentă sau neeligibilă ori un părinte existent al destinației care nu este director refuză lotul fără modificări live.
 
-Protocolul de mai sus are și un mecanism executabil, nu doar o convenție
-operațională. Înainte de editare, composition root-ul capturează fișierele
-aprobate prin `AtfPromotionManifest.capture(liveRoot, approvedFiles)` și poate
-scrie manifestul JSON pentru auditul procesului. După gate-ul din staging,
-`AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` verifică drift-ul
-paralel și înlocuiește atomic fiecare fișier din manifest. O modificare sau
-creare detectată la verificarea inițială oprește lotul înainte de primul fișier;
-o cale absentă în baseline este singura aprobare explicită pentru crearea unui fișier
-nou. Nu se face overwrite neaprobat, reset sau ștergere implicită. Manifestul
-stochează numai căi relative, prezență, dimensiuni și digest-uri, nu căi locale
-absolute și nu este inclus în raportul HTML.
+</details>
 
-Guard-ul prevalidează întregul plan înaintea primei scrieri: surse regulate,
-eligibile și deschizabile pentru citire, cu căile reconciliate cu manifestul.
-O sursă ulterioară absentă sau neeligibilă ori un părinte existent al destinației
-care nu este director refuză lotul fără modificări live. Preflight-ul nu creează
-părinții lipsă; directoarele se creează numai pentru fișierul executat.
-Execuția revalidează fiecare destinație; un eșec I/O ori drift apărut ulterior
-poate lăsa un lot parțial promovat. Atomicitatea rămâne per fișier, fără rollback
-al lotului; probele permanente sunt la [Core](../architecture/ATF_Core_Consumer.md).
+<details>
+<summary><strong>Detalii — manifest, drift și promovare</strong></summary>
 
-- Verificați și recitiți starea efectivă după orice eroare; nu interpretați
-  excepția ca dovadă că niciun fișier nu s-a schimbat.
-- Păstrați digest-urile și lista aprobată pentru reconciliere; orice reluare
-  necesită un baseline potrivit stării curente, fără overwrite implicit.
-- Lock-ul coordonează promotorii care îl folosesc; revalidarea per fișier nu
-  transformă editorii externi în participanți la o tranzacție.
+- Preflight-ul nu creează părinții lipsă; directoarele se creează numai pentru fișierul executat. Execuția revalidează fiecare destinație; un eșec I/O ori drift apărut ulterior poate lăsa un lot parțial promovat.
 
-Ordinea dovezilor este: cod live → teste → artifact HTML → interacțiune TAB MCP
-→ documentație. Dacă două surse se contrazic, nu se declară succesul până când
-diferența nu este investigată și reconciliată.
+- Atomicitatea rămâne per fișier, fără rollback al lotului; probele permanente sunt la [Core](../architecture/ATF_Core_Consumer.md).
 
-Exemplu PowerShell, cu căi înlocuite de operator:
+- Verificați și recitiți starea efectivă după orice eroare; nu interpretați excepția ca dovadă că niciun fișier nu s-a schimbat.
+
+- Păstrați digest-urile și lista aprobată pentru reconciliere; orice reluare necesită un baseline potrivit stării curente, fără overwrite implicit.
+
+- Lock-ul coordonează promotorii care îl folosesc; revalidarea per fișier nu transformă editorii externi în participanți la o tranzacție.
+
+- Ordinea dovezilor este: cod live → teste → artifact HTML → interacțiune TAB MCP → documentație. Dacă două surse se contrazic, nu se declară succesul până când diferența nu este investigată și reconciliată.
+
+- Exemplu PowerShell, cu căi înlocuite de operator:
 
 ```powershell
 $source = '.'
@@ -215,10 +199,9 @@ robocopy $source $stage /E /XD '.git' 'target' 'artifacts' 'spark' 'bin' 'obj' /
 mvn -o -f "$stage\pom.xml" test
 ```
 
-Pentru execuția Java se păstrează aceeași regulă într-un staging extern
-checkout-ului, de exemplu `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Sursele se
-resynchronizează înainte de build; `target`, rapoartele și dump-urile rămân
-excluse din sync. Testele J1 care generează rapoarte acceptă -Datf.test.reportDirectory=<stage>/artifacts/reports; scenariile configurate pot utiliza și -Datf.report.config=<stage>/config/atf.yaml. Consultă README-ul modulului pentru proprietățile acceptate și păstrează rapoartele generate în staging-ul selectat, indiferent de working directory-ul IDE sau Maven.
+- Pentru execuția Java se păstrează aceeași regulă într-un staging extern checkout-ului, de exemplu `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Sursele se resynchronizează înainte de build; `target`, rapoartele și dump-urile rămân excluse din sync.
+
+- Testele J1 care generează rapoarte acceptă -Datf.test.reportDirectory=<stage>/artifacts/reports; scenariile configurate pot utiliza și -Datf.report.config=<stage>/config/atf.yaml. Consultă README-ul modulului pentru proprietățile acceptate și păstrează rapoartele generate în staging-ul selectat, indiferent de working directory-ul IDE sau Maven.
 
 </details>
 
@@ -272,7 +255,7 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Verificarea aplicației exercită comportamentul local selectat; integritatea artefactelor verifică independent perechea binară aleasă. Raportul este dovadă pentru scenariile exercitate și nu demonstrează o rulare independentă a testelor producătorului.
+- Verificarea aplicației exercită comportamentul local selectat; integritatea artefactelor verifică independent perechea binară aleasă. Raportul este dovadă pentru scenariile exercitate și nu demonstrează o rulare independentă a testelor producătorului.
 
 </details>
 
@@ -316,42 +299,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — reluarea unui ToDo și izolarea output-ului</strong></summary>
 
-La fiecare reluare a unui ToDo se pornește de la checkout-ul live, se recreează
-staging-ul și se copiază numai sursele; `target`, rapoartele HTML, capturile și
-dump-urile nu sunt surse de adevăr și nu se sincronizează înapoi. După build se
-leagă dovada de codul sincronizat prin trei identificatori: commit/snapshot-ul
-de lucru, artifactul timestamped și verificarea interactivă în TAB MCP. Dacă
-un agent lucrează într-o altă locație, aceeași secvență se repetă înainte de
-fiecare build; nu se acceptă un artifact vechi ca dovadă pentru codul live.
-
-Publicația pe aceeași cale finală este serializată printr-un lock per cale în
-directorul temporar al procesului; lock-ul nu este scris lângă raport și nu
-schimbă staging-ul privat al sesiunii.
-
-Fiecare zonă temporară Extent este marcată printr-un fișier versionat și păstrată
-sub o rezervare exclusivă cât timp sesiunea este activă. După o întrerupere forțată,
-operatorul poate rula explicit instrumentul limitat de curățare din
-`atf.reporting.publication.ReportStagingWorkspace`, de exemplu:
-
-```java
-var result = ReportStagingWorkspace.sweep(
-        reportDirectory,
-        Duration.ofHours(1));
-```
-
-Instrumentul de curățare inspectează numai directoarele `.atf-extent-session-*`
-marcate direct în `reportDirectory`, păstrează spațiile de lucru noi, active,
-malformate sau nemarcate și returnează numărul elementelor `scanned/deleted/skipped/failures`.
-În mod implicit procesează cel mult 256 de intrări candidate; la operaționalizare
-se poate folosi varianta cu `maxCandidates`, iar `limitReached=true` face
-limitarea observabilă în test și diagnostic.
-
-<id> este unic pentru sesiunea curentă. Dacă există fișiere modificate local,
-se verifică înainte ca sincronizarea să nu le suprascrie. Orice proiect extern
-care rulează în paralel își redirecționează output-ul în propriile directoare
-de staging; build-ul ATF Java folosește separat `target` și artifactele sale.
-
-Etichetele scurte păstrează următorul sens:
+- Dacă un agent lucrează într-o altă locație, aceeași secvență se repetă înainte de fiecare build; nu se acceptă un artifact vechi ca dovadă pentru codul live.
+- Publicația pe aceeași cale finală este serializată printr-un lock per cale în directorul temporar al procesului; lock-ul nu este scris lângă raport și nu schimbă staging-ul privat al sesiunii.
+- Fiecare zonă temporară Extent este marcată printr-un fișier versionat și păstrată sub o rezervare exclusivă cât timp sesiunea este activă. După o întrerupere forțată, operatorul poate rula explicit instrumentul limitat de curățare din `atf.reporting.publication.ReportStagingWorkspace`.
+- `<id>` este unic pentru sesiunea curentă. Dacă există fișiere modificate local, se verifică înainte ca sincronizarea să nu le suprascrie.
+- Orice proiect extern care rulează în paralel își redirecționează output-ul în propriile directoare de staging; build-ul ATF Java folosește separat `target` și artifactele sale.
 
 | În schemă | Sens complet |
 |---|---|
@@ -360,6 +312,21 @@ Etichetele scurte păstrează următorul sens:
 | Verificare | build + artifact + TAB MCP |
 | Documentație | feedback / owner README |
 | Promovare | selective sync |
+
+</details>
+
+<details>
+<summary><strong>Detalii — reluarea unui ToDo și izolarea output-ului</strong></summary>
+
+La fiecare reluare a unui ToDo se pornește de la checkout-ul live, se recreează staging-ul și se copiază numai sursele; `target`, rapoartele HTML, capturile și dump-urile nu sunt surse de adevăr și nu se sincronizează înapoi. După build se leagă dovada de codul sincronizat prin trei identificatori: commit/snapshot-ul de lucru, artifactul timestamped și verificarea interactivă în TAB MCP.
+
+```java
+var result = ReportStagingWorkspace.sweep(
+        reportDirectory,
+        Duration.ofHours(1));
+```
+
+Instrumentul de curățare inspectează numai directoarele `.atf-extent-session-*` marcate direct în `reportDirectory`, păstrează spațiile de lucru noi, active, malformate sau nemarcate și returnează numărul elementelor `scanned/deleted/skipped/failures`. În mod implicit procesează cel mult 256 de intrări candidate; la operaționalizare se poate folosi varianta cu `maxCandidates`, iar `limitReached=true` face limitarea observabilă în test și diagnostic.
 
 </details>
 

@@ -43,8 +43,6 @@ flowchart LR
 - `Publisher` publică HTML-ul; nu reia acțiuni de browser;
 - `Fixtures` probează policy-ul și publisherul fără endpoint sau browser extern.
 
-Etichetele scurte păstrează următorul sens:
-
 | În schemă | Sens complet |
 |---|---|
 | Config | typed profile · și configurație |
@@ -141,15 +139,11 @@ flowchart LR
 
 - `test-kit` definește reutilizabil configurația și compoziția permisă;
 - consumerul definește flow-ul semantic, ținta finală și locatori;
-- `atf-ui` execută operațiile browserului; adapterul consumerului implementează
-  `ReportEvidenceCaptureProvider` și întoarce payload neutru;
+- `atf-ui` execută operațiile browserului; adapterul consumerului implementează `ReportEvidenceCaptureProvider` și întoarce payload neutru;
 - `atf-reporting` normalizează și publică evidence-ul primit;
-- Practice Shop și AutoEx verifică integrările locale de raportare pe care le
-  exercită; aceste verificări consumer nu înlocuiesc contractul bibliotecii selectate;
+- Practice Shop și AutoEx verifică integrările locale de raportare pe care le exercită; aceste verificări consumer nu înlocuiesc contractul bibliotecii selectate;
 - Practice Shop demonstrează consumul, dar nu deține contractul transversal;
 - niciun publisher nu trebuie să importe un page object sau un endpoint de aplicație.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -187,8 +181,6 @@ flowchart LR
 - browser adapter verifică numai captura reală pe un HTML local static;
 - consumer E2E confirmă integrarea, nu suportul generic;
 - un defect de policy sau markup trebuie să pice înainte de E2E.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

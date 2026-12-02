@@ -183,10 +183,8 @@ flowchart LR
 
 - Consumerul furnizează configurația; `UiViewportScale` rezolvă geometria.
 - `PlaywrightUiSession` aplică valorile la context, înaintea paginilor.
-- Adaptoarele Shop/AutoEx publică descrierea aceleiași geometrii în System;
-  Reporting păstrează ownership-ul randării.
-- Pagina și iframe-ul primesc input nativ în spațiul lor CSS; nu există un
-  al doilea zoom aplicat copilului și nici o corecție manuală a coordonatelor.
+- Adaptoarele Shop/AutoEx publică descrierea aceleiași geometrii în System; Reporting păstrează ownership-ul randării.
+- Pagina și iframe-ul primesc input nativ în spațiul lor CSS; nu există un al doilea zoom aplicat copilului și nici o corecție manuală a coordonatelor.
 
 </details>
 
@@ -235,27 +233,13 @@ flowchart LR
 <details>
 <summary><strong>Legendă — pregătire, deadline și oracole independente</strong></summary>
 
-- [PointerGeometryFixture.openReady](src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java)
-  consumă restul aceluiași buget monoton de 5 s pentru navigare, inițializarea
-  documentelor, trei observații egale ale dreptunghiurilor iframe în ritmul
-  `requestAnimationFrame` și captura PNG; fiecare etapă nu primește încă 5 s.
-- Inițializarea fixture-ului este explicită și verificabilă. Pregătirea nu
-  activează, nu focalizează și nu pre-derulează ținta; contorul browserului
-  rămâne zero înaintea singurului click nativ.
-- Clickul păstrează actionability, hit testing și auto-scroll native la 850 ms.
-  Overlay-ul, controlul disabled și frame-ul eliminat rămân refuzuri; nu se
-  folosesc trial click, activare DOM, force ori reluarea mutației pentru pregătire.
-- [PointerGeometryPreparationComponentTest](src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java)
-  verifică inițializarea mai lungă decât plafonul pointerului la 70/100% și
-  epuizarea comună a bugetului de navigare și layout-ul continuu în mișcare,
-  cu zero activări la eșec, chiar dacă markerii documentelor sunt ready.
-- Matricea existentă păstrează toate frame-urile, scalele și motoarele, pixelii
-  independenți, măștile, tastatura și scroll-ul. PNG-ul pregătirii este dovadă
-  a viewport-ului capturat, nu dovadă că un iframe în afara lui a fost deja afișat.
-  Documentele originale standards/quirks mode sunt păstrate și verificate în browser.
-- Un timeout nativ ulterior rămâne FAIL și nu autorizează replay. Investigația
-  păstrează trace-ul primei activări și contoarele reale; o repetare verde nu
-  stabilește singură cauza unui eșec anterior.
+- [PointerGeometryFixture.openReady](src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java) consumă restul aceluiași buget monoton de 5 s pentru navigare, inițializarea documentelor, trei observații egale ale dreptunghiurilor iframe în ritmul `requestAnimationFrame` și captura PNG; fiecare etapă nu primește încă 5 s.
+- Inițializarea fixture-ului este explicită și verificabilă. Pregătirea nu activează, nu focalizează și nu pre-derulează ținta; contorul browserului rămâne zero înaintea singurului click nativ.
+- Clickul păstrează actionability, hit testing și auto-scroll native la 850 ms. Overlay-ul, controlul disabled și frame-ul eliminat rămân refuzuri; nu se folosesc trial click, activare DOM, force ori reluarea mutației pentru pregătire.
+- [PointerGeometryPreparationComponentTest](src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java) verifică inițializarea mai lungă decât plafonul pointerului la 70/100% și epuizarea comună a bugetului de navigare și layout-ul continuu în mișcare, cu zero activări la eșec, chiar dacă markerii documentelor sunt ready.
+- Matricea existentă păstrează toate frame-urile, scalele și motoarele, pixelii independenți, măștile, tastatura și scroll-ul. PNG-ul pregătirii este dovadă a viewport-ului capturat, nu dovadă că un iframe în afara lui a fost deja afișat.
+- Documentele originale standards/quirks mode sunt păstrate și verificate în browser.
+- Un timeout nativ ulterior rămâne FAIL și nu autorizează replay. Investigația păstrează trace-ul primei activări și contoarele reale; o repetare verde nu stabilește singură cauza unui eșec anterior.
 
 </details>
 
@@ -350,24 +334,13 @@ flowchart LR
 <details>
 <summary><strong>Legendă — rezolvare înaintea activării</strong></summary>
 
-- Contractul delegat este [actionability Playwright](https://playwright.dev/java/docs/actionability),
-  cu unicitate și verificările specifice fiecărei operații.
-- `PlaywrightLocatorReadinessComponentTest` folosește browser și documente locale:
-  țintă întârziată, lipsă permanentă, ambiguitate, document nou și țintă înlocuită.
-- `PlaywrightSelectContinuityComponentTest` numără separat apelurile native,
-  evenimentele input/change și activările controlului vechi. Acoperă înlocuire,
-  opțiune întârziată, lipsă, ambiguitate, frame same-origin/cross-origin, document,
-  label/multiple select, buget consumat, rezultat necunoscut și date sensibile.
-- Browserul fixture-ului aparține clasei de test, iar fiecare caz primește context
-  și pagină noi; startup-ul nu intră în deadline-ul selecției. Probele nu măresc
-  bugetul când browserul sau aplicația răspund lent.
-- Nicio observație nu schimbă valoarea ori dispatch-uiește evenimente. Driverul
-  fixat rămâne același; o înlocuire în cursul apelului nativ poate rămâne FAIL
-  neconfirmat, fără replay. Precondițiile business rămân la consumer.
-- Acțiunile sensibile păstrează diagnosticul sigur al recorderului, fără cauza
-  brută care ar putea divulga label-ul. Proba nesensibilă verifică identitatea
-  cauzei native.
-Etichetele scurte păstrează următorul sens:
+- Contractul delegat este [actionability Playwright](https://playwright.dev/java/docs/actionability), cu unicitate și verificările specifice fiecărei operații.
+- `PlaywrightLocatorReadinessComponentTest` folosește browser și documente locale: țintă întârziată, lipsă permanentă, ambiguitate, document nou și țintă înlocuită.
+- `PlaywrightSelectContinuityComponentTest` numără separat apelurile native, evenimentele input/change și activările controlului vechi. Acoperă înlocuire, opțiune întârziată, lipsă, ambiguitate, frame same-origin/cross-origin, document, label/multiple select, buget consumat, rezultat necunoscut și date sensibile.
+- Browserul fixture-ului aparține clasei de test, iar fiecare caz primește context și pagină noi; startup-ul nu intră în deadline-ul selecției. Probele nu măresc bugetul când browserul sau aplicația răspund lent.
+- Nicio observație nu schimbă valoarea ori dispatch-uiește evenimente. Driverul fixat rămâne același; o înlocuire în cursul apelului nativ poate rămâne FAIL neconfirmat, fără replay.
+- Precondițiile business rămân la consumer.
+- Acțiunile sensibile păstrează diagnosticul sigur al recorderului, fără cauza brută care ar putea divulga label-ul. Proba nesensibilă verifică identitatea cauzei native.
 
 | În schemă | Sens complet |
 |---|---|
@@ -405,13 +378,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — activare versus confirmarea stării</strong></summary>
 
-Compoziția este explicită și nu schimbă `click` pentru celelalte acțiuni.
-Adaptorul folosește opțiunea de navigare a driverului fixat, conform
-[contractului Playwright](https://playwright.dev/java/docs/api/class-locator#locator-click-option-no-wait-after).
-Nu interpretează loguri native ca dovadă de succes și nu acordă un al doilea
-buget complet postcondiției. `PlaywrightClickPostconditionComponentTest`
-probează un subframe necomis, postcondiția lipsă și ținte absente/ambigue.
-Etichetele scurte păstrează următorul sens:
+- Compoziția este explicită și nu schimbă `click` pentru celelalte acțiuni. Adaptorul folosește opțiunea de navigare a driverului fixat, conform [contractului Playwright](https://playwright.dev/java/docs/api/class-locator#locator-click-option-no-wait-after).
+- Nu interpretează loguri native ca dovadă de succes și nu acordă un al doilea buget complet postcondiției. `PlaywrightClickPostconditionComponentTest` probează un subframe necomis, postcondiția lipsă și ținte absente/ambigue.
 
 | În schemă | Sens complet |
 |---|---|
@@ -592,22 +560,12 @@ flowchart LR
 <details>
 <summary><strong>Legendă — deadline comun și limitele observației</strong></summary>
 
-- `UiRecoveryConfiguration` este imutabilă; `enabled=false` și captura OFF sunt
-  implicite, iar profilul acceptat este `read-only`.
-- `begin(operation)` pornește deadline-ul monoton înaintea acțiunii.
-  `remaining()` permite limitarea așteptării originale la restul acestui buget.
-- Prima evaluare consumă o încercare; probele și backoff-ul consumă același
-  deadline. Succesul venit după termen rămâne epuizare.
-- Reobservarea nu primește callback de click, request sau journey; nu trimite
-  apeluri BE. Nu adaugă retry global pentru setup, cleanup sau componente.
-- `UiRetryPolicy` și settlement-ul existent păstrează contractele lor;
-  nu se înlănțuie automat bugete noi sau replay prin acest controller.
-
-Observația INFO are durata de rând zero; probe/backoff/total sunt măsurători
-explicite în metadata, iar totalul cumulativ nu se însumează peste fiecare rând.
-Durata explicită a fazei E2E rămâne distinctă de totalul scope-ului BE, conform
-[contractului timing typed](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-măsurat-de-caller).
-Etichetele scurte păstrează următorul sens:
+- `UiRecoveryConfiguration` este imutabilă; `enabled=false` și captura OFF sunt implicite, iar profilul acceptat este `read-only`.
+- `begin(operation)` pornește deadline-ul monoton înaintea acțiunii. `remaining()` permite limitarea așteptării originale la restul acestui buget.
+- Prima evaluare consumă o încercare; probele și backoff-ul consumă același deadline. Succesul venit după termen rămâne epuizare.
+- Reobservarea nu primește callback de click, request sau journey; nu trimite apeluri BE. Nu adaugă retry global pentru setup, cleanup sau componente.
+- `UiRetryPolicy` și settlement-ul existent păstrează contractele lor; nu se înlănțuie automat bugete noi sau replay prin acest controller.
+- Observația INFO are durata de rând zero; probe/backoff/total sunt măsurători explicite în metadata, iar totalul cumulativ nu se însumează peste fiecare rând. Durata explicită a fazei E2E rămâne distinctă de totalul scope-ului BE, conform [contractului timing typed](../docs/reporting/ATF_Reporting_Library_Atlas.md#timing-măsurat-de-caller).
 
 | În schemă | Sens complet |
 |---|---|
@@ -705,10 +663,8 @@ flowchart LR
 <summary><strong>Legendă — activare și retragere indivizibile pentru callback</strong></summary>
 
 - Declarațiile fixează perechile attach/detach înaintea efectelor browserului.
-- Atașarea incompletă nu este activă; rollback-ul și close-ul retrag toate
-  perechile declarate, cu callback-urile deja inactive.
-- Prima cauză rămâne primară, cauzele distincte ulterioare sunt suppressed;
-  repetarea aceleiași instanțe nu produce self-suppression.
+- Atașarea incompletă nu este activă; rollback-ul și close-ul retrag toate perechile declarate, cu callback-urile deja inactive.
+- Prima cauză rămâne primară, cauzele distincte ulterioare sunt suppressed; repetarea aceleiași instanțe nu produce self-suppression.
 
 </details>
 
@@ -763,34 +719,14 @@ flowchart LR
 <details>
 <summary><strong>Legendă — scope, buget și cursor</strong></summary>
 
-- `UiNetworkCapturePolicy.asynchronous()` selectează XHR/fetch indiferent de
-  prefixul rutei sau Content-Type; resursele statice nu consumă jurnalul.
-- `includingDocuments()` include explicit navigări și formulare;
-  `forPaths(...)` restrânge opțional scope-ul consumerului. Allowlist-ul de
-  host rămâne obligatoriu. Constructorii anteriori păstrează `allResources()`
-  pentru compatibilitate; consumerul API configurează explicit politica async.
-- `UiNetworkObservation.resourceKind()` păstrează clasificarea Playwright;
-  `OTHER` menține compatibilitatea fixture-urilor typed anterioare,
-  fără să transforme resursele browser cunoscute în trafic API.
-- `statistics()` separă accepted, retained, excluded și dropped; inFlight
-  numără rezervările de captură în curs, nu toate request-urile browserului.
-  `limitReached` indică respingerea la plafon, nu simpla umplere exactă.
-- `captureSummary()` păstrează proiecția compatibilă a contorilor anteriori;
-  `statistics()` este snapshot-ul extins.
-- Captura este completă în scope la snapshot numai dacă nu are observații
-  pierdute sau capturi în curs; nu certifică traficul viitor.
-- `observationsSince(cursor)` păstrează ordinea append-only și delimitează
-  ferestrele de captură. Colapsarea pentru prezentare nu mută cursorul;
-  momentul recepției nu dovedește momentul pornirii request-ului.
-- Cookie/Set-Cookie, headerele auth și credentialele cu chei/path-uri cunoscute
-  sunt redactate înainte de subscribers; redirecturile și Referer nu publică
-  query-uri sau fragmente. Pseudo-headerele HTTP/2 nu dublează URL-ul brut în
-  headers/replay. Politica PII specifică aplicației rămâne la consumer.
-
-`UiNetworkInspectorComponentTest` probează și în browser local, cu trafic
-interceptat controlat, filtrarea asset-urilor, fetch-ul reușit/eșuat și overflow-ul.
-Probele nu depind de un magazin public sau de Reporting.
-Etichetele scurte păstrează următorul sens:
+- `UiNetworkCapturePolicy.asynchronous()` selectează XHR/fetch indiferent de prefixul rutei sau Content-Type; resursele statice nu consumă jurnalul.
+- `includingDocuments()` include explicit navigări și formulare; `forPaths(...)` restrânge opțional scope-ul consumerului. Allowlist-ul de host rămâne obligatoriu.
+- Constructorii anteriori păstrează `allResources()` pentru compatibilitate; consumerul API configurează explicit politica async.
+- `UiNetworkObservation.resourceKind()` păstrează clasificarea Playwright; `OTHER` menține compatibilitatea fixture-urilor typed anterioare, fără să transforme resursele browser cunoscute în trafic API.
+- `statistics()` separă accepted, retained, excluded și dropped; inFlight numără rezervările de captură în curs, nu toate request-urile browserului. `limitReached` indică respingerea la plafon, nu simpla umplere exactă.
+- `captureSummary()` păstrează proiecția compatibilă a contorilor anteriori; `statistics()` este snapshot-ul extins.
+- Captura este completă în scope la snapshot numai dacă nu are observații pierdute sau capturi în curs; nu certifică traficul viitor.
+- `observationsSince(cursor)` păstrează ordinea append-only și delimitează ferestrele de captură. Colapsarea pentru prezentare nu mută cursorul; momentul recepției nu dovedește momentul pornirii request-ului.
 
 | În schemă | Sens complet |
 |---|---|
@@ -801,6 +737,17 @@ Etichetele scurte păstrează următorul sens:
 | Observație | Typed observation |
 | Adaptor | Subscriber / reporting adapter |
 | redactează | citește și redactează |
+
+</details>
+
+<details>
+<summary><strong>Detalii — scope, buget și cursor</strong></summary>
+
+- Cookie/Set-Cookie, headerele auth și credentialele cu chei/path-uri cunoscute sunt redactate înainte de subscribers; redirecturile și Referer nu publică query-uri sau fragmente. Pseudo-headerele HTTP/2 nu dublează URL-ul brut în headers/replay.
+
+- Politica PII specifică aplicației rămâne la consumer.
+
+- `UiNetworkInspectorComponentTest` probează și în browser local, cu trafic interceptat controlat, filtrarea asset-urilor, fetch-ul reușit/eșuat și overflow-ul. Probele nu depind de un magazin public sau de Reporting.
 
 </details>
 
@@ -864,12 +811,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — atașare și închidere</strong></summary>
 
-- Atașarea devine activă numai după ultima înscriere; o captură prematură nu
-  consumă jurnalul și nu ajunge la subscriberi.
-- Scope-ul se închide înaintea retragerilor. O eroare de cleanup nu îl
-  redeschide și nu autorizează repetarea retragerii cu rezultat necunoscut.
-- Snapshot-ul unei livrări deja începute se termină; o captură aflată încă
-  în construcție la close este dropped. Page/context rămân deținute de sesiune.
+- Atașarea devine activă numai după ultima înscriere; o captură prematură nu consumă jurnalul și nu ajunge la subscriberi.
+- Scope-ul se închide înaintea retragerilor. O eroare de cleanup nu îl redeschide și nu autorizează repetarea retragerii cu rezultat necunoscut.
+- Snapshot-ul unei livrări deja începute se termină; o captură aflată încă în construcție la close este dropped. Page/context rămân deținute de sesiune.
 
 </details>
 

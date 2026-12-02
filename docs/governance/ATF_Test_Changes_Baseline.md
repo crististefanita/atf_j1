@@ -459,15 +459,10 @@ flowchart LR
 <summary><strong>Legendă — acceptanță, transfer și eliminare</strong></summary>
 
 - `ACTIVE` urmărește schimbarea în lucru în feedback-ul documentului ownerului.
-- Probele relevante verifică perimetrul schimbării; contractul demonstrat se
-  promovează înaintea eliminării lacunei corespunzătoare din feedback.
-- `VERIFIED` păstrează numai controlul incrementului verificat care încă apare
-  în diff; transferul nu închide automat întreaga cerință funcțională.
-- Dacă diff-ul nu mai cere controlul, intrarea se elimină direct; etapa
-  `VERIFIED` nu este o arhivă obligatorie.
+- Probele relevante verifică perimetrul schimbării; contractul demonstrat se promovează înaintea eliminării lacunei corespunzătoare din feedback.
+- `VERIFIED` păstrează numai controlul incrementului verificat care încă apare în diff; transferul nu închide automat întreaga cerință funcțională.
+- Dacă diff-ul nu mai cere controlul, intrarea se elimină direct; etapa `VERIFIED` nu este o arhivă obligatorie.
 - Documentația stabilă rămâne la owner după eliminarea înregistrării tehnice.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -5603,6 +5598,26 @@ testChanges:
       - atf-ui/src/test/java/atf/ui/worker/WorkerFixture.java
       - atf-ui/src/test/java/atf/ui/worker/WorkerHostFixture.java
       - atf-ui/src/test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — legende schematice ale diagramelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SCHEMATIC-LEGENDS-20261202
+    status: VERIFIED
+    evidenceSha256: e928b88dce31f728931bd3337670835d75e5bc910dee751cdff845a2bab56cde
+    base: 3c8db2e253e15a73ffadc70630388775edcad146
+    expires: 2026-12-31
+    reason: Revizia explicită a documentației cere legende colapsate cu bullets schematice în întregul J1; întărește verificările de structură și densitate prin fixture-uri independente de respingere și reparare, păstrând semantica diagramelor și contractele deținute de surse.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=3c8db2e253e15a73ffadc70630388775edcad146" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
 ```
 
 </details>

@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legendă — domeniu, responsabilitate și dovezi</summary>
 
-Sesiunea browserului deține pagina, iar inspectorul deține listenerii săi. Identitatea de pornire, ordinea sosirii și păstrarea în jurnal sunt distincte; aplicația deține selecția de business și verdictele. Listenerii închiși sau atașați parțial rămân inerți înaintea accesării obiectelor browserului.
+- Sesiunea browserului deține pagina, iar inspectorul deține listenerii săi. Identitatea de pornire, ordinea sosirii și păstrarea în jurnal sunt distincte; aplicația deține selecția de business și verdictele.
+- Listenerii închiși sau atașați parțial rămân inerți înaintea accesării obiectelor browserului.
 
 </details>
 

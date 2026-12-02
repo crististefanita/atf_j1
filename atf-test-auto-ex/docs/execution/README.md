@@ -329,9 +329,7 @@ flowchart LR
 - Kit observă callback-urile publice; nu pornește teste, browser sau raport.
 - Consumerul deține proiecția imuabilă în raport și fațada selectorilor săi.
 - Selectorii păstrează sursa reală; titlurile și numele fișierelor nu definesc selecția.
-- `AutoExLaunchMetadataComponentTest` verifică lansări de clasă/metodă și suite
-  canonice sau filtrate prin tag, titluri identice, lansări repetate, numere exacte,
-  selectorii originali, sursele selectate și expandarea în browser a fiecărui câmp.
+- `AutoExLaunchMetadataComponentTest` verifică lansări de clasă/metodă și suite canonice sau filtrate prin tag, titluri identice, lansări repetate, numere exacte, selectorii originali, sursele selectate și expandarea în browser a fiecărui câmp.
 
 </details>
 

@@ -902,7 +902,6 @@ flowchart LR
 - `Agent proposal` este schimbarea propusă, nu dovada că schimbarea este corectă.
 - `Whole-ATF governance` validează contractul, layer-ul, testele și documentația.
 - `AI evaluation` măsoară calitatea output-ului și rămâne separat de scorul workflow-ului.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -1310,6 +1309,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — ce este demonstrat de codul .NET</strong></summary>
 
+- Observațiile tipizate separă transportul, validarea și proiecția raportului. Comparația identifică lecții de proiectare; nu stabilește comportament Java livrat.
+
 | Seam observat | Sursa live | Lecție transferabilă în ATF Java |
 |---|---|---|
 | read model la marginea transportului | `AIExtractionReviewEvidence`, `AIExtractionReviewDiffRow`, `AIQuoteResolutionContracts` | JSON-ul se parsează o singură dată; pașii și evaluatorul consumă tipuri, nu căutări JSON repetate |
@@ -1323,8 +1324,6 @@ flowchart LR
 | hard gate versus advisory | `VoyageBusinessEvidencePolicy`, `PdfSemanticValidationPolicy` | warning-ul este permis doar pe o bandă explicită; regression contractual nu poate trece cu `WARN + return` |
 | workflow fără HTML | capability workflows și `AIExtractionReviewValidator` | workflow-ul produce observații typed; adapterul de reporting decide forma HTML |
 | contracte de arhitectură | `VoyageArchitectureContractTests` | regulile de ownership, registrare și absența `CreateNode`/HTML în workflow pot fi guvernate automat |
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -1395,6 +1394,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — ce este demonstrat de codul și documentele ATF1</strong></summary>
 
+- Starea ciclului de viață deține identitatea scenariului și dovezile colectate; raportarea proiectează aceste fapte. Comparația informează proiectarea propusă fără a importa alt runtime.
+
 | Seam observat | Sursa live | Lecție pentru ATF Java |
 |---|---|---|
 | lifecycle state | `TestListener`, `TestExecutionState`, `TestContext`, `LifecycleFlusher` | setup, body, teardown și flow mode trebuie să aibă state explicit și testat |
@@ -1409,8 +1410,6 @@ flowchart LR
 | claim-to-proof chain | `execute-and-understand-run.md`, `reporting.md` | claim → diff → artifact → report trebuie să fie redeschisabil |
 | application-first graph | `business-flow-graph-rubric.md` | graful business nu trebuie înlocuit cu lista de clase sau run-uri |
 | score cap | `score-overview-reference.md` | raportarea bună nu compensează absența obiectului business |
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -1471,11 +1470,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — separarea workflow-ului de calitatea AI</strong></summary>
 
-Workflow score măsoară dacă schimbarea agentului este guvernată corect. AI
-quality score măsoară output-ul AI. Ambele publică facts în aceeași evidență,
-iar raportarea doar o proiectează.
-
-Etichetele scurte păstrează următorul sens:
+- Workflow score măsoară dacă schimbarea agentului este guvernată corect. AI quality score măsoară output-ul AI.
+- Ambele publică facts în aceeași evidență, iar raportarea doar o proiectează.
 
 | În schemă | Sens complet |
 |---|---|
@@ -1518,14 +1514,9 @@ flowchart LR
 
 - Muchiile descriu colaborarea conceptuală, nu dependențe Maven noi.
 - Kit deține numai declarațiile neutre, fără importuri Core, Validation sau Reporting.
-- `atf-tests` deține proposal/handoff și controalele schimbării testelor;
-  consumerii compun evaluarea fără a muta business YAML ori browserul în Kit.
-- Validation deține verdictul AI; Reporting proiectează snapshot-ul prin
-  contractele proprii, iar o verificare consumer locală inspectează randarea
-  scenariului selectat; aceasta nu stabilește paritatea întregii biblioteci.
+- `atf-tests` deține proposal/handoff și controalele schimbării testelor; consumerii compun evaluarea fără a muta business YAML ori browserul în Kit.
+- Validation deține verdictul AI; Reporting proiectează snapshot-ul prin contractele proprii, iar o verificare consumer locală inspectează randarea scenariului selectat; aceasta nu stabilește paritatea întregii biblioteci.
 - Toate acestea rămân design; absența unui modul suplimentar nu este o lacună.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

@@ -22,7 +22,8 @@ flowchart LR
 <details>
 <summary>Legendă — domeniu, responsabilitate și dovezi</summary>
 
-Fluxul urmărește apartenența dovezilor, fără o a doua execuție HTTP. Identitatea cererii la pornire și limita checkpointului selectează răspunsul; Shop compară valori așteptate independente înaintea publicării. Un răspuns întârziat sau un toast nu demonstrează singur o mutație nouă reușită.
+- Fluxul urmărește apartenența dovezilor, fără o a doua execuție HTTP. Identitatea cererii la pornire și limita checkpointului selectează răspunsul; Shop compară valori așteptate independente înaintea publicării.
+- Un răspuns întârziat sau un toast nu demonstrează singur o mutație nouă reușită.
 
 </details>
 

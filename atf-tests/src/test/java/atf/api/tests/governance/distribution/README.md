@@ -45,10 +45,8 @@ flowchart LR
 <summary><strong>Legendă — dovezi pentru artifactele locale</strong></summary>
 
 - POM-ul definește modulele locale și cele șase versiuni de bibliotecă selectate.
-- Guvernanța verifică coordonatele artifactelor, octeții, limitele dependențelor
-  și identitatea clasei încărcate fără să citească un workspace alăturat.
-- Catalogul testelor native din proveniență înregistrează dovezi despre pachet;
-  nu pretinde că acele teste au rulat în J1.
+- Guvernanța verifică coordonatele artifactelor, octeții, limitele dependențelor și identitatea clasei încărcate fără să citească un workspace alăturat.
+- Catalogul testelor native din proveniență înregistrează dovezi despre pachet; nu pretinde că acele teste au rulat în J1.
 - Acceptanța consumerului acoperă doar scenariile J1 selectate și executate.
 
 </details>

@@ -24,20 +24,12 @@ flowchart LR
 <summary><strong>Legendă — opt-in și folosire explicită</strong></summary>
 
 - Schema Shop rămâne flat: `practiceShop.browser` este numele engine-ului, iar recovery este un bloc separat.
-- Extensia JUnit aplică `AtfUiRecoveryResolver` înaintea resurselor.
-  Adnotarea poate restrânge, fără a activa YAML OFF sau a adăuga rute.
-- `context.backendRecovery(actions)` oferă controllerul;
-  `begin(CATALOG_READINESS)` precedă acțiunea unică, apoi `await` primește numai
-  o probă DOM read-only. Deschiderea run-ului nu introduce retry în journey-uri.
-- Scope-ul și listener-ele se închid înaintea browserului, inclusiv pe eșec.
-  Nu sunt reluate signup, cont, coș, checkout, payment sau cleanup.
-- Contextul păstrează un controller și același recorder; o a doua achiziție
-  nu poate crea alt owner de deadline pentru aceeași invocare.
-- Semnalul BE este metadata-only, independent de prezentarea UI/UI_API;
-  UI-only nu activează apeluri API suplimentare sau precondiții API.
-- Deciziile publicate sunt INFO: politică, sursă, buget, încercare, motiv,
-  receipt și timpi separați. Un FAIL deja publicat nu devine PASS.
-Etichetele scurte păstrează următorul sens:
+- Extensia JUnit aplică `AtfUiRecoveryResolver` înaintea resurselor. Adnotarea poate restrânge, fără a activa YAML OFF sau a adăuga rute.
+- `context.backendRecovery(actions)` oferă controllerul; `begin(CATALOG_READINESS)` precedă acțiunea unică, apoi `await` primește numai o probă DOM read-only. Deschiderea run-ului nu introduce retry în journey-uri.
+- Scope-ul și listener-ele se închid înaintea browserului, inclusiv pe eșec. Nu sunt reluate signup, cont, coș, checkout, payment sau cleanup.
+- Contextul păstrează un controller și același recorder; o a doua achiziție nu poate crea alt owner de deadline pentru aceeași invocare.
+- Semnalul BE este metadata-only, independent de prezentarea UI/UI_API; UI-only nu activează apeluri API suplimentare sau precondiții API.
+- Deciziile publicate sunt INFO: politică, sursă, buget, încercare, motiv, receipt și timpi separați. Un FAIL deja publicat nu devine PASS.
 
 | În schemă | Sens complet |
 |---|---|
@@ -105,9 +97,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — fluxul raportului recovery</strong></summary>
 
-Consumerul proiectează local încercările tipizate; K3 publică pașii separați ai
-aserțiunilor și trace-ului în `TEST BODY`, Reporting randează HTML-ul, iar
-acceptanța opt-in deschide artefactul.
+- Consumerul proiectează local încercările tipizate; K3 publică pașii separați ai aserțiunilor și trace-ului în `TEST BODY`, Reporting randează HTML-ul, iar acceptanța opt-in deschide artefactul.
 
 </details>
 
@@ -211,29 +201,21 @@ flowchart LR
 <details>
 <summary><strong>Legendă — selecție, validare și lipsa răspunsului</strong></summary>
 
-- Corelarea folosește ordinea capturilor aceleiași sesiuni browser.
-  Payment cere `POST /payment/check` după marcaj și păstrează secvența selectată
-  în `API trace`, împreună cu event ID-ul din evidence.
-- Payment trece numai cu metoda așteptată, HTTP 200, JSON-ul de succes și
-  content type-ul corect. Mesajul UI deja vizibil este evaluat separat de API.
-- În checkpoint-ul API activ, capturarea payment se așteaptă pasiv în limita
-  timeout-ului paginii, inclusiv când textul UI vechi este deja vizibil.
-  Expirarea produce comparații FAIL pentru lipsa dovezii curente.
-- Pentru coș, marcajul trece explicit din etapa catalog în etapa checkout.
-  Add-ul trebuie să conțină exact produsul selectat; read-ul aparține aceleiași
-  resurse și trebuie capturat după ultimul add selectat.
-- Statusul HTTP al add-ului și al read-ului se verifică după selecție.
-  Un read anterior ultimului add sau unul pentru alt coș nu confirmă operația.
-- Lipsa capturii curente elimină selecția veche a checkpoint-ului.
-  Comparațiile lipsă apar ca FAIL la validarea API; se publică numai exchange-urile
-  observate, păstrând add-ul când lipsește doar read-ul.
-- Suprasarcinile fără marcaj rămân pentru compatibilitatea apelanților existenți.
-  Journey-ul folosește variantele cu marcaj explicit; `UI_ONLY` păstrează
-  checkpoint-urile API dezactivate.
-- Se execută acțiunea UI existentă o singură dată. Selecția, validarea și
-  publicarea sunt pasive și nu repetă payment, add sau read.
-- Valorile de aserțiune păstrează redactarea integrală înaintea plafonului
-  configurat, implicit 240 de caractere inclusiv elipsa, în Tests, Fails și după expandare.
+- Corelarea folosește ordinea capturilor aceleiași sesiuni browser. Payment cere `POST /payment/check` după marcaj și păstrează secvența selectată în `API trace`, împreună cu event ID-ul din evidence.
+- Payment trece numai cu metoda așteptată, HTTP 200, JSON-ul de succes și content type-ul corect. Mesajul UI deja vizibil este evaluat separat de API.
+- În checkpoint-ul API activ, capturarea payment se așteaptă pasiv în limita timeout-ului paginii, inclusiv când textul UI vechi este deja vizibil. Expirarea produce comparații FAIL pentru lipsa dovezii curente.
+- Pentru coș, marcajul trece explicit din etapa catalog în etapa checkout. Add-ul trebuie să conțină exact produsul selectat; read-ul aparține aceleiași resurse și trebuie capturat după ultimul add selectat.
+- Statusul HTTP al add-ului și al read-ului se verifică după selecție. Un read anterior ultimului add sau unul pentru alt coș nu confirmă operația.
+- Lipsa capturii curente elimină selecția veche a checkpoint-ului. Comparațiile lipsă apar ca FAIL la validarea API; se publică numai exchange-urile observate, păstrând add-ul când lipsește doar read-ul.
+- Suprasarcinile fără marcaj rămân pentru compatibilitatea apelanților existenți. Journey-ul folosește variantele cu marcaj explicit; `UI_ONLY` păstrează checkpoint-urile API dezactivate.
+- Se execută acțiunea UI existentă o singură dată. Selecția, validarea și publicarea sunt pasive și nu repetă payment, add sau read.
+
+</details>
+
+<details>
+<summary><strong>Detalii — selecție, validare și lipsa răspunsului</strong></summary>
+
+- Valorile de aserțiune păstrează redactarea integrală înaintea plafonului configurat, implicit 240 de caractere inclusiv elipsa, în Tests, Fails și după expandare.
 
 </details>
 
@@ -300,22 +282,27 @@ flowchart LR
 - Journal-ul reutilizează selectorul operației și `storeObserved`; lista goală elimină numai selecția ORDER.
 - `requestMarker()` delimitează începutul cererilor; o cerere veche terminată ulterior rămâne numai în raw.
 - Identitatea absentă sau din alt scope nu satisface ORDER. Ambele adaptoare, Page și inspector, păstrează aceeași regulă.
-- `sequenceMarker()` citește contorul recepțiilor după bariera pasivă și salvează
-  fence-ul typed la aceeași cheie returnată; capturile pending intră în snapshot.
-  Recepția brută, registration și payment își păstrează semantica numerică.
-- Două citiri cu aceeași recepție și același fence sunt idempotente. Dacă între
-  ele începe o cerere fără răspuns, numărul egal nu poate reprezenta două ferestre:
-  asocierea numerică devine ambiguă și ORDER o refuză, fără suprascriere tăcută.
-- Flow-ul Confirm folosește `requestMarker()` typed, independent de coliziunile
-  legacy. `ShopLegacyMarkerComponentTest` probează snapshot-ul, idempotența și
-  refuzul coliziunii prin adaptoarele Page și inspector.
+- `sequenceMarker()` citește contorul recepțiilor după bariera pasivă și salvează fence-ul typed la aceeași cheie returnată; capturile pending intră în snapshot. Recepția brută, registration și payment își păstrează semantica numerică.
+- Două citiri cu aceeași recepție și același fence sunt idempotente. Dacă între ele începe o cerere fără răspuns, numărul egal nu poate reprezenta două ferestre: asocierea numerică devine ambiguă și ORDER o refuză, fără suprascriere tăcută.
+- Flow-ul Confirm folosește `requestMarker()` typed, independent de coliziunile legacy. `ShopLegacyMarkerComponentTest` probează snapshot-ul, idempotența și refuzul coliziunii prin adaptoarele Page și inspector.
 - Trace-ul, ordinea și identitatea capturii sunt păstrate; istoricul brut și checkpoint-urile surori nu se șterg.
 - `ShopApiAssertions` evaluează aceeași captură; `ShopApiValidationResult.order` păstrează verificările lipsă ca aserțiuni, fără exchange inventat.
+
+</details>
+
+<details>
+<summary><strong>Detalii — selecție curentă înaintea evaluării</strong></summary>
+
 - Corelarea fără factură API păstrează un expected explicit și separă lipsa API de valoarea UI; totalul folosește oracolul independent.
+
 - UI poate afișa o factură veche de succes; aceasta nu transformă 500-ul sau lipsa dovezii API în PASS.
+
 - `awaitOrderCreated` așteaptă pasiv captura în timeout-ul Page, inclusiv când UI afișează deja confirmarea veche.
+
 - Dacă UI aruncă, captura deja observată se leagă înaintea propagării aceleiași cauze; erorile secundare rămân suppressed.
+
 - Selecția și publicarea nu retrimit Confirm, nu recuperează order-ul prin alt transport și nu modifică timeout-ul.
+
 - `UI_ONLY` păstrează canalul API dezactivat; limitele de redactare și preview 240 se aplică valorilor din raport.
 
 </details>
@@ -383,18 +370,12 @@ sequenceDiagram
 <details>
 <summary><strong>Legendă — publicare după succes sau eșec</strong></summary>
 
-- Auditul există înaintea clientului, încărcării credentialelor și primei cereri;
-  păstrează și schimburile primite înaintea unui eșec catalog/cart/checkout.
-- Un login HTTP respins produce exchange și validare FAIL; absența răspunsului
-  produce request-ul cunoscut și diagnostic, fără status sau body de response inventat.
-- Observația business a login-ului distinge body gol, body necapturat și JSON primit;
-  nu atribuie automat o limitare Playwright unui răspuns HTTP respins.
-- Colectarea nu face I/O de raportare în mijlocul cleanup-ului; publicarea se face
-  după închiderea resurselor API, iar erorile secundare rămân `suppressed`.
-- Eșecul inițializării/publicării raportului rămâne eroare de infrastructură;
-  nu este declarat un artifact valid dacă publicarea atomică nu reușește.
-- `ShopApiBusinessRunComponentTest` probează succesul, 401 cu/fără body, timeout la login/cart,
-  catalog invalid, contract business FAIL, cleanup și erori de publicare.
+- Auditul există înaintea clientului, încărcării credentialelor și primei cereri; păstrează și schimburile primite înaintea unui eșec catalog/cart/checkout.
+- Un login HTTP respins produce exchange și validare FAIL; absența răspunsului produce request-ul cunoscut și diagnostic, fără status sau body de response inventat.
+- Observația business a login-ului distinge body gol, body necapturat și JSON primit; nu atribuie automat o limitare Playwright unui răspuns HTTP respins.
+- Colectarea nu face I/O de raportare în mijlocul cleanup-ului; publicarea se face după închiderea resurselor API, iar erorile secundare rămân `suppressed`.
+- Eșecul inițializării/publicării raportului rămâne eroare de infrastructură; nu este declarat un artifact valid dacă publicarea atomică nu reușește.
+- `ShopApiBusinessRunComponentTest` probează succesul, 401 cu/fără body, timeout la login/cart, catalog invalid, contract business FAIL, cleanup și erori de publicare.
 
 </details>
 
@@ -485,29 +466,13 @@ flowchart LR
 <summary><strong>Legendă — auditul componentelor Shop</strong></summary>
 
 - Muchiile sunt flux de date și ownership, nu dependențe Maven: Kit nu importă Reporting.
-- Un handler JUnit nu poate ascunde o eroare deja capturată de audit. FAIL/SKIP,
-  cauza și timing-ul rămân aliniate cu raportul, individual și prin suită.
-- Comparațiile PASS nu sunt prezentate drept cauză pentru o excepție ulterioară;
-  diagnosticul fără transport nu fabrică request ori durată HTTP.
-- Durata fazei include callback-urile moștenite și parametrizate ale invocării;
-  achiziția resursei și publicarea sunt excluse. Expandarea păstrează timpul execuției.
-- Sumele fazelor/scenariilor nu sunt wall-clock al suitei; zero măsurat rămâne valid.
-  Fixture-urile de clasă reușite nu sunt distribuite între scenarii.
-- `AssertionAuditRun` închide sesiunea comună la owner; fiecare invocare
-  primește de la acel owner bugetul configurat `reporting.assertionMaxDisplayCharacters`,
-  înaintea colectării, inclusiv peste implicitul 240. Valoarea efectivă apare în
-  `Overview → System`, la `Assertion preview`.
-- Fiecare invocare închide numai scenariul său. Două suite au owneri separați
-  chiar în același launcher.
-- [Kit](../../../lib/README.TestKit.md#scope-și-integrare) deține delegarea,
-  colectarea pe invocare și reconcilierea rezultatului; consumerul injectează redacția și configurația.
-- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni) deține
-  nodul, lifecycle-ul publicării și randările Extent/fallback.
-- Mesajul final urmează închiderea ownerului comun; schimbarea preview-ului
-  aserțiunilor nu modifică numărul artifactelor sau politica opt-in a căii.
-- Metodele moștenite, parametrizarea și lifecycle-ul folosesc aceeași politică;
-  scope-ul nu se propagă implicit pe alte thread-uri.
-Etichetele scurte păstrează următorul sens:
+- Un handler JUnit nu poate ascunde o eroare deja capturată de audit. FAIL/SKIP, cauza și timing-ul rămân aliniate cu raportul, individual și prin suită.
+- Comparațiile PASS nu sunt prezentate drept cauză pentru o excepție ulterioară; diagnosticul fără transport nu fabrică request ori durată HTTP.
+- Durata fazei include callback-urile moștenite și parametrizate ale invocării; achiziția resursei și publicarea sunt excluse. Expandarea păstrează timpul execuției.
+- Sumele fazelor/scenariilor nu sunt wall-clock al suitei; zero măsurat rămâne valid. Fixture-urile de clasă reușite nu sunt distribuite între scenarii.
+- `AssertionAuditRun` închide sesiunea comună la owner; fiecare invocare primește de la acel owner bugetul configurat `reporting.assertionMaxDisplayCharacters`, înaintea colectării, inclusiv peste implicitul 240. Valoarea efectivă apare în `Overview → System`, la `Assertion preview`.
+- Fiecare invocare închide numai scenariul său. Două suite au owneri separați chiar în același launcher.
+- [Kit](../../../lib/README.TestKit.md#scope-și-integrare) deține delegarea, colectarea pe invocare și reconcilierea rezultatului; consumerul injectează redacția și configurația.
 
 | În schemă | Sens complet |
 |---|---|
@@ -520,6 +485,17 @@ Etichetele scurte păstrează următorul sens:
 | transportă | rânduri sigure + timing pe faze |
 | împrumută | împrumută sesiunea |
 | publică | publică colapsat |
+
+</details>
+
+<details>
+<summary><strong>Detalii — auditul componentelor Shop</strong></summary>
+
+- [Reporting](../../../docs/reporting/ATF_Reporting_Library_Atlas.md#verdict-și-aserțiuni) deține nodul, lifecycle-ul publicării și randările Extent/fallback.
+
+- Mesajul final urmează închiderea ownerului comun; schimbarea preview-ului aserțiunilor nu modifică numărul artifactelor sau politica opt-in a căii.
+
+- Metodele moștenite, parametrizarea și lifecycle-ul folosesc aceeași politică; scope-ul nu se propagă implicit pe alte thread-uri.
 
 </details>
 

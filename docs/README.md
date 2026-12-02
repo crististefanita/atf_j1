@@ -26,7 +26,7 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-POM-ul selectează artefactele binare și declară modulele locale. Testele modulelor oferă dovezi pentru scenariile selectate; guvernanța verifică documentația și limitele, iar acceptanța randată aparține testului care deține artefactul.
+- POM-ul selectează artefactele binare și declară modulele locale. Testele modulelor oferă dovezi pentru scenariile selectate; guvernanța verifică documentația și limitele, iar acceptanța randată aparține testului care deține artefactul.
 
 </details>
 

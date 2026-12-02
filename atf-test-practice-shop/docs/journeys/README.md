@@ -69,39 +69,31 @@ flowchart LR
 <details>
 <summary><strong>Legendă — citire repetată bounded și dovadă originală</strong></summary>
 
-- `Await visible` păstrează bugetul configurat de 20 s pentru grilă: pauza
-  `Retry-After`, GET-ul documentului și observația finală consumă același rest.
-  Navigarea inițială și așteptarea search-ului își păstrează contractele existente.
-- Numai răspunsul cererii curente, din frame-ul principal și de la endpointul
-  exact `/products`, poate autoriza o reîncărcare. Sunt eligibile 429/502/503/504
-  și resetarea/închiderea conexiunii, schimbarea rețelei ori timeout-ul de transport
-  confirmate de Chromium. Un răspuns absent sau o eroare necunoscută nu autorizează retry.
-- Reîncărcarea este un GET al paginii home. Aplicația reface citirea sa nativă
-  `GET`/`QUERY`, cu metoda și corpul originale; nu se trimite un GET API substitut.
-  Nu se reiau search-ul business, clickul produsului, coșul, checkout-ul sau comanda.
-- HTTP 200 nu înlocuiește produsul vizibil. Un refuz permanent, a doua eroare,
-  `Retry-After` peste buget sau alt document opresc încărcarea. Un reload extern
-  la același URL este tot alt document; scope-ul nu poate primi un nou deadline.
-- `Catalog response`, `Retry catalog home GET` și diagnosticul terminal sunt
-  observații INFO. Verdictul final aparține verificării DOM; cauza și FAIL-ul
-  original sunt păstrate. Diagnosticul include URL, document, număr de produse,
-  cereri observate și ultimul răspuns, fără corpul ori headerele de autentificare.
-  Fără răspuns HTTP, statusul este `unavailable`, separat de eroarea de transport.
-- Listener-ele se închid înainte de gate-urile de business. Acest protocol
-  explicit al încărcării home este separat de controllerul BE pasiv de mai jos;
-  nu îi schimbă alegerea explicită și nu activează reluări generale ale testului ori un client API în rularea doar UI.
+- `Await visible` păstrează bugetul configurat de 20 s pentru grilă: pauza `Retry-After`, GET-ul documentului și observația finală consumă același rest. Navigarea inițială și așteptarea search-ului își păstrează contractele existente.
+- Numai răspunsul cererii curente, din frame-ul principal și de la endpointul exact `/products`, poate autoriza o reîncărcare. Sunt eligibile 429/502/503/504 și resetarea/închiderea conexiunii, schimbarea rețelei ori timeout-ul de transport confirmate de Chromium.
+- Un răspuns absent sau o eroare necunoscută nu autorizează retry.
+- Reîncărcarea este un GET al paginii home. Aplicația reface citirea sa nativă `GET`/`QUERY`, cu metoda și corpul originale; nu se trimite un GET API substitut.
+- Nu se reiau search-ul business, clickul produsului, coșul, checkout-ul sau comanda.
+- HTTP 200 nu înlocuiește produsul vizibil. Un refuz permanent, a doua eroare, `Retry-After` peste buget sau alt document opresc încărcarea.
+- Un reload extern la același URL este tot alt document; scope-ul nu poate primi un nou deadline.
+- `Catalog response`, `Retry catalog home GET` și diagnosticul terminal sunt observații INFO. Verdictul final aparține verificării DOM; cauza și FAIL-ul original sunt păstrate.
 
-`ShopCatalogReadinessComponentTest` verifică GET și QUERY pe HTTP loopback real:
-succes întârziat, 503→200, conexiune resetată, epuizare, 200 fără produse,
-403, `Retry-After`, buget comun, document înlocuit și rute/metode neeligibile.
-Comparațiile folosesc pasul standard `Component assertions`, colapsat implicit,
-cu bugetul configurat, implicit 240. Fixture-ul artificial și serverul deținute de probă rămân în test.
+</details>
 
-Verificarea live compară aceeași clasă individual și prin `ShopE2eSuite`
-filtrată, cu un singur HTML pe lansare. Un PASS eșantionat nu demonstrează
-disponibilitate continuă și nu atribuie retrospectiv incidentul vechi unui 503;
-acel artifact nu conținea clasificarea necesară. Noile diagnostice permit această
-distincție la owner, fără creșterea timeout-ului sau verdict PASS fabricat.
+<details>
+<summary><strong>Detalii — citire repetată bounded și dovadă originală</strong></summary>
+
+- Diagnosticul include URL, document, număr de produse, cereri observate și ultimul răspuns, fără corpul ori headerele de autentificare. Fără răspuns HTTP, statusul este `unavailable`, separat de eroarea de transport.
+
+- Listener-ele se închid înainte de gate-urile de business. Acest protocol explicit al încărcării home este separat de controllerul BE pasiv de mai jos; nu îi schimbă alegerea explicită și nu activează reluări generale ale testului ori un client API în rularea doar UI.
+
+- `ShopCatalogReadinessComponentTest` verifică GET și QUERY pe HTTP loopback real: succes întârziat, 503→200, conexiune resetată, epuizare, 200 fără produse, 403, `Retry-After`, buget comun, document înlocuit și rute/metode neeligibile. Comparațiile folosesc pasul standard `Component assertions`, colapsat implicit, cu bugetul configurat, implicit 240.
+
+- Fixture-ul artificial și serverul deținute de probă rămân în test.
+
+- Verificarea live compară aceeași clasă individual și prin `ShopE2eSuite` filtrată, cu un singur HTML pe lansare. Un PASS eșantionat nu demonstrează disponibilitate continuă și nu atribuie retrospectiv incidentul vechi unui 503; acel artifact nu conținea clasificarea necesară.
+
+- Noile diagnostice permit această distincție la owner, fără creșterea timeout-ului sau verdict PASS fabricat.
 
 </details>
 
@@ -133,12 +125,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — observație, publicare și tranziție</strong></summary>
 
-`ShopCatalogPurchaseFlowComponentTest` verifică fiecare ecran cu valoare greșită
-sau absentă, timeout și eșec de publicare: fără retry, add-to-cart ori o observație
-următoare după eroare. Checkpoint-ul păstrează separat UI și API; validatorii,
-așteptările din configurație și ordinea traficului nu se reconstruiesc în coordinator.
-Un timeout înaintea observației nu inventează un checkpoint cu date inexistente.
-Etichetele scurte păstrează următorul sens:
+- `ShopCatalogPurchaseFlowComponentTest` verifică fiecare ecran cu valoare greșită sau absentă, timeout și eșec de publicare: fără retry, add-to-cart ori o observație următoare după eroare. Checkpoint-ul păstrează separat UI și API; validatorii, așteptările din configurație și ordinea traficului nu se reconstruiesc în coordinator.
+- Un timeout înaintea observației nu inventează un checkpoint cu date inexistente. Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -368,17 +356,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — două strategii, același scope</strong></summary>
 
-- **Debounce + pending** consumă cele 300 ms ale protocolului aplicației și
-  finalizarea cererilor deținute în deadline-ul existent; nu adaugă un timeout.
-- `configured-fields` așteaptă și dispariția indicatorului de încărcare, apoi
-  introduce street/city/state o singură dată; absența lookup-ului este legitimă.
-- `postal-lookup` cere răspunsul curent complet și concordanța DOM. Valori vechi
-  identice sunt acceptate numai după acea dovadă, fără tastare peste autofill.
-- Callback-urile capturează metadata; citirea body-ului are loc în afara lor.
-  Predicatul nativ este monoton, apoi scope-ul verifică din nou cererile pending
-  și identitatea răspunsului înainte de întoarcere.
-- `ShopBillingSynchronizationComponentTest` provoacă inclusiv cursa care dubla
-  state-ul pe sursa veche, cereri duplicate/întârziate, înlocuirea documentului
-  și completare manuală fără lookup. Nu relaxați expected-ul și nu reexecutați input-ul.
+- **Debounce + pending** consumă cele 300 ms ale protocolului aplicației și finalizarea cererilor deținute în deadline-ul existent; nu adaugă un timeout.
+- `configured-fields` așteaptă și dispariția indicatorului de încărcare, apoi introduce street/city/state o singură dată; absența lookup-ului este legitimă.
+- `postal-lookup` cere răspunsul curent complet și concordanța DOM. Valori vechi identice sunt acceptate numai după acea dovadă, fără tastare peste autofill.
+- Callback-urile capturează metadata; citirea body-ului are loc în afara lor. Predicatul nativ este monoton, apoi scope-ul verifică din nou cererile pending și identitatea răspunsului înainte de întoarcere.
+- `ShopBillingSynchronizationComponentTest` provoacă inclusiv cursa care dubla state-ul pe sursa veche, cereri duplicate/întârziate, înlocuirea documentului și completare manuală fără lookup. Nu relaxați expected-ul și nu reexecutați input-ul.
 
 </details>

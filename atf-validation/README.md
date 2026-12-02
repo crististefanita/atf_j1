@@ -196,7 +196,6 @@ sequenceDiagram
 - testul execută operația și trimite response-ul către evaluator;
 - evaluatorul compune un singur tabel de assertions și un verdict agregat;
 - sink-ul primește evidence renderer-neutral, iar reporting-ul doar îl proiectează.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

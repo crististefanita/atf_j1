@@ -59,45 +59,14 @@ flowchart LR
 <details>
 <summary><strong>Legendă — gate și lifecycle fără ownership în pagini</strong></summary>
 
-- `AutoExCartFlow` nu importă browser, JUnit, configurație sau Reporting.
-  Citește un snapshot, compară produs/preț/cantitate/total și permite checkout-ul
-  numai după gate PASS și publicarea rezultatului. Lipsa observației eșuează.
-- `AutoExCartUiFlow` implementează portul prin `CartPage`; mapperul de evidence
-  păstrează cele patru aserțiuni și checkpoint-ul existent. Timeout-ul ori
-  publicarea eșuată nu autorizează continuarea sau repetarea mutației.
-- `AutoExAccountLifecycle` aparține `AutoExE2eRun`. Toate instanțele
-  `AccountPage` și cleanup-ul văd aceeași identitate și aceeași stare de ștergere.
-  O creare incertă rămâne urmărită; altă identitate sau un cont împrumutat nu
-  primește drept de ștergere. O ștergere începută fără confirmare nu se repetă.
-- După înregistrare, `AutoExCheckoutFlow` recitește identitatea și coșul curent
-  înainte de checkout. Expected-ul identității este `signupName()` al contului
-  creat de acest test; expected-ul coșului vine din configurația produsului.
-  `AutoExCheckoutAccess` publică cinci comparații în `CHECKOUT_PRECONDITIONS`:
-  client, produs, preț, cantitate și total. Un cont absent/străin, o diferență
-  sau publicarea eșuată blochează unica activare; fără refacerea contului/coșului.
-- Gate-ul business nu importă browser, configurație sau Reporting. Adaptorul
-  `AutoExCheckoutUiFlow` observă paginile, iar mapperul păstrează comparațiile
-  complete înaintea preview-ului configurat. Eșecul business rămâne cauza primară
-  chiar dacă publicarea eșuează; cauza publicării devine suppressed.
-- `AutoExCheckoutAccessComponentTest` și `AutoExCheckoutUiGateComponentTest`
-  probează modelul și etapa publică reală de review, inclusiv refuzurile;
-  vocabularul purchase păstrează cele 14 checkpoint-uri distincte.
-- `AccountPage.awaitLoggedInName()` folosește `AutoExCustomerIdentityObservation`:
-  observație read-only, identitate unică, vizibilă și cu text nevid, în bugetul
-  nativ existent. Locatorul așteaptă textul nevid prin Playwright, inclusiv după
-  înlocuirea documentului; nu face polling prin citiri `count()` în tranziție.
-  Expected-ul clientului rămâne exclusiv la gate-ul business.
-- Absența permanentă, textul gol sau selectorul ambiguu opresc observația;
-  diagnosticul păstrează URL-ul, cardinalitatea, vizibilitatea, ultimul text
-  și cauza nativă. Clientul străin vizibil este refuzat de gate, fără checkout.
-- `loggedInNameIfPresent()` rămâne observație imediată pentru callerii săi;
-  review-ul checkout-ului folosește capabilitatea bounded. Proba browser locală
-  `AutoExCustomerIdentityObservationComponentTest` trece prin pagină și adaptor;
-  fixture-urile acoperă identitatea întârziată, străină imediat/întârziat,
-  absentă, goală, ambiguă, textul întârziat și documentul înlocuit. Vizibilitatea
-  după deadline nu prelungește bugetul și nu permite checkout-ul după refuz.
-
-Etichetele scurte păstrează următorul sens:
+- `AutoExCartFlow` nu importă browser, JUnit, configurație sau Reporting. Citește un snapshot, compară produs/preț/cantitate/total și permite checkout-ul numai după gate PASS și publicarea rezultatului.
+- Lipsa observației eșuează.
+- `AutoExCartUiFlow` implementează portul prin `CartPage`; mapperul de evidence păstrează cele patru aserțiuni și checkpoint-ul existent. Timeout-ul ori publicarea eșuată nu autorizează continuarea sau repetarea mutației.
+- `AutoExAccountLifecycle` aparține `AutoExE2eRun`. Toate instanțele `AccountPage` și cleanup-ul văd aceeași identitate și aceeași stare de ștergere.
+- O creare incertă rămâne urmărită; altă identitate sau un cont împrumutat nu primește drept de ștergere. O ștergere începută fără confirmare nu se repetă.
+- După înregistrare, `AutoExCheckoutFlow` recitește identitatea și coșul curent înainte de checkout. Expected-ul identității este `signupName()` al contului creat de acest test; expected-ul coșului vine din configurația produsului.
+- `AutoExCheckoutAccess` publică cinci comparații în `CHECKOUT_PRECONDITIONS`: client, produs, preț, cantitate și total. Un cont absent/străin, o diferență sau publicarea eșuată blochează unica activare; fără refacerea contului/coșului.
+- Gate-ul business nu importă browser, configurație sau Reporting. Adaptorul `AutoExCheckoutUiFlow` observă paginile, iar mapperul păstrează comparațiile complete înaintea preview-ului configurat.
 
 | În schemă | Sens complet |
 |---|---|
@@ -108,6 +77,25 @@ Etichetele scurte păstrează următorul sens:
 | Assertions | AutoExCheckoutAssertions |
 | operează | citește și acționează |
 | publică | publică rezultatul |
+
+</details>
+
+<details>
+<summary><strong>Detalii — gate și lifecycle fără ownership în pagini</strong></summary>
+
+- Eșecul business rămâne cauza primară chiar dacă publicarea eșuează; cauza publicării devine suppressed.
+
+- `AutoExCheckoutAccessComponentTest` și `AutoExCheckoutUiGateComponentTest` probează modelul și etapa publică reală de review, inclusiv refuzurile; vocabularul purchase păstrează cele 14 checkpoint-uri distincte.
+
+- `AccountPage.awaitLoggedInName()` folosește `AutoExCustomerIdentityObservation`: observație read-only, identitate unică, vizibilă și cu text nevid, în bugetul nativ existent. Locatorul așteaptă textul nevid prin Playwright, inclusiv după înlocuirea documentului; nu face polling prin citiri `count()` în tranziție.
+
+- Expected-ul clientului rămâne exclusiv la gate-ul business.
+
+- Absența permanentă, textul gol sau selectorul ambiguu opresc observația; diagnosticul păstrează URL-ul, cardinalitatea, vizibilitatea, ultimul text și cauza nativă. Clientul străin vizibil este refuzat de gate, fără checkout.
+
+- `loggedInNameIfPresent()` rămâne observație imediată pentru callerii săi; review-ul checkout-ului folosește capabilitatea bounded. Proba browser locală `AutoExCustomerIdentityObservationComponentTest` trece prin pagină și adaptor; fixture-urile acoperă identitatea întârziată, străină imediat/întârziat, absentă, goală, ambiguă, textul întârziat și documentul înlocuit.
+
+- Vizibilitatea după deadline nu prelungește bugetul și nu permite checkout-ul după refuz.
 
 </details>
 
@@ -148,14 +136,9 @@ flowchart LR
 
 - Ordinea rămâne product → add → cart → registration → review → payment → order → invoice → cleanup.
 - Cart păstrează `AutoExCartFlow` și excepția sa business, inclusiv cauza de publicare.
-- UI/API păstrează același checkpoint, observația pasivă după add și confirmarea UI:
-  răspunsul respins/neobservat nu așteaptă modalul de succes; timeout-ul modalului
-  după 2xx produce comparația UI eșuată la checkpoint.
-- `AutoExPurchaseFlowComponentTest` verifică oprirea fără retry la fiecare etapă;
-  `AutoExPurchaseUiAdapterComponentTest` probează paginile/adaptorul reale cu port
-  instrumentat, inclusiv valori absente și transport fără confirmare.
+- UI/API păstrează același checkpoint, observația pasivă după add și confirmarea UI: răspunsul respins/neobservat nu așteaptă modalul de succes; timeout-ul modalului după 2xx produce comparația UI eșuată la checkpoint.
+- `AutoExPurchaseFlowComponentTest` verifică oprirea fără retry la fiecare etapă; `AutoExPurchaseUiAdapterComponentTest` probează paginile/adaptorul reale cu port instrumentat, inclusiv valori absente și transport fără confirmare.
 - Nicio extracție nu demonstrează singură echivalența tuturor profilelor remote.
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|
@@ -190,70 +173,29 @@ flowchart LR
 <details>
 <summary><strong>Legendă — deadline, refuz și dovadă</strong></summary>
 
-- **Document** înseamnă metoda, statusul și URL-ul răspunsului principal;
+- **Document** înseamnă metoda, statusul și URL-ul răspunsului principal; un heading aparent corect într-un răspuns 403 nu autorizează continuarea.
+- Dacă reclama apare după pointer, handlerul existent poate activa o singură dată controlul vizibil `Close`, în același buget. Activarea DOM explicită rămâne distinctă de pointer; nu se repetă clickul pe produs și nu se ocolește reclama prin navigare directă.
+- Lipsa ori ambiguitatea Close păstrează FAIL.
+- Faptul child `Google vignette Close` este INFO și include durata observată; aceasta este deja cuprinsă în `Click` și nu se adună din nou la timing.
+- **GET exact** refolosește politica AutoEx și bugetul aceleiași acțiuni; scope-ul păstrează numărul încercărilor între observații. Backoff-ul care nu încape este refuzat; POST-ul și originea străină nu se recuperează.
+- **Numele configurat** este comparat cu heading-ul vizibil independent. Numele greșit, documentul incomplet ori înlocuit și epuizarea încercărilor păstrează FAIL.
+- **Observația bounded** așteaptă nativ heading-ul sau mesajul queue-full și citește identitatea DOM și textul locatorului rezolvat într-un singur snapshot, fără parsarea mesajului ori o citire separată de vizibilitate. URL-ul deja confirmat nu este așteptat din nou; documentul GET este verificat înaintea observației și înaintea acceptării produsului, în același deadline.
+- Dublurile adaptorului Purchase implementează intenția typed `openFirstProduct(expectedProduct)`, nu vechiul click de nivel inferior. Refuzul acestei tranziții păstrează aceeași excepție și oprește atât checkpoint-ul business ulterior, cât și adăugarea în coș.
 
-  un heading aparent corect într-un răspuns 403 nu autorizează continuarea.
+</details>
 
-- Dacă reclama apare după pointer, handlerul existent poate activa o singură
+<details>
+<summary><strong>Detalii — deadline, refuz și dovadă</strong></summary>
 
-  dată controlul vizibil `Close`, în același buget. Activarea DOM explicită
+- **Deadline determinist** este probat prin ownerul real `clickAndAwait`, cu ceas controlat în `ObservationBudgetComponentTest` la UI: pointerul, observațiile și verificarea finală consumă același buget de 1100 ms. Epuizarea nu publică PASS și nu reexecută pointerul.
 
-  rămâne distinctă de pointer; nu se repetă clickul pe produs și nu se ocolește
+- **Fixture browser** pregătește documentul și captura de randare în bugetul existent de navigare de 3 secunde, fără activări ori request-uri de produs. Acțiunea funcțională păstrează 1100 ms; testul nu mai deduce respectarea deadline-ului din timpul wall-clock al browserului sau din două GET-uri lente.
 
-  reclama prin navigare directă. Lipsa ori ambiguitatea Close păstrează FAIL.
+- Proba `AutoExReadOnlyBudgetBoundaryComponentTest` măsoară timeout-urile trimise adaptorului browserului pentru două recuperări GET reale: ambele împrumută bugetul rămas, iar a doua primește mai puțin decât prima. Contorul independent confirmă un pointer și trei GET-uri totale; un timeout reînnoit este respins.
 
-- Faptul child `Google vignette Close` este INFO și include durata observată;
+- **Audit** include durata unică a activării și confirmării, cauza originală și metoda/statusul/path-ul observat. Recuperarea GET nu dublează durata printr-o a doua acțiune timed și nu repetă clickul, contul, coșul ori plata.
 
-  aceasta este deja cuprinsă în `Click` și nu se adună din nou la timing.
-
-- **GET exact** refolosește politica AutoEx și bugetul aceleiași acțiuni;
-
-  scope-ul păstrează numărul încercărilor între observații. Backoff-ul care nu
-
-  încape este refuzat; POST-ul și originea străină nu se recuperează.
-
-- **Numele configurat** este comparat cu heading-ul vizibil independent. Numele
-
-  greșit, documentul incomplet ori înlocuit și epuizarea încercărilor păstrează FAIL.
-
-- **Observația bounded** așteaptă nativ heading-ul sau mesajul queue-full și
-  citește identitatea DOM și textul locatorului rezolvat într-un singur snapshot,
-  fără parsarea mesajului ori o citire separată de vizibilitate.
-  URL-ul deja confirmat nu este așteptat din nou; documentul GET este verificat
-  înaintea observației și înaintea acceptării produsului, în același deadline.
-- Dublurile adaptorului Purchase implementează intenția typed
-  `openFirstProduct(expectedProduct)`, nu vechiul click de nivel inferior.
-  Refuzul acestei tranziții păstrează aceeași excepție și oprește atât
-  checkpoint-ul business ulterior, cât și adăugarea în coș.
-- **Deadline determinist** este probat prin ownerul real `clickAndAwait`, cu
-  ceas controlat în `ObservationBudgetComponentTest` la UI: pointerul,
-  observațiile și verificarea finală consumă același buget de 1100 ms.
-  Epuizarea nu publică PASS și nu reexecută pointerul.
-- **Fixture browser** pregătește documentul și captura de randare în bugetul
-  existent de navigare de 3 secunde, fără activări ori request-uri de produs.
-  Acțiunea funcțională păstrează 1100 ms; testul nu mai deduce respectarea
-  deadline-ului din timpul wall-clock al browserului sau din două GET-uri lente.
-Proba `AutoExReadOnlyBudgetBoundaryComponentTest` măsoară timeout-urile trimise
-adaptorului browserului pentru două recuperări GET reale: ambele împrumută
-bugetul rămas, iar a doua primește mai puțin decât prima. Contorul independent
-confirmă un pointer și trei GET-uri totale; un timeout reînnoit este respins.
-
-- **Audit** include durata unică a activării și confirmării, cauza originală și
-
-  metoda/statusul/path-ul observat. Recuperarea GET nu dublează durata printr-o
-
-  a doua acțiune timed și nu repetă clickul, contul, coșul ori plata.
-
-- `AutoExProductTransitionComponentTest` verifică nominalul, heading întârziat,
-
-  520/525/queue-full recuperabil, inclusiv queue-full întârziat cu whitespace
-  normalizat de locator, 520/525 persistent, POST 525, 403, produs greșit ori ambiguu, document lipsă,
-
-  țintă nesigură și POST. Probează
-
-  și reclama post-click: Close întârziat, lipsă, ambiguu, fără ieșire și
-
-  continuare către 520→200, cu contoare native independente.
+`AutoExProductTransitionComponentTest` verifică nominalul, heading întârziat, 520/525/queue-full recuperabil, inclusiv queue-full întârziat cu whitespace normalizat de locator, 520/525 persistent, POST 525, 403, produs greșit ori ambiguu, document lipsă, țintă nesigură și POST. Probează și reclama post-click: Close întârziat, lipsă, ambiguu, fără ieșire și continuare către 520→200, cu contoare native independente.
 
 </details>
 
@@ -321,6 +263,9 @@ flowchart LR
 
 <details>
 <summary><strong>Legendă — observație, sintaxă și verdict</strong></summary>
+
+- Observerul captează faptele browserului; verificarea readiness evaluează starea așteptată a produsului. Un răspuns reușit nu confirmă singur journey-ul.
+
 
 | În schemă | Sens complet |
 |---|---|
@@ -443,15 +388,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — recuperare fără replay de payment</strong></summary>
 
-- Triggerul este documentul din afara hostului configurat sau mesajul vizibil exact
-  `queue full`; ruta POST nu este reîncărcată.
-- Home folosește politica GET bounded existentă. Eșecul recuperării este secundar
-  față de cauza business; nu autorizează o a doua înregistrare sau plată.
-- O altă identitate ori o ștergere deja pornită blochează mutația. Confirmarea cere
-  URL-ul, heading-ul și o singură navigare de ștergere, ca în flow-ul nominal.
-- `AutoExAccountCleanupRecoveryComponentTest` verifică documente reale în browser
-  cu răspunsuri locale controlate; nu certifică disponibilitatea serviciului public.
-Etichetele scurte păstrează următorul sens:
+- Triggerul este documentul din afara hostului configurat sau mesajul vizibil exact `queue full`; ruta POST nu este reîncărcată.
+- Home folosește politica GET bounded existentă. Eșecul recuperării este secundar față de cauza business; nu autorizează o a doua înregistrare sau plată.
+- O altă identitate ori o ștergere deja pornită blochează mutația. Confirmarea cere URL-ul, heading-ul și o singură navigare de ștergere, ca în flow-ul nominal.
+- `AutoExAccountCleanupRecoveryComponentTest` verifică documente reale în browser cu răspunsuri locale controlate; nu certifică disponibilitatea serviciului public.
 
 | În schemă | Sens complet |
 |---|---|

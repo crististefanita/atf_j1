@@ -55,12 +55,9 @@ flowchart LR
 - linia solidă arată `TEST API → plan → SETUP → TEST BODY → TEARDOWN`;
 - ramificațiile punctate arată numai evidence-ul local al fazei;
 - `SETUP` pregătește numai precondițiile care există în scenariu;
-- `TEST BODY` păstrează contract validation nested sub request-ul al cărui
-  response îl verifică;
+- `TEST BODY` păstrează contract validation nested sub request-ul al cărui response îl verifică;
 - `TEARDOWN` apare doar când există cleanup sau read-back real;
 - tabelul de assertions este verdictul semantic, nu un rezumat duplicat în fază.
-
-Etichetele scurte păstrează următorul sens:
 
 | În schemă | Sens complet |
 |---|---|

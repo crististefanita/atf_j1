@@ -54,10 +54,8 @@ flowchart LR
 <summary><strong>Legendă — contract binar și integrare locală</strong></summary>
 
 - Callerul deține HTTP-ul, browserul, expected-ul și politica business.
-- Modelele sunt ale bibliotecii; adaptorul conservă identitatea și valorile,
-  fără obiecte Playwright sau Core ca protocol implicit.
-- JAR-ul selectat definește proiecția; compară raportul randat după schimbarea
-  versiunii bibliotecii.
+- Modelele sunt ale bibliotecii; adaptorul conservă identitatea și valorile, fără obiecte Playwright sau Core ca protocol implicit.
+- JAR-ul selectat definește proiecția; compară raportul randat după schimbarea versiunii bibliotecii.
 - Muchiile exprimă date și verificare, nu module sursă suplimentare.
 
 </details>

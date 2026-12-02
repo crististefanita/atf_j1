@@ -29,41 +29,29 @@ flowchart LR
 <details>
 <summary>Legendă — deținerea proceselor și granițele rapoartelor</summary>
 
-- JNA 5.19.1 conectează API-urile Windows pentru grupuri și procese.
-  `PROC_THREAD_ATTRIBUTE_JOB_LIST` atribuie izolarea în timpul creării procesului;
-  garanția nu provine din atașarea ulterioară a PID-urilor sau dintr-un instantaneu
-  al descendenților. Lista restrânsă de identificatori moșteniți conține numai
-  fluxurile standard, niciodată identificatorul grupului.
-  Gazda verifică apartenența la grupul exact; procesul de lucru verifică izolarea
-  fără a deschide un identificator care ar putea menține grupul după moartea gazdei.
-- Gazda pornește ceasul inițializării înaintea pornirii procesului de lucru.
-  Fiecare achiziție ulterioară `INITIALIZING` pornește un nou ceas de inițializare;
-  un ceas separat al sarcinii complete limitează execuția după pregătire.
-  Bugetele existente de lansare, acțiune, navigare și observare păstrează valorile.
-- Procesul de lucru respinge rezultatul fabricii la sau după propriul termen
-  al achiziției, înainte de publicarea READY. Expirarea rămâne terminală și
-  după agregarea eșecurilor JUnit.
-- Depășirea termenului, întreruperea, oprirea neașteptată, starea invalidă sau
-  eșecul eliberării nu pot fi PASS. Gazda oprește grupul și așteaptă cel mult
-  10 secunde pentru zero membri activi. Apelantul întrerupt păstrează semnalul
-  de întrerupere după eliberare.
-  Durata monotonă a procesului de lucru include eliberarea nativă și este
-  transmisă către Reporting ca timp de execuție al fazei.
-- Tipul/mesajul excepției originale și faptele limitate ale cauzelor trec ca text
-  redactat, fără identitatea obiectului Throwable. Paginile, locatorii și
-  obiectele implementării SDK nu traversează granița. Execuția nu primește
-  dependențe de JUnit sau Reporting.
-  Un rezultat SDK deja respins rămâne principal dacă eșuează și publicarea;
-  eroarea publicării este păstrată drept cauză secundară (`suppressed`).
-- Procesul de lucru reușit publică raportul existent al călătoriei/componentei.
-  Gazda publică întotdeauna `worker-boundary_<timestamp>.html`, cu aserțiune expandabilă a
-  finalizării și dovezi ale eșecului. Nu combină HTML și nu inventează pași finalizați.
-- Oprirea brutală a gazdei închide identificatorul grupului și eliberează membrii.
-  Gazda oprită nu poate publica raportul final; această garanție de durată de
-  viață a sistemului de operare este separată de raportarea anulării obișnuite.
-- Oprirea forțată încheie procesul de lucru fără callback-urile Java de eliberare.
-  Datele externe ale aplicației rămân deținute de fixture-ul consumerului;
-  izolarea proceselor nu anulează acțiunile deja trimise unei aplicații.
+- JNA 5.19.1 conectează API-urile Windows pentru grupuri și procese. `PROC_THREAD_ATTRIBUTE_JOB_LIST` atribuie izolarea în timpul creării procesului; garanția nu provine din atașarea ulterioară a PID-urilor sau dintr-un instantaneu al descendenților.
+- Lista restrânsă de identificatori moșteniți conține numai fluxurile standard, niciodată identificatorul grupului. Gazda verifică apartenența la grupul exact; procesul de lucru verifică izolarea fără a deschide un identificator care ar putea menține grupul după moartea gazdei.
+- Gazda pornește ceasul inițializării înaintea pornirii procesului de lucru. Fiecare achiziție ulterioară `INITIALIZING` pornește un nou ceas de inițializare; un ceas separat al sarcinii complete limitează execuția după pregătire.
+- Bugetele existente de lansare, acțiune, navigare și observare păstrează valorile.
+- Procesul de lucru respinge rezultatul fabricii la sau după propriul termen al achiziției, înainte de publicarea READY. Expirarea rămâne terminală și după agregarea eșecurilor JUnit.
+- Depășirea termenului, întreruperea, oprirea neașteptată, starea invalidă sau eșecul eliberării nu pot fi PASS. Gazda oprește grupul și așteaptă cel mult 10 secunde pentru zero membri activi.
+- Apelantul întrerupt păstrează semnalul de întrerupere după eliberare. Durata monotonă a procesului de lucru include eliberarea nativă și este transmisă către Reporting ca timp de execuție al fazei.
+- Tipul/mesajul excepției originale și faptele limitate ale cauzelor trec ca text redactat, fără identitatea obiectului Throwable. Paginile, locatorii și obiectele implementării SDK nu traversează granița.
+
+</details>
+
+<details>
+<summary><strong>Detalii — deținerea proceselor și granițele rapoartelor</strong></summary>
+
+- Execuția nu primește dependențe de JUnit sau Reporting. Un rezultat SDK deja respins rămâne principal dacă eșuează și publicarea; eroarea publicării este păstrată drept cauză secundară (`suppressed`).
+
+- Procesul de lucru reușit publică raportul existent al călătoriei/componentei. Gazda publică întotdeauna `worker-boundary_<timestamp>.html`, cu aserțiune expandabilă a finalizării și dovezi ale eșecului.
+
+- Nu combină HTML și nu inventează pași finalizați.
+
+- Oprirea brutală a gazdei închide identificatorul grupului și eliberează membrii. Gazda oprită nu poate publica raportul final; această garanție de durată de viață a sistemului de operare este separată de raportarea anulării obișnuite.
+
+- Oprirea forțată încheie procesul de lucru fără callback-urile Java de eliberare. Datele externe ale aplicației rămân deținute de fixture-ul consumerului; izolarea proceselor nu anulează acțiunile deja trimise unei aplicații.
 
 </details>
 
