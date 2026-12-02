@@ -14,7 +14,6 @@ reproducere locală.
 | [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | monitorizează; la reapariție compară modalul și urma de rețea cu rularea Extent focalizată în browser nou |
 | [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Limita suitei Shop | mută invariabilele fără pagină în componente; păstrează limita de 1.100 ms și califică toate cazurile browser |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Configurarea lansării consumerilor | rulează componentele recovery din IntelliJ și validează artefactele emise cu acceptanța browser existentă |
-| [J1-WORKER-PROBE-STARTUP-20261202](ATF_Reporting_Feedback.md#j1-worker-probe-startup-20261202) | Fixture-urile workerului nativ | probă de descendenți bazată pe disponibilitatea observată; păstrează plafonul strict de pornire și toate oracolele de eliberare |
 
 ## Backlog de proiectare AI amânat
 

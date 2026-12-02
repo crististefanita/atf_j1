@@ -5585,10 +5585,10 @@ testChanges:
 testChanges:
   - id: J1-PRODUCTION-UI-WORKER-20261201
     status: VERIFIED
-    evidenceSha256: f188882831fcbb54e1c3613bda3199dfb5c61413d0dfeeefe1629430e9b32ee2
+    evidenceSha256: fcbe0637ff69c0ea2960e075d5e5920aec5ac8aca1164c5493556b80c43309f0
     base: 52c52fe008addba660d380e940f9239117d9309b
     expires: 2026-12-31
-    reason: Introduce izolarea Windows la crearea procesului pentru selecții UI complete, păstrează bugetele SDK și ale acțiunilor, publică eșecuri tipizate ale gazdei în Extent și verifică anularea nativă împreună cu refuzuri independente ale graniței și selecției, fără slăbirea verificărilor existente.
+    reason: Izolează atomic selecțiile UI complete, respinge disponibilitatea SDK întârziată înaintea publicării chiar fără interogarea gazdei, păstrează expirările tipizate și cauzele originale și califică anularea descendenților bazată pe disponibilitatea observată, cu bugetele de producție și browser neschimbate.
     proof: mvn -o -B -ntp -pl atf-tests,atf-ui,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,UiWorkerProtocolTest,UiWorkerContainmentComponentTest,WindowsJobLifetimeComponentTest,ShopWorkerReportComponentTest,AutoExWorkerReportComponentTest" "-Datf.governance.testChanges.baseRef=52c52fe008addba660d380e940f9239117d9309b" "-Dsurefire.failIfNoSpecifiedTests=false" test
     paths:
       - atf-test-auto-ex/pom.xml

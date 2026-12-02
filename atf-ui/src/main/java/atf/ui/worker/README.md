@@ -40,6 +40,9 @@ flowchart LR
   Fiecare achiziție ulterioară `INITIALIZING` pornește un nou ceas de inițializare;
   un ceas separat al sarcinii complete limitează execuția după pregătire.
   Bugetele existente de lansare, acțiune, navigare și observare păstrează valorile.
+- Procesul de lucru respinge rezultatul fabricii la sau după propriul termen
+  al achiziției, înainte de publicarea READY. Expirarea rămâne terminală și
+  după agregarea eșecurilor JUnit.
 - Depășirea termenului, întreruperea, oprirea neașteptată, starea invalidă sau
   eșecul eliberării nu pot fi PASS. Gazda oprește grupul și așteaptă cel mult
   10 secunde pentru zero membri activi. Apelantul întrerupt păstrează semnalul
@@ -98,7 +101,7 @@ rămân neschimbate.
 | Verificare | Dovadă |
 |---|---|
 | browser real și achiziție repetată | [componente native ale procesului de lucru](../../../../../test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java) |
-| SDK blocat, copii creați în timpul anulării, oprire neașteptată, rezultat întârziat și întrerupere | aceleași componente native; Node SDK real cu preîncărcare numai în fixture |
+| SDK blocat, copii creați în timpul anulării, oprire neașteptată, rezultat întârziat și întrerupere | aceleași componente native; Node SDK real cu preîncărcare numai în fixture; anularea descendenților așteaptă disponibilitatea nativă observată, sub un plafon strict de pornire |
 | oprirea brutală a gazdei și supraviețuirea unui grup independent | [componente ale duratei de viață](../../../../../test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java) |
 | stare străină, ordine, păstrarea cauzei și redactare | [teste ale protocolului](../../../../../test/java/atf/ui/worker/UiWorkerProtocolTest.java) |
 | selector neschimbat și direcția dependențelor | [guvernanța arhitecturii consumerilor](../../../../../../../atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java) |

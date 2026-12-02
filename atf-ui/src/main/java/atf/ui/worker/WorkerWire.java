@@ -13,7 +13,7 @@ import java.util.Set;
 
 /** Bounded atomic status snapshots; every initialization has its own acquisition identity. */
 final class WorkerWire {
-    enum State { BOOTSTRAPPED, INITIALIZING, READY, FAILED, FINISHED }
+    enum State { BOOTSTRAPPED, INITIALIZING, READY, FAILED, INITIALIZATION_TIMEOUT, FINISHED }
     record Event(long sequence, long acquisition, State state, String diagnostic) { }
     private final Path directory;
     private final String run;
@@ -49,6 +49,8 @@ final class WorkerWire {
         try (var channel = FileChannel.open(directory.resolve("state.lock"), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
              var lease = channel.lock()) {
             Event previous = readUnlocked();
+            if (previous != null && previous.state() == State.INITIALIZATION_TIMEOUT && state == State.FAILED)
+                state = State.INITIALIZATION_TIMEOUT;
             long acquisition = previous == null ? 0 : previous.acquisition();
             if (state == State.BOOTSTRAPPED && previous != null)
                 throw new IOException("UI-WORKER-PROTOCOL: duplicate bootstrap");
@@ -59,6 +61,9 @@ final class WorkerWire {
             }
             if (state == State.READY && (previous == null || previous.state() != State.INITIALIZING))
                 throw new IOException("UI-WORKER-PROTOCOL: READY without initialization");
+            if (state == State.INITIALIZATION_TIMEOUT && (previous == null
+                    || (previous.state() != State.INITIALIZING && previous.state() != State.INITIALIZATION_TIMEOUT)))
+                throw new IOException("UI-WORKER-PROTOCOL: initialization timeout without acquisition");
             if (state == State.FINISHED && (previous == null || previous.state() != State.READY || acquisition == 0))
                 throw new IOException("UI-WORKER-PROTOCOL: task did not finish with a ready SDK");
             var data = new Properties();
@@ -67,7 +72,7 @@ final class WorkerWire {
             data.setProperty("sequence", Long.toString(previous == null ? 1 : previous.sequence() + 1));
             data.setProperty("acquisition", Long.toString(acquisition));
             data.setProperty("state", state.name());
-            String diagnostic = previous != null && previous.state() == State.FAILED && !previous.diagnostic().isBlank()
+            String diagnostic = previous != null && (previous.state() == State.FAILED || previous.state() == State.INITIALIZATION_TIMEOUT) && !previous.diagnostic().isBlank()
                     ? previous.diagnostic() : failure == null ? "" : WorkerDiagnostics.describe(failure);
             data.setProperty("diagnostic", diagnostic.length() > 2048 ? diagnostic.substring(0, 2048) : diagnostic);
             var output = new ByteArrayOutputStream();
