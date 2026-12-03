@@ -45,54 +45,16 @@ its closure evidence passes. Verified test-change controls and their Git bases
 remain in the [baseline](../governance/ATF_Test_Changes_Baseline.md); do not infer a new run
 from a copied folder or a renamed artifact.
 
-## Shared governance hardening
+## Shared governance maintenance
 
-The shared library owns source admission, batch syntax facts and direct dependency interpretation. Local wrappers retain module policies, native identities and the original execution-proof protocol.
+J1 retains its module policies, native identities and original execution-proof protocol while consuming the selected shared library.
 
-| Priority 1–100 | Maturity 1–100 | Remaining acceptance |
-|---|---|---|
-| 88 | 84 | Qualify the selected pair, retained negative/repaired controls and both documentation editions |
+- **Acceptance:** g3 passed all 274 native tests in each edition, preserving the original oracles, with no failures, errors or skipped tests.
+- **Evidence:** the original gate refused a scope file inside the checkout. The unchanged recorder accepted both archives; their identities remain in the [verified control](../governance/ATF_Test_Changes_Baseline.md#j1-shared-governance-hardening-20261202). Earlier runs remain external diagnostics.
+- **Correction:** consumer oracles exposed an annotation-fragment identity defect. Shared g3 preserves logical names, nested composition and cycle handling, and rejects name/package drift. The documentation relationship rule remains unchanged.
 
-The [canonical GOV-006 receipt identity](../../lib/README.Governance.md#publication-evidence) records all 626 admitted files: 25.949→7.056 seconds and 626→1 tasks, with stable source/fact/finding digests under a neutral profile. J8 shows no speedup; summed heap-pool peaks grow roughly 2× on larger cohorts and do not represent RSS or simultaneously live heap. Local native/source-proof acceptance remains pending.
+The [canonical GOV-006 receipt identity](../../lib/README.Governance.md#publication-evidence) describes the captured 626-source cohort under a neutral profile:
 
-The implementation is under review. No fresh native pass or link-coverage claim is recorded before execution.
-
-<details>
-<summary>Control — source governance update</summary>
-
-```yaml
-testChanges:
-  - id: J1-SHARED-GOVERNANCE-HARDENING-20261202
-    status: ACTIVE
-    base: f7472ee20c2e798f17132c7765a1fc93394e9901
-    expires: 2026-12-16
-    reason: Share batch source analysis and literal dependency rules while retaining native controls and local policy.
-    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
-    paths:
-      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
-      - pom.xml
-      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraph.java
-      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
-      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
-      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
-      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
-      - atf-tests/src/test/java/atf/libraries/PublicationPairAcceptance.java
-```
-
-</details>
+- 25.949→7.056 seconds and 626→1 compiler tasks; source, fact and finding digests remain stable.
+- The smallest benchmark cohort shows no speedup; no fixed performance threshold is promised.
+- Summed heap-pool peaks grow roughly 2× on larger cohorts; this metric is neither RSS nor simultaneously live heap.
