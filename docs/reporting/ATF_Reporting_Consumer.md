@@ -25,7 +25,7 @@ dovezile pe care J1 le poate verifica față de octeții selectați.
 
 | Bibliotecă | Coordonata selectată de POM-ul rădăcină | Contract folosit în J1 |
 |---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c5` | Primitive HTTP, configurație, JSON și lifecycle |
+| Core | `atf.api:atf-core:1.0.0-c6` | Primitive HTTP, configurație, JSON și lifecycle |
 | Reporting | `atf.api:atf-reporting:1.0.0-j27` | Publicare Extent/fallback și dovezi auditabile de raport |
 | Console | `atf.api:atf-console:1.0.0-c3` | Formatare neutră a evenimentelor și diagnostice |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | Înlocuitor determinist al portului HTTP |

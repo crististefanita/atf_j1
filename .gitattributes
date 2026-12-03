@@ -1,4 +1,7 @@
 # Preserve producer POM bytes, including terminal blank lines.
 /lib/*.pom -text whitespace=-blank-at-eof,cr-at-eol
-
+lib/*.jar -text
+lib/*.pom -text
+lib/*.zip -text
+lib/*-tools-loader.mjs -text
 release/** -linguist-detectable

@@ -16,6 +16,8 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         Element pom = xml(Files.readString(root.resolve("pom.xml")));
         List<String> actual = children(child(pom, "modules"), "module").stream().map(Element::getTextContent).map(String::strip).toList();
         boolean source = actual.contains(AtfModuleIds.REPORTING);
+        if (!source && Files.exists(root.resolve(AtfModuleIds.GOVERNANCE_KIT)))
+            throw new IllegalStateException("GOV-GOVERNANCE-SHADOW: shared governance source in binary deployment");
         String coreVersion = text(child(pom, "properties"), "atf.core.version");
         boolean binaryCore = !coreVersion.isBlank();
         if (binaryCore && (source || !coreVersion.matches("[A-Za-z0-9][A-Za-z0-9._-]*")))
@@ -41,6 +43,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         boolean foundation = List.of("foundation", "eventuate").contains(profile);
         List<String> binaryGate = AtfModuleIds.REACTOR_MODULES.stream()
                 .filter(module -> source || !module.equals(AtfModuleIds.REPORTING))
+                .filter(module -> source || !module.equals(AtfModuleIds.GOVERNANCE_KIT))
                 .filter(module -> !binaryCore || !module.equals(AtfModuleIds.CORE))
                 .filter(module -> !binaryKit || !module.equals(AtfModuleIds.TEST_KIT))
                 .filter(module -> !binaryDebugUi || !module.equals(AtfModuleIds.DEBUG_UI))

@@ -9,7 +9,7 @@ fizic și exercită integrările J1 care îl folosesc.
 | Contract | Verificare J1 curentă |
 |---|---|
 | Runtime | Java 21; versiunile dependențelor sunt fixate în POM-ul publicat |
-| Artefact | `atf.api:atf-core:1.0.0-c5`, păstrat în `lib` |
+| Artefact | `atf.api:atf-core:1.0.0-c6`, păstrat în `lib` |
 | Distribuție | O pereche JAR/POM plată; fără părinte de reactor sau sursă shadow |
 | Proveniență | `coreLibrary` înregistrează coordonate, hash-uri, inputuri și dovezi despre pachet |
 | Scope consumer | HTTP, configurație, JSON și lifecycle folosite de modulele locale |

@@ -7,7 +7,7 @@ Biblioteca comună separă mecanismul de politică: o corecție a algoritmului s
 | Nivel | Comun | Local |
 |---|---|---|
 | Documentație | Structură, stil, proză, diagrame și legături | Limbă, inventar și excepții aprobate |
-| Surse | Modele lexicale și fapte structurale | Graful modulelor și regulile aplicației |
+| Surse | Rădăcini literale, fapte în lot, spațierea declarațiilor și importuri | Graful modulelor, excluderi și politica de separare |
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
@@ -63,6 +63,16 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 | Compatibilitate | Fixture-uri invalide și reparate în wrapper-ele native | Schimbare de verdict sau pierdere de diagnostic |
 
 ## Verificare și limite
+
+Fiecare verificare Java admite un domeniu explicit, citește o singură dată
+instantaneul surselor și îl parsează într-o singură operație comună. Constatările
+păstrează fișiere relative la proiect și poziții; o eroare de sintaxă nu poate
+elimina în tăcere o sursă din verdict.
+
+- Rădăcinile Maven implicite pot lipsi. J1 permite explicit și rădăcini configurate absente, dar admiterea obligatorie a întregului proiect cere în continuare Java autorat.
+- Pachetele cu nume de ieșire din rădăcinile admise rămân incluse. Excluderile de build se aplică la descoperirea responsabililor surselor.
+- Dependențele directe și domeniile efective provin din modelul POM securizat. Comentariile, pluginurile și intrările doar gestionate nu pot înlocui o relație directă.
+- Proba opțională pentru o legătură existentă citește un fixture furnizat explicit; nu creează și nu elimină legături. Calificarea notează separat această ramură.
 
 - Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
 - Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.

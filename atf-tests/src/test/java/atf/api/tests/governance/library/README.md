@@ -32,6 +32,28 @@ flowchart LR
 | afirmații despre aplicație, biblioteci și UI | ownerul local | testele factuale și arhitecturale existente |
 | rădăcină validă și surse obligatorii populate | consumerul | `ProjectSourceScopeGovernanceTest` |
 
+## Mecanisme pentru surse și dependențe
+
+| Mecanism comun | Decizie locală | Refuz sau remediere |
+|---|---|---|
+| Rădăcini Maven literale și fișiere canonice | Excluderi la descoperire și rădăcini configurate opționale | Repară rădăcina declarată; domeniul obligatoriu al proiectului nu poate fi gol |
+| Un lot Java imuabil pentru fiecare verificare | Module și namespace-uri revizuite | Inspectează fișierul și linia indicate; nu le elimina din domeniul admis |
+| Spațierea declarațiilor și importuri duplicate | Politica de separare `ANY_REAL_BLANK` | Inserează un separator real sau elimină importul repetat |
+| Dependențe directe și domenii efective | Relații obligatorii și limite pentru teste | Repară dependența reală; comentariile și exemplele gestionate nu declară o relație |
+| Perechea fizică publicată | Coordonata acceptată, metadatele istorice și suprafața API | Restaurează JAR/POM selectate; păstrează identificatorul local al erorii |
+
+Instantaneul surselor aparține unei singure invocări. Nu păstrează conținutul
+fixture-urilor între rulări, nu rezolvă expresii de build și nu execută aplicația.
+Pachetele cu nume de directoare de ieșire rămân cod autorat în rădăcinile admise.
+
+### Contractul extensiilor locale
+
+- Păstrează local numele modulelor, adaptoarele revizuite, limitele pachetelor și autoritatea dovezilor.
+- Adaugă algoritmii portabili în biblioteca comună, cu verificări invalide și reparate.
+- Păstrează identitățile claselor și metodelor native când modifici un wrapper.
+- Un fixture existent de cale legată este doar citit și opțional; calificarea notează dacă a rulat ramura.
+- Controalele pentru încadrarea surselor, responsabilul greșit și intrările reparate rulează întotdeauna.
+
 ## Extensii și refuzuri
 
 - O regulă reutilizabilă intră în librărie împreună cu fixture invalid și reparat.

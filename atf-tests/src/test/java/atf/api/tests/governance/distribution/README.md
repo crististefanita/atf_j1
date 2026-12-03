@@ -10,7 +10,7 @@ fișierele artifactelor și proveniența din acest checkout.
 
 | Bibliotecă | Coordonată | Pereche locală |
 |---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c5` | `lib/atf-core-1.0.0-c5.jar` + POM |
+| Core | `atf.api:atf-core:1.0.0-c6` | `lib/atf-core-1.0.0-c6.jar` + POM |
 | Reporting | `atf.api:atf-reporting:1.0.0-j27` | `lib/atf-reporting-1.0.0-j27.jar` + POM |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` + POM |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` + POM |
