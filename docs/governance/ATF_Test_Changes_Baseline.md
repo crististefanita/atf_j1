@@ -5728,3 +5728,27 @@ testChanges:
 ```
 
 </details>
+
+<a id="j1-quality-governance-adoption-20261203"></a>
+<details>
+<summary><strong>Control verificat — decodarea rapoartelor native</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
+    status: VERIFIED
+    evidenceSha256: 6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c
+    base: e1acee33b674c85693f958ffcefa2c5bee9d6915
+    expires: 2026-12-17
+    reason: Deleagă XML-ul securizat, faptele rapoartelor native și hash-urile individuale către biblioteca comună. Păstrează regulile locale pentru proveniență, surse și bytecode, verdictele pozitive/de respingere, declarațiile native originale și lansarea portabilă din fișier Java.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>

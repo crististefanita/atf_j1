@@ -62,35 +62,10 @@ J1 păstrează politicile modulelor, identitățile native și protocolul origin
 
 ## Adopția mecanismelor comune de calitate
 
-Revizia a identificat decodoare XML și reconcilierea rapoartelor native duplicate. Adaptoarele propuse reutilizează biblioteca selectată și păstrează politica J1.
+Governance Kit G6 citește XML-ul și faptele rapoartelor native. J1 stabilește clasele compilate obligatorii, prospețimea, proveniența și verdictul fiecărei execuții.
 
-Calificarea nativă și arhiva originală de execuție sunt încă necesare. Rezultatele g3 de mai sus rămân istorice; nu califică aceste modificări.
+- Cele 274 teste din selecția nativă au trecut, cu zero erori sau omisiuni. Testele originale acoperă proprietățile duplicate, constatările fără fișier sursă asociat și inventarul SpotBugs cu clase lipsă, duplicate, străine sau reparate.
+- Aceeași sursă a refuzat scrierea dovezii în copia de lucru cu diagnosticul `TEST-PROOF-OUTPUT`. Înregistratorul a verificat XML-urile pozitive și negative și a legat arhiva de control.
+- Sursa executată a fost `023fc9b4146c6cc65bb63eccfa20ba0680929a07`. Arhiva SHA-256 este `6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c`.
 
-<details>
-<summary><strong>Control tehnic — adopția mecanismelor de calitate</strong></summary>
-
-```yaml
-testChanges:
-  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
-    status: ACTIVE
-    base: e1acee33b674c85693f958ffcefa2c5bee9d6915
-    expires: 2026-12-17
-    reason: Deleagă XML-ul securizat, faptele rapoartelor native și hash-urile individuale către biblioteca comună. Păstrează regulile locale pentru proveniență, surse și bytecode, verdictele pozitive/de respingere, declarațiile native originale și lansarea portabilă din fișier Java.
-    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
-    paths:
-      - pom.xml
-      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
-      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
-      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
-```
-
-</details>
-
-### Revizia adoptării ClassStats
-
-Modelul candidat expune acum `ClassStats.class` cu duplicatele originale. Adaptorul păstrează politica J1 pentru clasele obligatorii și diagnosticele de domeniu.
-
-- Verifică omisiunea clasei selectate, duplicatele care ascund lipsa, intrarea străină și inventarul reparat în metoda nativă existentă.
-- Calificarea nativă și proba originală de execuție rămân necesare înaintea închiderii.
+[Controlul verificat](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) păstrează baza de revizie și selecția originală.
