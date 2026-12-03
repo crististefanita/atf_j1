@@ -5720,3 +5720,27 @@ testChanges:
 ```
 
 </details>
+
+<a id="j1-quality-governance-adoption-20261203"></a>
+<details>
+<summary><strong>Verified control — native report decoding</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
+    status: VERIFIED
+    evidenceSha256: 87ebd0765d835f48204aaf0d66c42a42e196e844cfe90bc0b63a0e189d91e755
+    base: 5e9b60b6ca303a7b551886e68de8d2816608954b
+    expires: 2026-12-17
+    reason: Delegate secure XML, native-report facts and individual file hashes to the common library. Preserve local provenance, source and bytecode rules, positive/rejection verdicts, original native declarations and portable Java source-file launch.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>

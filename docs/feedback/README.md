@@ -61,35 +61,10 @@ The [canonical GOV-006 receipt identity](../../lib/README.Governance.md#publicat
 
 ## Shared quality-mechanism adoption
 
-The review identified duplicate XML decoding and native-report reconciliation. The proposed adapters reuse the selected library and retain J1 policy.
+Governance Kit G6 reads XML and native report facts. J1 owns the required compiled classes, freshness, provenance and execution verdicts.
 
-Native qualification and the original execution archive are still required. The g3 results above remain historical; they do not qualify these changes.
+- All 274 tests in the native selection passed with zero errors or skips. The original cases cover duplicate properties, unassigned findings and SpotBugs inventories with missing, duplicate, foreign or repaired classes.
+- The same source rejected an evidence output inside the checkout with `TEST-PROOF-OUTPUT`. The recorder verified the positive and negative XML and bound the archive to the control.
+- The executed source was `c054f3ba21814618d7fc4176fbb618c488acdddc`. The archive SHA-256 is `87ebd0765d835f48204aaf0d66c42a42e196e844cfe90bc0b63a0e189d91e755`.
 
-<details>
-<summary><strong>Technical control — quality-mechanism adoption</strong></summary>
-
-```yaml
-testChanges:
-  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
-    status: ACTIVE
-    base: 5e9b60b6ca303a7b551886e68de8d2816608954b
-    expires: 2026-12-17
-    reason: Delegate secure XML, native-report facts and individual file hashes to the common library. Preserve local provenance, source and bytecode rules, positive/rejection verdicts, original native declarations and portable Java source-file launch.
-    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
-    paths:
-      - pom.xml
-      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
-      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
-      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
-```
-
-</details>
-
-### ClassStats adoption review
-
-The candidate model now exposes `ClassStats.class` with original duplicates. The adapter retains J1 required-class policy and scope diagnostics.
-
-- Verify omitted selected class, duplicates masking omission, foreign entry and repaired inventory inside the existing native method.
-- Native qualification and the original execution proof remain required before closure.
+The [verified control](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) retains the review base and original selection.
