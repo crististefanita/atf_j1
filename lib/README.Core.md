@@ -12,6 +12,7 @@
 | Releasing resources in reverse order | `CleanupRegistry` |
 | Selective synchronization with baseline verification | `AtfPromotionManifest`, `AtfPromotionGuard` |
 
+<a id="selected-publication"></a>
 ## Selected publication
 
 | Property | Selected value |

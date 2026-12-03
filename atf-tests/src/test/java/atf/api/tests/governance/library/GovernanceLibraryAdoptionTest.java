@@ -20,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
 public class GovernanceLibraryAdoptionTest {
     private static final LegacyImplementationRules.Profile SOURCE_OWNERSHIP = LegacyImplementationRules.Profile.consumer(List.of(
+            facade("quality/QualityReports.java", "quality.QualityReports", "atf.governance.xml.XmlDocuments", "atf.governance.reports.NativeAnalyzerDocument"),
+            facade("changes/evidence/EvidenceReports.java", "changes.evidence.EvidenceReports", "atf.governance.reports.NativeTestDocument", "atf.governance.xml.XmlDocuments"),
             facade("consumers/ConsumerAuditSourceGraph.java", "consumers.ConsumerAuditSourceGraph", "atf.governance.jvm.layers.JavaSourceReachability"),
             facade("source/JavaMethodSpacing.java", "source.JavaMethodSpacing", "atf.governance.jvm.JavaDeclarationSpacing"),
             facade("layers/AtfJavaSourceInventory.java", "layers.AtfJavaSourceInventory", "atf.governance.sources.SourceInventory"),
@@ -85,9 +87,9 @@ public class GovernanceLibraryAdoptionTest {
         }
     }
 
-    private static LegacyImplementationRules.Facade facade(String file, String type, String target) {
+    private static LegacyImplementationRules.Facade facade(String file, String type, String... targets) {
         return new LegacyImplementationRules.Facade(Path.of("atf-tests/src/test/java/atf/api/tests/governance/" + file),
-                "atf.api.tests.governance." + type, java.util.Set.of(target));
+                "atf.api.tests.governance." + type, java.util.Set.of(targets));
     }
 
     @Test

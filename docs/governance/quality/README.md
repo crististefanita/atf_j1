@@ -40,6 +40,18 @@ mvn -B -ntp -Pquality-review -DskipTests "-Dmaven.repo.local=<private-maven-repo
 
 Each non-aggregator module emits `target/quality-input.properties` before analysis and `target/quality-complete.properties` only after admission. The completion record retains input and original-report digests, tool versions and warning counts. Retain the native XML and dependency graphs together outside source control when reviewing a change; a completion file alone is insufficient.
 
+## Shared mechanisms and local authority
+
+The selected Governance Kit decodes XML and reconciles native test identities and totals. Original report bytes retain their declared encoding. J1 supplies the admission policy.
+
+| Responsibility | Owner |
+|---|---|
+| Secure XML, native report facts and individual file hashes | Governance Kit |
+| Freshness, 64 MiB report budget, source/class scope and compiled boundaries | J1 quality review |
+| Source/control identity, invocation stamps and positive/rejection proof | J1 evidence protocol |
+
+Both source-file launcher phases pass the selected Governance Kit and Core JARs through an explicit classpath derived from the project POM. A missing JAR fails before completeness is published; no neighboring checkout is required.
+
 ## Interpret findings
 
 - Review each candidate at its owner.
@@ -60,6 +72,14 @@ The archive binds the control, base, proposed source tree, canonical diff, origi
 A proof command in YAML is not proof of execution. Historical VERIFIED controls remain historical; they do not qualify a new edit automatically.
 
 Archives are external execution artifacts, not delivered consumer dossiers. The checks detect accidental omission, drift, foreign scope and modified bytes; they do not claim cryptographic attestation against a party able to fabricate every input. Method selectors require explicit support before use; current controls select complete classes.
+
+## ClassStats inventory ownership
+
+The common model exposes SpotBugs `ClassStats.class` entries in original order with duplicates preserved. J1 reconciles that population with its required compiled classes.
+
+- Jar roots and class names are different facts; one cannot substitute for the other.
+- A missing selected class is rejected even when another entry is repeated or replaced with a foreign class.
+- The existing oracle retains compiled-boundary rejection and repaired inventory; XML fixtures declare real native schemas and versions without claiming analyzer execution.
 
 ## Checks and owners
 

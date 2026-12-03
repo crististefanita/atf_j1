@@ -58,3 +58,38 @@ The [canonical GOV-006 receipt identity](../../lib/README.Governance.md#publicat
 - 25.949→7.056 seconds and 626→1 compiler tasks; source, fact and finding digests remain stable.
 - The smallest benchmark cohort shows no speedup; no fixed performance threshold is promised.
 - Summed heap-pool peaks grow roughly 2× on larger cohorts; this metric is neither RSS nor simultaneously live heap.
+
+## Shared quality-mechanism adoption
+
+The review identified duplicate XML decoding and native-report reconciliation. The proposed adapters reuse the selected library and retain J1 policy.
+
+Native qualification and the original execution archive are still required. The g3 results above remain historical; they do not qualify these changes.
+
+<details>
+<summary><strong>Technical control — quality-mechanism adoption</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
+    status: ACTIVE
+    base: 5e9b60b6ca303a7b551886e68de8d2816608954b
+    expires: 2026-12-17
+    reason: Delegate secure XML, native-report facts and individual file hashes to the common library. Preserve local provenance, source and bytecode rules, positive/rejection verdicts, original native declarations and portable Java source-file launch.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>
+
+### ClassStats adoption review
+
+The candidate model now exposes `ClassStats.class` with original duplicates. The adapter retains J1 required-class policy and scope diagnostics.
+
+- Verify omitted selected class, duplicates masking omission, foreign entry and repaired inventory inside the existing native method.
+- Native qualification and the original execution proof remain required before closure.
