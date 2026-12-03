@@ -40,6 +40,18 @@ mvn -B -ntp -Pquality-review -DskipTests "-Dmaven.repo.local=<private-maven-repo
 
 Fiecare modul care nu este agregator emite `target/quality-input.properties` înainte de analiză și `target/quality-complete.properties` doar după admitere. Înregistrarea finală păstrează amprentele intrărilor și rapoartelor originale, versiunile instrumentelor și numerele de avertismente. Păstrați împreună XML-ul nativ și grafurile de dependențe în afara codului versionat când revizuiți o schimbare; fișierul final singur nu este suficient.
 
+## Mecanisme comune și autoritate locală
+
+Biblioteca de guvernanță selectată decodează XML și reconciliază identitățile și totalurile testelor native. Octeții rapoartelor originale își păstrează codificarea declarată. J1 stabilește politica de admitere.
+
+| Responsabilitate | Proprietar |
+|---|---|
+| XML securizat, fapte din rapoartele native și hash-uri de fișiere individuale | Biblioteca de guvernanță |
+| Actualitate, limita de 64 MiB, domeniul surselor/claselor și granițele compilate | Revizia de calitate J1 |
+| Identitatea sursei/controlului, ștampilele invocării și probele pozitive/de respingere | Protocolul dovezilor J1 |
+
+Ambele faze de lansare din fișier sursă transmit JAR-urile Governance Kit și Core selectate printr-un classpath explicit, derivat din POM-ul proiectului. Lipsa unui JAR oprește publicarea completitudinii; nu este necesar un checkout vecin.
+
 ## Interpretarea constatărilor
 
 - Revizuiți fiecare candidat la proprietarul său.
@@ -60,6 +72,14 @@ Arhiva leagă controlul, baza, arborele sursă propus, diferența canonică, ide
 O comandă de dovadă în YAML nu dovedește execuția. Controalele VERIFIED istorice rămân istorice; nu califică automat o modificare nouă.
 
 Arhivele sunt artefacte externe de execuție, fără dosare consumer livrate. Verificările detectează omisiuni accidentale, derivă, acoperire străină și octeți modificați; nu pretind atestare criptografică împotriva unei părți care poate fabrica toate intrările. Selectorii de metode necesită suport explicit înainte de utilizare; controalele curente selectează clase complete.
+
+## Responsabilitatea pentru inventarul ClassStats
+
+Modelul comun expune intrările SpotBugs `ClassStats.class` în ordinea originală, cu duplicatele păstrate. J1 reconciliază această populație cu clasele compilate obligatorii.
+
+- Rădăcinile Jar și numele claselor sunt fapte diferite; una nu o înlocuiește pe cealaltă.
+- O clasă selectată lipsă este respinsă chiar dacă o altă intrare este repetată sau înlocuită cu una străină.
+- Oracolul existent păstrează respingerea graniței compilate și inventarul reparat; fixture-urile XML declară scheme și versiuni native reale fără a pretinde execuția analizatorului.
 
 ## Verificări și proprietari
 

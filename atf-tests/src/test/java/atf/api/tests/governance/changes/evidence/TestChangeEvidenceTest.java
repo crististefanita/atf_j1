@@ -95,6 +95,18 @@ public class TestChangeEvidenceTest {
         var fixture = new Fixture(temp);
         Files.writeString(fixture.positive, "<!DOCTYPE testsuite [<!ENTITY x SYSTEM 'file:///unavailable-proof'>]><testsuite>&x;</testsuite>");
         assertThrows(Exception.class, fixture::record);
+        byte[] encoded = ("<?xml version=\"1.0\" encoding=\"UTF-16\"?>" + fixture.report(false, 1))
+                .getBytes(StandardCharsets.UTF_16);
+        assertEquals(1, EvidenceReports.read(encoded, fixture.scope).tests(), "Shared byte parsing preserves native XML encoding and BOM");
+        String prefixed = fixture.report(false, 1)
+                .replace("<testsuite ", "<x:testsuite xmlns:x=\"urn:foreign\" xmlns=\"urn:foreign\" ")
+                .replace("</testsuite>", "</x:testsuite>");
+        var invalidRoot = assertThrows(IOException.class, () -> EvidenceReports.read(prefixed.getBytes(StandardCharsets.UTF_8), fixture.scope));
+        assertTrue(invalidRoot.getMessage().contains("TEST-PROOF-XML"), "A matching local name cannot replace the original native QName");
+        String nested = fixture.report(false, 1).replace("</testcase>",
+                "<properties><property name=\"atf.governance.evidence.head\" value=\"" + fixture.scope.head() + "\"/></properties></testcase>");
+        var duplicate = assertThrows(IOException.class, () -> EvidenceReports.read(nested.getBytes(StandardCharsets.UTF_8), fixture.scope));
+        assertTrue(duplicate.getMessage().contains("TEST-PROOF-STAMP"), "A nested duplicate cannot disappear from the original property population");
         Files.writeString(fixture.positive, fixture.report(false, 1)); String digest = fixture.record();
         Path receipt = fixture.archive.resolve(digest).resolve("receipt.xml");
         Files.writeString(receipt, Files.readString(receipt).replace("schema=\"1\"", "schema=\"2\""));

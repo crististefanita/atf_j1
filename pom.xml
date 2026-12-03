@@ -20,7 +20,7 @@
     </modules>
 
     <properties>
-        <atf.governancekit.version>1.0.0-g3</atf.governancekit.version>
+        <atf.governancekit.version>1.0.0-g6</atf.governancekit.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>
@@ -197,12 +197,14 @@
                     <configuration><skip>false</skip><executable>${java.home}/bin/java</executable></configuration>
                     <executions>
                         <execution><id>quality-start</id><phase>process-test-classes</phase><goals><goal>exec</goal></goals><configuration><arguments>
+                            <argument>--class-path</argument><argument>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.jar${path.separator}${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.core.version}.jar</argument>
                             <argument>${maven.multiModuleProjectDirectory}/atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java</argument>
                             <argument>start</argument><argument>${project.artifactId}</argument><argument>${project.packaging}</argument>
                             <argument>${project.basedir}</argument><argument>${project.build.sourceDirectory}</argument><argument>${project.build.testSourceDirectory}</argument>
                             <argument>${project.build.outputDirectory}</argument><argument>${project.build.testOutputDirectory}</argument><argument>${project.build.directory}</argument>
                         </arguments></configuration></execution>
                         <execution><id>quality-verify</id><phase>verify</phase><goals><goal>exec</goal></goals><configuration><arguments>
+                            <argument>--class-path</argument><argument>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.jar${path.separator}${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.core.version}.jar</argument>
                             <argument>${maven.multiModuleProjectDirectory}/atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java</argument>
                             <argument>verify</argument><argument>${project.artifactId}</argument><argument>${project.packaging}</argument>
                             <argument>${project.basedir}</argument><argument>${project.build.sourceDirectory}</argument><argument>${project.build.testSourceDirectory}</argument>

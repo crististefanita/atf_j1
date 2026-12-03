@@ -1,8 +1,10 @@
 package atf.api.tests.governance.quality;
 
 import org.w3c.dom.Element;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
+import atf.governance.evidence.CanonicalFiles;
+import atf.governance.reports.NativeAnalyzerDocument;
+import atf.governance.reports.NativeXmlReports;
+import atf.governance.xml.XmlDocuments;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -18,7 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
-/** JDK-only admission of complete source, bytecode and native analyzer output for one module. */
+/** Local completeness and boundary policy using the pinned shared XML and file-identity mechanisms. */
 public final class QualityReports {
     private QualityReports() { }
 
@@ -49,18 +51,12 @@ public final class QualityReports {
                 || !scope.getProperty("bytecodeSha256").equals(digest(input.mainClasses(), ".class") + ":" + digest(input.testClasses(), ".class")))
             throw new IOException("QUALITY-DRIFT: inputs changed during native analysis");
         long started = Long.parseLong(scope.getProperty("started"));
-        Element bugs = report(input.target().resolve("spotbugsXml.xml"), "BugCollection", started);
-        Element pmd = report(input.target().resolve("pmd.xml"), "pmd", started);
-        Element cpd = report(input.target().resolve("cpd.xml"), "pmd-cpd", started);
-        if (bugs.getElementsByTagName("Error").getLength() > 0 || bugs.getElementsByTagName("MissingClass").getLength() > 0
-                || pmd.getElementsByTagName("error").getLength() > 0 || pmd.getElementsByTagName("configerror").getLength() > 0
-                || cpd.getElementsByTagName("error").getLength() > 0)
-            throw new IOException("QUALITY-PROCESSING: native analysis is incomplete; retain original diagnostics");
+        var bugs = analyzer(input.target().resolve("spotbugsXml.xml"), "spotbugs", started);
+        var pmd = analyzer(input.target().resolve("pmd.xml"), "pmd", started);
+        var cpd = analyzer(input.target().resolve("cpd.xml"), "cpd", started);
         var expected = new TreeSet<String>();
         expected.addAll(classes(input.mainClasses())); expected.addAll(classes(input.testClasses()));
-        var observed = new TreeSet<String>();
-        var stats = bugs.getElementsByTagName("ClassStats");
-        for (int i = 0; i < stats.getLength(); i++) observed.add(((Element) stats.item(i)).getAttribute("class"));
+        var observed = new TreeSet<>(bugs.analyzedClasses());
         if (!observed.containsAll(expected)) {
             expected.removeAll(observed); throw new IOException("QUALITY-SCOPE: compiled classes omitted by the analyzer: " + expected);
         }
@@ -68,27 +64,47 @@ public final class QualityReports {
         int edges = dependencies(input, input.mainClasses(), "main", classpath)
                 + dependencies(input, input.testClasses(), "test", classpath);
         scope.setProperty("compiledEdges", Integer.toString(edges));
-        scope.setProperty("spotbugsVersion", bugs.getAttribute("version")); scope.setProperty("pmdVersion", pmd.getAttribute("version"));
-        scope.setProperty("bugs", Integer.toString(bugs.getElementsByTagName("BugInstance").getLength()));
-        scope.setProperty("pmdCandidates", Integer.toString(pmd.getElementsByTagName("violation").getLength()));
-        scope.setProperty("duplicationGroups", Integer.toString(cpd.getElementsByTagName("duplication").getLength()));
+        scope.setProperty("spotbugsVersion", bugs.engineVersion()); scope.setProperty("pmdVersion", pmd.engineVersion());
+        scope.setProperty("bugs", Integer.toString(bugs.observations().size()));
+        scope.setProperty("pmdCandidates", Integer.toString(pmd.observations().size()));
+        scope.setProperty("duplicationGroups", Integer.toString(cpd.duplications().size()));
         for (String file : List.of("spotbugsXml.xml", "pmd.xml", "cpd.xml"))
-            scope.setProperty(file + ".sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(input.target().resolve(file)))));
+            scope.setProperty(file + ".sha256", CanonicalFiles.digest(input.target().resolve(file)));
         scope.setProperty("status", "COMPLETE");
         try (var output = Files.newOutputStream(input.target().resolve("quality-complete.properties"))) { scope.store(output, "Complete analysis; findings require source review"); }
     }
 
     static Element report(Path file, String name, long started) throws Exception {
+        freshReport(file, started);
+        Element root = XmlDocuments.parse(file, XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
+        if (!root.getTagName().equals(name)) throw new IOException("QUALITY-REPORT: wrong native schema " + file);
+        return root;
+    }
+
+    private static void freshReport(Path file, long started) throws IOException {
         if (!Files.isRegularFile(file) || Files.size(file) == 0 || Files.getLastModifiedTime(file).toMillis() < started)
             throw new IOException("QUALITY-REPORT: missing, empty or stale " + file);
         if (Files.size(file) > 64L * 1024 * 1024) throw new IOException("QUALITY-REPORT: report exceeds 64 MiB: " + file);
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        Element root = factory.newDocumentBuilder().parse(file.toFile()).getDocumentElement();
-        if (!root.getTagName().equals(name)) throw new IOException("QUALITY-REPORT: wrong native schema " + file);
-        return root;
+    }
+
+    private static NativeAnalyzerDocument analyzer(Path file, String tool, long started) throws IOException {
+        freshReport(file, started);
+        try {
+            var report = NativeAnalyzerDocument.read(tool, file);
+            String expected = switch (tool) {
+                case "spotbugs" -> "BugCollection";
+                case "pmd" -> "pmd";
+                case "cpd" -> "pmd-cpd";
+                default -> throw new IllegalArgumentException("Unknown native analyzer: " + tool);
+            };
+            if (!report.rootQualifiedName().equals(expected)) throw new IOException("QUALITY-REPORT: wrong native schema " + file);
+            return report;
+        }
+        catch (NativeXmlReports.InvalidReport invalid) {
+            if (invalid.code().equals("REPORT-PROCESSING"))
+                throw new IOException("QUALITY-PROCESSING: native analysis is incomplete; retain original diagnostics", invalid);
+            throw new IOException("QUALITY-REPORT: invalid native " + tool + " evidence: " + file, invalid);
+        }
     }
 
     public static List<String> boundaryViolations(String module, String kind, List<String> nativeLines) {
@@ -116,7 +132,8 @@ public final class QualityReports {
         Files.writeString(arguments, "-m\njdk.jdeps/com.sun.tools.jdeps.Main\n--multi-release\n21\n-verbose:class\n-filter:none\n--class-path\n" + quote(full) + "\n" + quote(classes.toString()) + "\n");
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         Path output = input.target().resolve("quality-jdeps-" + kind + ".txt");
-        Process child = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", executable).toString(), "@" + arguments)
+        Process child = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", executable).toString(),
+                "-Djava.io.tmpdir=" + System.getProperty("java.io.tmpdir"), "@" + arguments)
                 .directory(input.directory().toFile()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
         try {
             if (!child.waitFor(120, TimeUnit.SECONDS)) throw new IOException("QUALITY-JDEPS: exceeded 120 s");
