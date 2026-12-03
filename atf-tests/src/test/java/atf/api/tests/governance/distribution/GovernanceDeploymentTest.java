@@ -20,6 +20,12 @@ public class GovernanceDeploymentTest {
                 GovernanceDeployment.read(root).documentationTargets("atf-reporting/README.md"));
         assertEquals(List.of("missing.md"), GovernanceDeployment.read(root).documentationTargets("missing.md"),
                 "An arbitrary absent target must never be silently substituted");
+        Path shadow = Files.createDirectory(root.resolve("atf-governance-kit"));
+        assertEquals("GOV-GOVERNANCE-SHADOW: shared governance source in binary deployment",
+                assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage());
+        Files.delete(shadow);
+        assertFalse(GovernanceDeployment.read(root).sourceModules().contains("atf-governance-kit"),
+                "Restoring the binary perimeter repairs the source-shadow violation");
     }
 
     @Test void omittedLocalUiModulesResolveOnlyToJ1Documentation() {

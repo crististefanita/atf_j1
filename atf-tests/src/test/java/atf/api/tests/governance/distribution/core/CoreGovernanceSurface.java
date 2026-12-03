@@ -3,6 +3,9 @@ package atf.api.tests.governance.distribution.core;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
 import atf.api.tests.governance.distribution.ReportingGovernanceSurface;
 import atf.core.config.module.AtfModuleIds;
+import atf.governance.LibraryIdentity;
+import atf.governance.publication.PublishedLibrary;
+import atf.libraries.PublicationPairAcceptance;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,6 +19,11 @@ public final class CoreGovernanceSurface {
     private final GovernanceDeployment deployment;
     private final Path pom;
     private final Path jar;
+    private com.fasterxml.jackson.databind.JsonNode publication;
+    private static final java.util.Map<PublishedLibrary.Code, String> PAIR_CODES = java.util.Map.of(
+            PublishedLibrary.Code.HASH_JAR, "GOV-CORE-HASH", PublishedLibrary.Code.HASH_POM, "GOV-CORE-POM-HASH",
+            PublishedLibrary.Code.COORDINATE, "GOV-CORE-POM-COORDINATE", PublishedLibrary.Code.EMBEDDED_POM, "GOV-CORE-EMBEDDED-POM",
+            PublishedLibrary.Code.LOADED_IDENTITY, "GOV-CORE-CODESOURCE", PublishedLibrary.Code.LAYOUT, "GOV-CORE-BINARY-LAYOUT");
 
     private CoreGovernanceSurface(GovernanceDeployment deployment) throws Exception {
         this.deployment = deployment;
@@ -24,12 +32,11 @@ public final class CoreGovernanceSurface {
         jar = source() ? null : deployment.root().resolve("lib/atf-core-" + version + ".jar");
         if (!source()) {
             var metadata = new ObjectMapper().readTree(atf.libraries.PlatformLibrarySurface.provenance(deployment.root()).toFile()).path("coreLibrary");
+            publication = metadata;
             require(metadata.path("coordinate").asText().equals("atf.api:atf-core:" + version), "GOV-CORE-COORDINATE");
-            require(ReportingGovernanceSurface.hash(jar).equalsIgnoreCase(metadata.path("binarySha256").asText()), "GOV-CORE-HASH");
-            require(ReportingGovernanceSurface.hash(pom).equalsIgnoreCase(metadata.path("publishedPomSha256").asText()), "GOV-CORE-POM-HASH");
+            verifyPair(null);
             var inputs = metadata.path("producerInputs");
-            String digest = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
-                    .digest(inputs.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            String digest = PublishedLibrary.sha256(inputs.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             require(digest.equalsIgnoreCase(metadata.path("producerInputsSha256").asText()), "GOV-CORE-INPUTS-HASH");
             require(inputs.path("files").asInt() > 0 && inputs.path("sha256").asText().matches("[A-Fa-f0-9]{64}"), "GOV-CORE-INPUTS");
             var tests = inputs.path("nativeTests"); var names = new java.util.HashSet<String>();
@@ -38,14 +45,6 @@ public final class CoreGovernanceSurface {
                 String name = test.path("path").asText();
                 require(name.startsWith("src/test/java/") && name.endsWith(".java") && !name.contains("..")
                         && !name.contains("\\") && names.add(name) && test.path("sha256").asText().matches("[A-Fa-f0-9]{64}"), "GOV-CORE-NATIVE-TESTS");
-            }
-            var project = GovernanceDeployment.xml(pom());
-            require(GovernanceDeployment.text(project, "groupId").equals("atf.api")
-                    && GovernanceDeployment.text(project, "artifactId").equals("atf-core")
-                    && GovernanceDeployment.text(project, "version").equals(version), "GOV-CORE-POM-COORDINATE");
-            try (var archive = new JarFile(jar.toFile())) {
-                var embedded = archive.getJarEntry("META-INF/maven/atf.api/atf-core/pom.xml");
-                require(embedded != null && java.util.Arrays.equals(archive.getInputStream(embedded).readAllBytes(), Files.readAllBytes(pom)), "GOV-CORE-EMBEDDED-POM");
             }
             assertFlatLayout();
         }
@@ -84,8 +83,12 @@ public final class CoreGovernanceSurface {
         require(entries.contains("atf/core/config/module/AtfModuleIds.class"), "GOV-CORE-API");
         require(entries.stream().noneMatch(name -> name.endsWith(".java") || name.endsWith("Test.class")
                 || name.endsWith(".class") && !name.startsWith("atf/core/")), "GOV-CORE-BINARY-LAYOUT");
-        Path loaded = Path.of(AtfModuleIds.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-        require(Files.isRegularFile(loaded) && ReportingGovernanceSurface.hash(loaded).equals(ReportingGovernanceSurface.hash(jar)), "GOV-CORE-CODESOURCE");
+        verifyPair(LibraryIdentity.loaded(AtfModuleIds.class));
+    }
+
+    private void verifyPair(LibraryIdentity loaded) throws Exception {
+        PublicationPairAcceptance.verify(deployment.root(), jar, pom, publication.path("coordinate").asText(),
+                publication.path("binarySha256").asText(), publication.path("publishedPomSha256").asText(), loaded, PAIR_CODES);
     }
 
     public List<String> forbiddenReferences(List<String> namespaces) throws Exception {

@@ -37,8 +37,8 @@ The [root POM](pom.xml) declares five local modules. The table describes local o
 | Tests and suites | [JUnit 5 · JUnit Platform](atf-tests/pom.xml) | Declares test cases and selects suites and individual tests. |
 | Browser automation | [Playwright for Java](atf-ui/pom.xml) | Owns browser sessions, UI actions, traffic observations and viewport captures. |
 | SDK process containment | [JNA](atf-ui/pom.xml) | Assigns isolated UI workers to Windows jobs at creation and releases their native descendants. |
-| API transport | [ATF Core](lib/atf-core-1.0.0-c5.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
-| Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c5.pom) | Loads configuration and maps request, response and evidence data. |
+| API transport | [ATF Core](lib/atf-core-1.0.0-c6.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
+| Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c6.pom) | Loads configuration and maps request, response and evidence data. |
 | Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Classifies tests, captures launch context and records component assertions. |
 | Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
 | Report inspection | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Serves generated HTML read-only; scenario verdicts and rendered acceptance remain separate. |

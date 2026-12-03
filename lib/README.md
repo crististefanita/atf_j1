@@ -39,7 +39,7 @@ dependency. Use `compile` scope for support in `src/main` and `test` only in
 
 ## Identity and verification
 
-- One JAR/POM pair per selected library, the index, and six guides, directly in `lib`.
+- One JAR/POM pair per selected library, the index, and seven guides, directly in `lib`.
 - The root `pom.xml` selects versions; [library-provenance.json](library-provenance.json) records
   coordinates, hashes, and package-origin evidence.
 - Governance and acceptance run in TMP; each consumer verifies its own

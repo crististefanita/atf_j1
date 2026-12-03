@@ -25,7 +25,7 @@ the evidence that J1 can verify against the selected bytes.
 
 | Library | Coordinate selected by the root POM | Contract used in J1 |
 |---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c5` | HTTP, configuration, JSON, and lifecycle primitives |
+| Core | `atf.api:atf-core:1.0.0-c6` | HTTP, configuration, JSON, and lifecycle primitives |
 | Reporting | `atf.api:atf-reporting:1.0.0-j27` | Extent/fallback publication and auditable report evidence |
 | Console | `atf.api:atf-console:1.0.0-c3` | Neutral event formatting and diagnostics |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | Deterministic HTTP-port replacement |

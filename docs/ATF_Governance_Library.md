@@ -7,7 +7,7 @@ The shared library separates mechanism from policy: maintain an algorithm fix on
 | Layer | Shared | Local |
 |---|---|---|
 | Documentation | Structure, style, prose, diagrams and links | Language, inventory and approved exceptions |
-| Sources | Lexical models and structural facts | Module graph and application rules |
+| Sources | Literal roots, batch facts, declaration spacing and imports | Module graph, exclusions and gap policy |
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
@@ -63,6 +63,15 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 | Compatibility | Bad and repaired fixtures in native wrappers | Changed verdict or lost diagnostic |
 
 ## Verification and limits
+
+Each Java gate admits an explicit population, reads its source snapshot once and
+parses it in one shared task. Findings retain project-relative filenames and
+positions; a syntax error cannot silently remove a source from the verdict.
+
+- Default Maven source roots may be absent. J1 also explicitly permits missing configured roots, while mandatory whole-project admission still requires authored Java.
+- Output-named packages below an admitted source root remain included. Build-output exclusions apply when discovering source owners.
+- Direct dependencies and effective scopes come from the secured POM model. Comments, plugins and managed-only entries cannot impersonate a direct edge.
+- The optional existing-link probe reads an explicitly supplied fixture; it never creates or removes a link. Qualification records that branch separately.
 
 - The `JavaSourceFacts.references` projection contains identifiers and member selections; method-reference names require the exposed AST or `codeOnly`.
 - The wrapper retains its local rule and negative fixture for the syntax it governs.

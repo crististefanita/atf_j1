@@ -32,6 +32,28 @@ flowchart LR
 | application, library and UI claims | local owner | existing factual and architecture tests |
 | valid root and populated mandatory sources | consumer | `ProjectSourceScopeGovernanceTest` |
 
+## Source and dependency mechanisms
+
+| Shared mechanism | Local decision | Refusal or repair |
+|---|---|---|
+| Literal Maven roots and canonical files | Discovery exclusions and optional configured roots | Repair the declared root; required whole-project scope cannot be empty |
+| One immutable Java batch per gate | Modules and namespaces under review | Inspect the named file and line; do not remove it from admission |
+| Declaration spacing and duplicate imports | `ANY_REAL_BLANK` gap policy | Insert a real separator or remove the repeated import |
+| Direct dependency facts and effective scopes | Required edges and test-only boundaries | Repair the actual dependency; comments and managed examples supply no edge |
+| Physical publication pair | Accepted coordinate, legacy metadata and API surface | Restore the selected JAR/POM; retain the local failure identifier |
+
+The source snapshot is local to one invocation. It does not cache fixture contents
+across runs, resolve build expressions or execute the application. Output-named
+packages inside admitted source roots remain authored code.
+
+### Local extension contract
+
+- Keep module names, reviewed adapters, package limits and evidence authority local.
+- Add portable algorithms to the shared library with invalid and repaired controls.
+- Preserve native class and method identities when changing a wrapper.
+- An existing linked-path fixture is read-only and optional; qualification records whether that branch ran.
+- Source containment, wrong-owner and repaired-input controls always run.
+
 ## Extensions and refusals
 
 - A reusable rule enters the library with an invalid and repaired fixture.

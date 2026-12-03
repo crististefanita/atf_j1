@@ -17,8 +17,8 @@ records artifact hashes and package origin.
 
 | Library | Maven coordinate | JAR | POM |
 |---|---|---|---|
-| Core | `atf.api:atf-core:1.0.0-c5` | `lib/atf-core-1.0.0-c5.jar` | `lib/atf-core-1.0.0-c5.pom` |
-| Governance Kit | `atf.api:atf-governance-kit:1.0.0-g1` | `lib/atf-governance-kit-1.0.0-g1.jar` | `lib/atf-governance-kit-1.0.0-g1.pom` |
+| Core | `atf.api:atf-core:1.0.0-c6` | `lib/atf-core-1.0.0-c6.jar` | `lib/atf-core-1.0.0-c6.pom` |
+| Governance Kit | `atf.api:atf-governance-kit:1.0.0-g3` | `lib/atf-governance-kit-1.0.0-g3.jar` | `lib/atf-governance-kit-1.0.0-g3.pom` |
 | Reporting | `atf.api:atf-reporting:1.0.0-j27` | `lib/atf-reporting-1.0.0-j27.jar` | `lib/atf-reporting-1.0.0-j27.pom` |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` | `lib/atf-console-1.0.0-c3.pom` |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` | `lib/atf-mock-1.0.0-m3.pom` |

@@ -1,12 +1,13 @@
 package atf.api.tests.governance.distribution;
 
 import atf.reporting.configuration.ReportingSettings;
+import atf.governance.LibraryIdentity;
+import atf.governance.publication.PublishedLibrary;
+import atf.libraries.PublicationPairAcceptance;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
 import java.util.jar.JarFile;
@@ -19,6 +20,11 @@ public final class ReportingGovernanceSurface {
     private final Path jar;
     private final Path pom;
     private final JsonNode producerInputs;
+    private JsonNode publication;
+    private static final java.util.Map<PublishedLibrary.Code, String> PAIR_CODES = java.util.Map.of(
+            PublishedLibrary.Code.HASH_JAR, "GOV-BINARY-HASH", PublishedLibrary.Code.HASH_POM, "GOV-BINARY-POM-HASH",
+            PublishedLibrary.Code.COORDINATE, "GOV-BINARY-POM-COORDINATE", PublishedLibrary.Code.EMBEDDED_POM, "GOV-BINARY-EMBEDDED-POM",
+            PublishedLibrary.Code.LOADED_IDENTITY, "GOV-BINARY-CODESOURCE", PublishedLibrary.Code.LAYOUT, "GOV-BINARY-LAYOUT");
 
     private ReportingGovernanceSurface(GovernanceDeployment deployment) throws Exception {
         this.deployment = deployment;
@@ -30,9 +36,9 @@ public final class ReportingGovernanceSurface {
             jar = base.resolve("atf-reporting-" + version + ".jar");
             pom = base.resolve("atf-reporting-" + version + ".pom");
             var provenance = new ObjectMapper().readTree(atf.libraries.PlatformLibrarySurface.provenance(deployment.root()).toFile());
+            publication = provenance;
             require(provenance.path("coordinate").asText().equals("atf.api:atf-reporting:" + version), "GOV-BINARY-COORDINATE");
-            require(hash(jar).equalsIgnoreCase(provenance.path("binarySha256").asText()), "GOV-BINARY-HASH");
-            require(hash(pom).equalsIgnoreCase(provenance.path("publishedPomSha256").asText()), "GOV-BINARY-POM-HASH");
+            verifyPair(null);
             producerInputs = provenance.path("producerInputs");
             require(hashJson(producerInputs).equalsIgnoreCase(provenance.path("producerInputsSha256").asText()),
                     "GOV-BINARY-PRODUCER-INPUTS-HASH");
@@ -46,15 +52,6 @@ public final class ReportingGovernanceSurface {
                 require(name.startsWith("src/test/java/") && name.endsWith(".java") && !name.contains("..")
                         && name.indexOf('\\') < 0 && nativePaths.add(name)
                         && entry.path("sha256").asText().matches("[A-Fa-f0-9]{64}"), "GOV-BINARY-NATIVE-TESTS");
-            }
-            var project = GovernanceDeployment.xml(Files.readString(pom));
-            require(GovernanceDeployment.text(project, "artifactId").equals("atf-reporting")
-                    && GovernanceDeployment.text(project, "groupId").equals("atf.api")
-                    && GovernanceDeployment.text(project, "version").equals(version), "GOV-BINARY-POM-COORDINATE");
-            try (var archive = new JarFile(jar.toFile())) {
-                var embedded = archive.getJarEntry("META-INF/maven/atf.api/atf-reporting/pom.xml");
-                require(embedded != null, "GOV-BINARY-EMBEDDED-POM");
-                require(java.util.Arrays.equals(archive.getInputStream(embedded).readAllBytes(), Files.readAllBytes(pom)), "GOV-BINARY-EMBEDDED-POM");
             }
         }
         assertStandalonePom();
@@ -96,8 +93,12 @@ public final class ReportingGovernanceSurface {
         var entries = entries();
         require(entries.contains("atf/reporting/contract/AtfReportPorts.class"), "GOV-BINARY-API");
         require(entries.stream().noneMatch(n -> n.endsWith(".java") || n.startsWith("atf/atf/") || n.startsWith("atf/reporting/standalone/")), "GOV-BINARY-LAYOUT");
-        Path loaded = Path.of(ReportingSettings.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-        require(Files.isRegularFile(loaded) && hash(loaded).equals(hash(jar)), "GOV-BINARY-CODESOURCE");
+        verifyPair(LibraryIdentity.loaded(ReportingSettings.class));
+    }
+
+    private void verifyPair(LibraryIdentity loaded) throws Exception {
+        PublicationPairAcceptance.verify(deployment.root(), jar, pom, publication.path("coordinate").asText(),
+                publication.path("binarySha256").asText(), publication.path("publishedPomSha256").asText(), loaded, PAIR_CODES);
     }
 
     public List<String> forbiddenReferences(List<String> namespaces) throws Exception {
@@ -111,12 +112,11 @@ public final class ReportingGovernanceSurface {
     }
 
     public static String hash(Path path) throws Exception {
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path)));
+        return PublishedLibrary.sha256(path);
     }
 
     static String hashJson(JsonNode node) throws Exception {
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
-                .digest(node.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        return PublishedLibrary.sha256(node.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private static void require(boolean condition, String reason) { if (!condition) throw new IllegalStateException(reason); }

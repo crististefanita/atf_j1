@@ -6,7 +6,8 @@ import atf.api.tests.governance.layers.AtfJavaSourceInventory;
 import atf.governance.LibraryIdentity;
 import atf.governance.documentation.DocumentationGovernance;
 import atf.governance.documentation.DocumentationProfile;
-import atf.governance.jvm.JavaSourceParser;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.ownership.LegacyImplementationRules;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -18,8 +19,17 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Proves execution, loaded publication identity and exclusive algorithm ownership. */
 @AtfComponentTest
 public class GovernanceLibraryAdoptionTest {
+    private static final LegacyImplementationRules.Profile SOURCE_OWNERSHIP = LegacyImplementationRules.Profile.consumer(List.of(
+            facade("consumers/ConsumerAuditSourceGraph.java", "consumers.ConsumerAuditSourceGraph", "atf.governance.jvm.layers.JavaSourceReachability"),
+            facade("source/JavaMethodSpacing.java", "source.JavaMethodSpacing", "atf.governance.jvm.JavaDeclarationSpacing"),
+            facade("layers/AtfJavaSourceInventory.java", "layers.AtfJavaSourceInventory", "atf.governance.sources.SourceInventory"),
+            facade("documentation/links/MarkdownAnchorIndex.java", "documentation.links.MarkdownAnchorIndex",
+                    "atf.governance.documentation.links.MarkdownAnchorIndex"),
+            facade("documentation/links/DocumentationLocalLinks.java", "documentation.links.DocumentationLocalLinks",
+                    "atf.governance.documentation.links.DocumentationLocalLinks")));
+
     @Test
-    void nativeWrapperExecutesTheSharedRuleAndRetainsActionableDiagnostics(@TempDir Path root) {
+    void nativeWrapperExecutesTheSharedRuleAndRetainsActionableDiagnostics(@TempDir Path root) throws Exception {
         var invalid = DocumentationGovernance.validate(root, root.resolve("README.md"),
                 List.of("# Owner", "", "* noncanonical marker"), DocumentationProfile.defaults("en"),
                 DocumentationGovernance.Rule.STYLE);
@@ -32,6 +42,17 @@ public class GovernanceLibraryAdoptionTest {
         assertTrue(DocumentationGovernance.validate(root, root.resolve("README.md"),
                 List.of("# Owner", "", "- canonical marker"), DocumentationProfile.defaults("en"),
                 DocumentationGovernance.Rule.STYLE).isEmpty(), "The repaired input must pass the same engine");
+        Path first = Files.createDirectories(root.resolve("first")).resolve("Same.java");
+        Path second = Files.createDirectories(root.resolve("second")).resolve("Same.java");
+        Files.writeString(first, "package local.first; class Same {}");
+        Files.writeString(second, "package atf.governance.shadow; class Same {}");
+        var rejection = assertThrows(AssertionError.class, () -> assertNoParallelSharedSources(root, List.of(first, second)));
+        assertTrue(rejection.getMessage().replace('\\', '/').contains("second/Same.java"), rejection.getMessage());
+        Files.writeString(second, "package local.copied; class DocumentationStyleRules {}");
+        var copied = assertThrows(AssertionError.class, () -> assertNoParallelSharedSources(root, List.of(first, second)));
+        assertTrue(copied.getMessage().contains("GOV-LEGACY-TYPE"), copied.getMessage());
+        Files.writeString(second, "package local.second; class Same {}");
+        assertNoParallelSharedSources(root, List.of(first, second));
     }
 
     @Test
@@ -53,16 +74,20 @@ public class GovernanceLibraryAdoptionTest {
     @Test
     void localWrappersCannotDeclareParallelSharedImplementationPackages() throws Exception {
         Path root = AtfGovernanceTestSupport.locateProjectRoot();
-        Path producer = root.resolve("atf-governance-kit").toAbsolutePath().normalize();
-        try (var parser = new JavaSourceParser()) {
-            for (Path source : AtfJavaSourceInventory.requireAllSources(root)) {
-                if (source.toAbsolutePath().normalize().startsWith(producer)) continue;
-                var name = parser.parse(Files.readString(source)).getPackageName();
-                assertFalse(name != null && (name.toString().equals("atf.governance")
-                                || name.toString().startsWith("atf.governance.")),
-                        () -> "GOV-SHADOW: shared implementation is declared by native source " + source);
-            }
+        assertNoParallelSharedSources(root, AtfJavaSourceInventory.requireAllSources(root));
+    }
+
+    private static void assertNoParallelSharedSources(Path root, List<Path> sources) throws Exception {
+        try (var analysis = JavaSourceContext.analyze(root, sources)) {
+            var findings = LegacyImplementationRules.inspect(analysis, SOURCE_OWNERSHIP);
+            assertTrue(findings.isEmpty(), () -> "Shared source ownership: " + findings);
+            assertEquals(1, analysis.taskCount(), "GOV-SHADOW: the admitted population must use one shared batch");
         }
+    }
+
+    private static LegacyImplementationRules.Facade facade(String file, String type, String target) {
+        return new LegacyImplementationRules.Facade(Path.of("atf-tests/src/test/java/atf/api/tests/governance/" + file),
+                "atf.api.tests.governance." + type, java.util.Set.of(target));
     }
 
     @Test
