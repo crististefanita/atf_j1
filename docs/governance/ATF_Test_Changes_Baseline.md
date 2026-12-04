@@ -4691,7 +4691,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Canonical library-source navigation</summary>
+<summary><strong>Canonical library-source navigation</strong></summary>
 
 ```yaml
 testChanges:
@@ -4708,7 +4708,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Active feedback index hygiene</summary>
+<summary><strong>Active feedback index hygiene</strong></summary>
 
 ```yaml
 testChanges:
@@ -4725,7 +4725,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Root overview — complementary diagrams and factual evidence ownership</summary>
+<summary><strong>Root overview — complementary diagrams and factual evidence ownership</strong></summary>
 
 ```yaml
 testChanges:
@@ -4743,7 +4743,7 @@ testChanges:
 
 
 <details>
-<summary>Diagram governance — supported fences and literal examples</summary>
+<summary><strong>Diagram governance — supported fences and literal examples</strong></summary>
 
 ```yaml
 testChanges:
@@ -4763,7 +4763,7 @@ testChanges:
 
 
 <details>
-<summary>Root orientation and technology — owned change controls</summary>
+<summary><strong>Root orientation and technology — owned change controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -4791,7 +4791,7 @@ testChanges:
 
 
 <details>
-<summary>Workspace rules and provenance — owned change controls</summary>
+<summary><strong>Workspace rules and provenance — owned change controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -4841,7 +4841,7 @@ testChanges:
 
 
 <details>
-<summary>Config-folder configuration — owned change controls</summary>
+<summary><strong>Config-folder configuration — owned change controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -4875,7 +4875,7 @@ testChanges:
 
 
 <details>
-<summary>Organization and readability — change controls</summary>
+<summary><strong>Organization and readability — change controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -5279,7 +5279,7 @@ testChanges:
 Portable algorithms are supplied by the common library; wrappers, inventories and project rules remain local. Qualification retains negative controls and native identities.
 
 <details>
-<summary>Verified control — Git base and exact paths</summary>
+<summary><strong>Verified control — Git base and exact paths</strong></summary>
 
 ```yaml
 testChanges:
