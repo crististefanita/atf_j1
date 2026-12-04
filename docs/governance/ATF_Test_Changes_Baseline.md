@@ -5404,3 +5404,23 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary><strong>Verified control — execution evidence governance</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SELECTION-EVIDENCE-20261204
+    status: VERIFIED
+    evidenceSha256: 9d147b2748e290e50a002076747986a04cf8f2af1d7a5324a854593221c78d24
+    base: 7f047e654e6afe9f78b88d6888437dfce05425d6
+    expires: 2026-12-31
+    reason: Require the testing evidence guide to retain the selected native artifact contract and its link to the collector.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationLinkGovernanceTest,DocumentationOrganizationGovernanceTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=7f047e654e6afe9f78b88d6888437dfce05425d6" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>

@@ -32,7 +32,10 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
 ~~~
 
-When a selection has no native publication event, select its empty, project-relative output directory explicitly. Keep the primary conclusion at the launch level. The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction. The raw launch log and original XML are execution inputs retained in the working dossier.
+- When a selection has no native publication event, select its empty, project-relative output directory explicitly.
+- Keep the primary conclusion at the launch level.
+- The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction.
+- The raw launch log and original XML are execution inputs retained in the working dossier.
 
 ## Inspect drill-down
 
