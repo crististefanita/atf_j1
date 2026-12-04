@@ -13,7 +13,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 ## Integrare
 
-- Coordonată: `atf.api:atf-governance-kit:1.0.0-g6`; Java 21, fără dependență runtime de JUnit.
+- Coordonată: `atf.api:atf-governance-kit:1.0.0-g11`; Java 21, fără dependență runtime de JUnit.
 - Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
 - Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
@@ -23,7 +23,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 | Domeniu | Dovadă actuală |
 |---|---|
-| Pereche selectată | [JAR g6](atf-governance-kit-1.0.0-g6.jar) · [POM g6](atf-governance-kit-1.0.0-g6.pom) |
+| Pereche selectată | [JAR g11](atf-governance-kit-1.0.0-g11.jar) · [POM g11](atf-governance-kit-1.0.0-g11.pom) |
 | Calificare nativă a producătorului | 137 teste; 0 eșecuri/erori/omise |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 

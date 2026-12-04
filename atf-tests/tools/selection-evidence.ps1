@@ -1,0 +1,120 @@
+[CmdletBinding(DefaultParameterSetName = 'Run')]
+param(
+    [Parameter(Mandatory, ParameterSetName = 'Run')]
+    [ValidateSet('atf-test-practice-shop', 'atf-test-auto-ex')][string]$Module,
+
+    [Parameter(Mandatory, ParameterSetName = 'Run')]
+    [ValidatePattern('^[A-Za-z_$][A-Za-z0-9_$.]*(#[A-Za-z_$][A-Za-z0-9_$]*)?$')][string]$Selector,
+
+    [Parameter(Mandatory, ParameterSetName = 'Verify')][switch]$Verify,
+    [Parameter(Mandatory)][string]$Dossier,
+    [Parameter(ParameterSetName = 'Run')][string]$Maven = 'mvn',
+    [Parameter(ParameterSetName = 'Run')][string[]]$MavenProperties = @(),
+    [Parameter(ParameterSetName = 'Run')][string]$ReportDirectory,
+    [string]$Java = 'java'
+)
+
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$distribution = Get-Content -LiteralPath (Join-Path $root 'lib/library-provenance.json') -Raw | ConvertFrom-Json
+$kit = Join-Path $root $distribution.governanceLibrary.jar
+$dossierPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Dossier)
+if ([System.IO.Path]::GetRelativePath($root, $dossierPath) -notmatch '^\.\.(?:[\\/]|$)' -and
+    -not [System.IO.Path]::IsPathRooted([System.IO.Path]::GetRelativePath($root, $dossierPath))) {
+    throw 'Keep the dossier outside the staged checkout.'
+}
+
+function Invoke-Receipt([string]$Mode) {
+    & $Java -cp $kit atf.governance.reports.SelectionEvidenceCli $Mode $dossierPath
+    exit $LASTEXITCODE
+}
+
+if ($Verify) { Invoke-Receipt 'verify' }
+
+function Get-OwnedPath([string]$Candidate) {
+    $relative = [System.IO.Path]::GetRelativePath($root, $Candidate)
+    if ($relative -eq '.' -or $relative -match '^\.\.(?:[\\/]|$)' -or [System.IO.Path]::IsPathRooted($relative)) {
+        throw "Evidence output is outside the staged checkout: $Candidate"
+    }
+    $current = $root
+    foreach ($part in ($relative -split '[\\/]')) {
+        $current = Join-Path $current $part
+        if ((Test-Path -LiteralPath $current) -and
+            ((Get-Item -LiteralPath $current).Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+            throw "Evidence output uses a redirected path: $current"
+        }
+    }
+    return $current
+}
+
+$explicitReports = $null
+if ($ReportDirectory) {
+    if ([System.IO.Path]::IsPathRooted($ReportDirectory)) { throw 'ReportDirectory must be project-relative.' }
+    $explicitReports = Get-OwnedPath ([System.IO.Path]::GetFullPath($ReportDirectory, $root))
+    if (Test-Path -LiteralPath $explicitReports) { throw 'The explicit report directory must be absent before execution.' }
+}
+if (Test-Path -LiteralPath $dossierPath) { throw 'Use a new dossier directory for every launch.' }
+$native = Join-Path $root "$Module/target/surefire-reports"
+if (Test-Path -LiteralPath $native) { throw 'Start in a fresh staging checkout with no Surefire output for this module.' }
+foreach ($property in $MavenProperties) {
+    if ($property -notmatch '^-D[A-Za-z0-9_.-]+=.*$' -or
+        $property -match '^-D(test|atf\.evidence\..*|maven\.test\.skip|skipTests|surefire\..*|style\.color)=') {
+        throw 'Pass configuration properties only. Selection, Surefire and evidence settings are reserved.'
+    }
+}
+$source = (& git -C $root rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $source -notmatch '^[a-f0-9]{40,64}$') { throw 'A pinned Git checkout is required.' }
+$changes = & git -C $root status --porcelain --untracked-files=no
+if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Use a staging checkout with committed source inputs.' }
+
+$null = New-Item -ItemType Directory -Path $dossierPath
+$null = New-Item -ItemType Directory -Path (Join-Path $dossierPath 'junit'), (Join-Path $dossierPath 'extent')
+$id = [Guid]::NewGuid().ToString()
+@("runId=$id", "source=$source", "module=$Module", "selector=$Selector") |
+    Set-Content -LiteralPath (Join-Path $dossierPath 'selection.properties') -Encoding utf8NoBOM
+$log = Join-Path $dossierPath 'launch.log'
+"ATF evidence launch $id" | Set-Content -LiteralPath $log -Encoding utf8NoBOM
+$started = [DateTime]::UtcNow
+
+Push-Location $root
+try {
+    & $Maven -B -ntp -pl $Module -am '-Dstyle.color=never' "-Dtest=$Selector" '-Dsurefire.failIfNoSpecifiedTests=false' `
+        "-Datf.evidence.runId=$id" "-Datf.evidence.source=$source" @MavenProperties test *>> $log
+    $result = $LASTEXITCODE
+} finally { Pop-Location }
+
+$result | Set-Content -LiteralPath (Join-Path $dossierPath 'exit-code.txt') -Encoding utf8NoBOM
+$after = (& git -C $root rev-parse HEAD).Trim()
+$changes = & git -C $root status --porcelain --untracked-files=no
+if ($LASTEXITCODE -ne 0 -or $after -ne $source -or $changes) { throw 'Staged source changed during the launch.' }
+
+foreach ($xml in Get-ChildItem -LiteralPath $native -File -Filter 'TEST-*.xml') {
+    Copy-Item -LiteralPath $xml.FullName -Destination (Join-Path $dossierPath 'junit')
+}
+
+$published = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+function Copy-Extent([string]$Reported) {
+    if (-not [System.IO.Path]::IsPathFullyQualified($Reported)) { throw "Nonabsolute publication path: $Reported" }
+    $file = Get-Item -LiteralPath (Get-OwnedPath $Reported)
+    if ($file.PSIsContainer -or $file.LastWriteTimeUtc -lt $started.AddSeconds(-1)) {
+        throw "Publication is absent or stale: $Reported"
+    }
+    if (-not $published.Add($file.Name)) { throw "Duplicate Extent publication name: $($file.Name)" }
+    Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $dossierPath 'extent')
+}
+
+if ($explicitReports) {
+    $selectedDirectory = Get-OwnedPath $explicitReports
+    Add-Content -LiteralPath $log -Value 'ATF evidence collector: fresh report directory'
+    foreach ($file in Get-ChildItem -LiteralPath $selectedDirectory -Filter '*.html' -File) {
+        Copy-Extent $file.FullName
+        Add-Content -LiteralPath $log -Value "Extent report: $($file.FullName)"
+    }
+} else {
+    foreach ($line in Get-Content -LiteralPath $log) {
+        if ($line -match '^\s*Extent report: (?<report>[^\r\n]+\.html)\s*$') {
+            Copy-Extent $Matches.report.Trim()
+        }
+    }
+}
+Invoke-Receipt 'record'

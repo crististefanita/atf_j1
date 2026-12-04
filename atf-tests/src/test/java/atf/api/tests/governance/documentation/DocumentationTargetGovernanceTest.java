@@ -3,6 +3,8 @@ package atf.api.tests.governance.documentation;
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
 import atf.api.tests.governance.documentation.structure.DocumentationReadmeStructureGovernanceTest;
 
+import atf.governance.documentation.tables.EvidenceTableRules;
+import atf.governance.markdown.MarkdownSource;
 import atf.testkit.documentation.DocumentationTarget;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
 
@@ -34,6 +36,9 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("docs/reporting/ATF_Evidence_Capture_Contract.md")
 @DocumentationTarget("docs/reporting/ATF_Reporting_Contract.md")
 @DocumentationTarget("docs/execution/ATF_Testing_Guide.md")
+@DocumentationTarget("docs/testing/README.md")
+@DocumentationTarget("docs/testing/ATF_TestingGuide.md")
+@DocumentationTarget("docs/testing/ATF_Test_Evidence.md")
 @DocumentationTarget("docs/governance/ATF_Test_Changes_Baseline.md")
 @DocumentationTarget("docs/execution/ATF_Workspace_Synchronization.md")
 @DocumentationTarget("docs/execution/ATF_Workspace_Rules.md")
@@ -90,7 +95,27 @@ public class DocumentationTargetGovernanceTest {
             }
         }
 
+        validateSelectionEvidence(root, violations);
         DocumentationGovernanceSupport.assertNoViolations(
                 "targeted documentation governance [all @DocumentationTarget paths]", violations);
+    }
+
+    private static void validateSelectionEvidence(Path root, List<DocumentationGovernanceSupport.Violation> violations)
+            throws java.io.IOException {
+        String guide = "docs/testing/ATF_Test_Evidence.md";
+        Path evidence = root.resolve(guide);
+        var collector = Path.of("atf-tests/tools/selection-evidence.ps1");
+        var profile = new EvidenceTableRules.Profile(List.of(
+                List.of("Artifact", "Identity and verification", "Collector"),
+                List.of("Artefact", "Identitate și verificare", "Colector")),
+                0, List.of(new EvidenceTableRules.LinkColumn(2, collector::equals)), List.of(1));
+        var findings = EvidenceTableRules.inspect(root, guide, MarkdownSource.parse(Files.readString(evidence)), profile,
+                java.util.Set.of("selection.properties", "junit/", "extent/", "execution.properties"));
+        for (var finding : findings) {
+            violations.add(DocumentationGovernanceSupport.violation("DOC-SELECTION-EVIDENCE", root, evidence,
+                    finding.line(), finding.kind() + " " + finding.keys(),
+                    "the visible artifact table names each required receipt input and points to its collector",
+                    "restore the missing artifact, its meaning and the working collector link"));
+        }
     }
 }

@@ -37,6 +37,10 @@ flowchart LR
 
 O clasă declară un singur nivel executabil. UI, API și UI_API descriu canalul, iar locul execuției descrie mediul. [Contractul adnotărilor](../execution/ATF_Test_Infrastructure_Annotations.md) definește aceste opțiuni și ciclul lor de viață.
 
+## Predarea dovezilor
+
+Pentru o selecție care produce raport, colectează [fișa selecției](ATF_Test_Evidence.md) din aceeași lansare. Limitează rezultatul la invocările înregistrate și verifică randarea când interacțiunea contează.
+
 ## Ghiduri de referință
 
 | Nevoie | Sursă |

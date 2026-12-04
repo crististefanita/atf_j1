@@ -16,6 +16,24 @@ Păstrează distincte rezultatul execuției, dovezile publicate și inspecția r
 
 [Ghidul de raportare în consumatori](../reporting/ATF_Reporting_Consumer.md) explică acceptanța Extent și a variantei de rezervă. Consemnează tipul de ieșire obținut. [Contractul de captură a dovezilor](../reporting/ATF_Evidence_Capture_Contract.md) definește politica de captură și granițele provenienței.
 
+## Fișa selecției
+
+| Artefact | Identitate și verificare | Colector |
+|---|---|---|
+| `selection.properties` | Fixează UUID-ul lansării, commitul sursă, modulul și selectorul Surefire înainte de execuție. | [Comanda de lansare](../../atf-tests/tools/selection-evidence.ps1) |
+| `junit/` | XML-ul Surefire original. Confruntă identitățile lansării și sursei și selectorul, apoi păstrează fiecare clasă, metodă, invocare și rezultat. | [Colectarea JUnit](../../atf-tests/tools/selection-evidence.ps1) |
+| `extent/` | HTML-ul Extent original, din evenimentele de publicare sau dintr-un director nou de rapoarte indicat explicit. | [Colectarea Extent](../../atf-tests/tools/selection-evidence.ps1) |
+| `execution.properties` | Înregistrează identitățile și rezultatele observate, dimensiunile și SHA-256 pentru jurnalul lansării, XML și fișierele Extent. | [Înregistrare și verificare](../../atf-tests/tools/selection-evidence.ps1) |
+
+Rulează colectorul într-un checkout de staging curat cu PowerShell 7. Folosește un dosar unic în afara checkout-ului. Ghidul modulului rămâne sursa pentru activări și configurare.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector atf.shop.tests.api.component.reporting.ShopApiContractReportComponentTest -Dossier ../evidence-shop-api -ReportDirectory artifacts/reports/api
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
+~~~
+
+Când selecția nu emite un eveniment nativ de publicare, indică explicit directorul gol al ieșirii, relativ la proiect. Formulează concluzia principală la nivelul lansării. Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser. Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
+
 ## Inspecția secțiunilor expandabile
 
 1. Corelează scopul lansării și identitatea selecțiilor cu rezultatul JUnit. Include invocarea parametrizată când se aplică.
