@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
+Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -35,8 +35,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse ale contractului</strong></summary>
 
-- [POM-ul proiectului](../pom.xml) declară bootstrap-ul și versiunea livrată.
-- [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
+- [POM-ul proiectului](../../pom.xml) declară bootstrap-ul și versiunea livrată.
+- [Ghidul de integrare](../../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
 
 </details>
 

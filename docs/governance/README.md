@@ -35,6 +35,7 @@ flowchart LR
 
 ## Verificare și întreținere
 
+- Consultă [contractul bibliotecii de guvernanță](ATF_Governance_Library.md) pentru distribuție, responsabilitate locală și acceptanță.
 - Rulează [suita de guvernanță](../../atf-tests/README.md) în [staging izolat](../execution/ATF_Build_And_Execution_Safety.md).
 - Înregistrează schimbările de teste în [controalele explicite](ATF_Test_Changes_Baseline.md); păstrează oracolele existente.
 - Mută regulile stabile la proprietarul lor și păstrează în [feedback](../feedback/README.md) numai diferențele deschise și criteriile de închidere.

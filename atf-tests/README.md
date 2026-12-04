@@ -574,7 +574,7 @@ selecția JUnit rămân explicite la consumer.
 
 | Responsabilitate | Contract |
 |---|---|
-| algoritmi și mesaje comune | [librăria de guvernanță](../docs/ATF_Governance_Library.md) |
+| algoritmi și mesaje comune | [librăria de guvernanță](../docs/governance/ATF_Governance_Library.md) |
 | extensii locale și remedii | [politica wrapper-elor](src/test/java/atf/api/tests/governance/library/README.md) |
 | identitatea publicației | [ghidul JAR/POM](../lib/README.Governance.md) |
 

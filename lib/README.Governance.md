@@ -58,4 +58,4 @@ Testele locale invocă regulile comune și își păstrează fixture-urile negat
 
 ## Mentenanță
 
-Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.

@@ -178,38 +178,7 @@ TAB rămân dovezi distincte. Matricea nu măsoară stabilitatea în multe repet
 
 ## Matricea detaliată module × nivel de testare
 
-Celulele arată doar nivelurile care există în suitele executabile curente.
-`—` nu cere crearea unei suite sau a unui director artificial.
-
-| Modul | Unitate | Componentă | Integrare | E2E | Responsabil și scop principal |
-|---|:---:|:---:|:---:|:---:|---|
-| Biblioteca Core | — | — | — | — | contracte API consumate; testele sursei Core sunt în afara J1 |
-| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | reguli de validare și rezultate tipizate |
-| Biblioteca Console | — | — | — | — | ieșire diagnostică structurată, consumată de modulele locale |
-| Biblioteca Mock | — | — | — | — | transport fals determinist folosit de testele locale |
-| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | politici și adaptor Playwright generic |
-| [Biblioteca Debug UI](../../lib/README.DebugUi.md) | — | ✅ | — | — | inspector deținut de producător, numai pentru HTML existent și în scope-ul de test |
-| Biblioteca Reporting selectată | — | — | — | — | dependență binară versionată; testele sursei sunt în afara acestui reactor |
-| Dovezi J1 pentru consumul Reporting | — | ✅ | ✅ | ✅ | adaptoare, scenarii și comportamentul raportului randat local |
-| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumator: contracte, API, fluxuri și parcurs în browser |
-| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumator: parcurs de achiziție în profiluri UI distincte, probe componentă și API live cu opt-in |
-| [`atf-tests`](../../atf-tests/README.md) | — | ✅ | ✅ | — | limită și guvernanța întregului reactor |
-| Biblioteca Test Kit | — | — | — | — | adnotări de nivel și suport de testare consumate de suitele locale |
-
-Guard-ul reflectă ownerii fără a falsifica structura reactorului:
-
-- `atf-reporting` este `standalone-independent`; testele sale rulează în modulul
-  propriu și nu sunt suite cu adnotări de layer în reactor;
-- `AtfTestLayerArchitectureTest` verifică excepția și cere o adnotare per test
-  executabil din reactor;
-- matricea acestui ghid navighează către owneri; nu duplică validatorul pe celulă.
-
-AutoEx are suite distincte pentru component, purchase E2E și API live.
-Rularea business uzuală selectează direct `AutoExPurchaseUiE2eTest`, o singură
-cumpărare. `AutoExE2eSuite` păstrează gate-ul UI complet, inclusiv profilele existente;
-selecțiile de evidence nu reprezintă intenții business independente.
-
-Suitele API live sunt opt-in; nu se includ ca precondiție pentru rularea UI obișnuită.
+[Matricea detaliată a modulelor](../testing/ATF_TestingGuide.md) prezintă nivelurile de testare existente și selectorii consumatorilor. [Strategia de testare](../testing/README.md) explică alegerea graniței de verificare.
 
 ### Owner-ul testului: business, adaptor sau infrastructură
 

@@ -1,6 +1,6 @@
 # Documentația ATF J1
 
-Acest index descrie reactorul J1 cu cinci module și cele șase biblioteci versionate pe care le consumă. Începe cu [Arhitectura](architecture/ATF_Architecture.md) pentru modulele locale și scope-ul dependențelor, apoi consultă ghidul relevant pentru detaliile de implementare.
+Acest index descrie reactorul J1 cu cinci module și bibliotecile versionate selectate de POM. Începe cu [Arhitectura](architecture/ATF_Architecture.md) pentru modulele locale și scope-ul dependențelor, apoi consultă ghidul relevant pentru detaliile de implementare.
 
 ## Pe scurt
 
@@ -9,7 +9,7 @@ Acest index descrie reactorul J1 cu cinci module și cele șase biblioteci versi
 | Înțelegerea modulelor locale și a bibliotecilor selectate | [Arhitectura](architecture/ATF_Architecture.md), [catalogul bibliotecilor](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) și POM-ul rădăcină |
 | Urmărirea unei cereri sau adăugarea unui scenariu API | [Ghidul testelor API](execution/ATF_Api_Test_Guide.md), [ghidul Core](architecture/ATF_Core_Consumer.md) și README-ul modulului consumator |
 | Înțelegerea ieșirii UI, API și Extent | [Ghidul consumatorului Reporting](reporting/ATF_Reporting_Consumer.md), [contractul Reporting](reporting/ATF_Reporting_Contract.md) și [contractul de afișare](reporting/ATF_Reporting_Display_Contract.md) |
-| Alegerea nivelului de test și a suitei | [Ghidul de testare](execution/ATF_Testing_Guide.md) și [adnotările de test](execution/ATF_Test_Infrastructure_Annotations.md) |
+| Alegerea nivelului de test și a suitei | [Strategia de testare](testing/README.md), [matricea modulelor](testing/ATF_TestingGuide.md) |
 | Utilizarea artefactelor de bibliotecă selectate | [Indexul bibliotecilor](../lib/README.md) și [sincronizarea artefactelor](execution/ATF_Workspace_Synchronization.md) |
 | Consultarea unei lacune active sau a criteriului de închidere | [Registrul feedback-urilor](feedback/README.md) și documentul ownerului indicat |
 | Actualizarea sigură a documentației | [Bune practici pentru documentație](practices/README_Atf_DocumentationBestPractices.md) și [siguranța build-ului](execution/ATF_Build_And_Execution_Safety.md) |
@@ -17,7 +17,7 @@ Acest index descrie reactorul J1 cu cinci module și cele șase biblioteci versi
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-  POM[POM rădăcină] -->|selectează versiunile| Libraries[Șase perechi JAR/POM]
+  POM[POM rădăcină] -->|selectează versiunile| Libraries[Perechi JAR/POM versionate]
   POM -->|declară| Modules[Cinci module locale J1]
   Modules -->|dețin scenariile și testele| Evidence[Dovezi locale și rapoarte Extent]
   Governance[atf-tests] -.->|verifică fapte, linkuri și limite| Docs[Documentație în engleză și română]
@@ -37,7 +37,8 @@ POM-ul rădăcină este sursa normativă pentru reactor și versiunile dependen�
 | Grup | Scop |
 |---|---|
 | [Arhitectură și limitele bibliotecilor](architecture/README.md) | Module, porturi și dependențe. |
-| [Proiectarea testelor și execuție sigură](execution/README.md) | Niveluri de testare, configurare și staging. |
+| [Strategie de testare și dovezi](testing/README.md) | Risc, acoperire pe module, selecția suitelor și acceptanța raportului. |
+| [Proiectarea testelor și execuție sigură](execution/README.md) | Proceduri, configurare și staging. |
 | [Contracte de raportare și dovezi](reporting/README.md) | Scenarii, aserțiuni și randare Extent. |
 | [Practici pentru cod și documentație](practices/README.md) | OOP, revizie și stil documentar. |
 | [Guvernanță](governance/README.md) | Reguli automate și controale de schimbare. |

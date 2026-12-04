@@ -182,6 +182,7 @@ flowchart LR
 | Întrebare | Ghid responsabil |
 |---|---|
 | Cum sunt compuse modulele și adaptoarele de dovezi? | [Arhitectură](docs/architecture/ATF_Architecture.md) |
+| Cum aleg testul și dovezile potrivite? | [Strategia de testare](docs/testing/README.md) |
 | Ce reguli de raportare și aserțiuni se aplică? | [Contract de raportare](docs/reporting/ATF_Reporting_Contract.md) · [Ghid de testare](docs/execution/ATF_Testing_Guide.md) |
 | Cum trebuie să evolueze codul și ghidurile? | [Practici de cod](docs/practices/README_Atf_CodeBestPractices.md) · [Practici de documentație](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Unde sunt ghidurile detaliate și lacunele rămase? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |
@@ -196,4 +197,4 @@ Contractele dependențelor, artefactele selectate și notele privind sursa lor s
 Debug UI este o dependență binară deținută de producător, declarată numai în scope-ul `test` al `atf-tests`; inspectează HTML existent, fără să creeze sau să califice rapoarte. Detaliile sunt în [ghidul local al bibliotecii](lib/README.DebugUi.md).
 
 
-[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
+[Contractul bibliotecii](docs/governance/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
