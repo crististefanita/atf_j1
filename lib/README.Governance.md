@@ -27,7 +27,7 @@ Governance Kit provides one implementation of portable documentation and source 
 | Producer native qualification | 137 tests; 0 failures/errors/skipped |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
-GOV-006 measures the shared-library mechanism under a neutral profile; it does not replace local acceptance. The canonical receipt is published with the library sources under `docs/governance/evidence/GOV-006/benchmark.json`. Use the [library source catalog](README.md#shared-library-source) to locate that publication.
+GOV-006 measures a neutral profile. Find the original receipt through the [library source](README.md#shared-library-source) and use the local acceptance above for this consumer.
 
 <details>
 <summary>GOV-006 — complete receipt identity</summary>

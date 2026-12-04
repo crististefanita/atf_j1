@@ -43,3 +43,7 @@ flowchart LR
 [Documentation index](../README.md)
 
 [Maintained quality review and executed closure](quality/README.md) — native analyzers, compiled boundaries, complete outputs and original execution archives.
+
+The library producer owns the shared implementation and producer tests. J1 keeps the Git baseline for its own paths, library adoption, and acceptance runs. See the [Governance Kit guide](../../lib/README.Governance.md).
+
+J1 owns Shop and AutoEx application tests and the local shared UI and Validation modules. Keep their change controls and consumer acceptance in the J1 register.
