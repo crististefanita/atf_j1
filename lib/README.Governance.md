@@ -27,7 +27,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 | Calificare nativă a producătorului | 137 teste; 0 eșecuri/erori/omise |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
-GOV-006 măsoară mecanismul bibliotecii comune într-un profil neutru; nu înlocuiește acceptanța locală. Receiptul canonic este publicat alături de sursele bibliotecii în `docs/governance/evidence/GOV-006/benchmark.json`. Folosiți [catalogul surselor bibliotecii](README.md#shared-library-source) pentru a găsi publicația.
+GOV-006 măsoară un profil neutru. Recipisa originală este accesibilă prin [sursa bibliotecii](README.md#shared-library-source), iar acceptanța acestui consumator este indicată mai sus.
 
 <details>
 <summary>GOV-006 — identitatea receiptului complet</summary>

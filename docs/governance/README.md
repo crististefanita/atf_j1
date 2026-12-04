@@ -43,3 +43,7 @@ flowchart LR
 [Indexul documentației](../README.md)
 
 [Revizie de calitate menținută și închidere executată](quality/README.md) — analizoare native, responsabilități compilate, rezultate complete și arhive originale de execuție.
+
+Producătorul bibliotecii deține implementarea comună și testele producătorului. J1 păstrează baseline-ul Git pentru căile proprii, adopția bibliotecilor și acceptanță. Vezi [ghidul Governance Kit](../../lib/README.Governance.md).
+
+J1 deține testele aplicațiilor Shop și AutoEx și modulele comune locale UI și Validation. Păstrează în registrul J1 controalele schimbărilor și acceptanța consumatorului.
