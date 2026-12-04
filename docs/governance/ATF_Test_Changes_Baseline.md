@@ -3061,7 +3061,7 @@ testChanges:
 ## Determinism, readiness, and documentation contracts
 
 <details>
-<summary><strong>Control tehnic — CORE-CANCELLATION-TEST-51</strong></summary>
+<summary><strong>Technical control — CORE-CANCELLATION-TEST-51</strong></summary>
 
 ```yaml
 testChanges:
@@ -3078,7 +3078,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — DOC-FACTUAL-CONTRACT-35</strong></summary>
+<summary><strong>Technical control — DOC-FACTUAL-CONTRACT-35</strong></summary>
 
 ```yaml
 testChanges:
@@ -3097,7 +3097,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — UI-READINESS-REUSE-30</strong></summary>
+<summary><strong>Technical control — UI-READINESS-REUSE-30</strong></summary>
 
 ```yaml
 testChanges:
@@ -3114,7 +3114,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CONSUMER-PROFILE-SMOKE-52</strong></summary>
+<summary><strong>Technical control — CONSUMER-PROFILE-SMOKE-52</strong></summary>
 
 ```yaml
 testChanges:
@@ -3169,7 +3169,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CONSUMER-PURCHASE-PORT-55</strong></summary>
+<summary><strong>Technical control — CONSUMER-PURCHASE-PORT-55</strong></summary>
 
 ```yaml
 testChanges:
@@ -3186,7 +3186,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — UI-CLICK-DEADLINE-56</strong></summary>
+<summary><strong>Technical control — UI-CLICK-DEADLINE-56</strong></summary>
 
 ```yaml
 testChanges:
@@ -3203,7 +3203,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CONSUMER-BUSINESS-FAILURES-55</strong></summary>
+<summary><strong>Technical control — CONSUMER-BUSINESS-FAILURES-55</strong></summary>
 
 ```yaml
 testChanges:
@@ -3226,7 +3226,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-JAR-QUALITY-54</strong></summary>
+<summary><strong>Technical control — REPORT-JAR-QUALITY-54</strong></summary>
 
 ```yaml
 testChanges:
@@ -3280,7 +3280,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-METADATA-PLACEMENT-J3</strong></summary>
+<summary><strong>Technical control — REPORT-METADATA-PLACEMENT-J3</strong></summary>
 
 ```yaml
 testChanges:
@@ -3299,7 +3299,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-NAVIGATION-RECONCILIATION-47</strong></summary>
+<summary><strong>Technical control — REPORT-NAVIGATION-RECONCILIATION-47</strong></summary>
 
 ```yaml
 testChanges:
@@ -3319,7 +3319,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-ORIGINAL-ROW-ORDINAL-J4</strong></summary>
+<summary><strong>Technical control — REPORT-ORIGINAL-ROW-ORDINAL-J4</strong></summary>
 
 ```yaml
 testChanges:
@@ -3907,7 +3907,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — DOC-UI-GEOMETRY-62</strong></summary>
+<summary><strong>Technical control — DOC-UI-GEOMETRY-62</strong></summary>
 
 ```yaml
 testChanges:
@@ -3924,7 +3924,7 @@ testChanges:
 
 </details>
 <details>
-<summary><strong>Control tehnic — AUTOEX-INVOICE-TOKEN-67</strong></summary>
+<summary><strong>Technical control — AUTOEX-INVOICE-TOKEN-67</strong></summary>
 
 ```yaml
 testChanges:
@@ -3963,7 +3963,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CORE-REDACTION-LITERAL-66</strong></summary>
+<summary><strong>Technical control — CORE-REDACTION-LITERAL-66</strong></summary>
 
 ```yaml
 testChanges:
@@ -4043,7 +4043,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — CORE-BOUNDARY-HARDENING-79</strong></summary>
+<summary><strong>Technical control — CORE-BOUNDARY-HARDENING-79</strong></summary>
 
 ```yaml
 testChanges:
@@ -4062,7 +4062,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — DEBUG-URI-IMPLEMENTATION-81</strong></summary>
+<summary><strong>Technical control — DEBUG-URI-IMPLEMENTATION-81</strong></summary>
 
 ```yaml
 testChanges:
@@ -4080,7 +4080,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — GOV-SOURCE-INVENTORY-80</strong></summary>
+<summary><strong>Technical control — GOV-SOURCE-INVENTORY-80</strong></summary>
 
 ```yaml
 testChanges:
@@ -4099,7 +4099,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — AUTOEX-AUDIT-CREDENTIALS-85</strong></summary>
+<summary><strong>Technical control — AUTOEX-AUDIT-CREDENTIALS-85</strong></summary>
 
 ```yaml
 testChanges:
@@ -4117,7 +4117,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — CORE-LIB-C1-J1</strong></summary>
+<summary><strong>Technical control — CORE-LIB-C1-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4150,7 +4150,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CORE-SOURCE-RETIREMENT-J1</strong></summary>
+<summary><strong>Technical control — CORE-SOURCE-RETIREMENT-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4209,7 +4209,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic verificat — REPORT-J7-J1-ADOPTION</strong></summary>
+<summary><strong>Verified technical control — REPORT-J7-J1-ADOPTION</strong></summary>
 
 ```yaml
 testChanges:
@@ -4226,7 +4226,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic verificat — CONTRACTS-J1-96</strong></summary>
+<summary><strong>Verified technical control — CONTRACTS-J1-96</strong></summary>
 
 ```yaml
 testChanges:
@@ -4247,7 +4247,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — MIME-CORE-J1</strong></summary>
+<summary><strong>Verified control — MIME-CORE-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4265,7 +4265,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control verificat — MIME-LIVE-J1</strong></summary>
+<summary><strong>Verified control — MIME-LIVE-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4319,7 +4319,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control verificat — KIT-BODY-J1</strong></summary>
+<summary><strong>Verified control — KIT-BODY-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4376,7 +4376,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — Reporting J10</strong></summary>
+<summary><strong>Verified control — Reporting J10</strong></summary>
 
 ```yaml
 testChanges:
@@ -4414,7 +4414,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — CORE-C3-ATF-J1</strong></summary>
+<summary><strong>Verified control — CORE-C3-ATF-J1</strong></summary>
 
 ```yaml
 testChanges:
@@ -4431,7 +4431,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — Reporting J13</strong></summary>
+<summary><strong>Verified control — Reporting J13</strong></summary>
 
 ```yaml
 testChanges:
