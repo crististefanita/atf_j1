@@ -4699,7 +4699,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Navigare către sursa canonică a bibliotecilor</summary>
+<summary><strong>Navigare către sursa canonică a bibliotecilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4716,7 +4716,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Igiena indexului de feedback activ</summary>
+<summary><strong>Igiena indexului de feedback activ</strong></summary>
 
 ```yaml
 testChanges:
@@ -4733,7 +4733,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Prezentarea principală — diagrame complementare și responsabilitatea reală a dovezilor</summary>
+<summary><strong>Prezentarea principală — diagrame complementare și responsabilitatea reală a dovezilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4751,7 +4751,7 @@ testChanges:
 
 
 <details>
-<summary>Guvernanța diagramelor — fence-uri acceptate și exemple literale</summary>
+<summary><strong>Guvernanța diagramelor — fence-uri acceptate și exemple literale</strong></summary>
 
 ```yaml
 testChanges:
@@ -4771,7 +4771,7 @@ testChanges:
 
 
 <details>
-<summary>Orientare și tehnologii — controale ale schimbării</summary>
+<summary><strong>Orientare și tehnologii — controale ale schimbării</strong></summary>
 
 ```yaml
 testChanges:
@@ -4799,7 +4799,7 @@ testChanges:
 
 
 <details>
-<summary>Reguli de lucru și proveniență — controalele schimbării</summary>
+<summary><strong>Reguli de lucru și proveniență — controalele schimbării</strong></summary>
 
 ```yaml
 testChanges:
@@ -4849,7 +4849,7 @@ testChanges:
 
 
 <details>
-<summary>Configurația din config — controalele schimbării</summary>
+<summary><strong>Configurația din config — controalele schimbării</strong></summary>
 
 ```yaml
 testChanges:
@@ -4883,7 +4883,7 @@ testChanges:
 
 
 <details>
-<summary>Organizare și lizibilitate — controale de schimbare</summary>
+<summary><strong>Organizare și lizibilitate — controale de schimbare</strong></summary>
 
 ```yaml
 testChanges:
@@ -5287,7 +5287,7 @@ testChanges:
 Algoritmii portabili sunt furnizați de biblioteca comună; wrapper-ele, inventarele și regulile proiectului rămân locale. Verificarea păstrează controalele negative și identitățile native.
 
 <details>
-<summary>Control verificat — baza Git și căile exacte</summary>
+<summary><strong>Control verificat — baza Git și căile exacte</strong></summary>
 
 ```yaml
 testChanges:
