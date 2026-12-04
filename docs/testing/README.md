@@ -37,6 +37,10 @@ flowchart LR
 
 One class declares one executable level. UI, API and UI_API describe the channel, and execution location describes the environment. The [annotation contract](../execution/ATF_Test_Infrastructure_Annotations.md) defines these choices and their lifecycle.
 
+## Evidence handoff
+
+For a report-producing selection, capture the [selection receipt](ATF_Test_Evidence.md) from the same launch. Scope the result to the recorded invocation identities and use the rendered check when interaction matters.
+
 ## Owning guides
 
 | Need | Source |

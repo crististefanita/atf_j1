@@ -16,6 +16,24 @@ Keep the execution result, the published evidence and the rendered inspection di
 
 The [consumer reporting guide](../reporting/ATF_Reporting_Consumer.md) explains Extent and fallback acceptance. Keep the actual output type in the result. The [evidence capture contract](../reporting/ATF_Evidence_Capture_Contract.md) owns capture policy and provenance boundaries.
 
+## Selection receipt
+
+| Artifact | Identity and verification | Collector |
+|---|---|---|
+| `selection.properties` | Pins the launch UUID, source commit, module and Surefire selector before execution. | [Launch command](../../atf-tests/tools/selection-evidence.ps1) |
+| `junit/` | Original Surefire XML. Match launch and source stamps and selector, then keep every native class, method, invocation and outcome. | [JUnit collection](../../atf-tests/tools/selection-evidence.ps1) |
+| `extent/` | Original Extent HTML from publication events or a fresh, explicitly owned report directory. | [Extent collection](../../atf-tests/tools/selection-evidence.ps1) |
+| `execution.properties` | Records observed identities and outcomes, sizes and SHA-256 for the launch log, XML and Extent files. | [Record and verify](../../atf-tests/tools/selection-evidence.ps1) |
+
+Run the collector in a clean staging checkout with PowerShell 7. Use a unique dossier outside that checkout. The module guide remains the owner of opt-ins and configuration.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector atf.shop.tests.api.component.reporting.ShopApiContractReportComponentTest -Dossier ../evidence-shop-api -ReportDirectory artifacts/reports/api
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
+~~~
+
+When a selection has no native publication event, select its empty, project-relative output directory explicitly. Keep the primary conclusion at the launch level. The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction. The raw launch log and original XML are execution inputs retained in the working dossier.
+
 ## Inspect drill-down
 
 1. Match the launch scope and selected identities to the JUnit result. Include the parameterized invocation when applicable.
