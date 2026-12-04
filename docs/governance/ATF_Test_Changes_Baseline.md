@@ -5412,3 +5412,23 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary><strong>Control verificat — guvernanța dovezilor de execuție</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SELECTION-EVIDENCE-20261204
+    status: VERIFIED
+    evidenceSha256: 922ff88c7f4c00e31a76d6e5ed4c78681ba6565682ec6ee15dd6641b2dd4e9bc
+    base: dcc5388ae19264ac358114123522546c25754654
+    expires: 2026-12-31
+    reason: Asigură păstrarea contractului artefactelor native și a legăturii către colector în ghidul dovezilor.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationLinkGovernanceTest,DocumentationOrganizationGovernanceTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=dcc5388ae19264ac358114123522546c25754654" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>

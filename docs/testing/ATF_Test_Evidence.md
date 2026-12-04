@@ -32,7 +32,10 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
 ~~~
 
-Când selecția nu emite un eveniment nativ de publicare, indică explicit directorul gol al ieșirii, relativ la proiect. Formulează concluzia principală la nivelul lansării. Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser. Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
+- Când selecția nu emite un eveniment nativ de publicare, indică explicit directorul gol al ieșirii, relativ la proiect.
+- Formulează concluzia principală la nivelul lansării.
+- Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser.
+- Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
 
 ## Inspecția secțiunilor expandabile
 

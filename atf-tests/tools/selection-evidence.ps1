@@ -106,7 +106,7 @@ function Copy-Extent([string]$Reported) {
 if ($explicitReports) {
     $selectedDirectory = Get-OwnedPath $explicitReports
     Add-Content -LiteralPath $log -Value 'ATF evidence collector: fresh report directory'
-    foreach ($file in Get-ChildItem -LiteralPath $selectedDirectory -Filter '*.html' -File) {
+    foreach ($file in Get-ChildItem -LiteralPath $selectedDirectory -Filter '*.html' -File -Recurse) {
         Copy-Extent $file.FullName
         Add-Content -LiteralPath $log -Value "Extent report: $($file.FullName)"
     }

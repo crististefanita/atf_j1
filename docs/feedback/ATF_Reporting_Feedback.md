@@ -27,21 +27,3 @@ Păstrați constatarea deschisă până trec ambele artefacte generate de IDE.
 - Separă identitatea cererilor, ordinea curent/vechi, duplicatele și cleanup-ul numai pe baza acelorași oracole. Păstrează parsarea și aplicarea DOM în cazurile minime care cer browser real, limita de observare de 1.100 ms și toate verificările negative.
 
 Închide după acceptarea invariantelor fără pagină, a cazurilor de browser păstrate și a întregii ShopComponentSuite cu limitele inițiale, apoi inspectează verdictul și dovezile expandate din raportul Extent al acelei execuții. Păstrează rezultatele exploratorii în TMP; nu publica un raport agregat drept calificat înaintea acestei dovezi.
-
-<details>
-<summary><strong>Control activ — guvernanța dovezilor de execuție</strong></summary>
-
-```yaml
-testChanges:
-  - id: J1-SELECTION-EVIDENCE-20261204
-    status: ACTIVE
-    base: dcc5388ae19264ac358114123522546c25754654
-    expires: 2026-12-31
-    reason: Asigură păstrarea contractului artefactelor native și a legăturii către colector în ghidul dovezilor.
-    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationLinkGovernanceTest,DocumentationOrganizationGovernanceTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=dcc5388ae19264ac358114123522546c25754654" "-Dsurefire.failIfNoSpecifiedTests=false" test
-    paths:
-      - pom.xml
-      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
-```
-
-</details>
