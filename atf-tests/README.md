@@ -589,7 +589,7 @@ selection remain explicit consumer responsibilities.
 
 | Responsibility | Contract |
 |---|---|
-| shared algorithms and diagnostics | [governance library](../docs/ATF_Governance_Library.md) |
+| shared algorithms and diagnostics | [governance library](../docs/governance/ATF_Governance_Library.md) |
 | local extensions and repair hints | [wrapper policy](src/test/java/atf/api/tests/governance/library/README.md) |
 | publication identity | [JAR/POM guide](../lib/README.Governance.md) |
 

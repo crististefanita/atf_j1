@@ -2,7 +2,7 @@
 
 ## At a glance
 
-The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
+The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -35,8 +35,8 @@ flowchart LR
 <details>
 <summary><strong>References — contract sources</strong></summary>
 
-- The [project POM](../pom.xml) declares bootstrap and delivered versions.
-- The [integration guide](../lib/README.Governance.md) separates shared mechanisms from local ownership.
+- The [project POM](../../pom.xml) declares bootstrap and delivered versions.
+- The [integration guide](../../lib/README.Governance.md) separates shared mechanisms from local ownership.
 
 </details>
 

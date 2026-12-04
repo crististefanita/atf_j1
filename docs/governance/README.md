@@ -35,6 +35,7 @@ flowchart LR
 
 ## Verification and maintenance
 
+- See the [governance library contract](ATF_Governance_Library.md) for distribution, local ownership and acceptance.
 - Run the [governance suite](../../atf-tests/README.md) in [isolated staging](../execution/ATF_Build_And_Execution_Safety.md).
 - Record test changes in the [explicit controls](ATF_Test_Changes_Baseline.md); preserve existing oracles.
 - Move stable rules to their owner and keep only open gaps and closure criteria in [feedback](../feedback/README.md).

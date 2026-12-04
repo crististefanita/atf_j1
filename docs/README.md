@@ -1,6 +1,6 @@
 # ATF J1 Documentation
 
-This index describes the five-module J1 reactor and the six versioned libraries it consumes. Start with [Architecture](architecture/ATF_Architecture.md) for local modules and dependency scope, then use the relevant guide for implementation details.
+This index describes the five-module J1 reactor and the versioned libraries selected by its POM. Start with [Architecture](architecture/ATF_Architecture.md) for local modules and dependency scope, then use the relevant guide for implementation details.
 
 ## At a glance
 
@@ -9,7 +9,7 @@ This index describes the five-module J1 reactor and the six versioned libraries 
 | Understand local modules and selected libraries | [Architecture](architecture/ATF_Architecture.md), [library catalog](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog), and the root POM |
 | Follow a request or add an API scenario | [API test guide](execution/ATF_Api_Test_Guide.md), [Core guide](architecture/ATF_Core_Consumer.md), and the consumer module README |
 | Understand UI, API, and Extent output | [Reporting consumer guide](reporting/ATF_Reporting_Consumer.md), [reporting contract](reporting/ATF_Reporting_Contract.md), and [display contract](reporting/ATF_Reporting_Display_Contract.md) |
-| Choose a test level and suite | [Testing guide](execution/ATF_Testing_Guide.md) and [test annotations](execution/ATF_Test_Infrastructure_Annotations.md) |
+| Choose a test level and suite | [Testing strategy](testing/README.md), [module matrix](testing/ATF_TestingGuide.md) |
 | Work with selected library artifacts | [Library index](../lib/README.md) and [artifact synchronization](execution/ATF_Workspace_Synchronization.md) |
 | See an active gap or closure condition | [Feedback register](feedback/README.md) and the linked owner document |
 | Update documentation safely | [Documentation best practices](practices/README_Atf_DocumentationBestPractices.md) and [build safety](execution/ATF_Build_And_Execution_Safety.md) |
@@ -17,7 +17,7 @@ This index describes the five-module J1 reactor and the six versioned libraries 
 ~~~mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-  POM[Root POM] -->|selects versions| Libraries[Six library JAR/POM pairs]
+  POM[Root POM] -->|selects versions| Libraries[Versioned library JAR/POM pairs]
   POM -->|declares| Modules[Five local J1 modules]
   Modules -->|own scenarios and tests| Evidence[Local test evidence and Extent reports]
   Governance[atf-tests] -.->|checks facts, links, and boundaries| Docs[English and Romanian documentation]
@@ -39,7 +39,8 @@ those dependencies are used and how local behavior is verified.
 | Group | Purpose |
 |---|---|
 | [Architecture and library boundaries](architecture/README.md) | Modules, ports and dependencies. |
-| [Test design and safe execution](execution/README.md) | Test levels, configuration and staging. |
+| [Test strategy and evidence](testing/README.md) | Risk, module coverage, suite selection and report acceptance. |
+| [Test design and safe execution](execution/README.md) | Procedures, configuration and staging. |
 | [Reporting and evidence contracts](reporting/README.md) | Scenarios, assertions and Extent rendering. |
 | [Engineering and documentation practices](practices/README.md) | OOP, review and documentation style. |
 | [Governance](governance/README.md) | Automated rules and change controls. |

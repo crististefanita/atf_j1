@@ -182,6 +182,7 @@ flowchart LR
 | Question | Owner guide |
 |---|---|
 | How are modules and evidence adapters composed? | [Architecture](docs/architecture/ATF_Architecture.md) |
+| How do I choose a test and its evidence? | [Testing strategy](docs/testing/README.md) |
 | Which report and assertion rules apply? | [Reporting contract](docs/reporting/ATF_Reporting_Contract.md) · [Testing guide](docs/execution/ATF_Testing_Guide.md) |
 | How should code and guides evolve? | [Code practices](docs/practices/README_Atf_CodeBestPractices.md) · [Documentation practices](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Where are deeper guides and remaining gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |
@@ -196,4 +197,4 @@ Dependency contracts, selected artifacts and their source notes are collected in
 The producer-owned Debug UI dependency is test-scoped and inspects existing HTML; it does not create or qualify reports. See the [J1 consumer guide](lib/README.DebugUi.md).
 
 
-The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
+The [library contract](docs/governance/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.

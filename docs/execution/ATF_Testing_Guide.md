@@ -178,36 +178,7 @@ remain separate evidence. The matrix does not measure stability across many repe
 
 ## Detailed module × test level matrix
 
-Cells show only levels that exist in the current executable suites.
-`—` does not require creating a suite or artificial directory.
-
-| Module | Unit | Component | Integration | E2E | Owner and primary purpose |
-|---|:---:|:---:|:---:|:---:|---|
-| Core library | — | — | — | — | consumed API contracts; Core source tests are outside J1 |
-| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | validation rules and typed results |
-| Console library | — | — | — | — | structured diagnostic output consumed by local modules |
-| Mock library | — | — | — | — | deterministic fake transport used by local tests |
-| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | generic Playwright policy and adapter |
-| [Debug UI library](../../lib/README.DebugUi.md) | — | ✅ | — | — | Producer-owned, test-scoped inspector for existing HTML; not a report producer |
-| Selected Reporting library | — | — | — | — | versioned binary dependency; its source tests are outside this reactor |
-| J1 Reporting consumer evidence | — | ✅ | ✅ | ✅ | local adapters, scenarios, and rendered report behavior |
-| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumer: contracts, API, flows, and browser journeys |
-| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumer: purchase journeys in distinct UI profiles, component probes, and opt-in live API |
-| [`atf-tests`](../../atf-tests/README.md) | — | ✅ | ✅ | — | boundary and whole-reactor governance |
-| Test Kit library | — | — | — | — | test-level annotations and support consumed by local suites |
-
-The guard reflects the owners without falsifying the reactor structure:
-
-- The selected Reporting JAR is a binary dependency, not a source module in this reactor;
-- AtfTestLayerArchitectureTest checks executable tests in the local reactor against their declared test level;
-- this guide's matrix links to the owners; it does not duplicate the validator in each cell.
-
-AutoEx has separate suites for component, purchase E2E, and live API.
-The usual business run selects `AutoExPurchaseUiE2eTest` directly, a single
-purchase. `AutoExE2eSuite` retains the full UI gate, including existing profiles;
-evidence selections do not represent independent business intents.
-
-Live API suites are opt-in; they are not included as a prerequisite for the usual UI run.
+The [detailed module matrix](../testing/ATF_TestingGuide.md) owns the live test levels and consumer selectors. The [testing strategy](../testing/README.md) explains how to choose the required scope.
 
 ### Test owner: business, adapter, or infrastructure
 
