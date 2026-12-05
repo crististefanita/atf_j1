@@ -7,6 +7,8 @@ consumerului J1. J1 consumă bibliotecile versionate din [`lib`](../../lib/READM
 notează observațiile despre biblioteci prin coordonată, versiune, hash și
 reproducere locală.
 
+<a id="current-feedback"></a>
+
 ## Constatări active
 
 | Constatare | Responsabil local | Dovada următoare |
@@ -14,21 +16,39 @@ reproducere locală.
 | [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | monitorizează; la reapariție compară modalul și urma de rețea cu rularea Extent focalizată în browser nou |
 | [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Limita suitei Shop | mută invariabilele fără pagină în componente; păstrează limita de 1.100 ms și califică toate cazurile browser |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Configurarea lansării consumerilor | rulează componentele recovery din IntelliJ și validează artefactele emise cu acceptanța browser existentă |
-| [J1-DOC-BASELINE-NAVIGATION](#j1-doc-baseline-navigation) | Documentația modificărilor de teste | Urmărește un control curent și recuperează o dovadă originală dintr-un singur index. |
 
-<a id="j1-doc-baseline-navigation"></a>
-### J1-DOC-BASELINE-NAVIGATION — separarea ghidului de lucru de dovezi
+<details>
+<summary><strong>Perimetrul curent al modificării testelor</strong></summary>
 
-[Registrul modificărilor de teste](../governance/ATF_Test_Changes_Baseline.md) amestecă parcursul cititorului cu o listă lungă de controale păstrate. Evaluatorii parcurg aceeași pagină pentru decizia curentă și pentru dovezile istorice.
+```yaml
+testChanges:
+  - id: J1-DOC-BASELINE-NAVIGATION-EN
+    status: ACTIVE
+    base: ae64d2ae0b2ec9833e36b167cfa012b95a6ba253
+    expires: 2027-01-03
+    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: J1-DOC-BASELINE-NAVIGATION-RO
+    status: ACTIVE
+    base: 5e2cd50eb4eaeb342c1d3b92047fd47af89c783b
+    expires: 2027-01-03
+    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
 
-- Păstrează admiterea, verificarea și promovarea într-un parcurs scurt. Grupează controalele păstrate după decizie sau responsabil.
-- Închide constatarea după ce un evaluator poate urmări din index un control activ și o dovadă istorică. Păstrează identificatorul, sursa exactă, amprenta dovezii și autoritatea fiecărui control.
+</details>
 
 ## Backlog de proiectare AI amânat
 
 [Lacunele evaluatorului și workflow-ului AI](README_AI_Evaluation.md) rămân
 criterii de proiectare deschise, în afara ordinii curente de mentenanță. Comparatorul
 livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse.
+
+<a id="j1-doc-baseline-navigation"></a>
 
 ## Responsabilii contractelor curente
 
@@ -38,6 +58,7 @@ livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse
 | Reporting și dovezile lansării | [Ghidul testării](../execution/ATF_Testing_Guide.md) și README-urile modulelor consumer |
 | Dovezi screenshot complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
 | Documentația și edițiile de limbă | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
+| Decizii despre modificarea testelor | [Fluxul modificării testelor și dovezile originale](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
 
 ## Înregistrează o observație despre bibliotecă
 
