@@ -6,6 +6,8 @@ This register tracks reproducible gaps in J1 code, documentation, and consumer
 acceptance. J1 consumes the versioned libraries listed in [`lib`](../../lib/README.md);
 record library observations by coordinate, version, hash, and local reproducer.
 
+<a id="current-feedback"></a>
+
 ## Active findings
 
 | Finding | Local owner | Next evidence |
@@ -13,21 +15,39 @@ record library observations by coordinate, version, hash, and local reproducer.
 | [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | AutoEx purchase journey | monitor; on recurrence compare the modal and network trace with the focused fresh-browser Extent run |
 | [J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25](ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) | Shop test-suite boundary | separate page-free invariants; keep the original 1,100 ms limit and qualify every browser case |
 | [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Consumer launch configuration | run both recovery components from IntelliJ and validate those emitted artifacts with the existing browser acceptance |
-| [J1-DOC-BASELINE-NAVIGATION](#j1-doc-baseline-navigation) | Test-change documentation | Follow a current control and recover an original receipt from one owner index. |
 
-<a id="j1-doc-baseline-navigation"></a>
-### J1-DOC-BASELINE-NAVIGATION — separate operating guidance from receipts
+<details>
+<summary><strong>Current test-change scope</strong></summary>
 
-The [test-change baseline](../governance/ATF_Test_Changes_Baseline.md) mixes the reader's workflow with a long sequence of retained controls. Reviewers must scan the same page for today's decision and for historical proof.
+```yaml
+testChanges:
+  - id: J1-DOC-BASELINE-NAVIGATION-EN
+    status: ACTIVE
+    base: ae64d2ae0b2ec9833e36b167cfa012b95a6ba253
+    expires: 2027-01-03
+    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: J1-DOC-BASELINE-NAVIGATION-RO
+    status: ACTIVE
+    base: 5e2cd50eb4eaeb342c1d3b92047fd47af89c783b
+    expires: 2027-01-03
+    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
 
-- Keep admission, verification and promotion on a short operating path. Group the retained controls by decision or owner.
-- Close after a reviewer can follow one active control and one historical receipt from the index. Preserve each retained ID, exact source, evidence digest and authority.
+</details>
 
 ## Deferred AI design backlog
 
 [AI evaluator and workflow gaps](README_AI_Evaluation.md) remain open design
 criteria, outside the current maintenance priority order. The delivered
 comparator is separate from the proposed ledger, lifecycle and report projection.
+
+<a id="j1-doc-baseline-navigation"></a>
 
 ## Current contract owners
 
@@ -37,6 +57,7 @@ comparator is separate from the proposed ledger, lifecycle and report projection
 | Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) and consumer module READMEs |
 | Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
 | Documentation and language editions | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
+| Test-change decisions | [Test-change workflow and original evidence](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
 
 ## Record a library observation
 

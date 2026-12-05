@@ -4,6 +4,7 @@ import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceT
 import atf.api.tests.governance.documentation.structure.DocumentationReadmeStructureGovernanceTest;
 
 import atf.governance.documentation.tables.EvidenceTableRules;
+import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import atf.governance.markdown.MarkdownSource;
 import atf.testkit.documentation.DocumentationTarget;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoot;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Runs every documentation validator against the document selected by the annotation. */
 @AtfComponentTest
@@ -57,6 +59,41 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("atf-ui/README.md")
 @DocumentationTarget("atf-validation/README.md")
 public class DocumentationTargetGovernanceTest {
+    @Test
+    void testChangeReadersReachCurrentDecisionsAndOriginalEvidenceBeforeTheArchive() throws Exception {
+        Path root = locateProjectRoot();
+        String source = Files.readString(root.resolve("docs/governance/ATF_Test_Changes_Baseline.md"));
+        var findings = baselineNavigationFindings(source);
+        assertTrue(findings.isEmpty(), findings::toString);
+
+        String redirected = source.replace("](#baseline-governance-adoption)", "](#baseline-evidence-index)");
+        assertTrue(baselineNavigationFindings(redirected).stream().anyMatch(finding ->
+                finding.contains("baseline-governance-adoption") && finding.contains("Repair hint:")));
+
+        String earlyReceipt = "```yaml\ntestChanges:\n```\n\n" + source;
+        assertTrue(baselineNavigationFindings(earlyReceipt).stream().anyMatch(finding ->
+                finding.contains("DOC-BASELINE-ARCHIVE") && finding.contains("Repair hint:")));
+    }
+
+    private static List<String> baselineNavigationFindings(String source) {
+        String archive = "<a id=\"baseline-archive\"></a>";
+        int archiveStart = source.indexOf(archive);
+        if (archiveStart < 0) return List.of("DOC-BASELINE-ARCHIVE: Repair hint: restore the historical controls boundary.");
+
+        var opening = MarkdownSource.parse(source.substring(0, archiveStart));
+        var findings = new ArrayList<String>();
+        if (opening.blocks().stream().anyMatch(block -> block.language().equals("yaml") && block.body().contains("testChanges:"))) {
+            findings.add("DOC-BASELINE-ARCHIVE: Repair hint: move retained controls below the operating guide and evidence index.");
+        }
+        var routes = List.of("../feedback/README.md#current-feedback", "#baseline-scope-rules",
+                "#baseline-lifecycle", "#baseline-evidence-index", "#baseline-governance-adoption").stream()
+                .map(target -> new TechnologyOverviewRules.Route(target, null, "DOC-BASELINE-ROUTE", target,
+                        "Restore the visible route before the archived controls.")).toList();
+        TechnologyOverviewRules.routes(opening, routes).forEach(check ->
+                findings.add(check.code() + ": Repair hint: " + check.hint() + " Target: " + check.observed()));
+        return List.copyOf(findings);
+    }
+
     @Test
     void annotatedDocumentsPassAllDocumentationGovernanceModules() throws Exception {
         Path root = locateProjectRoot();
