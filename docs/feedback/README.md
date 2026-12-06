@@ -98,3 +98,20 @@ Governance Kit G6 reads XML and native report facts. J1 owns the required compil
 - The executed source was `c054f3ba21814618d7fc4176fbb618c488acdddc`. The archive SHA-256 is `87ebd0765d835f48204aaf0d66c42a42e196e844cfe90bc0b63a0e189d91e755`.
 
 The [verified control](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) retains the review base and original selection.
+
+<details>
+<summary><strong>Governance Kit publication control</strong></summary>
+```yaml
+testChanges:
+  - id: J1-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: 9bf9d7344c1d2b42138ade613c6d9aeffbc55bd2
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
