@@ -25,7 +25,8 @@ if ([System.IO.Path]::GetRelativePath($root, $dossierPath) -notmatch '^\.\.(?:[\
 }
 
 function Invoke-Receipt([string]$Mode) {
-    & $Java -cp $kit atf.governance.reports.SelectionEvidenceCli $Mode $dossierPath
+    $entryPoint = Join-Path $PSScriptRoot 'SelectionEvidenceMain.java'
+    & $Java -cp $kit $entryPoint $Mode $dossierPath
     exit $LASTEXITCODE
 }
 

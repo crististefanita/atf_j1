@@ -99,3 +99,20 @@ Governance Kit G6 citește XML-ul și faptele rapoartelor native. J1 stabilește
 - Sursa executată a fost `023fc9b4146c6cc65bb63eccfa20ba0680929a07`. Arhiva SHA-256 este `6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c`.
 
 [Controlul verificat](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) păstrează baza de revizie și selecția originală.
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: J1-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: 40f64ee01e5ac45eaf56b21993cb40b1290175f9
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
