@@ -116,3 +116,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control de revizuire pentru strategia canonică de testare</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-ATLAS-TESTING-STRATEGY-EN
+    status: ACTIVE
+    base: 64fdff6e9aaad589ef405cb8ad6cbcd2915ca600
+    expires: 2027-01-03
+    reason: Verify the canonical testing strategy and preserve existing documentation routes.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=64fdff6e9aaad589ef405cb8ad6cbcd2915ca600" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: J1-ATLAS-TESTING-STRATEGY-RO
+    status: ACTIVE
+    base: 2f6449f0e7727ff8fc3a46604cf3846ee0551182
+    expires: 2027-01-03
+    reason: Verify the canonical testing strategy and preserve existing documentation routes.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=2f6449f0e7727ff8fc3a46604cf3846ee0551182" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>

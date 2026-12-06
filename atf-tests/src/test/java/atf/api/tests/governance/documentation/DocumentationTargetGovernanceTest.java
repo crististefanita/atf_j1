@@ -39,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DocumentationTarget("docs/reporting/ATF_Reporting_Contract.md")
 @DocumentationTarget("docs/execution/ATF_Testing_Guide.md")
 @DocumentationTarget("docs/testing/README.md")
+@DocumentationTarget("docs/testing/ATF_TestingStrategy.md")
 @DocumentationTarget("docs/testing/ATF_TestingGuide.md")
 @DocumentationTarget("docs/testing/ATF_Test_Evidence.md")
 @DocumentationTarget("docs/governance/ATF_Test_Changes_Baseline.md")
