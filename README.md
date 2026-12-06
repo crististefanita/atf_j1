@@ -182,7 +182,7 @@ flowchart LR
 | Question | Owner guide |
 |---|---|
 | How are modules and evidence adapters composed? | [Architecture](docs/architecture/ATF_Architecture.md) |
-| How do I choose a test and its evidence? | [Testing strategy](docs/testing/README.md) |
+| How do I choose a test and its evidence? | [Testing strategy](docs/testing/ATF_TestingStrategy.md) |
 | Which report and assertion rules apply? | [Reporting contract](docs/reporting/ATF_Reporting_Contract.md) · [Testing guide](docs/execution/ATF_Testing_Guide.md) |
 | How should code and guides evolve? | [Code practices](docs/practices/README_Atf_CodeBestPractices.md) · [Documentation practices](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Where are deeper guides and remaining gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |

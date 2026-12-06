@@ -110,4 +110,28 @@ public class DocumentationAnchorGovernanceTest {
         assertEquals(2, violations.size(), violations::toString);
         assertTrue(violations.stream().allMatch(issue -> issue.code().equals("DOC-README-LINK")), violations::toString);
     }
+
+    @Test
+    void testingIndexPreservesFragmentsAndLinksTheStrategyOwner() throws Exception {
+        Path root = atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoot();
+        Path index = root.resolve("docs/testing/README.md");
+        Path owner = root.resolve("docs/testing/ATF_TestingStrategy.md");
+        var indexLines = Files.readAllLines(index);
+        var ownerAnchors = MarkdownAnchorIndex.anchors(Files.readAllLines(owner));
+        var indexAnchors = MarkdownAnchorIndex.anchors(indexLines);
+        var stable = indexAnchors.contains("choose-by-risk")
+                ? Set.of("from-change-to-evidence", "choose-by-risk", "evidence-handoff", "owning-guides")
+                : Set.of("de-la-schimbare-la-dovadă", "alegerea-după-risc", "predarea-dovezilor", "ghiduri-de-referință");
+        assertTrue(indexAnchors.containsAll(stable), indexAnchors::toString);
+        assertTrue(ownerAnchors.containsAll(stable), ownerAnchors::toString);
+        assertTrue(stable.stream().allMatch(anchor -> indexLines.stream()
+                .anyMatch(line -> line.contains("](ATF_TestingStrategy.md#" + anchor + ")"))));
+
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        DocumentationLocalLinks.validate(index, root, indexLines, violations);
+        assertTrue(violations.isEmpty(), violations::toString);
+        var broken = indexLines.stream().map(line -> line.replace("ATF_TestingStrategy.md#", "ATF_MissingStrategy.md#")).toList();
+        DocumentationLocalLinks.validate(index, root, broken, violations);
+        assertTrue(violations.stream().anyMatch(violation -> violation.toString().contains("ATF_MissingStrategy.md")));
+    }
 }
