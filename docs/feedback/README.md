@@ -26,7 +26,7 @@ testChanges:
     status: ACTIVE
     base: ae64d2ae0b2ec9833e36b167cfa012b95a6ba253
     expires: 2027-01-03
-    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    reason: Menține traseele J1 de lucru și ale dovezilor originale vizibile înaintea controalelor istorice.
     proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
@@ -34,7 +34,7 @@ testChanges:
     status: ACTIVE
     base: 5e2cd50eb4eaeb342c1d3b92047fd47af89c783b
     expires: 2027-01-03
-    reason: Keep the J1 operating and original evidence routes visible before historical controls.
+    reason: Menține traseele J1 de lucru și ale dovezilor originale vizibile înaintea controalelor istorice.
     proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java

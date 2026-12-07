@@ -44,8 +44,8 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 
 ~~~mermaid
 flowchart LR
-    Run["Rulare selectată"] --> Receipt["Confirmarea lansării"]
-    Receipt --> Gate{"Calificată?"}
+    Run["Rulare selectată"] -->|înregistrează| Receipt["Confirmarea lansării"]
+    Receipt -->|intră| Gate{"Calificată?"}
     Gate -->|Trece| Index["Index public"]
     Gate -->|Refuzată| Dossier["Dosar original"]
 ~~~
