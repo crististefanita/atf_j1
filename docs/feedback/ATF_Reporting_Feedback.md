@@ -4,6 +4,21 @@
 
 This register keeps only open gaps and their closure criteria. Stable contracts belong to the local guides and tests.
 
+<a id="j1-public-evidence-binding"></a>
+
+## J1-PUBLIC-EVIDENCE-BINDING — P1
+
+**Owner:** J1 public evidence verification. The [published Shop and AutoEx selections](../../release/test-evidence/README.md) keep their current scope.
+
+- On copies of the real Shop guest-purchase dossier, `-Verify` accepted an AutoEx launch ID and source with unchanged Shop files. It also accepted a renamed native E2E method, and a valid AutoEx PNG placed in the Shop report, after updating the affected public digest. The gate also accepted an ACTUAL order decline under the original green result.
+- The Extent check accepted controlled HTML after removal of the last EXPECTED/ACTUAL data row or movement of the only capture from TEST BODY to TEARDOWN.
+
+Require an independently trusted expected run and source, using the qualified selection receipt or a Git-anchored publication record. Match the exact native E2E case and verdict to its Extent node. Check evaluated assertion rows and qualified captures within their original case and phase.
+
+**Closure.** Add a positive control per consumer and refusal tests for all six changes above. Retain original dossiers, outcomes and the existing hash, redaction and missing-resource checks.
+
+In the Shop guest report, keep the exact business confirmation as the observed value. A generic assertion currently shows a preview of the entire page, including unrelated introductory text. Use the existing specific order-confirmation check as the reference.
+
 <a id="j1-recovery-ide-report-parity-2026-11-22"></a>
 ## J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22 — IntelliJ report parity
 

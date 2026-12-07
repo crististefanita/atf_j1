@@ -9,7 +9,7 @@ the ATF infrastructure provides the browser and report publication.
 
 **Quick links:** [Choose a run](docs/execution/README.md#run-selection) · [Journey](docs/journeys/README.md#purchase-journey) ·
 [API and UI_API](docs/api/README.md#direct-api-and-the-uiapi-evidence-boundary) ·
-[Negative acceptance](docs/api/README.md#business-failure-acceptance) · [Local proof](#quick-verification).
+[Negative acceptance](docs/api/README.md#business-failure-acceptance) · [Local proof](#quick-verification) · [Published evidence](../release/test-evidence/README.md#automation-exercise).
 
 | I want to verify | Entry point | Boundary |
 |---|---|---|

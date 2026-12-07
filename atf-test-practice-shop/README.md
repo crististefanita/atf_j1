@@ -18,7 +18,7 @@ Shop proofs continue to verify configuration, exchange selection, and the real a
 
 </details>
 
-**Quick links:** [Purchase journey](docs/journeys/README.md#purchase-journey) · [Fixture and billing](docs/execution/README.md#module-configuration) · [Order proof](docs/api/README.md#current-order-proof) · [Suite report](docs/journeys/README.md#shared-report--consumer-state) · [Component or E2E](docs/api/README.md#quick-verification)
+**Quick links:** [Purchase journey](docs/journeys/README.md#purchase-journey) · [Fixture and billing](docs/execution/README.md#module-configuration) · [Order proof](docs/api/README.md#current-order-proof) · [Suite report](docs/journeys/README.md#shared-report--consumer-state) · [Component or E2E](docs/api/README.md#quick-verification) · [Published evidence](../release/test-evidence/README.md#practice-shop)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
