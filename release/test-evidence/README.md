@@ -28,9 +28,9 @@ The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedbac
 
 - Use **Download raw** on the Extent HTML and open it locally. Select the scenario, open its steps and compare expected and actual values.
 - Browser journeys retain the captures published by the selected case. Local report inspection uses controlled catalog data.
-- Under TEST BODY, open **Order evidence** for Shop or **Purchase evidence** for AutoEx. The disclosure shows the controlled input, the expected comparison, the observed result and the business verdict.
-
-For each selection, check out the receipt's `source` in clean staging with a short path. Run its reproduction command with a fresh external `-Dossier` path. Use JDK 21, Maven and PowerShell 7. Browser selections also require Playwright Chromium. [Shop execution](../../atf-test-practice-shop/docs/execution/README.md) · [AutoEx execution](../../atf-test-auto-ex/docs/execution/README.md) · [Publication and verification](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+- Under TEST BODY, open **Order evidence** for Shop or **Purchase evidence** for AutoEx. Read the inputs and observations alongside the verdicts in Component assertions.
+- For each selection, check out the receipt's `source` in clean staging with a short path. Run its reproduction command with a fresh external `-Dossier` path.
+- Use JDK 21, Maven and PowerShell 7. Browser selections also require Playwright Chromium. [Shop execution](../../atf-test-practice-shop/docs/execution/README.md) · [AutoEx execution](../../atf-test-auto-ex/docs/execution/README.md) · [Publication and verification](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
 
 <details>
 <summary><strong>Earlier AutoEx evidence</strong></summary>

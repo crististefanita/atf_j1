@@ -46,7 +46,6 @@ testChanges:
     proof: mvn -B -ntp -pl atf-test-auto-ex,atf-test-practice-shop -am -Dtest=ShopOrderEvidenceComponentTest,AutoExPurchaseBusinessComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java
-      - atf-test-practice-shop/src/test/atf/shop/tests/component/api/ShopOrderEvidenceComponentTest.java
   - id: J1-COMPONENT-BUSINESS-EVIDENCE-RO
     status: ACTIVE
     base: 7400038628da2b16bd9b98447c1f0d1798e54335
@@ -55,7 +54,6 @@ testChanges:
     proof: mvn -B -ntp -pl atf-test-auto-ex,atf-test-practice-shop -am -Dtest=ShopOrderEvidenceComponentTest,AutoExPurchaseBusinessComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java
-      - atf-test-practice-shop/src/test/atf/shop/tests/component/api/ShopOrderEvidenceComponentTest.java
 ```
 
 </details>
