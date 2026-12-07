@@ -5,3 +5,7 @@ lib/*.pom -text
 lib/*.zip -text
 lib/*-tools-loader.mjs -text
 release/** -linguist-detectable
+
+# Preserve the published report and native projection hashes.
+release/test-evidence/**/extent-*.html -text -diff
+release/test-evidence/**/junit.xml -text

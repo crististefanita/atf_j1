@@ -1,22 +1,38 @@
-# Dovezi de testare J1
+# Dovezi de testare Shop și AutoEx
 
 ## Pe scurt
 
-Două verificări E2E executate cu JUnit 5 și Playwright Chromium headless. Ambele au trecut, cu zero erori și zero teste omise. Edițiile EN și RO publică aceleași dovezi, produse din [revizia testată](https://github.com/crististefanita/atf_j1/commit/97bcb69ebe0c889ea86256a6af95ff1cd3c345a3).
+Fiecare rând leagă o selecție Surefire calificată de raportul Extent HTML original și de proiecția publică JUnit. Edițiile EN și RO publică aceleași artefacte. Confirmarea fixează commitul testat, ID-ul lansării, selectorul și amprentele SHA-256.
 
-| Probă | Perimetru | Extent | Recepție JUnit |
-|---|---|---|---|
-| Coș AutoEx | Magazinul public, recalculare și eliminare produs | [HTML](autoex-cart.html) | [XML](autoex-cart-junit.xml) |
-| Aserțiuni Extent | Browser local, date de catalog controlate | [HTML](extent-disclosures.html) | [XML](extent-disclosures-junit.xml) |
+## Practice Shop
 
-Descarcă fișierul HTML prin **Download raw**, apoi deschide-l în browser. Raportul include imaginile și resursele de afișare.
+| Selecție | Canal și mediu | Rezultat nativ | Dovezi |
+| --- | --- | --- | --- |
+| Dovezi pentru comandă | Componentă · date API controlate | 15 trecute | [Extent](shop-component/extent-1.html) · [JUnit](shop-component/junit.xml) · [Confirmare](shop-component/receipt.json) |
+| Achiziție ca oaspete | UI · magazin demonstrativ public, Chromium cu fereastră | 1 trecut | [Extent](shop-journey/extent-1.html) · [JUnit](shop-journey/junit.xml) · [Confirmare](shop-journey/receipt.json) |
 
-[Recepția de execuție](execution.json) leagă selecția nativă, rapoartele și hash-urile. XML-ul public păstrează identitățile și verdictele JUnit. Proprietățile mașinii și fluxurile consolei sunt omise.
+Suita completă `ShopComponentSuite` necesită o rulare proprie trecută, cu limita originală de observare de 1.100 ms. [Constatarea deschisă pentru suită](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) conține diagnosticul și criteriile de închidere.
 
-## Reproducere
+## Automation Exercise
 
-Din rădăcina proiectului, cu JDK 21, Maven și Chromium Playwright disponibil. Coșul folosește un vizitator anonim și cere acces la magazinul Automation Exercise. [Strategia de testare](../../docs/testing/ATF_TestingStrategy.md) descrie celelalte selecții.
+| Selecție | Canal și mediu | Rezultat nativ | Dovezi |
+| --- | --- | --- | --- |
+| Aserțiunile de business ale achiziției | Componentă · date controlate | 18 trecute | [Extent](autoex-component/extent-1.html) · [JUnit](autoex-component/junit.xml) · [Confirmare](autoex-component/receipt.json) |
+| Recalcularea coșului și eliminarea produsului | UI · magazin demonstrativ public, Chromium headless | 1 trecut | [Extent](autoex-cart/extent-1.html) · [JUnit](autoex-cart/junit.xml) · [Confirmare](autoex-cart/receipt.json) |
+| Achiziție și ștergerea contului | UI · magazin demonstrativ public, Chromium headless | 1 trecut | [Extent](autoex-purchase/extent-1.html) · [JUnit](autoex-purchase/junit.xml) · [Confirmare](autoex-purchase/receipt.json) |
+| Inspecția raportului de catalog | UI de raport local · date de catalog controlate, Chromium headless | 1 trecut | [Extent](autoex-report-inspection/extent-1.html) · [JUnit](autoex-report-inspection/junit.xml) · [Confirmare](autoex-report-inspection/receipt.json) |
 
-~~~powershell
-mvn -B -ntp -pl atf-test-auto-ex -am "-Dtest=AutoExCartUiE2eTest#recalculatesAndRemovesCartProduct,AutoExCatalogReportPresentationE2eTest" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
-~~~
+[Incidentul coșului](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) rămâne în monitorizare.
+
+## Consultare și reproducere
+
+Folosește **Download raw** pentru fișierul Extent HTML și deschide-l local. Alege scenariul, deschide pașii și compară valorile așteptate cu cele observate. Parcursurile în browser păstrează capturile publicate de cazul selectat. Inspecția locală folosește date de catalog controlate.
+
+Rulează comanda de reproducere din confirmare într-o copie de lucru cu o cale scurtă, cu JDK 21, Maven și PowerShell 7. Selecțiile cu browser cer și Playwright Chromium. Ghidurile modulelor descriu mediile de testare și proprietățile de activare. [Execuție Shop](../../atf-test-practice-shop/docs/execution/README.md) · [Execuție AutoEx](../../atf-test-auto-ex/docs/execution/README.md) · [Publicare și verificare](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+
+<details>
+<summary><strong>Dovezi AutoEx anterioare</strong></summary>
+
+Rapoartele anterioare pentru [coș](autoex-cart.html) și [secțiunile expandabile locale](extent-disclosures.html) rămân disponibile împreună cu [registrul execuției](execution.json), [XML-ul coșului](autoex-cart-junit.xml) și [XML-ul inspecției](extent-disclosures-junit.xml).
+
+</details>

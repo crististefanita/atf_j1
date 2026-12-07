@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "selection": "shop-journey",
+  "source": "7f3c9ff990d5257aab6aac032d3fafa01ea22c23",
+  "runId": "8df23161-96bd-4ec1-8337-d07fc04555df",
+  "module": "atf-test-practice-shop",
+  "selector": "atf.shop.tests.e2e.ShopUiOnlySingleFlowPurchaseE2eTest",
+  "scope": "UI",
+  "environment": "https://practicesoftwaretesting.com",
+  "browser": "Playwright Chromium headed",
+  "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector 'atf.shop.tests.e2e.ShopUiOnlySingleFlowPurchaseE2eTest' -Dossier ../evidence-run -ReportDirectory 'artifacts/reports/ui' -MavenProperties '-Datf.practice.shop.e2e.enabled=true'",
+  "native": {
+    "path": "junit.xml",
+    "originalSha256": "cfffdf351e1e3907cf0160f9dabe2e6395b5d3fc78330c510626c22af3080b86",
+    "sha256": "503f4ff59f702eafd8b711a4fedb0b120f54c09abd4898dc8d54fe4f3b785f11",
+    "cases": 1
+  },
+  "extent": [
+    {
+      "path": "extent-1.html",
+      "sha256": "a27edd9160d87ba9f8592835dfd984b73a103eb3454470ca6dddb4aa5a6a9fc9",
+      "screenshots": 1
+    }
+  ],
+  "launchLogSha256": "27885654e84dd48aeede5779dff08e455d85820f489258673bee58eb5f1dbbc2"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "selection": "shop-component",
+  "source": "7f3c9ff990d5257aab6aac032d3fafa01ea22c23",
+  "runId": "6300893d-7659-4d2e-bb05-f03dffb0afd1",
+  "module": "atf-test-practice-shop",
+  "selector": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+  "scope": "component",
+  "environment": "local controlled component data",
+  "browser": null,
+  "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector 'atf.shop.tests.component.api.ShopOrderEvidenceComponentTest' -Dossier ../evidence-run -ReportDirectory 'target/publication/shop/component' -MavenProperties '-Datf.practice.api-report-directory=target/publication/shop'",
+  "native": {
+    "path": "junit.xml",
+    "originalSha256": "9cecba7d87acfd913756a36d261300de4a0b2b14aea8ef397e20b27af8a90029",
+    "sha256": "39d12a0cff05b205193ced21aacfa1f48af94a7f9a23c43c68da8053daec6033",
+    "cases": 15
+  },
+  "extent": [
+    {
+      "path": "extent-1.html",
+      "sha256": "9236cb06979450e1ae18607a0191f99b2f074506bd3932918c44b0eb522b94d1",
+      "screenshots": 0
+    }
+  ],
+  "launchLogSha256": "6a8e6c90d4b7c3e0b26257e8b6adca873fcdb8d513642432bab10fc03dcf0c87"
+}

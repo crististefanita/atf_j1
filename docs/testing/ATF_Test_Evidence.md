@@ -37,6 +37,42 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 - Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser.
 - Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
 
+<a id="consumer-publication"></a>
+## Publicarea dovezilor Shop și AutoEx
+
+[Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Contractele de publicare](../../atf-tests/tools/publication-selections.json) definesc clasele exacte, numărul de invocări, domeniul și dovezile Extent necesare.
+
+~~~mermaid
+flowchart LR
+    Run["Rulare selectată"] --> Receipt["Confirmarea lansării"]
+    Receipt --> Gate{"Calificată?"}
+    Gate -->|Trece| Index["Index public"]
+    Gate -->|Refuzată| Dossier["Dosar original"]
+~~~
+
+<details>
+<summary><strong>Legendă — publicarea dovezilor</strong></summary>
+
+- Confirmarea originală leagă revizia testată și ID-ul lansării de XML-ul Surefire și de fișierul Extent.
+- O selecție refuzată își păstrează dosarul și nu creează o intrare publică.
+
+</details>
+
+1. Rulează selecția existentă cu [utilitarul de colectare](../../atf-tests/tools/selection-evidence.ps1). Păstrează în dosar XML-ul Surefire original, jurnalul lansării și Extent HTML.
+2. Pregătește selecția cu [verificarea de publicare](../../atf-tests/tools/publication-evidence.ps1). Proiecția JUnit publică păstrează identitățile și verdictele cazurilor. HTML-ul își păstrează conținutul original.
+3. Deschide raportul pregătit într-un browser. Extinde până la ultima comparație, inspectează captura din pasul aplicabil și confruntă fișierele descărcate cu confirmarea publică. Leagă directorul verificat din index.
+
+<details>
+<summary><strong>Pregătirea și verificarea unei selecții de consumator</strong></summary>
+
+~~~powershell
+./atf-tests/tools/publication-evidence.tests.ps1
+./atf-tests/tools/publication-evidence.ps1 -Selection shop-component -Dossier ../evidence-shop-component -Stage ../publish-shop-component
+./atf-tests/tools/publication-evidence.ps1 -Verify ../publish-shop-component
+~~~
+
+</details>
+
 ## Inspecția secțiunilor expandabile
 
 1. Corelează scopul lansării și identitatea selecțiilor cu rezultatul JUnit. Include invocarea parametrizată când se aplică.

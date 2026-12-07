@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "selection": "autoex-report-inspection",
+  "source": "c9143a6453fcee193a2354992add9c8e1889753f",
+  "runId": "a7910110-9f90-4b32-a7a6-bf604b00153a",
+  "module": "atf-test-auto-ex",
+  "selector": "atf.autoex.tests.e2e.reporting.AutoExCatalogReportPresentationE2eTest",
+  "scope": "local report UI",
+  "environment": "local report with controlled catalog data",
+  "browser": "Playwright Chromium headless",
+  "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector 'atf.autoex.tests.e2e.reporting.AutoExCatalogReportPresentationE2eTest' -Dossier ../evidence-run -ReportDirectory 'target/p' -MavenProperties '-Datf.test.reportDirectory=../target/p'",
+  "native": {
+    "path": "junit.xml",
+    "originalSha256": "92fc71aa4ddf53f6a0d8ef4b10f7356f910e08a05756745ee3865fcd5335b722",
+    "sha256": "e52d1c4801ac6a88e917d937420d36ea5923b39ec36988b642c05d8ca6306c9d",
+    "cases": 1
+  },
+  "extent": [
+    {
+      "path": "extent-1.html",
+      "sha256": "573c98bbde897c1013233d3e2456a4fd3b5a95492fdbdb7f530c2c68e2b1b4bf",
+      "screenshots": 0
+    }
+  ],
+  "launchLogSha256": "2bbb5a251ed3669c812f4dda7373112e165be3aaa99c49659ed8d4916e723a5c"
+}
