@@ -37,6 +37,42 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 - The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction.
 - The raw launch log and original XML are execution inputs retained in the working dossier.
 
+<a id="consumer-publication"></a>
+## Publish Shop and AutoEx evidence
+
+The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [publication contracts](../../atf-tests/tools/publication-selections.json) define the exact classes, invocation counts, scope and required Extent evidence.
+
+~~~mermaid
+flowchart LR
+    Run["Selected run"] --> Receipt["Launch receipt"]
+    Receipt --> Gate{"Qualifies?"}
+    Gate -->|Pass| Index["Public index"]
+    Gate -->|Refused| Dossier["Original dossier"]
+~~~
+
+<details>
+<summary><strong>Legend — evidence publication</strong></summary>
+
+- The original receipt binds the tested revision and run ID to Surefire XML and the Extent bytes.
+- A refused selection retains its dossier and creates no public entry.
+
+</details>
+
+1. Run the existing test selection with the [receipt collector](../../atf-tests/tools/selection-evidence.ps1). Keep the original Surefire XML, launch log and Extent HTML in the dossier.
+2. Stage the selection with the [publication gate](../../atf-tests/tools/publication-evidence.ps1). The public JUnit projection keeps case identities and verdicts. The HTML retains its original bytes.
+3. Open the staged report in a browser. Expand through the last comparison, inspect the capture from the applicable step and verify the downloaded files against the public receipt. Link the verified directory from the index.
+
+<details>
+<summary><strong>Stage and verify a consumer selection</strong></summary>
+
+~~~powershell
+./atf-tests/tools/publication-evidence.tests.ps1
+./atf-tests/tools/publication-evidence.ps1 -Selection shop-component -Dossier ../evidence-shop-component -Stage ../publish-shop-component
+./atf-tests/tools/publication-evidence.ps1 -Verify ../publish-shop-component
+~~~
+
+</details>
+
 ## Inspect drill-down
 
 1. Match the launch scope and selected identities to the JUnit result. Include the parameterized invocation when applicable.

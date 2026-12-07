@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "selection": "autoex-component",
+  "source": "c9143a6453fcee193a2354992add9c8e1889753f",
+  "runId": "5776c841-4d71-4d57-9d9f-1762e901e744",
+  "module": "atf-test-auto-ex",
+  "selector": "atf.autoex.tests.component.journey.AutoExPurchaseBusinessComponentTest",
+  "scope": "component",
+  "environment": "local controlled component data",
+  "browser": null,
+  "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector 'atf.autoex.tests.component.journey.AutoExPurchaseBusinessComponentTest' -Dossier ../evidence-run -ReportDirectory 'target/publication/autoex-component' -MavenProperties '-Datf.autoex.component.report-directory=target/publication/autoex-component'",
+  "native": {
+    "path": "junit.xml",
+    "originalSha256": "4de20663bd83f13e36e72a2c15f35951ffdc0a7b6d3e8cb65742e6f20e4940a5",
+    "sha256": "4820decc547512d5804682c75393d4b79abc4a89d7bb32e9912b3876f55e2b4e",
+    "cases": 18
+  },
+  "extent": [
+    {
+      "path": "extent-1.html",
+      "sha256": "e95db095d7e599ac6066943c719ba27d11899a64d3ed25b2e4a0dfddf5efc36a",
+      "screenshots": 0
+    }
+  ],
+  "launchLogSha256": "55619d4fe3e9033f7c4bc0548f87c68d3d74dce312cea4e8040535bad4f18c59"
+}

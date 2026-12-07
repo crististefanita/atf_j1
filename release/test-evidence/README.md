@@ -1,22 +1,38 @@
-# J1 test evidence
+# Shop and AutoEx test evidence
 
 ## At a glance
 
-Two E2E checks ran with JUnit 5 and headless Playwright Chromium. Both passed with zero errors and zero skipped tests. The EN and RO editions mirror the same evidence from the [tested revision](https://github.com/crististefanita/atf_j1/commit/97bcb69ebe0c889ea86256a6af95ff1cd3c345a3).
+Each row links one qualified Surefire selection to its original Extent HTML and public JUnit projection. EN and RO publish identical artifacts. The receipt pins the tested commit, launch ID, selector and SHA-256 digests.
 
-| Check | Scope | Extent | JUnit receipt |
-|---|---|---|---|
-| AutoEx cart | Public store, recalculation and product removal | [HTML](autoex-cart.html) | [XML](autoex-cart-junit.xml) |
-| Extent assertions | Local browser, controlled catalog data | [HTML](extent-disclosures.html) | [XML](extent-disclosures-junit.xml) |
+## Practice Shop
 
-Use **Download raw** on the HTML file and open it in a browser. The report embeds its images and presentation assets.
+| Selection | Channel and environment | Native result | Evidence |
+| --- | --- | --- | --- |
+| Order evidence | Component · controlled API data | 15 passed | [Extent](shop-component/extent-1.html) · [JUnit](shop-component/junit.xml) · [Receipt](shop-component/receipt.json) |
+| Guest purchase | UI · public demo store, Chromium headed | 1 passed | [Extent](shop-journey/extent-1.html) · [JUnit](shop-journey/junit.xml) · [Receipt](shop-journey/receipt.json) |
 
-The [execution record](execution.json) binds the native selection, reports and hashes. The public JUnit XML retains test identities and outcomes. Host properties and console streams are omitted.
+The complete `ShopComponentSuite` requires its own passing run with the original 1,100 ms observation limit. Follow the [open suite finding](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) for the diagnostic and closure criteria.
 
-## Reproduce
+## Automation Exercise
 
-Run from the repository root with JDK 21, Maven and Playwright Chromium installed. The cart uses a guest session and needs access to the Automation Exercise store. The [testing strategy](../../docs/testing/ATF_TestingStrategy.md) lists the other selections.
+| Selection | Channel and environment | Native result | Evidence |
+| --- | --- | --- | --- |
+| Purchase business assertions | Component · controlled data | 18 passed | [Extent](autoex-component/extent-1.html) · [JUnit](autoex-component/junit.xml) · [Receipt](autoex-component/receipt.json) |
+| Cart recalculation and removal | UI · public demo store, Chromium headless | 1 passed | [Extent](autoex-cart/extent-1.html) · [JUnit](autoex-cart/junit.xml) · [Receipt](autoex-cart/receipt.json) |
+| Purchase and account cleanup | UI · public demo store, Chromium headless | 1 passed | [Extent](autoex-purchase/extent-1.html) · [JUnit](autoex-purchase/junit.xml) · [Receipt](autoex-purchase/receipt.json) |
+| Catalog report inspection | Local report UI · controlled catalog data, Chromium headless | 1 passed | [Extent](autoex-report-inspection/extent-1.html) · [JUnit](autoex-report-inspection/junit.xml) · [Receipt](autoex-report-inspection/receipt.json) |
 
-~~~powershell
-mvn -B -ntp -pl atf-test-auto-ex -am "-Dtest=AutoExCartUiE2eTest#recalculatesAndRemovesCartProduct,AutoExCatalogReportPresentationE2eTest" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
-~~~
+The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) remains under monitoring.
+
+## Read and reproduce
+
+Use **Download raw** on the Extent HTML and open it locally. Select the scenario, open its steps and compare expected and actual values. Browser journeys retain the captures published by the selected case. Local report inspection uses controlled catalog data.
+
+Run the receipt’s reproduction command from a short staged checkout with JDK 21, Maven and PowerShell 7. The browser selections also need Playwright Chromium. The module guides describe the test environments and opt-ins. [Shop execution](../../atf-test-practice-shop/docs/execution/README.md) · [AutoEx execution](../../atf-test-auto-ex/docs/execution/README.md) · [Publication and verification](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+
+<details>
+<summary><strong>Earlier AutoEx evidence</strong></summary>
+
+The [previous cart](autoex-cart.html) and [local disclosure](extent-disclosures.html) reports remain available with their [execution record](execution.json), [cart XML](autoex-cart-junit.xml) and [disclosure XML](extent-disclosures-junit.xml).
+
+</details>

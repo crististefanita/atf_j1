@@ -113,8 +113,11 @@ if ($explicitReports) {
     }
 } else {
     foreach ($line in Get-Content -LiteralPath $log) {
-        if ($line -match '^\s*Extent report: (?<report>[^\r\n]+\.html)\s*$') {
-            Copy-Extent $Matches.report.Trim()
+        if ($line -match '^\s*(?<console>\[ATF\]\s+)?Extent report: (?<report>[^\r\n]+\.html)\s*$') {
+            $report = $Matches.report.Trim()
+            $normalize = $Matches.ContainsKey('console')
+            Copy-Extent $report
+            if ($normalize) { Add-Content -LiteralPath $log -Value "Extent report: $report" }
         }
     }
 }

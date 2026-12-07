@@ -1,0 +1,135 @@
+{
+  "shop-component": {
+    "module": "atf-test-practice-shop",
+    "selector": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+    "scope": "component",
+    "environment": "local controlled component data",
+    "browser": null,
+    "cases": 15,
+    "reportRoot": "ShopOrderEvidenceComponentTest",
+    "views": 1,
+    "minimumCaptures": 0,
+    "markers": [
+      "Component assertions",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "component": true,
+    "variantTitles": [
+      "/invoices/guest · SUCCESS",
+      "/invoices/guest · FIRST_500",
+      "/invoices/guest · OLD_THEN_500",
+      "/invoices/guest · CURRENT_201_THEN_500",
+      "/invoices/guest · TRANSPORT_FAILED",
+      "/invoices/guest · OLD_THEN_MISSING",
+      "/invoices/guest · UNRELATED",
+      "/invoices · SUCCESS",
+      "/invoices · FIRST_500",
+      "/invoices · OLD_THEN_500",
+      "/invoices · CURRENT_201_THEN_500",
+      "/invoices · TRANSPORT_FAILED",
+      "/invoices · OLD_THEN_MISSING",
+      "/invoices · UNRELATED"
+    ],
+    "reportDirectory": "target/publication/shop/component",
+    "property": "-Datf.practice.api-report-directory=target/publication/shop"
+  },
+  "shop-journey": {
+    "module": "atf-test-practice-shop",
+    "selector": "atf.shop.tests.e2e.ShopUiOnlySingleFlowPurchaseE2eTest",
+    "scope": "UI",
+    "environment": "https://practicesoftwaretesting.com",
+    "browser": "Playwright Chromium headed",
+    "cases": 1,
+    "reportRoot": "ShopUiOnlySingleFlowPurchaseE2eTest",
+    "views": 1,
+    "minimumCaptures": 1,
+    "markers": [
+      "configuredGuestCompletesOneUiOnlyFlow",
+      "https://practicesoftwaretesting.com",
+      "Thanks for your order!",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "reportDirectory": "artifacts/reports/ui",
+    "property": "-Datf.practice.shop.e2e.enabled=true"
+  },
+  "autoex-component": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.component.journey.AutoExPurchaseBusinessComponentTest",
+    "scope": "component",
+    "environment": "local controlled component data",
+    "browser": null,
+    "cases": 18,
+    "reportRoot": "AutoExPurchaseBusinessComponentTest",
+    "views": 1,
+    "minimumCaptures": 0,
+    "markers": [
+      "Component assertions",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "component": true,
+    "reportDirectory": "target/publication/autoex-component",
+    "property": "-Datf.autoex.component.report-directory=target/publication/autoex-component"
+  },
+  "autoex-cart": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.e2e.AutoExCartUiE2eTest#recalculatesAndRemovesCartProduct",
+    "scope": "UI",
+    "environment": "https://automationexercise.com",
+    "browser": "Playwright Chromium headless",
+    "cases": 1,
+    "reportRoot": "AutoExCartUiE2eTest",
+    "views": 1,
+    "minimumCaptures": 1,
+    "markers": [
+      "recalculatesAndRemovesCartProduct",
+      "https://automationexercise.com",
+      "Blue Top",
+      "THEN removing the selected product leaves the cart empty",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "reportDirectory": "artifacts/reports/ui/auto-ex",
+    "property": "-Datf.autoex.e2e.enabled=true"
+  },
+  "autoex-purchase": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.e2e.AutoExPurchaseUiFinalScreenshotE2eTest",
+    "scope": "UI",
+    "environment": "https://automationexercise.com",
+    "browser": "Playwright Chromium headless",
+    "cases": 1,
+    "reportRoot": "AutoExPurchaseUiFinalScreenshotE2eTest",
+    "views": 1,
+    "minimumCaptures": 1,
+    "markers": [
+      "completesPurchaseWithOneFinalScreenshot",
+      "https://automationexercise.com",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "reportDirectory": "artifacts/reports/ui/auto-ex",
+    "property": "-Datf.autoex.e2e.enabled=true"
+  },
+  "autoex-report-inspection": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.e2e.reporting.AutoExCatalogReportPresentationE2eTest",
+    "scope": "local report UI",
+    "environment": "local report with controlled catalog data",
+    "browser": "Playwright Chromium headless",
+    "cases": 1,
+    "reportRoot": "CatalogApiCorrelation",
+    "views": 1,
+    "minimumCaptures": 0,
+    "markers": [
+      "API assertions",
+      "Catalog result count",
+      "EXPECTED",
+      "ACTUAL"
+    ],
+    "reportDirectory": "target/p",
+    "property": "-Datf.test.reportDirectory=../target/p"
+  }
+}
