@@ -2,35 +2,44 @@
 
 ## At a glance
 
-Each row links one qualified Surefire selection to its original Extent HTML and public JUnit projection. EN and RO publish identical artifacts. The receipt pins the tested commit, launch ID, selector and SHA-256 digests.
+Use **Download raw** on the HTML and open it locally. In **Tests**, choose the scenario, open **TEST BODY** and follow the starting point in the table.
 
 ## Practice Shop
 
-| Selection | Channel and environment | Native result | Evidence |
-| --- | --- | --- | --- |
-| Order evidence | Component · simulated API observations | 15 passed | [Extent](shop-component/extent-1.html) · [JUnit](shop-component/junit.xml) · [Receipt](shop-component/receipt.json) |
-| Guest purchase | UI · public demo store, Chromium headed | 1 passed | [Extent](shop-journey/extent-1.html) · [JUnit](shop-journey/junit.xml) · [Receipt](shop-journey/receipt.json) |
+| HTML report | Where to start | Result |
+| --- | --- | --- |
+| [Order evidence](shop-component/extent-1.html) | Simulated API observations. Open `Order evidence` for `/invoices/guest · OLD_THEN_500` to see why the current failure was selected. | 15 passed |
+| [Guest purchase](shop-journey/extent-1.html) | Live store. In `UI validation`, find the `Order confirmation` comparison with the invoice number and open the capture. | 1 passed |
 
-The complete `ShopComponentSuite` requires its own passing run with the original 1,100 ms observation limit. Follow the [open suite finding](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) for the diagnostic and closure criteria.
+The full `ShopComponentSuite` requires a separate passing run at the 1,100 ms observation limit. [Open suite finding](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25)
 
 ## Automation Exercise
 
-| Selection | Channel and environment | Native result | Evidence |
-| --- | --- | --- | --- |
-| Purchase business assertions | Component · controlled data and one local Chromium fixture | 18 passed | [Extent](autoex-component/extent-1.html) · [JUnit](autoex-component/junit.xml) · [Receipt](autoex-component/receipt.json) |
-| Cart recalculation and removal | UI · public demo store, Chromium headless | 1 passed | [Extent](autoex-cart/extent-1.html) · [JUnit](autoex-cart/junit.xml) · [Receipt](autoex-cart/receipt.json) |
-| Purchase and account cleanup | UI · public demo store, Chromium headless | 1 passed | [Extent](autoex-purchase/extent-1.html) · [JUnit](autoex-purchase/junit.xml) · [Receipt](autoex-purchase/receipt.json) |
-| Catalog report inspection | Local report UI · controlled catalog data, Chromium headless | 1 passed | [Extent](autoex-report-inspection/extent-1.html) · [JUnit](autoex-report-inspection/junit.xml) · [Receipt](autoex-report-inspection/receipt.json) |
+| HTML report | Where to start | Result |
+| --- | --- | --- |
+| [Purchase rules](autoex-component/extent-1.html) | Controlled inputs and a local cart fixture. In `[3] Quantity`, open `Purchase evidence` to see the expected quantity, the observed quantity and the verdict. | 18 passed |
+| [Cart recalculation and removal](autoex-cart/extent-1.html) | Live store. Follow `Quantity` and `Line total` before and after the second addition, then open the `Empty cart` check and its capture. | 1 passed |
+| [Purchase and account cleanup](autoex-purchase/extent-1.html) | Live store. In `UI validation`, read `Order confirmation`, `Invoice amount` and `Account cleanup`. The capture shows the return to the store after cleanup. | 1 passed |
+| [Catalog report inspection](autoex-report-inspection/extent-1.html) | Local report with controlled data. Open `GET /api/productsList — Exchange 2` and expand `API assertions` for the selected comparison. | 1 passed |
 
 The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) remains under monitoring.
 
-## Read and reproduce
+<details>
+<summary><strong>Run files and reproduction</strong></summary>
 
-- Use **Download raw** on the Extent HTML and open it locally. Select the scenario, open its steps and compare expected and actual values.
-- Browser journeys retain the captures published by the selected case. Local report inspection uses controlled catalog data.
-- Under TEST BODY, open **Order evidence** for Shop or **Purchase evidence** for AutoEx. Read the inputs and observations alongside the verdicts in Component assertions.
-- For each selection, check out the receipt's `source` in clean staging with a short path. Run its reproduction command with a fresh external `-Dossier` path.
+| Selection | JUnit | Run receipt |
+| --- | --- | --- |
+| Order evidence | [XML](shop-component/junit.xml) | [JSON](shop-component/receipt.json) |
+| Guest purchase | [XML](shop-journey/junit.xml) | [JSON](shop-journey/receipt.json) |
+| Purchase rules | [XML](autoex-component/junit.xml) | [JSON](autoex-component/receipt.json) |
+| Cart recalculation and removal | [XML](autoex-cart/junit.xml) | [JSON](autoex-cart/receipt.json) |
+| Purchase and account cleanup | [XML](autoex-purchase/junit.xml) | [JSON](autoex-purchase/receipt.json) |
+| Catalog report inspection | [XML](autoex-report-inspection/junit.xml) | [JSON](autoex-report-inspection/receipt.json) |
+
+- Check out the `source` in the run receipt and execute its reproduction command in clean staging with a short path and a fresh external `-Dossier`.
 - Use JDK 21, Maven and PowerShell 7. Browser selections also require Playwright Chromium. [Shop execution](../../atf-test-practice-shop/docs/execution/README.md) · [AutoEx execution](../../atf-test-auto-ex/docs/execution/README.md) · [Publication and verification](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+
+</details>
 
 <details>
 <summary><strong>Earlier AutoEx evidence</strong></summary>
