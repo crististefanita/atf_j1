@@ -10,6 +10,9 @@ import atf.shop.support.api.ShopApiNetworkJournal;
 import atf.shop.support.api.validation.ShopApiValidationResult;
 import atf.shop.support.validation.ShopOrderExpectation;
 import atf.shop.tests.support.ShopComponentTest;
+import atf.testkit.assertions.ComponentAuditObservation;
+import atf.testkit.assertions.ComponentAuditObservation.Field;
+import atf.testkit.assertions.RecordedAssertions;
 import atf.ui.config.UiNetworkInspectionConfiguration;
 import atf.ui.network.UiNetworkCapturePolicy;
 import atf.ui.network.UiNetworkInspector;
@@ -20,6 +23,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -30,6 +34,8 @@ import static atf.testkit.assertions.AuditedAssertions.assertTrue;
 
 @ShopComponentTest
 class ShopOrderEvidenceComponentTest {
+    private static final String AUDIT = "Order evidence";
+
     private final Map<ShopApiNetworkJournal, UiNetworkInspector> captures = new java.util.IdentityHashMap<>();
     @org.junit.jupiter.api.AfterEach void closeCaptures() { captures.values().forEach(UiNetworkInspector::close); }
     private static final ShopOrderExpectation EXPECTED = ShopOrderExpectation.fromUi("12.01", 2);
@@ -38,7 +44,7 @@ class ShopOrderEvidenceComponentTest {
 
     @ParameterizedTest(name = "{0} · {1}")
     @MethodSource("cases")
-    void selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String route, OrderCase variant) {
+    void selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String route, OrderCase variant, RecordedAssertions audit) {
         var journal = journal("order");
         long fence = 0;
         if (variant.previous) {
@@ -61,7 +67,17 @@ class ShopOrderEvidenceComponentTest {
         var evidence = journal.evidence(ShopApiCheckpoint.ORDER);
         var projection = ShopApiValidationResult.order(evidence, checks).reportingEvidence();
 
-        assertEquals(variant == OrderCase.SUCCESS ? AtfReportStatus.PASS : AtfReportStatus.FAIL, projection.status());
+        String selected = evidence.isEmpty() ? "None" : "%s (sequence %d)"
+                .formatted(evidence.getFirst().response().statusLabel(), evidence.getFirst().trace().sequence());
+        observe(audit, List.of(
+                new Field("Purpose", variant.purpose),
+                new Field("Input", "Simulated POST observations for " + route),
+                new Field("Ignore observations through sequence", Long.toString(fence)),
+                new Field("Selected response", selected),
+                new Field("Order evidence verdict", projection.status().name())), checks);
+
+        assertEquals(variant == OrderCase.SUCCESS ? AtfReportStatus.PASS : AtfReportStatus.FAIL,
+                projection.status(), "Order evidence verdict for the selected response");
         assertEquals(5, checks.size(), "Order value and trace checks remain intact");
         assertTrue(checks.stream().noneMatch(row -> row.expected().isBlank()), "Missing API values must leave an explicit expected criterion");
         if (variant == OrderCase.OLD_THEN_MISSING || variant == OrderCase.UNRELATED) {
@@ -85,7 +101,7 @@ class ShopOrderEvidenceComponentTest {
     }
 
     @Test
-    void clearingOrderDoesNotClearAPaymentSiblingAndDisabledApiNeverWaitsOnPage() {
+    void clearingOrderDoesNotClearAPaymentSiblingAndDisabledApiNeverWaitsOnPage(RecordedAssertions audit) {
         var journal = journal("order,payment");
         capture(journal, ShopApiRoutes.PAYMENT_CHECK, 200, "{\"message\":\"Payment was successful\"}");
         journal.paymentConfirmed(0, "Cash on Delivery");
@@ -95,6 +111,12 @@ class ShopOrderEvidenceComponentTest {
         long fence = journal.sequenceMarker();
         var checks = journal.orderCreated(fence, CONFIRMATION, EXPECTED);
 
+        observe(audit, List.of(
+                new Field("Purpose", "Clear the stale order while retaining the payment checkpoint"),
+                new Field("Input", "Simulated POST observations for /payment/check and /invoices/guest"),
+                new Field("Ignore order observations through sequence", Long.toString(fence)),
+                new Field("Payment responses retained", Integer.toString(journal.evidence(ShopApiCheckpoint.PAYMENT).size())),
+                new Field("Order responses retained", Integer.toString(journal.evidence(ShopApiCheckpoint.ORDER).size()))), checks);
         assertEquals(payment, journal.evidence(ShopApiCheckpoint.PAYMENT), "Sibling selection is immutable");
         assertTrue(journal.evidence(ShopApiCheckpoint.ORDER).isEmpty());
         assertEquals(AtfReportStatus.FAIL, ShopApiValidationResult.order(List.of(), checks).reportingEvidence().status());
@@ -103,11 +125,31 @@ class ShopOrderEvidenceComponentTest {
         assertTrue(disabled.selectedEvidence().isEmpty());
     }
 
+    private static void observe(RecordedAssertions audit, List<Field> context, List<AtfAssertion> checks) {
+        var fields = new ArrayList<>(context);
+        for (var check : checks) {
+            fields.add(new Field(check.name(), "Expected: %s | Observed: %s | Business verdict: %s"
+                    .formatted(check.expected(), check.actual(), check.passed() ? "ACCEPT" : "REJECT")));
+        }
+        audit.observe(new ComponentAuditObservation(AUDIT, fields));
+    }
+
     enum OrderCase {
-        SUCCESS(false), FIRST_500(false), OLD_THEN_500(true), CURRENT_201_THEN_500(false),
-        TRANSPORT_FAILED(true), OLD_THEN_MISSING(true), UNRELATED(true);
+        SUCCESS(false, "Select the current 201 response for the order"),
+        FIRST_500(false, "Retain the first failed response as order evidence"),
+        OLD_THEN_500(true, "Select the current failure after a previous success"),
+        CURRENT_201_THEN_500(false, "Select the latest response when the current request is repeated"),
+        TRANSPORT_FAILED(true, "Retain the current transport failure after a previous success"),
+        OLD_THEN_MISSING(true, "Clear the previous success when no current response exists"),
+        UNRELATED(true, "Exclude the payment response from order evidence");
+
         final boolean previous;
-        OrderCase(boolean previous) { this.previous = previous; }
+        final String purpose;
+
+        OrderCase(boolean previous, String purpose) {
+            this.previous = previous;
+            this.purpose = purpose;
+        }
     }
 
     private static ShopApiNetworkJournal journal(String checkpoints) {
@@ -127,4 +169,3 @@ class ShopOrderEvidenceComponentTest {
         assertTrue(inspector.capture(observed.withRequestIdentity(inspector.requestStarted())).isPresent(), "The controlled observation reaches the public subscription");
     }
 }
-
