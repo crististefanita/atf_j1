@@ -81,6 +81,22 @@ function New-PublicNativeEvidence($Cases) {
     ,([Text.Encoding]::UTF8.GetBytes($document.OuterXml + [char]10))
 }
 
+function Assert-ComponentCaseContext([string]$CaseHtml, [string]$Title) {
+    $phases = [regex]::Matches($CaseHtml, '(?is)<a class="node "[^>]*><span>(TEST BODY|TEARDOWN)</span></a>')
+    $bodies = @($phases | Where-Object { $_.Groups[1].Value -ceq 'TEST BODY' })
+    if ($bodies.Count -ne 1) { throw 'Component evidence must identify one TEST BODY.' }
+    $start = $bodies[0].Index
+    $teardown = $phases | Where-Object { $_.Index -gt $start -and $_.Groups[1].Value -ceq 'TEARDOWN' } | Select-Object -First 1
+    $end = if ($teardown) { $teardown.Index } else { $CaseHtml.Length }
+    $body = $CaseHtml.Substring($start, $end - $start)
+    $observations = [regex]::Matches($body, '(?is)<details\b[^>]*\bclass="[^"]*\batf-observation-evidence\b[^"]*"[^>]*>\s*<summary\b[^>]*>(.*?)</summary>(.*?)</details>')
+    $qualified = @($observations | Where-Object {
+        ([regex]::Replace($_.Groups[1].Value, '<[^>]+>', '').Trim()) -ceq $Title -and
+        $_.Groups[2].Value -match '(?is)<td\b[^>]*>\s*(?!<)[^<>]+'
+    })
+    if ($qualified.Count -ne 1) { throw "Expected one populated $Title disclosure in this component TEST BODY." }
+}
+
 function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
     $html = [Text.UTF8Encoding]::new($false, $true).GetString($Bytes)
     if (!$html.Contains('data-atf-inline="spark-style.css"')) { throw 'Expected an original Extent Spark report.' }
@@ -104,7 +120,7 @@ function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
     }
     if ($Contract.component) {
         $nodes = [regex]::Matches($body, '(?is)<div class="card-header">\s*<div class="card-toolbar node-info">.*?<span class="badge ([a-z]+)-bg log [^"]*">[^<]+</span>.*?<a class="node " id="\d+"><span>(.*?)</span>')
-        $scenarios = @($nodes | Where-Object { $_.Groups[2].Value -notin 'TEST BODY','SETUP','TEARDOWN','Component assertions' })
+        $scenarios = @($nodes | Where-Object { $_.Groups[2].Value -notin 'TEST BODY','SETUP','TEARDOWN','Component assertions',$Contract.auditContext })
         $assertions = @($nodes | Where-Object { $_.Groups[2].Value -ceq 'Component assertions' })
         if ($scenarios.Count -ne $Cases.Count -or $assertions.Count -ne $Cases.Count) {
             throw 'Extent component invocation or assertion inventory differs.'
@@ -117,10 +133,16 @@ function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
                 $expected = if ($Contract.variantTitles) { $Contract.variantTitles[$variant - 1] } else { "[$variant] " }
                 $matchesTitle = $expected -and $title.StartsWith($expected, [StringComparison]::Ordinal)
             } else {
-                $matchesTitle = (($name -creplace '\(.*$', '') + '()') -ceq $title
+                $expectedTitle = if ($Contract.auditContext) { $name } else { ($name -creplace '\(.*$', '') + '()' }
+                $matchesTitle = $expectedTitle -ceq $title
             }
             if (!$matchesTitle -or $scenarios[$caseIndex].Groups[1].Value -cne 'pass') {
                 throw "Extent invocation identity or verdict differs at position $($caseIndex + 1)."
+            }
+            if ($Contract.auditContext) {
+                $start = $scenarios[$caseIndex].Index
+                $end = if ($caseIndex + 1 -lt $scenarios.Count) { $scenarios[$caseIndex + 1].Index } else {$body.Length}
+                Assert-ComponentCaseContext ($body.Substring($start, $end - $start)) $Contract.auditContext
             }
         }
     }

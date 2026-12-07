@@ -72,3 +72,18 @@ Assert-Refusal 'foreign screenshot reference' 'outside its inline evidence' {
 Assert-Refusal 'private metadata' 'private metadata' {
     Assert-ExtentEvidence (Bytes ($shopHtml + '<p>C:\Users\private\fixture.txt</p>')) $shop
 }
+
+
+$body = '<a class="node " id="1"><span>TEST BODY</span></a>'
+$teardown = '<a class="node " id="2"><span>TEARDOWN</span></a>'
+$context = '<details class="step-detail atf-observation-evidence"><summary><span class="se-title">Purchase evidence</span></summary><table><tr><td>Observed input</td></tr></table></details>'
+Assert-ComponentCaseContext ($body + $context + $teardown) 'Purchase evidence'
+Assert-Refusal 'component context copied to teardown' 'disclosure in this component TEST BODY' {
+    Assert-ComponentCaseContext ($body + $teardown + $context) 'Purchase evidence'
+}
+Assert-Refusal 'component context without observed fields' 'disclosure in this component TEST BODY' {
+    Assert-ComponentCaseContext ($body + $context.Replace('<td>Observed input</td>', '')) 'Purchase evidence'
+}
+Assert-Refusal 'missing component context in one invocation' 'disclosure in this component TEST BODY' {
+    Assert-ComponentCaseContext ($body + $teardown) 'Purchase evidence'
+}

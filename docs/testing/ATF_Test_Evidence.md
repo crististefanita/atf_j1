@@ -76,7 +76,7 @@ flowchart LR
 ## Inspect drill-down
 
 1. Match the launch scope and selected identities to the JUnit result. Include the parameterized invocation when applicable.
-2. Open the scenario and relevant step. For a component, expand `Component assertions`. For API evidence, inspect the request, response and execution groups that the invocation actually published.
+2. Open the scenario and relevant step. For a component, expand `Component assertions` and the case evidence in TEST BODY. For API evidence, inspect the request, response and execution groups that the invocation actually published.
 3. Compare the verdict and the expected and observed values. When interaction is in scope, expand through the final expected row, close the parent and reopen it to check the declared descendant behavior.
 4. Record the actual artifact and the exercised scope. Treat skipped cases, fallback output and incomplete inspection as separate observations.
 
