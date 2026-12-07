@@ -1,0 +1,58 @@
+{
+  "source": {
+    "branch": "main",
+    "commit": "97bcb69ebe0c889ea86256a6af95ff1cd3c345a3"
+  },
+  "reproduction": "mvn -B -ntp -pl atf-test-auto-ex -am \"-Dtest=AutoExCartUiE2eTest#recalculatesAndRemovesCartProduct,AutoExCatalogReportPresentationE2eTest\" \"-Datf.autoex.e2e.enabled=true\" \"-Dsurefire.failIfNoSpecifiedTests=false\" test",
+  "runner": "Maven Surefire / JUnit 5",
+  "browser": "Playwright Chromium headless",
+  "publication": "JUnit case identities and counters preserved. Environment properties and console streams excluded.",
+  "results": [
+    {
+      "scenario": "autoex-cart",
+      "scope": "public-store-ui",
+      "kind": "E2E",
+      "nativeJUnit": "autoex-cart-junit.xml",
+      "extent": "autoex-cart.html",
+      "junit": {
+        "testClass": "atf.autoex.tests.e2e.AutoExCartUiE2eTest",
+        "testMethod": "recalculatesAndRemovesCartProduct(AutoExE2eRun)",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "nativeXmlSha256": "bcf650513abe81939ee3824304052f207048b7a99e389a07083c93bac76e2754",
+        "publishedXmlSha256": "ba85f95d867f34324854dce5c4db0d40bb2af4d846c586996313e4fa9ce10962",
+        "completedAtUtc": "2026-12-07T06:47:39.052876+00:00"
+      },
+      "report": {
+        "sha256": "26cc5121adeea0b2f1978cb468eb579697e4769678b774c9ade290d4cb7f8d1e",
+        "imageCount": 10,
+        "externalPresentationAssets": []
+      }
+    },
+    {
+      "scenario": "extent-disclosures",
+      "scope": "local-report-ui-with-controlled-catalog-evidence",
+      "kind": "E2E",
+      "nativeJUnit": "extent-disclosures-junit.xml",
+      "extent": "extent-disclosures.html",
+      "junit": {
+        "testClass": "atf.autoex.tests.e2e.reporting.AutoExCatalogReportPresentationE2eTest",
+        "testMethod": "selectedCatalogAssertionAndRequestDetailsExpandInExtent",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "nativeXmlSha256": "9e3e393c017a39d07084d9f8253bd83960ca3765d230dfcc65ea58eddf2926fa",
+        "publishedXmlSha256": "e0c7b0be3145b2546ae1738a531d167ff8305e95fd8ec944ed608360929e0802",
+        "completedAtUtc": "2026-12-07T06:48:38.291777+00:00"
+      },
+      "report": {
+        "sha256": "25ba9eb930346ff461ac1026c1bbcce97d13f51d5956b3e54aac0f255f03ee22",
+        "imageCount": 4,
+        "externalPresentationAssets": []
+      }
+    }
+  ]
+}
