@@ -183,6 +183,7 @@ flowchart LR
 |---|---|
 | Cum sunt compuse modulele și adaptoarele de dovezi? | [Arhitectură](docs/architecture/ATF_Architecture.md) |
 | Cum aleg testul și dovezile potrivite? | [Strategia de testare](docs/testing/ATF_TestingStrategy.md) |
+| Unde sunt rezultatele publicate? | [Dovezi Shop și AutoEx](release/test-evidence/README.md) |
 | Ce reguli de raportare și aserțiuni se aplică? | [Contract de raportare](docs/reporting/ATF_Reporting_Contract.md) · [Ghid de testare](docs/execution/ATF_Testing_Guide.md) |
 | Cum trebuie să evolueze codul și ghidurile? | [Practici de cod](docs/practices/README_Atf_CodeBestPractices.md) · [Practici de documentație](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Unde sunt ghidurile detaliate și lacunele rămase? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |

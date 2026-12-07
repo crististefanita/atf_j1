@@ -4,6 +4,21 @@
 
 Registrul păstrează doar problemele deschise și criteriile lor de închidere. Contractele stabile aparțin ghidurilor și testelor locale.
 
+<a id="j1-public-evidence-binding"></a>
+
+## J1-PUBLIC-EVIDENCE-BINDING — P1
+
+**Responsabil:** J1, verificarea dovezilor publice. [Selecțiile publicate pentru Shop și AutoEx](../../release/test-evidence/README.md) își păstrează perimetrul.
+
+- Pe copii ale dosarului real Shop, `-Verify` a acceptat ID-ul și revizia unei rulări AutoEx cu fișierele Shop intacte. A acceptat și o metodă E2E redenumită în XML, respectiv o captură PNG AutoEx pusă în raportul Shop, după actualizarea amprentei publice a fișierului schimbat. Poarta a acceptat și o comandă refuzată în ACTUAL cu verdictul verde original.
+- Verificatorul Extent a acceptat HTML controlat după eliminarea ultimului rând de date EXPECTED/ACTUAL sau mutarea singurei capturi din TEST BODY în TEARDOWN.
+
+Cere identitatea așteptată a rulării și a reviziei dintr-o sursă verificabilă independent, precum recepția calificată a selecției sau un registru ancorat în Git. Compară cazul E2E nativ și verdictul cu nodul său din Extent. Verifică aserțiunile evaluate și capturile calificate în cazul și faza care le-au produs.
+
+**Închidere.** Adaugă un control valid pe consumator și teste de refuz pentru cele șase modificări de mai sus. Păstrează dosarele originale, verdictele și verificările existente de integritate, redactare și resurse.
+
+În raportul de achiziție Shop, păstrează confirmarea de business ca valoare observată. O aserțiune generică afișează acum o previzualizare a întregii pagini, inclusiv textul introductiv fără legătură cu comanda. Folosește drept reper verificarea specifică a confirmării.
+
 <a id="j1-recovery-ide-report-parity-2026-11-22"></a>
 ## J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22 — paritatea raportului IntelliJ
 

@@ -17,7 +17,7 @@ cu [contractul bibliotecii Reporting](../docs/reporting/ATF_Reporting_Library_At
 
 </details>
 
-**Trasee rapide:** [Journey](docs/journeys/README.md#traseul-de-achiziție) · [Fixture și billing](docs/execution/README.md#configurația-modulului) · [Dovada order](docs/api/README.md#dovada-comenzii-curente) · [Raport per suită](docs/journeys/README.md#raport-partajat--starea-consumerului) · [Componentă sau E2E](docs/api/README.md#cum-se-verifică-modulul)
+**Trasee rapide:** [Journey](docs/journeys/README.md#traseul-de-achiziție) · [Fixture și billing](docs/execution/README.md#configurația-modulului) · [Dovada order](docs/api/README.md#dovada-comenzii-curente) · [Raport per suită](docs/journeys/README.md#raport-partajat--starea-consumerului) · [Componentă sau E2E](docs/api/README.md#cum-se-verifică-modulul) · [Dovezi publicate](../release/test-evidence/README.md#practice-shop)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%

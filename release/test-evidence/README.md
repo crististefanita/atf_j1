@@ -29,7 +29,7 @@ Suita completă `ShopComponentSuite` necesită o rulare proprie trecută, cu lim
 - Folosește **Download raw** pentru fișierul Extent HTML și deschide-l local. Alege scenariul, deschide pașii și compară valorile așteptate cu cele observate.
 - Parcursurile în browser păstrează capturile publicate de cazul selectat. Inspecția locală folosește date de catalog controlate.
 
-Rulează comanda de reproducere din confirmare într-o copie de lucru cu o cale scurtă, cu JDK 21, Maven și PowerShell 7. Selecțiile cu browser cer și Playwright Chromium. Ghidurile modulelor descriu mediile de testare și proprietățile de activare. [Execuție Shop](../../atf-test-practice-shop/docs/execution/README.md) · [Execuție AutoEx](../../atf-test-auto-ex/docs/execution/README.md) · [Publicare și verificare](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+Pentru fiecare selecție, folosește revizia `source` din recepție într-un staging curat, cu o cale scurtă. Rulează comanda cu o destinație externă `-Dossier` nouă. Folosește JDK 21, Maven și PowerShell 7. Selecțiile cu browser cer și Playwright Chromium. [Execuție Shop](../../atf-test-practice-shop/docs/execution/README.md) · [Execuție AutoEx](../../atf-test-auto-ex/docs/execution/README.md) · [Publicare și verificare](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
 
 <details>
 <summary><strong>Dovezi AutoEx anterioare</strong></summary>

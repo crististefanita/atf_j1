@@ -9,7 +9,7 @@ browserul și publicarea raportului sunt furnizate de infrastructura ATF.
 
 **Trasee rapide:** [Alege rularea](docs/execution/README.md#rulare) · [Journey](docs/journeys/README.md#journey-ul-de-cumpărare) ·
 [API și UI_API](docs/api/README.md#api-direct-și-limita-evidence-ului-uiapi) ·
-[Acceptanță negativă](docs/api/README.md#acceptanța-failure-urilor-business) · [Probă locală](#verificare-rapidă).
+[Acceptanță negativă](docs/api/README.md#acceptanța-failure-urilor-business) · [Probă locală](#verificare-rapidă) · [Dovezi publicate](../release/test-evidence/README.md#automation-exercise).
 
 | Vreau să verific | Intrare | Limită |
 |---|---|---|
