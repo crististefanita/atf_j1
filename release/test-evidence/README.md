@@ -2,35 +2,44 @@
 
 ## Pe scurt
 
-Fiecare rând leagă o selecție Surefire calificată de raportul Extent HTML original și de proiecția publică JUnit. Edițiile EN și RO publică aceleași artefacte. Confirmarea fixează commitul testat, ID-ul lansării, selectorul și amprentele SHA-256.
+Folosește **Download raw** pentru fișierul HTML și deschide-l local. În **Tests**, alege scenariul, deschide **TEST BODY** și urmărește reperul din tabel.
 
 ## Practice Shop
 
-| Selecție | Canal și mediu | Rezultat nativ | Dovezi |
-| --- | --- | --- | --- |
-| Dovezi pentru comandă | Componentă · observații API simulate | 15 trecute | [Extent](shop-component/extent-1.html) · [JUnit](shop-component/junit.xml) · [Confirmare](shop-component/receipt.json) |
-| Achiziție ca oaspete | UI · magazin demonstrativ public, Chromium cu fereastră | 1 trecut | [Extent](shop-journey/extent-1.html) · [JUnit](shop-journey/junit.xml) · [Confirmare](shop-journey/receipt.json) |
+| Raport HTML | De unde începi | Rezultat |
+| --- | --- | --- |
+| [Dovezi pentru comandă](shop-component/extent-1.html) | Observații API simulate. Deschide `Order evidence` în cazul `/invoices/guest · OLD_THEN_500` ca să vezi de ce a fost ales eșecul curent. | 15 trecute |
+| [Achiziție ca oaspete](shop-journey/extent-1.html) | Magazin public. În `UI validation`, caută comparația `Order confirmation` care arată numărul facturii și deschide captura. | 1 trecut |
 
-Suita completă `ShopComponentSuite` necesită o rulare proprie trecută, cu limita originală de observare de 1.100 ms. [Constatarea deschisă pentru suită](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25) conține diagnosticul și criteriile de închidere.
+Suita completă `ShopComponentSuite` cere o rulare proprie trecută la limita de observare de 1.100 ms. [Constatarea deschisă pentru suită](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25)
 
 ## Automation Exercise
 
-| Selecție | Canal și mediu | Rezultat nativ | Dovezi |
-| --- | --- | --- | --- |
-| Aserțiunile de business ale achiziției | Componentă · date controlate și un fixture local Chromium | 18 trecute | [Extent](autoex-component/extent-1.html) · [JUnit](autoex-component/junit.xml) · [Confirmare](autoex-component/receipt.json) |
-| Recalcularea coșului și eliminarea produsului | UI · magazin demonstrativ public, Chromium headless | 1 trecut | [Extent](autoex-cart/extent-1.html) · [JUnit](autoex-cart/junit.xml) · [Confirmare](autoex-cart/receipt.json) |
-| Achiziție și ștergerea contului | UI · magazin demonstrativ public, Chromium headless | 1 trecut | [Extent](autoex-purchase/extent-1.html) · [JUnit](autoex-purchase/junit.xml) · [Confirmare](autoex-purchase/receipt.json) |
-| Inspecția raportului de catalog | UI de raport local · date de catalog controlate, Chromium headless | 1 trecut | [Extent](autoex-report-inspection/extent-1.html) · [JUnit](autoex-report-inspection/junit.xml) · [Confirmare](autoex-report-inspection/receipt.json) |
+| Raport HTML | De unde începi | Rezultat |
+| --- | --- | --- |
+| [Regulile achiziției](autoex-component/extent-1.html) | Date controlate și un caz local de coș. În `[3] Quantity`, deschide `Purchase evidence` pentru cantitatea așteptată, cantitatea observată și verdict. | 18 trecute |
+| [Recalcularea coșului și eliminarea produsului](autoex-cart/extent-1.html) | Magazin public. Urmărește `Quantity` și `Line total` înainte și după a doua adăugare, apoi deschide verificarea `Empty cart` și captura ei. | 1 trecut |
+| [Achiziție și ștergerea contului](autoex-purchase/extent-1.html) | Magazin public. În `UI validation`, citește `Order confirmation`, `Invoice amount` și `Account cleanup`. Captura arată revenirea în magazin după ștergere. | 1 trecut |
+| [Inspecția raportului de catalog](autoex-report-inspection/extent-1.html) | Raport local cu date controlate. Deschide `GET /api/productsList — Exchange 2` și extinde `API assertions` pentru comparația selectată. | 1 trecut |
 
 [Incidentul coșului](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) rămâne în monitorizare.
 
-## Consultare și reproducere
+<details>
+<summary><strong>Fișierele rulărilor și reproducere</strong></summary>
 
-- Folosește **Download raw** pentru fișierul Extent HTML și deschide-l local. Alege scenariul, deschide pașii și compară valorile așteptate cu cele observate.
-- Parcursurile în browser păstrează capturile publicate de cazul selectat. Inspecția locală folosește date de catalog controlate.
-- Sub TEST BODY, deschide **Order evidence** pentru Shop sau **Purchase evidence** pentru AutoEx. Citește intrările și observațiile împreună cu verdictele din Component assertions.
-- Pentru fiecare selecție, folosește revizia `source` din recepție într-un staging curat, cu o cale scurtă. Rulează comanda cu o destinație externă `-Dossier` nouă.
+| Selecție | JUnit | Confirmare |
+| --- | --- | --- |
+| Dovezi pentru comandă | [XML](shop-component/junit.xml) | [JSON](shop-component/receipt.json) |
+| Achiziție ca oaspete | [XML](shop-journey/junit.xml) | [JSON](shop-journey/receipt.json) |
+| Regulile achiziției | [XML](autoex-component/junit.xml) | [JSON](autoex-component/receipt.json) |
+| Recalcularea coșului și eliminarea produsului | [XML](autoex-cart/junit.xml) | [JSON](autoex-cart/receipt.json) |
+| Achiziție și ștergerea contului | [XML](autoex-purchase/junit.xml) | [JSON](autoex-purchase/receipt.json) |
+| Inspecția raportului de catalog | [XML](autoex-report-inspection/junit.xml) | [JSON](autoex-report-inspection/receipt.json) |
+
+- Folosește revizia `source` din confirmare și rulează comanda de reproducere într-o copie de lucru curată, cu o cale scurtă și un director extern `-Dossier` nou.
 - Folosește JDK 21, Maven și PowerShell 7. Selecțiile cu browser cer și Playwright Chromium. [Execuție Shop](../../atf-test-practice-shop/docs/execution/README.md) · [Execuție AutoEx](../../atf-test-auto-ex/docs/execution/README.md) · [Publicare și verificare](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
+
+</details>
 
 <details>
 <summary><strong>Dovezi AutoEx anterioare</strong></summary>
