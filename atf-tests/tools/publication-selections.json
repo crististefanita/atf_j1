@@ -3,7 +3,7 @@
     "module": "atf-test-practice-shop",
     "selector": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
     "scope": "component",
-    "environment": "local controlled component data",
+    "environment": "local simulated API observations",
     "browser": null,
     "cases": 15,
     "reportRoot": "ShopOrderEvidenceComponentTest",
@@ -32,7 +32,8 @@
       "/invoices · UNRELATED"
     ],
     "reportDirectory": "target/publication/shop/component",
-    "property": "-Datf.practice.api-report-directory=target/publication/shop"
+    "property": "-Datf.practice.api-report-directory=target/publication/shop",
+    "auditContext": "Order evidence"
   },
   "shop-journey": {
     "module": "atf-test-practice-shop",
@@ -58,8 +59,8 @@
     "module": "atf-test-auto-ex",
     "selector": "atf.autoex.tests.component.journey.AutoExPurchaseBusinessComponentTest",
     "scope": "component",
-    "environment": "local controlled component data",
-    "browser": null,
+    "environment": "local controlled data and cart confirmation fixture",
+    "browser": "Playwright Chromium headless (cart confirmation only)",
     "cases": 18,
     "reportRoot": "AutoExPurchaseBusinessComponentTest",
     "views": 1,
@@ -71,7 +72,8 @@
     ],
     "component": true,
     "reportDirectory": "target/publication/autoex-component",
-    "property": "-Datf.autoex.component.report-directory=target/publication/autoex-component"
+    "property": "-Datf.autoex.component.report-directory=target/publication/autoex-component",
+    "auditContext": "Purchase evidence"
   },
   "autoex-cart": {
     "module": "atf-test-auto-ex",

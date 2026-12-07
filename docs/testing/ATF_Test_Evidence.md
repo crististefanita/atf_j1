@@ -76,7 +76,7 @@ flowchart LR
 ## Inspecția secțiunilor expandabile
 
 1. Corelează scopul lansării și identitatea selecțiilor cu rezultatul JUnit. Include invocarea parametrizată când se aplică.
-2. Deschide scenariul și pasul relevant. Pentru o componentă, extinde `Component assertions`. Pentru dovezi API, inspectează grupele de cerere, răspuns și execuție pe care invocarea le-a publicat efectiv.
+2. Deschide scenariul și pasul relevant. Pentru o componentă, extinde `Component assertions` și secțiunea de dovezi a cazului din TEST BODY. Pentru dovezi API, inspectează grupele de cerere, răspuns și execuție pe care invocarea le-a publicat efectiv.
 3. Compară verdictul cu valorile așteptate și observate. Când interacțiunea intră în scop, extinde până la ultimul rând așteptat, închide părintele și redeschide-l pentru a verifica starea declarată a secțiunilor copil.
 4. Consemnează artefactul obținut și granița exercitată. Tratează cazurile omise, ieșirea de rezervă și inspecția incompletă ca observații separate.
 
