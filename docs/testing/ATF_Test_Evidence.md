@@ -44,8 +44,8 @@ The [public index](../../release/test-evidence/README.md) groups qualified compo
 
 ~~~mermaid
 flowchart LR
-    Run["Selected run"] --> Receipt["Launch receipt"]
-    Receipt --> Gate{"Qualifies?"}
+    Run["Selected run"] -->|records| Receipt["Launch receipt"]
+    Receipt -->|enters| Gate{"Qualifies?"}
     Gate -->|Pass| Index["Public index"]
     Gate -->|Refused| Dossier["Original dossier"]
 ~~~

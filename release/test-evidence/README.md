@@ -26,7 +26,8 @@ The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedbac
 
 ## Read and reproduce
 
-Use **Download raw** on the Extent HTML and open it locally. Select the scenario, open its steps and compare expected and actual values. Browser journeys retain the captures published by the selected case. Local report inspection uses controlled catalog data.
+- Use **Download raw** on the Extent HTML and open it locally. Select the scenario, open its steps and compare expected and actual values.
+- Browser journeys retain the captures published by the selected case. Local report inspection uses controlled catalog data.
 
 Run the receipt’s reproduction command from a short staged checkout with JDK 21, Maven and PowerShell 7. The browser selections also need Playwright Chromium. The module guides describe the test environments and opt-ins. [Shop execution](../../atf-test-practice-shop/docs/execution/README.md) · [AutoEx execution](../../atf-test-auto-ex/docs/execution/README.md) · [Publication and verification](../../docs/testing/ATF_Test_Evidence.md#consumer-publication)
 
