@@ -5457,3 +5457,27 @@ testChanges:
 ```
 
 </details>
+
+## J1-PACKAGE-COHESION-20261209
+
+```yaml
+testChanges:
+  - id: J1-PACKAGE-COHESION-20261209-EN
+    status: VERIFIED
+    base: e88dca217fd6f9808d975b07a002b70d711eb4f4
+    expires: '2027-03-09'
+    reason: Reuse the published J0 package policy while retaining the reviewed Playwright member identities.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    evidenceSha256: c67b38bed0bcb8020242fabd61561349d1935817197e8cc1f6aa80f3854e230d
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+  - id: J1-PACKAGE-COHESION-20261209-RO
+    status: VERIFIED
+    base: 79ded86cd60845855f27766f5ae7e40dc94152b5
+    expires: '2027-03-09'
+    reason: Reuse the published J0 package policy while retaining the reviewed Playwright member identities.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    evidenceSha256: 60a990aca5aaacd85815e87129d0a21c1387f5a2f2209271d663b95ba767e02c
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+```

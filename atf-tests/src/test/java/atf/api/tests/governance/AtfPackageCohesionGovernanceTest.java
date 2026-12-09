@@ -2,6 +2,7 @@ package atf.api.tests.governance;
 
 import atf.core.config.module.AtfModuleIds;
 import atf.core.files.AtfPathLocator;
+import atf.governance.packages.PackageCohesionRules;
 import atf.testkit.AtfComponentTest;
 
 import org.junit.jupiter.api.Test;
@@ -32,31 +33,28 @@ public class AtfPackageCohesionGovernanceTest {
             "AtfLocator.java", "PlaywrightActionSequence.java", "PlaywrightBrowserActions.java",
             "PlaywrightLocatorActions.java", "PlaywrightPagePreparation.java", "PlaywrightUiSession.java",
             "UiActionRecorder.java", "UiActionTrace.java", "UiScreenValidation.java");
+    private static final String PLAYWRIGHT_PACKAGE = "atf.ui.playwright";
+    private static final String MODEL_PACKAGE = "atf.reporting.model";
+    private static final PackageCohesionRules.Review PLAYWRIGHT_REVIEW = new PackageCohesionRules.Review(
+            REVIEWED_PLAYWRIGHT_BOUNDARY.stream().sorted().toList(),
+            REVIEWED_COHESION_EXCEPTIONS.get(PLAYWRIGHT_PACKAGE),
+            "Remove the review when action or audit ownership can move without a new cross-package API.");
 
     @Test
     void productionPackageCohesionUsesAnExplicitReviewedExceptionList() throws Exception {
         Path root = locateProjectRoot();
-        Map<String, Integer> counts = productionPackageCounts(root);
         Map<String, List<String>> inventory = productionPackageClassInventory(root);
-        Map<String, Integer> overLimit = new TreeMap<>();
-        counts.forEach((packageName, count) -> {
-            if (count > PACKAGE_COHESION_LIMIT) overLimit.put(packageName, count);
-        });
-        Map<String, Integer> unreviewed = withoutReviewedEntries(overLimit, REVIEWED_COHESION_EXCEPTIONS);
-        List<String> playwright = inventory.getOrDefault("atf.ui.playwright", List.of());
-        if (playwright.size() > PACKAGE_COHESION_LIMIT && !reviewedPlaywrightBoundary(playwright))
-            unreviewed.put("atf.ui.playwright", playwright.size());
-        if (reviewedModelBridge(inventory.getOrDefault("atf.reporting.model", List.of())))
-            unreviewed.remove("atf.reporting.model");
-
-        assertTrue(!counts.isEmpty(), "Production package inventory must not be empty");
-        assertTrue(unreviewed.isEmpty(),
-                () -> "New package cohesion hotspot requires an explicit review: "
-                        + describe(unreviewed, inventory));
-        assertTrue(REVIEWED_COHESION_EXCEPTIONS.keySet().stream()
-                        .filter(counts::containsKey)
-                        .allMatch(overLimit::containsKey),
-                () -> "Reviewed package allow-list is stale: " + overLimit);
+        assertFalse(inventory.isEmpty(), "Production package inventory must not be empty");
+        Map<String, PackageCohesionRules.Review> reviews = new TreeMap<>();
+        reviews.put(PLAYWRIGHT_PACKAGE, PLAYWRIGHT_REVIEW);
+        if (inventory.containsKey(MODEL_PACKAGE)) {
+            reviews.put(MODEL_PACKAGE, new PackageCohesionRules.Review(
+                    REPORTING_MODEL_WITH_LEGACY_BRIDGE.stream().sorted().toList(),
+                    "The published reporting model retains one deprecated binary bridge.",
+                    "Remove this review when the bridge retires with its binary consumers."));
+        }
+        var findings = PackageCohesionRules.check(inventory, PACKAGE_COHESION_LIMIT, reviews);
+        assertTrue(findings.isEmpty(), () -> "GOV-COHESION: " + findings);
     }
 
     @Test
@@ -87,8 +85,8 @@ public class AtfPackageCohesionGovernanceTest {
     }
 
     private static boolean reviewedPlaywrightBoundary(List<String> inventory) {
-        return inventory.size() == PACKAGE_COHESION_LIMIT + 1
-                && Set.copyOf(inventory).equals(REVIEWED_PLAYWRIGHT_BOUNDARY);
+        return PackageCohesionRules.check(Map.of(PLAYWRIGHT_PACKAGE, inventory), PACKAGE_COHESION_LIMIT,
+                Map.of(PLAYWRIGHT_PACKAGE, PLAYWRIGHT_REVIEW)).isEmpty();
     }
 
     private static boolean reviewedModelBridge(List<String> inventory) {
@@ -151,14 +149,8 @@ public class AtfPackageCohesionGovernanceTest {
                 locateProjectRoot(), AtfModuleIds.REPORTING_TESTS, true);
         Map<String, Integer> counts = testPackageCounts(tests);
         Map<String, List<String>> inventory = packageClassInventory(tests);
-        Map<String, Integer> overLimit = new TreeMap<>();
-        counts.forEach((packageName, count) -> {
-            if (count > PACKAGE_COHESION_LIMIT) overLimit.put(packageName, count);
-        });
-
-        assertTrue(overLimit.isEmpty(), () ->
-                "Reporting-test package exceeds the eight-class cohesion limit: "
-                        + describe(overLimit, inventory));
+        var findings = PackageCohesionRules.check(inventory, PACKAGE_COHESION_LIMIT, Map.of());
+        assertTrue(findings.isEmpty(), () -> "GOV-COHESION reporting tests: " + findings);
         assertFalse(counts.containsKey("atf.ui.tests.extent.support.section"),
                 "section root must not become a mixed test package again");
         assertTrue(counts.getOrDefault("atf.ui.tests.extent.e2e.section", 0) <= 6);
@@ -171,34 +163,13 @@ public class AtfPackageCohesionGovernanceTest {
     void everyReactorModuleTestSourceSetRespectsTheEightClassCohesionLimit()
             throws Exception {
         Path root = locateProjectRoot();
-        Map<String, Integer> overLimit = new TreeMap<>();
         Map<String, List<String>> inventory = new TreeMap<>();
         for (String module : AtfModuleIds.REACTOR_MODULES) {
             Path sourceRoot = AtfPathLocator.resolveModuleSourceRoot(root, module, true);
-            testPackageCounts(sourceRoot).forEach((packageName, count) -> {
-                String modulePackage = module + ":" + packageName;
-                if (count > PACKAGE_COHESION_LIMIT) overLimit.put(modulePackage, count);
-            });
             packageClassInventory(sourceRoot).forEach((packageName, classes) ->
                     inventory.put(module + ":" + packageName, classes));
         }
-        assertTrue(overLimit.isEmpty(),
-                () -> "Test package exceeds the eight-class cohesion limit: " + describe(overLimit, inventory));
-    }
-
-    private static Map<String, Integer> withoutReviewedEntries(Map<String, Integer> counts,
-                                                                 Map<String, String> reviewed) {
-        Map<String, Integer> unreviewed = new TreeMap<>(counts);
-        unreviewed.keySet().removeAll(reviewed.keySet());
-        return unreviewed;
-    }
-
-    private static String describe(Map<String, Integer> counts,
-                                   Map<String, List<String>> inventory) {
-        return counts.entrySet().stream()
-                .map(entry -> entry.getKey() + "=" + entry.getValue()
-                        + " [" + String.join(", ", inventory.getOrDefault(entry.getKey(), List.of())) + "]")
-                .toList()
-                .toString();
+        var findings = PackageCohesionRules.check(inventory, PACKAGE_COHESION_LIMIT, Map.of());
+        assertTrue(findings.isEmpty(), () -> "GOV-COHESION test packages: " + findings);
     }
 }

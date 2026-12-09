@@ -160,3 +160,7 @@ testChanges:
 ```
 
 </details>
+
+## J1-PACKAGE-COHESION-20261209
+
+Hotarul Playwright are deja nouă fișiere Java revizuite individual. Califică aceiași membri prin regula J0 publicată și aplică decizia comună și seturilor de surse de test. Testul nativ existent verifică adăugarea, substituția și repararea.
