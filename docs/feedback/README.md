@@ -159,3 +159,7 @@ testChanges:
 ```
 
 </details>
+
+## J1-PACKAGE-COHESION-20261209
+
+The Playwright boundary already reviews nine named Java files. Qualify the same exact membership through the published J0 rule and apply the shared size decision to the reactor test source sets. The existing native test exercises growth, same-size substitution and repair.
