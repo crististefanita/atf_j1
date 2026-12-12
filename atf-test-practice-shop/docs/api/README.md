@@ -119,6 +119,21 @@ Deadline-ul, refuzurile și limitele sunt în [UI](../../../atf-ui/README.md#rec
 
 ## Cum se verifică modulul
 
+<a id="shop-offline-selection"></a>
+
+### Rularea componentelor Shop offline
+
+Din rădăcina reactorului, rulează `ShopComponentSuite` pentru contractele locale. Testele nu cer cont Shop. Pregătește [mediul pentru browser](../execution/README.md#isolated-ui-execution) pentru componentele care folosesc un browser local.
+
+<details>
+<summary><strong>Comanda Maven</strong></summary>
+
+```text
+mvn -pl atf-test-practice-shop -am "-Dtest=ShopComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+</details>
+
 <details>
 <summary><strong>Detalii — cum se verifică modulul</strong></summary>
 
@@ -153,12 +168,6 @@ API unit contracts, fără client sau transport:
 
 ```text
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiRoutesTest,ShopApiRequestFactoryTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-```
-
-Component/API contracts fără journey-uri live:
-
-```text
-mvn -pl atf-test-practice-shop -am "-Dtest=ShopComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 ### Boundary-ul probelor API
@@ -574,6 +583,12 @@ Diagnoză punctuală a componentelor cu API exchanges prin transport controlat:
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiClientContractTest,ShopApiContractVariantTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
+<a id="shop-browser-selection"></a>
+
+### Rularea scenariilor Shop în browser
+
+Pregătește [mediul izolat pentru browser](../execution/README.md#isolated-ui-execution). Suita poate crea un cont sintetic pe serviciul ales. Scenariul cu un cont existent cere datele locale de test.
+
 Un singur journey guest UI + API:
 
 ```text
@@ -609,6 +624,21 @@ Pentru rulare individuală din Maven cu un cont existent:
 ```text
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopAuthenticatedPurchaseE2eTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+<a id="shop-live-api-selection"></a>
+
+### Rularea suitei Shop pe API-ul live
+
+Pregătește [datele de autentificare pentru test](../execution/README.md#override-uri-suportate). Suita contactează serviciul Shop ales și poate modifica un coș izolat.
+
+<details>
+<summary><strong>Comanda Maven</strong></summary>
+
+~~~powershell
+mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiLiveSuite" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.practice.authenticated-e2e=true" test
+~~~
+
+</details>
 
 | Proba | Boundary și efect | Criteriu de verificare |
 |---|---|---|

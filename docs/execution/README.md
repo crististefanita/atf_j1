@@ -10,11 +10,34 @@ Alege traseul după ce vrei să verifici. Folosește o copie izolată când comp
 | Vreau să | Deschid | Ce verific |
 |---|---|---|
 | Găsesc modulul și nivelul de testare | [Matricea modulelor](../testing/ATF_TestingGuide.md) | Testul poate observa comportamentul care mă interesează. |
-| Rulez o selecție Practice Shop | [Comenzile Shop pentru componente, API și browser](../../atf-test-practice-shop/docs/api/README.md#cum-se-verifică-modulul) | Suita și condițiile de rulare corespund mediului ales. |
-| Rulez o selecție Automation Exercise | [Rularea unei selecții AutoEx](../../atf-test-auto-ex/docs/execution/README.md#rulare) | Suita și condițiile de rulare corespund mediului ales. |
+| Rulez componente cu date locale de test | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-offline-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-offline-selection) | Încep aici cu regulile locale, adaptoarele și contractele de raportare. |
+| Verific API-ul live | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-live-api-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-live-api-selection) | Confirm serviciul, activarea explicită și efectele permise. |
+| Rulez un scenariu în browser | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-browser-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-browser-selection) | Pregătesc browserul și datele de cont când scenariul le cere. |
+| Consult verificarea Shop în Actions | [Dovada Shop Quick](#shop-quick-ci) | Compar commitul și selectorul cu rezultatele originale. |
 | Pregătesc un spațiu de lucru curat | [Procedura de build izolat](ATF_Build_And_Execution_Safety.md) | Copia de lucru, memoria cache Maven și rezultatele rămân în locurile stabilite. |
 | Verific edițiile documentației | [Verificarea edițiilor](../README.md#verificare) | Verdictul perechii indică ambele revizii. Verific rezultatele originale ale fiecărei ediții. |
 | Accept un rezultat sau un raport | [Dovezi pe selecție](../testing/ATF_Test_Evidence.md) | Rezultatele originale susțin concluzia. Pentru aspect sau comenzi, inspectez raportul HTML în browser. |
+
+<a id="shop-quick-ci"></a>
+
+## Shop Quick în Actions
+
+[Shop Quick](https://github.com/crististefanita/atf_j1/actions/workflows/j1-shop-quick.yml) rulează `ShopApiContractReportComponentTest` la schimbările urmărite în Shop sau în dependențele lui, pe `main` și în cererile de integrare către ramură. O rulare manuală verifică revizia aleasă.
+
+~~~mermaid
+flowchart LR
+    Commit["Commit ales"] -->|rulează| Suite["Componenta API Shop"]
+    Suite -->|înregistrează| Dossier["Dosar descărcabil"]
+    Dossier -->|alimentează| Verify["Verificarea fișei"]
+~~~
+
+<details>
+<summary><strong>Legendă — selecție și dovadă</strong></summary>
+
+- Componenta rulează cu răspunsuri HTTP controlate și publică raportul Extent original. Suita completă de componente Shop include și teste cu browser local.
+- Descarcă `j1-shop-quick-*` din rulare. Compară `source` și `selector` din `selection.properties`, apoi consultă rezultatele JUnit originale și jurnalul lansării. Folosește [fișa selecției](../testing/ATF_Test_Evidence.md#fișa-selecției) pentru a reverifica dosarul.
+
+</details>
 
 ## Proiectare și întreținere
 

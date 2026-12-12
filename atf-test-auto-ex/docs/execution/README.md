@@ -335,15 +335,6 @@ flowchart LR
 
 ## Rulare
 
-<details>
-<summary><strong>Detalii — rulare</strong></summary>
-
-Din root-ul reactorului, testele componente offline:
-
-```powershell
-mvn -pl atf-test-auto-ex -am "-Dtest=AutoExComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
-```
-
 ### Cele trei suite principale
 
 | Suită | Nivel și perimetru | Activare / efect extern |
@@ -356,9 +347,29 @@ Nu se adaugă o suită unit goală pentru simetrie cu Shop. Componentele API
 existente au acest nivel declarat; o suită unit separată se justifică numai
 când apar teste unit reale. Suitele live nu selectează teste UI/E2E.
 
+<a id="autoex-offline-selection"></a>
+
+### Rularea componentelor AutoEx offline
+
+Rulează din rădăcina reactorului. Suita de componente folosește intrări controlate.
+
+<details>
+<summary><strong>Comanda Maven</strong></summary>
+
 ```powershell
 mvn -pl atf-test-auto-ex -am "-Dtest=AutoExComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+</details>
+
+<a id="autoex-live-api-selection"></a>
+
+### Verificarea API-ului live AutoEx
+
+Alege proba de citire pentru o observație pe serviciul live sau proba de cont pentru înregistrare sintetică și curățare.
+
+<details>
+<summary><strong>Comenzi și condiții de rulare</strong></summary>
 
 Proba API live read-only este separată și nu creează conturi:
 
@@ -379,6 +390,17 @@ de `e2eEnabled`: read-only folosește
 `atf.autoex.api.readonly.live.enabled`, iar proba cu cont folosește
 `atf.autoex.api.live.enabled`. Numai a doua creează și șterge un cont sintetic
 pe serviciul selectat.
+
+</details>
+
+<a id="autoex-browser-selection"></a>
+
+### Rularea scenariilor AutoEx în browser
+
+Pregătește [mediul izolat pentru browser](#isolated-ui-execution). Maven cere activarea explicită a probei E2E pe serviciul ales.
+
+<details>
+<summary><strong>Comenzi și condiții de rulare</strong></summary>
 
 Gate-ul business E2E live, cu o singură cumpărare și un raport:
 
@@ -415,6 +437,8 @@ Contractele API și precondiția pentru `UI_API` sunt normate în acest README.
 `AutoExPurchaseSession` rămâne boundary intern al runtime-ului consumer; nu
 există un TODO activ de extracție generică. Adnotările și lifecycle-ul JUnit
 rămân în adaptorul test-scoped; browserul și publicarea aparțin runtime-ului main.
+
+</details>
 
 ### Suport partajat și source-set-uri
 
