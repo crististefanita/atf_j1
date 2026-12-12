@@ -35,8 +35,11 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dossiers = @(Get-ChildItem -LiteralPath 'release/test-evidence' -Directory | Sort-Object Name)
-          if (!$dossiers.Count) { throw 'No published dossiers were found.' }
+          . ./atf-tests/tools/publication-evidence-rules.ps1
+          $root = 'release/test-evidence'
+          $dossiers = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)
+          $index = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
+          Assert-PublicEvidenceInventory $index @($dossiers.Name)
           $selections = foreach ($dossier in $dossiers) {
               $receipt = Get-Content -LiteralPath (Join-Path $dossier.FullName 'receipt.json') -Raw | ConvertFrom-Json
               if ($receipt.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }

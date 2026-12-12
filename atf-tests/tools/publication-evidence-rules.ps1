@@ -177,6 +177,22 @@ function Get-EvidenceCommand($Contract) {
     "./atf-tests/tools/selection-evidence.ps1 -Module $($Contract.module) -Selector '$($Contract.selector)' -Dossier ../evidence-run -ReportDirectory '$($Contract.reportDirectory)' -MavenProperties '$($Contract.property)'"
 }
 
+function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories) {
+    $pattern = '(?m)^\|[^\r\n]*\]\((?<selection>[a-z0-9]+(?:-[a-z0-9]+)*)/receipt\.json\)[ \t]*\|[ \t]*\r?$'
+    $indexed = @([regex]::Matches($Index, $pattern) | ForEach-Object { $_.Groups['selection'].Value })
+    if (!$indexed.Count) { throw 'The public index has no dossier receipt links.' }
+    $differences = @(Compare-Object -ReferenceObject $indexed -DifferenceObject $Directories -CaseSensitive)
+    if ($differences.Count) {
+        $findings = foreach ($difference in $differences) {
+            $name = $difference.InputObject
+            if ($difference.SideIndicator -ceq '=>') { "Unindexed dossier: $name." }
+            elseif ($name -cin $Directories) { "Repeated receipt link: $name." }
+            else { "Missing dossier: $name." }
+        }
+        throw ($findings -join ' ')
+    }
+}
+
 function Assert-PublicEvidence([string]$Directory, $Receipt, $Contract) {
     Assert-SelectionIdentity $Receipt $Contract
     if ($Receipt.schema -ne 1 -or $Receipt.scope -cne $Contract.scope -or
