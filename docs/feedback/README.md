@@ -1,23 +1,38 @@
-# ATF J1 — registrul feedback-ului activ
+# Feedback ATF J1
 
 ## Pe scurt
 
-Registrul urmărește lacune reproductibile în codul, documentația și acceptanța
-consumerului J1. J1 consumă bibliotecile versionate din [`lib`](../../lib/README.md);
-notează observațiile despre biblioteci prin coordonată, versiune, hash și
-reproducere locală.
+Registrul arată constatările de mentenanță, cine le urmărește și ce dovezi le închid.
 
 <a id="current-feedback"></a>
 
 ## Constatări active
 
-| Constatare | Stare | Dovada următoare |
-|---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Monitorizare | Compară fereastra și cererea curentă cu cazul acceptat dacă problema reapare în magazinul public. |
-| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Amânat | Califică rapoartele Extent din IntelliJ cu verificările existente în browser. |
+| Constatare | Stare | Prioritate / 100 | Următoarea verificare |
+|---|---|---:|---|
+| [Confirmarea coșului AutoEx](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | În monitorizare | 60 | Capturează confirmarea și cererea pentru coș dacă problema reapare în magazinul public. |
+| [Paritatea rapoartelor din IntelliJ](ATF_Reporting_Feedback.md#intellij-report-parity) | Amânată | 47 | Validează rapoartele Shop și AutoEx cu verificările existente în browser când IntelliJ este disponibil. |
+
+**Grila de prioritate.** Impact 40 + lacună rămasă 30 + fezabilitate 20 + documentație de completat 10.
+
+[Lista de proiectare AI](README_AI_Evaluation.md) rămâne amânată, în afara clasamentului de mentenanță.
+
+<a id="j1-doc-baseline-navigation"></a>
+
+## Responsabilii contractelor curente
+
+| Contract | Responsabil |
+|---|---|
+| Identitatea bibliotecilor și acceptanța locală | [Catalogul bibliotecilor](../../lib/README.md) și testele modulelor |
+| Raportare și dovezi de execuție | [Ghidul testării](../execution/ATF_Testing_Guide.md) |
+| Capturi de ecran complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
+| Documentația și edițiile de limbă | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
+| Decizii despre modificarea testelor și dovezi verificate | [Regulile de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
+
+Păstrează regula verificată în ghidul responsabil și dovada originală în [dosarul de dovezi din release](../../release/test-evidence/README.md).
 
 <details>
-<summary><strong>Perimetrul curent al modificării testelor</strong></summary>
+<summary><strong>Controale active pentru modificarea testelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -55,49 +70,6 @@ testChanges:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java
 ```
 
-</details>
-
-## Backlog de proiectare AI amânat
-
-[Lacunele evaluatorului și workflow-ului AI](README_AI_Evaluation.md) rămân
-criterii de proiectare deschise, în afara ordinii curente de mentenanță. Comparatorul
-livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse.
-
-<a id="j1-doc-baseline-navigation"></a>
-
-## Responsabilii contractelor curente
-
-| Contract | Responsabil |
-|---|---|
-| Identitatea bibliotecilor și acceptanța locală | [Catalogul bibliotecilor](../../lib/README.md) și testele modulelor |
-| Reporting și dovezile lansării | [Ghidul testării](../execution/ATF_Testing_Guide.md) și README-urile modulelor consumer |
-| Dovezi screenshot complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
-| Documentația și edițiile de limbă | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
-| Decizii despre modificarea testelor | [Fluxul modificării testelor și dovezile originale](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
-
-## Înregistrează o observație despre bibliotecă
-
-1. Reprodu-o în cel mai mic test J1 afectat, folosind JAR-ul fizic selectat.
-2. Notează coordonata Maven, versiunea, hash-urile JAR/POM, comportamentul
-   așteptat și observat și calea raportului, dacă este relevantă.
-3. Păstrează politica aplicației și constatările adaptorului lângă modulul local.
-   Descrie comportamentul bibliotecii prin ghidul publicat și dovezile inspectabile
-   de J1.
-
-## Închidere și istoric
-
-Mută regula verificată în ghidul care o deține și păstrează dovada originală în release. [Dovezile guvernanței](../../release/test-evidence/governance-controls.md)
-
-## Mentenanța guvernanței comune
-
-Biblioteca partajată furnizează verificările portabile. J1 stabilește politicile modulelor, selecțiile native și criteriile de acceptare. [Calificarea guvernanței](../../release/test-evidence/governance-controls.md#governance-qualification)
-
-## Adopția mecanismelor comune de calitate
-
-Biblioteca citește rapoartele native. J1 verifică prezența claselor compilate, actualitatea rapoartelor, proveniența și verdictul execuției. Poarta locală cere XML-ul original și confirmarea păstrată a execuției. [Calificarea și dovezile păstrate](../../release/test-evidence/governance-controls.md#governance-qualification)
-
-<details>
-<summary><strong>Controlul publicării Governance Kit</strong></summary>
 ```yaml
 testChanges:
   - id: J1-GOVERNANCE-KIT-G19
@@ -110,11 +82,6 @@ testChanges:
       - pom.xml
 
 ```
-
-</details>
-
-<details>
-<summary><strong>Control de revizuire pentru strategia canonică de testare</strong></summary>
 
 ```yaml
 testChanges:
@@ -137,11 +104,6 @@ testChanges:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
 ```
-
-</details>
-
-<details>
-<summary><strong>Control de revizie pentru dovezile de release</strong></summary>
 
 ```yaml
 testChanges:
