@@ -1,0 +1,87 @@
+name: ATF J1 Shop Component Suite
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j1-shop-component-suite.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Provision Chromium for the pinned Playwright driver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $classpathFile = Join-Path $env:RUNNER_TEMP 'j1-playwright-classpath.txt'
+          mvn -B -ntp -pl atf-ui -am validate
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          mvn -B -ntp -f atf-ui/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$classpathFile"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $classpath = (Get-Content -LiteralPath $classpathFile -Raw).Trim()
+          java -cp $classpath com.microsoft.playwright.CLI install chromium
+          exit $LASTEXITCODE
+      - name: Run and qualify the complete component suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $selector = 'atf.shop.tests.suites.ShopComponentSuite'
+          $billingClass = 'atf.shop.tests.component.billing.ShopBillingSynchronizationComponentTest'
+          $billingPath = 'atf-test-practice-shop/src/test/' + $billingClass.Replace('.', '/') + '.java'
+          if ((Get-Content -LiteralPath $billingPath -Raw) -notmatch 'Duration\.ofMillis\(1100\)') {
+              throw 'The billing component suite must keep its 1,100 ms observation deadline.'
+          }
+          $dossier = Join-Path $env:RUNNER_TEMP 'j1-shop-component-suite'
+          $launch = @{
+              Module = 'atf-test-practice-shop'
+              Selector = $selector
+              Dossier = $dossier
+              ReportDirectory = 'target/publication/shop-component-suite/component'
+              MavenProperties = @('-Datf.practice.api-report-directory=target/publication/shop-component-suite')
+          }
+          ./atf-tests/tools/selection-evidence.ps1 @launch
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $receiptPath = Join-Path $dossier 'execution.properties'
+          $receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-StringData
+          if ($receipt.source -cne $env:GITHUB_SHA -or $receipt.selector -cne $selector) {
+              throw 'The qualified source or suite selector differs from this job.'
+          }
+          $reports = @(Get-ChildItem -LiteralPath (Join-Path $dossier 'junit') -Filter 'TEST-*.xml' | ForEach-Object {
+              ([xml](Get-Content -LiteralPath $_.FullName -Raw)).testsuite
+          })
+          $billing = @($reports | Where-Object name -CEQ $billingClass)
+          if ($billing.Count -ne 1 -or $billing[0].tests -ne '13' -or
+              $billing[0].failures -ne '0' -or $billing[0].errors -ne '0' -or $billing[0].skipped -ne '0') {
+              throw 'All 13 billing browser cases must pass in the selected suite.'
+          }
+          [ordered]@{
+              status = 'PASS'
+              source = $receipt.source
+              runId = $receipt.runId
+              suite = $receipt.selector
+              nativeCases = ($reports | ForEach-Object { $_.SelectNodes('testcase') } | Measure-Object).Count
+              billingCases = [int]$billing[0].tests
+              billingBudgetMs = 1100
+              executionReceiptSha256 = (Get-FileHash -LiteralPath $receiptPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $dossier 'qualification.json') -Encoding utf8
+      - name: Retain the qualified JUnit and Extent evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-shop-component-suite-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/j1-shop-component-suite/
+          if-no-files-found: error

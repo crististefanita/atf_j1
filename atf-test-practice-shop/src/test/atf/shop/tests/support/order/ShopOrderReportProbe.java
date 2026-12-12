@@ -13,6 +13,7 @@ import atf.shop.support.ShopPurchaseCheckpoint;
 import atf.shop.locators.reporting.ShopOrderReportLocators;
 import atf.ui.playwright.PlaywrightActionSequence;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
 import java.nio.file.Files;
 import java.util.Base64;
 import java.util.List;
@@ -43,7 +44,7 @@ public final class ShopOrderReportProbe {
             phase.complete(AtfReportStatus.PASS); scenario.complete(AtfReportStatus.PASS);
         }
         assertFalse(Files.readString(path).contains("raw-order-secret"), "Captured response secrets stay redacted");
-        report.navigate(path.toUri().toString());
+        report.navigate(path.toUri().toString(), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
         LOCATORS.tab(report, fallback, "Tests").click();
         if (!fallback) LOCATORS.expandAll(report).click();
         for (var summary : LOCATORS.summaries(report)) {

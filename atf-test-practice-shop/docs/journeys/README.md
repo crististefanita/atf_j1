@@ -356,10 +356,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — două strategii, același scope</strong></summary>
 
-- **Debounce + pending** consumă cele 300 ms ale protocolului aplicației și finalizarea cererilor deținute în deadline-ul existent; nu adaugă un timeout.
+- **Debounce + pending** acoperă temporizarea de 300 ms a aplicației și finalizarea cererilor urmărite în același termen.
 - `configured-fields` așteaptă și dispariția indicatorului de încărcare, apoi introduce street/city/state o singură dată; absența lookup-ului este legitimă.
 - `postal-lookup` cere răspunsul curent complet și concordanța DOM. Valori vechi identice sunt acceptate numai după acea dovadă, fără tastare peste autofill.
-- Callback-urile capturează metadata; citirea body-ului are loc în afara lor. Predicatul nativ este monoton, apoi scope-ul verifică din nou cererile pending și identitatea răspunsului înainte de întoarcere.
-- `ShopBillingSynchronizationComponentTest` provoacă inclusiv cursa care dubla state-ul pe sursa veche, cereri duplicate/întârziate, înlocuirea documentului și completare manuală fără lookup. Nu relaxați expected-ul și nu reexecutați input-ul.
+- Callback-urile urmăresc cererile. Răspunsul și formularul se citesc după încheierea așteptării evenimentelor. O cerere nouă în curs sau un alt răspuns invalidează comparația.
+- `ShopBillingSynchronizationComponentTest` verifică cererile duplicate sau întârziate, înlocuirea documentului, cursa la completarea statului și introducerea manuală fără lookup.
 
 </details>

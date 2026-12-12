@@ -305,7 +305,7 @@ gol produce FAIL, cu selectorul păstrat, fără încercare suplimentară.
 
 | Owner | Responsabilitate |
 |---|---|
-| `PlaywrightSelectAction` | pregătire read-only și unicul apel `selectOption`; `fieldset`, ARIA și frame/document prin locatorul strict |
+| `PlaywrightSelectAction` | o singură citire pentru fiecare verificare de disponibilitate, urmată de un singur apel nativ `selectOption` în același termen |
 | `PlaywrightLocatorActions` | redacție, record unic și context; cauza nativă pentru ținte nesensibile |
 | `ObservationBudget` | un deadline din timeout-ul secvenței; observația consumă buget, selecția primește numai restul |
 
