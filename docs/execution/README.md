@@ -35,7 +35,8 @@ flowchart LR
 <summary><strong>Legendă — selecție și dovadă</strong></summary>
 
 - Componenta rulează cu răspunsuri HTTP controlate și publică raportul Extent original. Suita completă de componente Shop include și teste cu browser local.
-- Descarcă `j1-shop-quick-*` din rulare. Compară `source` și `selector` din `selection.properties`, apoi consultă rezultatele JUnit originale și jurnalul lansării. Folosește [fișa selecției](../testing/ATF_Test_Evidence.md#fișa-selecției) pentru a reverifica dosarul.
+- Descarcă `j1-shop-quick-*` și compară `source` și `selector` din `selection.properties`.
+- Consultă rezultatele JUnit originale și jurnalul lansării împreună cu [fișa selecției](../testing/ATF_Test_Evidence.md#fișa-selecției).
 
 </details>
 
