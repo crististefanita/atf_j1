@@ -85,3 +85,13 @@ jobs:
           name: j1-shop-component-suite-${{ github.run_attempt }}
           path: ${{ runner.temp }}/j1-shop-component-suite/
           if-no-files-found: error
+      - name: Retain native diagnostics when qualification stops
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-shop-component-suite-diagnostic-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/j1-shop-component-suite/junit/
+            ${{ runner.temp }}/j1-shop-component-suite/launch.log
+            ${{ runner.temp }}/j1-shop-component-suite/execution.properties
+          if-no-files-found: warn
