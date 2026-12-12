@@ -33,7 +33,8 @@
     ],
     "reportDirectory": "target/publication/shop/component",
     "property": "-Datf.practice.api-report-directory=target/publication/shop",
-    "auditContext": "Order evidence"
+    "auditContext": "Order evidence",
+    "reviewedReceiptSha256": "6ecc1f46515ee0eec3fbf6ed852eb5016eda7077a0484d7e93b040c410c0e419"
   },
   "shop-journey": {
     "module": "atf-test-practice-shop",
@@ -53,7 +54,28 @@
       "ACTUAL"
     ],
     "reportDirectory": "artifacts/reports/ui",
-    "property": "-Datf.practice.shop.e2e.enabled=true"
+    "property": "-Datf.practice.shop.e2e.enabled=true",
+    "reviewedReceiptSha256": "49ea49e11aa85d7a35e1813362447316801c5aece75eba309ee46af5a98e55eb",
+    "journey": {
+      "nativeCase": "configuredGuestCompletesOneUiOnlyFlow(E2eHarness)",
+      "scenario": "the configured guest completes checkout using browser actions only",
+      "launchMethod": "configuredGuestCompletesOneUiOnlyFlow(atf.shop.tests.support.ShopE2eTestSupport$E2eHarness)",
+      "step": "THEN UI-only purchase — one flow",
+      "assertionNode": "UI validation",
+      "checks": [
+        {
+          "name": "Order confirmation",
+          "expected": "Thanks for your order! and invoice number",
+          "actualPattern": "^Thanks for your order! Your (?:invoice|order) number is INV-[\\p{L}\\p{N}_-]+\\.?$"
+        },
+        {
+          "name": "Order confirmation",
+          "expected": "confirmation includes a successful order and invoice",
+          "actualPattern": "^Thanks for your order! Your (?:invoice|order) number is INV-[\\p{L}\\p{N}_-]+\\.?$"
+        }
+      ],
+      "captures": 1
+    }
   },
   "autoex-component": {
     "module": "atf-test-auto-ex",
@@ -73,7 +95,8 @@
     "component": true,
     "reportDirectory": "target/publication/autoex-component",
     "property": "-Datf.autoex.component.report-directory=target/publication/autoex-component",
-    "auditContext": "Purchase evidence"
+    "auditContext": "Purchase evidence",
+    "reviewedReceiptSha256": "d9d7ab3a21b83d99b6a5b651fa0c19c57e236722291ff6fa09314ee3b1db0ead"
   },
   "autoex-cart": {
     "module": "atf-test-auto-ex",
@@ -94,7 +117,23 @@
       "ACTUAL"
     ],
     "reportDirectory": "artifacts/reports/ui/auto-ex",
-    "property": "-Datf.autoex.e2e.enabled=true"
+    "property": "-Datf.autoex.e2e.enabled=true",
+    "reviewedReceiptSha256": "b37351fbc25f432cb400bd5e63b5cbc24250fa8e8a17ae3b07fba1037e82bbd8",
+    "journey": {
+      "nativeCase": "recalculatesAndRemovesCartProduct(AutoExE2eRun)",
+      "scenario": "adding the same product recalculates the cart and removal empties it",
+      "launchMethod": "recalculatesAndRemovesCartProduct(atf.autoex.runtime.AutoExE2eRun)",
+      "step": "THEN removing the selected product leaves the cart empty",
+      "assertionNode": "UI validation",
+      "checks": [
+        {
+          "name": "Empty cart",
+          "expected": "Cart is empty!",
+          "actualPattern": "^Cart is empty!(?: Click here to buy products\\.)?$"
+        }
+      ],
+      "captures": 1
+    }
   },
   "autoex-purchase": {
     "module": "atf-test-auto-ex",
@@ -113,7 +152,28 @@
       "ACTUAL"
     ],
     "reportDirectory": "artifacts/reports/ui/auto-ex",
-    "property": "-Datf.autoex.e2e.enabled=true"
+    "property": "-Datf.autoex.e2e.enabled=true",
+    "reviewedReceiptSha256": "de397a2aeed0fcd3110d05e2284aaa20f6459b8a383d3c7258cbafe97e9e732a",
+    "journey": {
+      "nativeCase": "completesPurchaseWithOneFinalScreenshot(AutoExE2eRun)",
+      "scenario": "customer completes the same demo purchase with a single terminal screenshot",
+      "launchMethod": "completesPurchaseWithOneFinalScreenshot(atf.autoex.runtime.AutoExE2eRun)",
+      "step": "THEN the demo checkout confirms the order",
+      "assertionNode": "UI validation",
+      "checks": [
+        {
+          "name": "Order confirmation",
+          "expected": "Your order has been confirmed!",
+          "actualPattern": "^(?:Congratulations! )?Your order has been confirmed!$"
+        },
+        {
+          "name": "Account cleanup",
+          "expected": "ACCOUNT DELETED!",
+          "actualPattern": "^ACCOUNT DELETED!$"
+        }
+      ],
+      "captures": 1
+    }
   },
   "autoex-report-inspection": {
     "module": "atf-test-auto-ex",
@@ -132,6 +192,21 @@
       "ACTUAL"
     ],
     "reportDirectory": "target/p",
-    "property": "-Datf.test.reportDirectory=../target/p"
+    "property": "-Datf.test.reportDirectory=../target/p",
+    "reviewedReceiptSha256": "2c92654a4d4f72df643cbf9cce7b4a2ed8d155c7e3e11b124d8252aee6a72937",
+    "journey": {
+      "nativeCase": "selectedCatalogAssertionAndRequestDetailsExpandInExtent",
+      "scenario": "one selected catalog response owns the business comparison",
+      "step": "GET /api/productsList — Exchange 2",
+      "assertionNode": "API assertions",
+      "checks": [
+        {
+          "name": "Catalog result count",
+          "expected": "one selected response",
+          "actualPattern": "^one selected response$"
+        }
+      ],
+      "captures": 0
+    }
   }
 }

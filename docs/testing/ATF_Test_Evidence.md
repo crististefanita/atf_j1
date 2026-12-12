@@ -40,32 +40,31 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publicarea dovezilor Shop și AutoEx
 
-[Verificarea dovezilor publicate](../../.github/workflows/j1-publication-evidence.yml) păstrează verdictul în artefactul Actions.
-
-[Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Contractele de publicare](../../atf-tests/tools/publication-selections.json) definesc clasele exacte, numărul de invocări, domeniul și dovezile Extent necesare.
+[Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Catalogul revizuit](../../atf-tests/tools/publication-selections.json) fixează fiecare confirmare publică și definește cazul, faza și dovezile cerute.
 
 ~~~mermaid
 flowchart LR
-    Run["Rulare selectată"] -->|înregistrează| Receipt["Confirmarea lansării"]
-    Receipt -->|intră| Gate{"Calificată?"}
-    Gate -->|Trece| Index["Index public"]
-    Index -->|alimentează| Audit["Controlul de integritate în CI"]
-    Audit -->|păstrează| Verdict["Verdict descărcabil"]
-    Gate -->|Refuzată| Dossier["Dosar original"]
+    Run["Dosar original"] -->|furnizează| Stage["Califică și pregătește"]
+    Stage -->|pregătește| Review["Inspectează raportul pregătit"]
+    Review -->|fixează confirmarea| Catalog["Catalog revizuit în Git"]
+    Review -->|leagă dosarul| Index["Index public"]
+    Catalog -->|fixează| CI["Verifică publicarea în CI"]
+    Index -->|enumeră| CI
+    CI -->|păstrează| Verdict["Verdict descărcabil"]
 ~~~
 
 <details>
 <summary><strong>Legendă — publicarea dovezilor</strong></summary>
 
-- Confirmarea originală leagă revizia testată și ID-ul lansării de XML-ul Surefire și de fișierul Extent.
-- O selecție refuzată își păstrează dosarul și nu creează o intrare publică.
-- Un refuz în Actions consemnează revizia verificată, etapa și diagnosticul.
+- Confirmarea lansării leagă revizia și ID-ul rulării de XML-ul Surefire original și de raportul Extent.
+- `TEST BODY` este faza execuției. Pasul indicat conține comparațiile evaluate și captura, unde este cerută.
+- [Verdictul Actions](../../.github/workflows/j1-publication-evidence.yml) enumeră confirmarea revizuită, revizia testată, rularea, cazurile native exacte și pasul dovezii. La refuz, indică unde s-a oprit verificarea și de ce.
 
 </details>
 
-1. Rulează selecția existentă cu [utilitarul de colectare](../../atf-tests/tools/selection-evidence.ps1). Păstrează în dosar XML-ul Surefire original, jurnalul lansării și Extent HTML.
-2. Pregătește selecția cu [verificarea de publicare](../../atf-tests/tools/publication-evidence.ps1). Proiecția JUnit publică păstrează identitățile și verdictele cazurilor. HTML-ul își păstrează conținutul original.
-3. Deschide raportul pregătit într-un browser. Extinde până la ultima comparație, inspectează captura din pasul aplicabil și confruntă fișierele descărcate cu confirmarea publică. Leagă directorul verificat din index.
+1. Colectează rularea selectată în staging. Păstrează XML-ul Surefire original, jurnalul lansării și Extent HTML. [Colectorul selecției](../../atf-tests/tools/selection-evidence.ps1)
+2. Pregătește dosarul și deschide raportul local. Confruntă cazul și verdictul cu JUnit. Extinde rândurile evaluate și deschide captura cerută în același pas. [Comanda de publicare](../../atf-tests/tools/publication-evidence.ps1)
+3. Compară confirmarea pregătită cu cea a lansării. Înregistrează SHA-256 afișat de `-Stage` în `reviewedReceiptSha256`. Revizuiește împreună în Git catalogul, dosarul și linkul din index, apoi rulează `-Verify`. [Catalogul de publicare](../../atf-tests/tools/publication-selections.json)
 
 <details>
 <summary><strong>Pregătirea și verificarea unei selecții de consumator</strong></summary>
@@ -73,7 +72,7 @@ flowchart LR
 ~~~powershell
 ./atf-tests/tools/publication-evidence.tests.ps1
 ./atf-tests/tools/publication-evidence.ps1 -Selection shop-component -Dossier ../evidence-shop-component -Stage ../publish-shop-component
-./atf-tests/tools/publication-evidence.ps1 -Verify ../publish-shop-component
+./atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/shop-component -PassThru
 ~~~
 
 </details>

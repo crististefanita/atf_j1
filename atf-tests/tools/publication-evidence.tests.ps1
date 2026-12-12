@@ -23,6 +23,21 @@ $identity = @{ module = $shop.module; selector = $shop.selector
 Assert-SelectionIdentity $identity $shop
 Assert-Refusal 'other consumer receipt' 'identity differs' { Assert-SelectionIdentity $identity $autoex }
 
+$receipt = @{ runId = $identity.runId; source = $identity.source; extent = 'reviewed Shop capture and report' }
+$reviewed = $receipt | ConvertTo-Json
+$binding = @{ reviewedReceiptSha256 = Get-PublicReceiptDigest $reviewed }
+Assert-PublicReceiptBinding $reviewed.Replace("`r`n", "`n") $binding
+Assert-PublicReceiptBinding $reviewed.Replace("`r`n", "`n").Replace("`n", "`r`n") $binding
+Assert-Refusal 'foreign run and tested revision' 'Git-reviewed publication binding' {
+    $differentLaunch = $receipt.Clone()
+    $differentLaunch.runId = 'c360efe4-2e8c-4368-a3a1-cad5bd59a393'
+    $differentLaunch.source = '1123456789abcdef0123456789abcdef01234567'
+    Assert-PublicReceiptBinding ($differentLaunch | ConvertTo-Json) $binding
+}
+Assert-Refusal 'receipt without a reviewed catalog entry' 'Git-reviewed publication binding' {
+    Assert-PublicReceiptBinding $reviewed @{}
+}
+
 $xml = '<testsuite name="atf.shop.CartTest" tests="2" errors="0" failures="0" skipped="0"><testcase classname="atf.shop.CartTest" name="addsItem[1]"/><testcase classname="atf.shop.CartTest" name="addsItem[2]"/></testsuite>'
 $cases = @(Read-NativeEvidence (Bytes $xml) $shop)
 $projection = New-PublicNativeEvidence $cases
@@ -80,27 +95,84 @@ $index = @'
 | Shop | [XML](shop-component/junit.xml) | [JSON](shop-component/receipt.json) |
 | AutoEx | [XML](autoex-cart/junit.xml) | [Receipt](autoex-cart/receipt.json) |
 '@
-Assert-PublicEvidenceInventory $index @('autoex-cart', 'shop-component')
+$selections = @('autoex-cart', 'shop-component')
+Assert-PublicEvidenceInventory $index $selections $selections
 Assert-Refusal 'linked dossier deleted' 'Missing dossier: shop-component' {
-    Assert-PublicEvidenceInventory $index @('autoex-cart')
+    Assert-PublicEvidenceInventory $index @('autoex-cart') $selections
 }
 Assert-Refusal 'dossier missing from public index' 'Unindexed dossier: shop-journey' {
-    Assert-PublicEvidenceInventory $index @('autoex-cart', 'shop-component', 'shop-journey')
+    Assert-PublicEvidenceInventory $index ($selections + 'shop-journey') $selections
 }
 Assert-Refusal 'dossier listed twice' 'Repeated receipt link: shop-component' {
-    Assert-PublicEvidenceInventory ($index + [char]10 + '| Shop | XML | [JSON](shop-component/receipt.json) |') @('autoex-cart', 'shop-component')
+    Assert-PublicEvidenceInventory ($index + [char]10 + '| Shop | XML | [JSON](shop-component/receipt.json) |') $selections $selections
+}
+Assert-Refusal 'reviewed selection removed from both index and directory' 'reviewed selection catalog' {
+    Assert-PublicEvidenceInventory '| AutoEx | XML | [Receipt](autoex-cart/receipt.json) |' @('autoex-cart') $selections
 }
 
 $body = '<a class="node " id="1"><span>TEST BODY</span></a>'
 $teardown = '<a class="node " id="2"><span>TEARDOWN</span></a>'
 $context = '<details class="step-detail atf-observation-evidence"><summary><span class="se-title">Purchase evidence</span></summary><table><tr><td>Observed input</td></tr></table></details>'
-Assert-ComponentCaseContext ($body + $context + $teardown) 'Purchase evidence'
+Assert-ComponentCaseContext (Get-ExtentTestBody ($body + $context + $teardown)) 'Purchase evidence'
 Assert-Refusal 'component context copied to teardown' 'disclosure in this component TEST BODY' {
-    Assert-ComponentCaseContext ($body + $teardown + $context) 'Purchase evidence'
+    Assert-ComponentCaseContext (Get-ExtentTestBody ($body + $teardown + $context)) 'Purchase evidence'
 }
 Assert-Refusal 'component context without observed fields' 'disclosure in this component TEST BODY' {
-    Assert-ComponentCaseContext ($body + $context.Replace('<td>Observed input</td>', '')) 'Purchase evidence'
+    Assert-ComponentCaseContext (Get-ExtentTestBody ($body + $context.Replace('<td>Observed input</td>', ''))) 'Purchase evidence'
 }
 Assert-Refusal 'missing component context in one invocation' 'disclosure in this component TEST BODY' {
-    Assert-ComponentCaseContext ($body + $teardown) 'Purchase evidence'
+    Assert-ComponentCaseContext (Get-ExtentTestBody ($body + $teardown)) 'Purchase evidence'
+}
+
+function New-FixtureNode([int]$Id, [string]$Title, [string]$Status = 'pass') {
+    '<div class="card-header"><div class="card-toolbar node-info">' +
+        "<span class=""badge $Status-bg log pass"">$Status</span><a class=""node "" id=""$Id""><span>$Title</span></a></div></div>"
+}
+
+$journey = @{
+    nativeCase = 'completesGuestOrder'
+    scenario = 'Guest completes checkout'
+    step = 'THEN checkout confirms the order'
+    assertionNode = 'UI validation'
+    checks = @(@{ name = 'Order confirmation'; expected = 'confirmed with invoice'; actualPattern = '^Confirmed INV-[0-9]+$' })
+    captures = 1
+}
+$journeyContract = @{ selector = 'atf.shop.PurchaseTest'; cases = 1; journey = $journey }
+$native = '<testsuite name="atf.shop.PurchaseTest" tests="1" errors="0" failures="0" skipped="0"><testcase classname="atf.shop.PurchaseTest" name="completesGuestOrder"/></testsuite>'
+$journeyCases = @(Read-NativeEvidence (Bytes $native) $journeyContract)
+$orderRow = '<tr><td>Order confirmation</td><td>confirmed with invoice</td><td>Confirmed INV-101</td><td>✅</td></tr>'
+$table = '<table class="helm-evidence-table helm-validation-table"><thead><tr><th>ASSERTION</th><th>EXPECTED</th><th>ACTUAL</th><th>RESULT</th></tr></thead><tbody>' +
+    $orderRow + '</tbody></table>'
+$report = (New-FixtureNode 1 $journey.scenario) + (New-FixtureNode 2 'TEST BODY') +
+    (New-FixtureNode 3 $journey.step) + (New-FixtureNode 4 $journey.assertionNode) +
+    $table + $capture + (New-FixtureNode 5 'TEARDOWN')
+Assert-JourneyCase $report $journey $journeyCases
+Assert-Refusal 'renamed native E2E method' 'nonpassing native case' {
+    Read-NativeEvidence (Bytes ($native.Replace('completesGuestOrder', 'anotherOrderCase'))) $journeyContract
+}
+Assert-Refusal 'failing case in a passing report' 'case identity or verdict' {
+    Assert-JourneyCase ($report.Replace((New-FixtureNode 1 $journey.scenario), (New-FixtureNode 1 $journey.scenario 'fail'))) $journey $journeyCases
+}
+Assert-Refusal 'order decline under a passing badge' 'Required evaluated assertion differs' {
+    Assert-JourneyCase ($report.Replace('Confirmed INV-101', 'Order declined')) $journey $journeyCases
+}
+Assert-Refusal 'headers without an evaluated row' 'Missing evaluated EXPECTED/ACTUAL rows' {
+    Assert-JourneyCase ($report.Replace($orderRow, '')) $journey $journeyCases
+}
+Assert-Refusal 'capture moved to teardown' 'original TEST BODY assertion node' {
+    Assert-JourneyCase ($report.Replace($capture, '') + $capture) $journey $journeyCases
+}
+Assert-Refusal 'capture moved to another node in TEST BODY' 'original TEST BODY assertion node' {
+    Assert-JourneyCase ($report.Replace($table + $capture, $table + (New-FixtureNode 6 'Unrelated step') + $capture)) $journey $journeyCases
+}
+
+$fixtureReceipt = @{ extent = @{ sha256 = Get-Sha256 (Bytes $report) } }
+$reviewed = $fixtureReceipt | ConvertTo-Json
+$binding = @{ reviewedReceiptSha256 = Get-PublicReceiptDigest $reviewed }
+$foreignPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC'
+$foreignCaptureReport = $report.Replace($png, $foreignPng)
+Assert-JourneyCase $foreignCaptureReport $journey $journeyCases
+Assert-Refusal 'different PNG with a matching report hash' 'Git-reviewed publication binding' {
+    $fixtureReceipt.extent.sha256 = Get-Sha256 (Bytes $foreignCaptureReport)
+    Assert-PublicReceiptBinding ($fixtureReceipt | ConvertTo-Json) $binding
 }
