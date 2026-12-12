@@ -19,6 +19,7 @@ public final class ShopPostalLookup implements AutoCloseable {
     public record Address(String street, String city, String state) { }
     private static final int MAX_PENDING = 64;
     private static final long INPUT_DEBOUNCE_NANOS = Duration.ofMillis(300).toNanos();
+    private static final long DOM_RECHECK_NANOS = Duration.ofMillis(20).toNanos();
     private final Page page;
     private final Frame frame;
     private final URI endpoint;
@@ -108,7 +109,7 @@ public final class ShopPostalLookup implements AutoCloseable {
 
     public Address await(Supplier<Address> dom, ObservationBudget budget) {
         var observed=new java.util.concurrent.atomic.AtomicReference<Address>();
-        evaluate(()->{
+        evaluate(true, ()->{
             Address expectedAddress=response;
             if(expectedAddress==null) return false;
             Address actual=dom.get();
@@ -121,32 +122,45 @@ public final class ShopPostalLookup implements AutoCloseable {
     /** Configured fields own final values; they wait out autofill without requiring an invented lookup. */
     public void settleInputs(BooleanSupplier appIdle,ObservationBudget budget) {
         if(inputsAppliedAt==0) throw new IllegalStateException("Native billing inputs must be applied before settlement");
-        evaluate(appIdle,budget);
+        evaluate(false, appIdle, budget);
     }
 
-    private void evaluate(BooleanSupplier condition,ObservationBudget budget) {
+    private void evaluate(boolean needsLookup, BooleanSupplier condition, ObservationBudget budget) {
         if(!listeners.active() || evaluated) throw new IllegalStateException("Postcode lookup observation is single-use");
-        evaluated=true;
+        evaluated = true;
         try {
-            while(true) {
-                var ready=new java.util.concurrent.atomic.AtomicBoolean();
-                var candidate=new java.util.concurrent.atomic.AtomicReference<Request>();
-                page.waitForCondition(()->{
-                    // Playwright can evaluate its Java predicate again when resolving the wait race.
-                    if(ready.get()) return true;
+            while (true) {
+                // Dispatch events without issuing browser RPCs from Playwright's wait predicate.
+                page.waitForCondition(() -> invalidated() || quiet() && (!needsLookup || currentCompleted),
+                        new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
+                requireScope();
+                budget.remainingMilliseconds();
+                if (!quiet() || needsLookup && !currentCompleted) continue;
+                Request candidate = current;
+                readCurrent();
+                requireScope();
+                budget.remainingMilliseconds();
+                if (failure != null) throw failure;
+                if (candidate == current && quiet() && condition.getAsBoolean()) {
                     requireScope();
-                    if(inputsAppliedAt!=0 && System.nanoTime()-inputsAppliedAt<INPUT_DEBOUNCE_NANOS || !pending.isEmpty()) return false;
-                    readCurrent();if(failure!=null) throw failure;
-                    Request before=current;
-                    if(!condition.getAsBoolean() || !pending.isEmpty() || current!=before) return false;
-                    candidate.set(before);ready.set(true);return true;
-                },new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
-                requireScope();budget.remainingMilliseconds();
-                if(pending.isEmpty() && candidate.get()==current) return;
+                    budget.remainingMilliseconds();
+                    if (candidate == current && quiet()) return;
+                }
+                long nextRead = System.nanoTime() + DOM_RECHECK_NANOS;
+                page.waitForCondition(() -> invalidated() || current != candidate || System.nanoTime() - nextRead >= 0,
+                        new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
             }
         } catch(RuntimeException unavailable) {
             throw new IllegalStateException("Postcode lookup not confirmed; "+summary(),unavailable);
         }
+    }
+
+    private boolean quiet() {
+        return pending.isEmpty() && (inputsAppliedAt == 0 || System.nanoTime() - inputsAppliedAt >= INPUT_DEBOUNCE_NANOS);
+    }
+
+    private boolean invalidated() {
+        return documentChanged || observationFailure != null;
     }
 
     private void requireScope() {

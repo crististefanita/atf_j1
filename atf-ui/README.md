@@ -301,7 +301,7 @@ result produces FAIL, retaining the selector, with no additional attempt.
 
 | Owner | Responsibility |
 |---|---|
-| `PlaywrightSelectAction` | read-only preparation and the single `selectOption` call; `fieldset`, ARIA, and frame/document through the strict locator |
+| `PlaywrightSelectAction` | one readiness snapshot per check, then a single native `selectOption` within the same deadline |
 | `PlaywrightLocatorActions` | redaction, single record, and context; native cause for non-sensitive targets |
 | `ObservationBudget` | one deadline from the sequence timeout; observation consumes budget, and selection gets only the remainder |
 

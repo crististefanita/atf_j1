@@ -359,10 +359,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — two strategies, same scope</strong></summary>
 
-- **Debounce + pending** consumes the application's 300 ms protocol and completion of owned requests within the existing deadline; it adds no timeout.
+- **Debounce + pending** covers the application's 300 ms debounce and the settlement of owned requests under one deadline.
 - `configured-fields` also waits for the loading indicator to disappear, then enters street/city/state once; no lookup is legitimate.
 - `postal-lookup` requires the complete current response and matching DOM. Old identical values are accepted only after that proof, without typing over autofill.
-- Callbacks capture metadata; the body is read outside them. The native predicate is monotonic, then the scope checks pending requests and response identity again before returning.
-- `ShopBillingSynchronizationComponentTest` also reproduces the race that duplicated state on the old source, duplicate/delayed requests, document replacement, and manual entry without lookup. Do not relax the expected value or replay input.
+- Event callbacks track the requests. Response and form reads happen after the event wait returns. A newly pending request or a different response invalidates the comparison.
+- `ShopBillingSynchronizationComponentTest` exercises duplicate and delayed requests, document replacement, the state-field race and manual entry without lookup.
 
 </details>
