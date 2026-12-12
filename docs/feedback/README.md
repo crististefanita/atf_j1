@@ -1,22 +1,38 @@
-# ATF J1 — active feedback register
+# ATF J1 feedback
 
 ## At a glance
 
-This register tracks reproducible gaps in J1 code, documentation, and consumer
-acceptance. J1 consumes the versioned libraries listed in [`lib`](../../lib/README.md);
-record library observations by coordinate, version, hash, and local reproducer.
+Find the remaining maintenance items, who owns them and what evidence closes them.
 
 <a id="current-feedback"></a>
 
 ## Active findings
 
-| Finding | Status | Next evidence |
-|---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Monitoring | Compare the modal and current request with the accepted case if the public-store failure recurs. |
-| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Deferred | Qualify both Extent reports from IntelliJ with the existing browser checks. |
+| Finding | Status | Priority / 100 | Next check |
+|---|---|---:|---|
+| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | Capture the confirmation and the cart request if the public-store failure recurs. |
+| [IntelliJ report parity](ATF_Reporting_Feedback.md#intellij-report-parity) | Deferred | 47 | Validate the Shop and AutoEx reports with the existing browser checks when IntelliJ is available. |
+
+**Priority scale.** Impact 40 + remaining gap 30 + feasibility 20 + documentation debt 10.
+
+[AI design backlog](README_AI_Evaluation.md) remains deferred outside the maintenance ranking.
+
+<a id="j1-doc-baseline-navigation"></a>
+
+## Current contract owners
+
+| Contract | Owner |
+|---|---|
+| Library identity and local acceptance | [Library catalog](../../lib/README.md) and module tests |
+| Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) |
+| Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
+| Documentation and language editions | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
+| Test-change decisions and verified evidence | [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
+
+Keep verified rules in the owner guide and retain the original proof in the [release evidence](../../release/test-evidence/README.md).
 
 <details>
-<summary><strong>Current test-change scope</strong></summary>
+<summary><strong>Active test-change controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -54,49 +70,6 @@ testChanges:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java
 ```
 
-</details>
-
-## Deferred AI design backlog
-
-[AI evaluator and workflow gaps](README_AI_Evaluation.md) remain open design
-criteria, outside the current maintenance priority order. The delivered
-comparator is separate from the proposed ledger, lifecycle and report projection.
-
-<a id="j1-doc-baseline-navigation"></a>
-
-## Current contract owners
-
-| Contract | Owner |
-|---|---|
-| Library identity and local acceptance | [Library catalog](../../lib/README.md) and module tests |
-| Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) and consumer module READMEs |
-| Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
-| Documentation and language editions | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
-| Test-change decisions | [Test-change workflow and original evidence](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
-
-## Record a library observation
-
-1. Reproduce it in the smallest affected J1 test against the selected physical
-   JAR.
-2. Record the Maven coordinate, version, JAR/POM hashes, expected and observed
-   behavior, and report path when applicable.
-3. Keep application policy and adapter findings with the local module. Describe
-   library behavior through its published guide and the evidence J1 can inspect.
-
-## Closure and history
-
-Move a verified rule into the owner guide and retain the original proof with the release. [Governance evidence](../../release/test-evidence/governance-controls.md)
-
-## Shared governance maintenance
-
-The shared kit supplies portable checks. J1 owns the module policies, native selections and acceptance criteria. [Governance qualification](../../release/test-evidence/governance-controls.md#governance-qualification)
-
-## Shared quality-mechanism adoption
-
-The kit reads native reports. J1 checks required compiled classes, report freshness, provenance and execution verdicts. The local gate requires the original XML and a retained execution receipt. [Qualification and retained evidence](../../release/test-evidence/governance-controls.md#governance-qualification)
-
-<details>
-<summary><strong>Governance Kit publication control</strong></summary>
 ```yaml
 testChanges:
   - id: J1-GOVERNANCE-KIT-G19
@@ -109,11 +82,6 @@ testChanges:
       - pom.xml
 
 ```
-
-</details>
-
-<details>
-<summary><strong>Review control for the canonical testing strategy</strong></summary>
 
 ```yaml
 testChanges:
@@ -136,11 +104,6 @@ testChanges:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
 ```
-
-</details>
-
-<details>
-<summary><strong>Review control for release evidence</strong></summary>
 
 ```yaml
 testChanges:
