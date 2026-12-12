@@ -40,6 +40,8 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publicarea dovezilor Shop și AutoEx
 
+[Verificarea dovezilor publicate](../../.github/workflows/j1-publication-evidence.yml) controlează dosarele din ediție. Verdictul indică revizia verificată și revizia testată din fiecare fișă de rulare.
+
 [Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Contractele de publicare](../../atf-tests/tools/publication-selections.json) definesc clasele exacte, numărul de invocări, domeniul și dovezile Extent necesare.
 
 ~~~mermaid

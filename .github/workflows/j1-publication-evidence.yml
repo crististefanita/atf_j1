@@ -1,0 +1,63 @@
+name: ATF J1 published evidence
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+    paths:
+      - 'release/test-evidence/**'
+      - 'atf-tests/tools/publication-evidence*.ps1'
+      - 'atf-tests/tools/publication-selections.json'
+      - '.github/workflows/j1-publication-evidence.yml'
+  push:
+    branches: [main, main_RO]
+    paths:
+      - 'release/test-evidence/**'
+      - 'atf-tests/tools/publication-evidence*.ps1'
+      - 'atf-tests/tools/publication-selections.json'
+      - '.github/workflows/j1-publication-evidence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Exercise the publication controls
+        shell: pwsh
+        run: ./atf-tests/tools/publication-evidence.tests.ps1
+      - name: Verify the published dossiers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dossiers = @(Get-ChildItem -LiteralPath 'release/test-evidence' -Directory | Sort-Object Name)
+          if (!$dossiers.Count) { throw 'No published dossiers were found.' }
+          $selections = foreach ($dossier in $dossiers) {
+              $receipt = Get-Content -LiteralPath (Join-Path $dossier.FullName 'receipt.json') -Raw | ConvertFrom-Json
+              if ($receipt.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }
+              ./atf-tests/tools/publication-evidence.ps1 -Verify $dossier.FullName | Write-Host
+              [ordered]@{
+                  selection = $receipt.selection
+                  testedCommit = $receipt.source
+                  runId = $receipt.runId
+                  nativeCases = $receipt.native.cases
+              }
+          }
+          $verdict = [ordered]@{
+              status = 'PASS'
+              scope = 'published-dossier-integrity'
+              inspectedCommit = $env:GITHUB_SHA
+              selections = @($selections)
+          }
+          $verdict | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$env:RUNNER_TEMP/j1-publication-evidence.json" -Encoding utf8
+      - name: Retain the publication verdict
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-publication-evidence
+          path: ${{ runner.temp }}/j1-publication-evidence.json
+          if-no-files-found: error
