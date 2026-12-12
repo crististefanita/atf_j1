@@ -13,7 +13,7 @@ Arhiva de guvernanță păstrează controalele revizuite pentru schimbarea teste
 | [Dovezi pentru comandă](shop-component/extent-1.html) | Observații API simulate. Deschide `Order evidence` în cazul `/invoices/guest · OLD_THEN_500` ca să vezi de ce a fost ales eșecul curent. | 15 trecute |
 | [Achiziție ca oaspete](shop-journey/extent-1.html) | Magazin public. În `UI validation`, caută comparația `Order confirmation` care arată numărul facturii și deschide captura. | 1 trecut |
 
-Suita completă `ShopComponentSuite` cere o rulare proprie trecută la limita de observare de 1.100 ms. [Constatarea deschisă pentru suită](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25)
+Suita completă `ShopComponentSuite` are propria confirmare de execuție și dovezi pentru facturare. [Calificarea suitei Shop](shop-component-suite.md)
 
 ## Automation Exercise
 

@@ -18,15 +18,9 @@ nu a trecut aceleași verificări pentru ambii consumeri.
 Păstrați constatarea deschisă până trec ambele artefacte generate de IDE.
 
 <a id="j1-shop-component-suite-browser-budget-2026-11-25"></a>
-## J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25 — caz cu browser în poarta rapidă
+## J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25 — rezolvat
 
-**Stare: Deschis. Proprietar:** limita suitei Shop și fixture-ul local de browser.
-
-| Unde verifici | Criteriu |
-|---|---|
-| Test unitar sau componentă fără browser | Verifică identitatea cererii, răspunsurile curente și vechi, duplicatele și curățarea cu așteptările existente. |
-| Componentă cu browser | Verifică disponibilitatea controalelor pentru acțiune, aplicarea răspunsului și cauza inițială a depășirii termenului. Păstrează limita de observare de 1.100 ms și cazurile negative. |
-| `ShopComponentSuite` completă | Cere o rulare trecută și inspectează verdictul și dovezile expandate din raportul Extent al acelei execuții. |
+Verificările de facturare păstrează termenul de 1.100 ms, selecția nativă unică, răspunsul căutării curente și cauza inițială a erorii. Suita completă include cazurile de facturare în browser și inspecția raportului de recuperare. [Calificarea suitei Shop](../../release/test-evidence/shop-component-suite.md)
 
 <a id="j1-public-evidence-binding"></a>
 

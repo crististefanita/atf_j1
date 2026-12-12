@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source": "5da5ad7c59fd6da2bb96999ffd4005cad0ecbe5f",
+  "runId": "0dd82fb6-821b-4530-bcab-b38ceb11d968",
+  "suite": "atf.shop.tests.suites.ShopComponentSuite",
+  "nativeCases": 510,
+  "billingCases": 13,
+  "billingBudgetMs": 1100,
+  "recoveryCases": 2,
+  "recoveryInputSha256": "446be51e7925ef412df5aa20d615195c1c0dbeed09e1c0829b4739dae85fcfd5",
+  "executionReceiptSha256": "0787fd63e4b88ab11b9a61be602075898ad7993b461d10b79065b3e7a15030b7"
+}
