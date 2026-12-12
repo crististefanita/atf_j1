@@ -15,6 +15,8 @@ Suita completă `ShopComponentSuite` cere o rulare proprie trecută la limita de
 
 ## Automation Exercise
 
+Consultă dosarul pentru controalele originale ale căutării și dovezile lor. [Controalele istorice ale căutării](autoex-search.md)
+
 | Raport HTML | De unde începi | Rezultat |
 | --- | --- | --- |
 | [Regulile achiziției](autoex-component/extent-1.html) | Date controlate și un caz local de coș. În `[3] Quantity`, deschide `Purchase evidence` pentru cantitatea așteptată, cantitatea observată și verdict. | 18 trecute |

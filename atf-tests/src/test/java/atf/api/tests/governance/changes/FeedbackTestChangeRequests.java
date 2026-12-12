@@ -41,6 +41,14 @@ final class FeedbackTestChangeRequests {
         for (Path file : documents) {
             requests.addAll(parse(Files.readString(file), sourceName(feedback, file)));
         }
+        Path archive = feedback.resolve("../../release/test-evidence/autoex-search.md").normalize();
+        if (Files.isRegularFile(archive)) {
+            var archived = parse(Files.readString(archive), sourceName(feedback, archive));
+            if (archived.isEmpty() || archived.stream().anyMatch(request -> !request.status().equals("VERIFIED"))) {
+                throw new IOException("TEST-CHANGE-ARCHIVE: expected only verified AutoEx search controls");
+            }
+            requests.addAll(archived);
+        }
         var ids = new HashSet<String>();
         for (var request : requests) {
             if (!ids.add(request.id())) throw new IOException("TEST-CHANGE-ID: duplicate " + request.id());
