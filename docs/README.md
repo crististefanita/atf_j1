@@ -98,7 +98,7 @@ flowchart LR
     RO["main_RO · RO"] -->|selects| Pair
     Pair -->|checks| CI["Paired review"]
     Pair -->|selects| Anchors["Local links and anchors"]
-    CI -->|retains| Evidence["Verdict and reports"]
+    CI -->|retains| Evidence["Verdict and checksummed reports"]
     Anchors -->|retains| Evidence
 ~~~
 
@@ -107,7 +107,8 @@ flowchart LR
 
 - The pair check compares the Markdown inventory, structure and link destinations.
 - Maven checks local destinations and fragments at each selected commit.
-- The pair verdict identifies the recorded review. Each anchor artifact identifies its commit and native Surefire results.
+- The pair verdict identifies the recorded review. Each anchor artifact binds its commit, logs, exit code and available Surefire XML in `SHA256SUMS`.
+- To check a downloaded anchor artifact, run `sha256sum --check SHA256SUMS` in its directory.
 
 </details>
 
