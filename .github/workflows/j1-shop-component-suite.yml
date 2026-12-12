@@ -34,6 +34,31 @@ jobs:
           $classpath = (Get-Content -LiteralPath $classpathFile -Raw).Trim()
           java -cp $classpath com.microsoft.playwright.CLI install chromium
           exit $LASTEXITCODE
+      - name: Produce the recovery report in an isolated checkout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $staging = Join-Path $env:RUNNER_TEMP 'j1-shop-recovery-source'
+          git clone --quiet --shared --no-checkout . $staging
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git -C $staging checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $probe = @{
+              Module = 'atf-test-practice-shop'
+              Selector = 'atf.shop.tests.component.recovery.ShopBackendRecoveryComponentTest'
+              Dossier = Join-Path $env:RUNNER_TEMP 'j1-shop-recovery-input'
+              ReportDirectory = 'target/recovery-suite-report/component'
+              MavenProperties = @('-Datf.practice.api-report-directory=target/recovery-suite-report')
+          }
+          Push-Location $staging
+          try {
+              ./atf-tests/tools/selection-evidence.ps1 @probe
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+              ./atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $probe.Dossier
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } finally {
+              Pop-Location
+          }
       - name: Run and qualify the complete component suite
         shell: pwsh
         run: |
@@ -45,12 +70,15 @@ jobs:
               throw 'The billing component suite must keep its 1,100 ms observation deadline.'
           }
           $dossier = Join-Path $env:RUNNER_TEMP 'j1-shop-component-suite'
+          $recoveryInput = Join-Path $env:RUNNER_TEMP 'j1-shop-recovery-input'
+          $inputReports = @(Get-ChildItem -LiteralPath (Join-Path $recoveryInput 'extent') -Filter '*.html' -File)
+          if ($inputReports.Count -ne 1) { throw 'Expected one qualified Shop recovery report.' }
           $launch = @{
               Module = 'atf-test-practice-shop'
               Selector = $selector
               Dossier = $dossier
-              ReportDirectory = 'target/publication/shop-component-suite/component'
-              MavenProperties = @('-Datf.practice.api-report-directory=target/publication/shop-component-suite')
+              ReportDirectory = 'artifacts/reports/api/component'
+              MavenProperties = @("-Datf.shop.recovery.actual-report=$($inputReports[0].FullName)")
           }
           ./atf-tests/tools/selection-evidence.ps1 @launch
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -69,6 +97,11 @@ jobs:
               $billing[0].failures -ne '0' -or $billing[0].errors -ne '0' -or $billing[0].skipped -ne '0') {
               throw 'All 13 billing browser cases must pass in the selected suite.'
           }
+          $recoveryClass = 'atf.shop.tests.component.recovery.ShopRecoveryActualReportAcceptanceTest'
+          $recovery = @($reports | Where-Object name -CEQ $recoveryClass)
+          if ($recovery.Count -ne 1 -or $recovery[0].tests -ne '2') {
+              throw 'The suite must inspect both decisions in the actual recovery report.'
+          }
           [ordered]@{
               status = 'PASS'
               source = $receipt.source
@@ -77,13 +110,22 @@ jobs:
               nativeCases = ($reports | ForEach-Object { $_.SelectNodes('testcase') } | Measure-Object).Count
               billingCases = [int]$billing[0].tests
               billingBudgetMs = 1100
+              recoveryCases = [int]$recovery[0].tests
+              recoveryInputSha256 = (Get-FileHash -LiteralPath $inputReports[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
               executionReceiptSha256 = (Get-FileHash -LiteralPath $receiptPath -Algorithm SHA256).Hash.ToLowerInvariant()
           } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $dossier 'qualification.json') -Encoding utf8
+      - name: Verify native select continuity through the shared UI adapter
+        shell: pwsh
+        run: |
+          mvn -B -ntp -pl atf-ui -am '-Dtest=PlaywrightSelectContinuityComponentTest' '-Dsurefire.failIfNoSpecifiedTests=false'
+          exit $LASTEXITCODE
       - name: Retain the qualified JUnit and Extent evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: j1-shop-component-suite-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/j1-shop-component-suite/
+          path: |
+            ${{ runner.temp }}/j1-shop-component-suite/
+            ${{ runner.temp }}/j1-shop-recovery-input/
           if-no-files-found: error
       - name: Retain native diagnostics when qualification stops
         if: ${{ failure() }}
@@ -94,4 +136,6 @@ jobs:
             ${{ runner.temp }}/j1-shop-component-suite/junit/
             ${{ runner.temp }}/j1-shop-component-suite/launch.log
             ${{ runner.temp }}/j1-shop-component-suite/execution.properties
+            ${{ runner.temp }}/j1-shop-recovery-input/junit/
+            ${{ runner.temp }}/j1-shop-recovery-input/launch.log
           if-no-files-found: warn
