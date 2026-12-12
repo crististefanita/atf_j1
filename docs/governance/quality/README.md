@@ -27,9 +27,14 @@ Folosiți un depozit Maven privat și un mediu Java 21 pregătit. Prima rulare p
 
 `-DskipTests` compilează testele pentru analiză; nu le execută. Rulați separat selectorii obișnuiți de guvernanță și componente.
 
+<details>
+<summary><strong>Rulează analiza de calitate Maven</strong></summary>
+
 ```powershell
 mvn -B -ntp -Pquality-review -DskipTests "-Dmaven.repo.local=<private-maven-repository>" verify
 ```
+
+</details>
 
 | Instrument | Versiune fixată | Acoperire / rezultat |
 |---|---|---|

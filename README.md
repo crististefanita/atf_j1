@@ -140,9 +140,14 @@ Configurația comună este [config/atf.yaml](config/atf.yaml); [descoperirea și
 
 Folosește JDK 21 și Maven dintr-o copie izolată, cu directoare de ieșire și cache Maven proprii. Începe cu suita de guvernanță a întregului reactor; comanda include modulele necesare fără a cere aceeași suită modulelor care nu o dețin.
 
+<details>
+<summary><strong>Rulează guvernanța întregului reactor</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
+
+</details>
 
 Apoi selectează modulul responsabil și suita necesară de componentă, API sau browser din ghidul său. Scenariile live cer endpointurile configurate și cerințele de browser; reușita guvernanței nu demonstrează singură acele scenarii. [Execuție sigură](docs/execution/ATF_Build_And_Execution_Safety.md)
 
