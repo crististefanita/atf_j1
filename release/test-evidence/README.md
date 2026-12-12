@@ -13,7 +13,7 @@ The governance archive holds reviewed test-change controls and their qualificati
 | [Order evidence](shop-component/extent-1.html) | Simulated API observations. Open `Order evidence` for `/invoices/guest · OLD_THEN_500` to see why the current failure was selected. | 15 passed |
 | [Guest purchase](shop-journey/extent-1.html) | Live store. In `UI validation`, find the `Order confirmation` comparison with the invoice number and open the capture. | 1 passed |
 
-The full `ShopComponentSuite` requires a separate passing run at the 1,100 ms observation limit. [Open suite finding](../../docs/feedback/ATF_Reporting_Feedback.md#j1-shop-component-suite-browser-budget-2026-11-25)
+The full `ShopComponentSuite` has its own execution receipt and billing evidence. [Shop suite qualification](shop-component-suite.md)
 
 ## Automation Exercise
 

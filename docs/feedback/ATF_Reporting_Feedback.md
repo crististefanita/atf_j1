@@ -18,15 +18,9 @@ has not passed those same checks for both consumers.
 Keep this finding open until both IDE-generated artifacts pass.
 
 <a id="j1-shop-component-suite-browser-budget-2026-11-25"></a>
-## J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25 — browser-backed case in the fast gate
+## J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25 — resolved
 
-**Status: Open. Owner:** the Shop suite boundary and its local browser fixture.
-
-| Where to verify | Criterion |
-|---|---|
-| Unit or component without a browser | Check request identity, current and stale responses, duplicates and cleanup against the existing expectations. |
-| Browser component | Check actionability, response application and the original timeout cause. Keep the 1,100 ms observation limit and the negative cases. |
-| Complete `ShopComponentSuite` | Require a passing run and inspect the verdict and expanded evidence in that execution's Extent report. |
+The billing checks keep the 1,100 ms deadline and preserve one native selection, the current lookup response and the original failure cause. The full suite includes the billing browser cases and the recovery report inspection. [Shop suite qualification](../../release/test-evidence/shop-component-suite.md)
 
 <a id="j1-public-evidence-binding"></a>
 
