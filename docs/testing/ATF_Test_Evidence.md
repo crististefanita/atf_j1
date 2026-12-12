@@ -40,7 +40,7 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publish Shop and AutoEx evidence
 
-[Published evidence verification](../../.github/workflows/j1-publication-evidence.yml) checks the dossiers linked in the public index. Its verdict names the inspected revision and the tested revision in each receipt.
+[Published evidence verification](../../.github/workflows/j1-publication-evidence.yml) records its verdict in the Actions artifact.
 
 The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [publication contracts](../../atf-tests/tools/publication-selections.json) define the exact classes, invocation counts, scope and required Extent evidence.
 
@@ -49,6 +49,8 @@ flowchart LR
     Run["Selected run"] -->|records| Receipt["Launch receipt"]
     Receipt -->|enters| Gate{"Qualifies?"}
     Gate -->|Pass| Index["Public index"]
+    Index -->|feeds| Audit["CI integrity check"]
+    Audit -->|retains| Verdict["Downloadable verdict"]
     Gate -->|Refused| Dossier["Original dossier"]
 ~~~
 
@@ -57,6 +59,7 @@ flowchart LR
 
 - The original receipt binds the tested revision and run ID to Surefire XML and the Extent bytes.
 - A refused selection retains its dossier and creates no public entry.
+- An Actions rejection records the inspected revision, failing phase and diagnostic.
 
 </details>
 
