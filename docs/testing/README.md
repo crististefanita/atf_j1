@@ -2,22 +2,20 @@
 
 ## At a glance
 
-Choose the test level and evidence in the [canonical testing strategy](ATF_TestingStrategy.md#at-a-glance).
+Use the smallest test that can observe the risk. The [testing strategy](ATF_TestingStrategy.md#at-a-glance) defines the scope and the acceptable evidence.
 
 ## From change to evidence
 
-[From change to evidence](ATF_TestingStrategy.md#from-change-to-evidence).
+Choose the level, find the owning module, run its selection and read the original proof. See the [decision flow](ATF_TestingStrategy.md#from-change-to-evidence).
 
 ## Choose by risk
 
-[Choose by risk](ATF_TestingStrategy.md#choose-by-risk).
+Need to check a local rule, a collaboration or a full journey? Use the [risk guide](ATF_TestingStrategy.md#choose-by-risk), then find the module in the [test matrix](ATF_TestingGuide.md).
 
 ## Evidence handoff
 
-[Evidence handoff](ATF_TestingStrategy.md#evidence-handoff).
+Connect the result to the revision and the cases actually run. See the [handoff criteria](ATF_TestingStrategy.md#evidence-handoff) and [report acceptance](ATF_Test_Evidence.md).
 
 ## Owning guides
 
-[Owning guides](ATF_TestingStrategy.md#owning-guides).
-
-[Documentation index](../README.md)
+Open the [execution index](../execution/README.md#overview) for commands by task or browse the [owner guides](ATF_TestingStrategy.md#owning-guides).
