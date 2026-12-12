@@ -96,7 +96,7 @@ flowchart LR
     RO["main_RO · RO"] -->|selectează| Pair
     Pair -->|verifică| CI["Revizuirea perechii"]
     Pair -->|selectează| Anchors["Legături și ancore locale"]
-    CI -->|păstrează| Evidence["Verdict și rapoarte"]
+    CI -->|păstrează| Evidence["Verdict și rapoarte cu amprente"]
     Anchors -->|păstrează| Evidence
 ~~~
 
@@ -105,7 +105,8 @@ flowchart LR
 
 - Verificarea perechii compară inventarul Markdown, structura și destinațiile linkurilor.
 - Maven verifică destinațiile locale și fragmentele la fiecare commit selectat.
-- Verdictul perechii identifică revizuirea înregistrată. Fiecare artefact de ancore indică propriul commit și rezultatele native Surefire.
+- Verdictul perechii identifică revizuirea înregistrată. Fiecare artefact de ancore leagă în `SHA256SUMS` commitul, jurnalul, codul de ieșire și XML-urile Surefire disponibile.
+- Pentru verificarea artefactului descărcat, rulează `sha256sum --check SHA256SUMS` în directorul lui.
 
 </details>
 
