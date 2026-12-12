@@ -35,7 +35,8 @@ flowchart LR
 <summary><strong>Legend — selection and evidence</strong></summary>
 
 - The component runs against controlled HTTP inputs and publishes the original Extent report. The broader Shop component suite has its own local browser fixtures.
-- Download `j1-shop-quick-*` from the run. Match `source` and `selector` in `selection.properties`, then inspect the original JUnit results and launch log. Use the [selection receipt](../testing/ATF_Test_Evidence.md#selection-receipt) to recheck the dossier.
+- Download `j1-shop-quick-*` and match `source` and `selector` in `selection.properties`.
+- Inspect the original JUnit results and launch log with the [selection receipt](../testing/ATF_Test_Evidence.md#selection-receipt).
 
 </details>
 
