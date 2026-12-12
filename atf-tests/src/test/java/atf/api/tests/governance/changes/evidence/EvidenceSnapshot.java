@@ -29,6 +29,7 @@ public record EvidenceSnapshot(String base, String head, String tree, String dif
     private static final List<String> METADATA = List.of(
             ":(exclude)docs/feedback/**",
             ":(exclude)docs/governance/ATF_Test_Changes_Baseline.md",
+            ":(exclude)release/test-evidence/governance-controls.md",
             ":(exclude)config/documentation-editions.json");
 
     public static EvidenceSnapshot capture(Path project, String base, String runId) throws Exception {

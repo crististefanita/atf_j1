@@ -93,27 +93,11 @@ from a copied folder or a renamed artifact.
 
 ## Shared governance maintenance
 
-J1 retains its module policies, native identities and original execution-proof protocol while consuming the selected shared library.
-
-- **Acceptance:** g3 passed all 274 native tests in each edition, preserving the original oracles, with no failures, errors or skipped tests.
-- **Evidence:** the original gate refused a scope file inside the checkout. The unchanged recorder accepted both archives; their identities remain in the [verified control](../governance/ATF_Test_Changes_Baseline.md#j1-shared-governance-hardening-20261202). Earlier runs remain external diagnostics.
-- **Correction:** consumer oracles exposed an annotation-fragment identity defect. Shared g3 preserves logical names, nested composition and cycle handling, and rejects name/package drift. The documentation relationship rule remains unchanged.
-
-The [canonical GOV-006 receipt identity](../../lib/README.Governance.md#publication-evidence) describes the captured 626-source cohort under a neutral profile:
-
-- 25.949→7.056 seconds and 626→1 compiler tasks; source, fact and finding digests remain stable.
-- The smallest benchmark cohort shows no speedup; no fixed performance threshold is promised.
-- Summed heap-pool peaks grow roughly 2× on larger cohorts; this metric is neither RSS nor simultaneously live heap.
+The shared kit supplies portable checks. J1 owns the module policies, native selections and acceptance criteria. [Governance qualification](../../release/test-evidence/governance-controls.md#governance-qualification)
 
 ## Shared quality-mechanism adoption
 
-Governance Kit G6 reads XML and native report facts. J1 owns the required compiled classes, freshness, provenance and execution verdicts.
-
-- All 274 tests in the native selection passed with zero errors or skips. The original cases cover duplicate properties, unassigned findings and SpotBugs inventories with missing, duplicate, foreign or repaired classes.
-- The same source rejected an evidence output inside the checkout with `TEST-PROOF-OUTPUT`. The recorder verified the positive and negative XML and bound the archive to the control.
-- The executed source was `c054f3ba21814618d7fc4176fbb618c488acdddc`. The archive SHA-256 is `87ebd0765d835f48204aaf0d66c42a42e196e844cfe90bc0b63a0e189d91e755`.
-
-The [verified control](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) retains the review base and original selection.
+The kit reads native reports. J1 checks required compiled classes, report freshness, provenance and execution verdicts. The local gate requires the original XML and a retained execution receipt. [Qualification and retained evidence](../../release/test-evidence/governance-controls.md#governance-qualification)
 
 <details>
 <summary><strong>Governance Kit publication control</strong></summary>
@@ -162,3 +146,34 @@ testChanges:
 ## J1-PACKAGE-COHESION-20261209
 
 The Playwright boundary already reviews nine named Java files. Qualify the same exact membership through the published Governance Rules package policy and apply the shared size decision to the reactor test source sets. The existing native test exercises growth, same-size substitution and repair.
+
+<details>
+<summary><strong>Review control for release evidence</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-RELEASE-CONTROLS-EN
+    status: ACTIVE
+    base: ee6b22c5b8067ca541aa522c50d2f54636f28541
+    expires: 2027-01-03
+    reason: Read historical verification controls from the release register while preserving eligibility and duplicate rejection.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=TestChangePolicyTest,TestChangeGovernanceTest,TestChangeEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+  - id: J1-RELEASE-CONTROLS-RO
+    status: ACTIVE
+    base: 9448707eac4f919ff284755fb98c06d5ed03eeb5
+    expires: 2027-01-03
+    reason: Read historical verification controls from the release register while preserving eligibility and duplicate rejection.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=TestChangePolicyTest,TestChangeGovernanceTest,TestChangeEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+```
+
+</details>

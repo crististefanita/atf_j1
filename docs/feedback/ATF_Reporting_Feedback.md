@@ -22,13 +22,11 @@ Keep this finding open until both IDE-generated artifacts pass.
 
 **Status: Open. Owner:** the Shop suite boundary and its local browser fixture.
 
-- ShopComponentSuite includes the 13 ShopBillingSynchronizationComponentTest variants. The recorded selection had nine failures in 339.4 s; an unchanged repeat had eight failures in 375.3 s. Failures differ: actionability, observation budget, lost cause and missing expected exception; a single timing explanation is unproven.
-- Session-reuse experiments and a temporary ledger extraction are unqualified. Four deterministic cases, lookup tests or a mocked-Page cleanup check do not replace browser or suite acceptance.
-- Separate request identity, current/stale ordering, duplicates and cleanup only against the same oracles. Keep parsing and DOM application in the smallest cases requiring a real browser, the 1,100 ms observation limit and every negative check.
-
-On 7 December 2026, `ShopBillingSynchronizationComponentTest` reported 8 failures in 13 invocations during the suite launch. The separate `refreshAndSecondDomWaitShareOneBudget` probe received `IllegalStateException: Action observation budget exhausted` where it expected `TimeoutError`. Keep the 1,100 ms limit and require a passing complete suite.
-
-Close after page-free invariants, retained browser cases and the complete ShopComponentSuite pass with the original limits, then inspect the verdict and expanded evidence in that exact run’s Extent report. Keep exploratory output in TMP; do not publish an aggregate report as qualified before that proof.
+| Where to verify | Criterion |
+|---|---|
+| Unit or component without a browser | Check request identity, current and stale responses, duplicates and cleanup against the existing expectations. |
+| Browser component | Check actionability, response application and the original timeout cause. Keep the 1,100 ms observation limit and the negative cases. |
+| Complete `ShopComponentSuite` | Require a passing run and inspect the verdict and expanded evidence in that execution's Extent report. |
 
 <a id="j1-public-evidence-binding"></a>
 

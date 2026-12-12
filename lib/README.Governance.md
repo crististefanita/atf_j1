@@ -21,34 +21,9 @@ Governance Kit provides one implementation of portable documentation and source 
 <a id="publication-evidence"></a>
 ## Publication evidence
 
-| Scope | Current evidence |
-|---|---|
-| Selected pair | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
-| Producer native qualification | 198 tests; 0 failures/errors/skipped |
-| Consumer acceptance | Original wrappers, profile and oracles execute separately |
+Local wrappers use the original profile and oracles with the selected pair. [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom)
 
-GOV-006 measures a neutral profile. Find the original receipt through the [library source](README.md#shared-library-source) and use the local acceptance above for this consumer.
-
-<details>
-<summary>GOV-006 — complete receipt identity</summary>
-
-```text
-Library coordinate: atf.api:atf-governance-kit:1.0.0-g2
-Receipt SHA-256: 222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10ca
-```
-
-</details>
-
-<details>
-<summary>Identity — publication hashes and source seal</summary>
-
-```text
-JAR SHA-256: 1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380
-POM SHA-256: 132016d169c57809219e34af18238e2319101f752e68c92140a274dd1de0f25f
-Source seal: 3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a
-```
-
-</details>
+The release record holds the producer qualification, binary identities and GOV-006 benchmark receipt. [Publication evidence](../release/test-evidence/governance-controls.md#governance-publication)
 
 ## Verifiable contract
 

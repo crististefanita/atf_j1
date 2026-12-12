@@ -408,13 +408,11 @@ Prose ambiguities and unselected claims remain subject to manual review.
 |---|---|---|
 | Functional requirement | [owner feedback](../docs/feedback/README.md) | observable gap, owner, criterion, and missing evidence |
 | Active technical control | owner's feedback document in [`docs/feedback`](../docs/feedback/README.md) | only `ACTIVE` entries for in-progress diffs, alongside the requirement they authorize |
-| Verified technical control | [verified register](../docs/governance/ATF_Test_Changes_Baseline.md) | business context, roles, lifecycle, and collapsed `VERIFIED` entries |
+| Verified technical control | [release register](../release/test-evidence/governance-controls.md) | reviewed scope and execution evidence |
 | Stable behavior | owner's README or contract | implemented and demonstrated rule |
 
-The parser discovers YAML blocks in all Markdown documents under
-`docs/feedback` and in `docs/governance/ATF_Test_Changes_Baseline.md`. Project procedure
-keeps `ACTIVE` controls with the owner's feedback and `VERIFIED` controls in
-the baseline; a separate active register is not needed.
+The parser reads `ACTIVE` controls with the owner's feedback and verified controls
+from the release register. [Test-change workflow](../docs/governance/ATF_Test_Changes_Baseline.md)
 
 <details>
 <summary><strong>Control schema and field effects</strong></summary>

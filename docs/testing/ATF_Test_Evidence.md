@@ -4,6 +4,8 @@
 
 Keep the execution result, the published evidence and the rendered inspection distinct. Use the artifact produced by the selected invocation and the checks owned by that module.
 
+Keep acceptance criteria in the project guides. Record run dates, tested revisions, hashes and measurements with the execution evidence. [Release evidence index](../../release/test-evidence/README.md)
+
 ## Evidence by selection
 
 | Selection | Evidence to inspect | What it establishes |

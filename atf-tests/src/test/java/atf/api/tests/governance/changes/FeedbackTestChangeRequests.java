@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 
 /** Reads structured active requests and the separate baseline registry; prose cannot authorize a test edit. */
 final class FeedbackTestChangeRequests {
+    static final String RELEASE_REGISTER = "release/test-evidence/governance-controls.md";
     private static final Pattern BLOCK = Pattern.compile("(?ms)^```yaml\\R(.*?)^```[ \\t]*$");
     private static final ObjectMapper YAML = new ObjectMapper(
             new YAMLFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
@@ -35,11 +36,18 @@ final class FeedbackTestChangeRequests {
             documents.addAll(files.filter(Files::isRegularFile)
                     .filter(path -> path.toString().endsWith(".md")).toList());
         }
-        Path baseline = feedback.resolveSibling("governance").resolve("ATF_Test_Changes_Baseline.md");
-        if (Files.isRegularFile(baseline)) documents.add(baseline);
         documents.sort(Path::compareTo);
         for (Path file : documents) {
             requests.addAll(parse(Files.readString(file), sourceName(feedback, file)));
+        }
+        Path baseline = feedback.resolve("../../").resolve(RELEASE_REGISTER).normalize();
+        if (Files.isRegularFile(baseline)) {
+            var archived = parse(Files.readString(baseline), RELEASE_REGISTER);
+            if (archived.isEmpty() || archived.stream().anyMatch(request ->
+                    !Set.of("VERIFIED", "CLOSED").contains(request.status()))) {
+                throw new IOException("TEST-CHANGE-ARCHIVE: expected only retained VERIFIED or CLOSED controls");
+            }
+            requests.addAll(archived);
         }
         Path archive = feedback.resolve("../../release/test-evidence/autoex-search.md").normalize();
         if (Files.isRegularFile(archive)) {

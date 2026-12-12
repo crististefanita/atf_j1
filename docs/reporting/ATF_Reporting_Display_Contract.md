@@ -207,10 +207,8 @@ screenshots into READMEs.
 ## Promoting and reopening the contract
 
 Move a rule from feedback into this document only after live code and the right check
-demonstrate it. Feedback retains active gaps and their closure criteria; technical
-`VERIFIED` checks required for the baseline belong in
-[`ATF_Test_Changes_Baseline.md`](../governance/ATF_Test_Changes_Baseline.md), not in
-functional feedback or the backlog.
+demonstrate it. Feedback tracks open gaps and closure criteria. The test-change
+guide explains how verified controls reach release. [Test-change lifecycle](../governance/ATF_Test_Changes_Baseline.md#baseline-lifecycle)
 
 If a historical artifact contradicts this contract, mark it stale; it does not
 reopen a ToDo on its own. Reopening requires a reproducible deviation in live code

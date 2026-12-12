@@ -4,6 +4,8 @@
 
 Use **Download raw** on the HTML and open it locally. In **Tests**, choose the scenario, open **TEST BODY** and follow the starting point in the table.
 
+The governance archive holds reviewed test-change controls and their qualification receipts. [Governance evidence](governance-controls.md#governance-qualification)
+
 ## Practice Shop
 
 | HTML report | Where to start | Result |

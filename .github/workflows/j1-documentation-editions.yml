@@ -10,6 +10,7 @@ on:
       - 'pom.xml'
       - 'atf-tests/pom.xml'
       - 'atf-tests/src/test/java/atf/api/tests/governance/documentation/**'
+      - 'atf-tests/src/test/java/atf/api/tests/governance/changes/**'
       - 'atf-tests/tools/documentation-editions*.mjs'
       - '.github/workflows/j1-documentation-editions.yml'
   workflow_dispatch:
@@ -83,7 +84,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verify the local destinations and fragments
+      - name: Verify local destinations, fragments and release controls
         shell: bash
         env:
           EDITION: ${{ matrix.edition }}
@@ -95,13 +96,14 @@ jobs:
           printf 'edition=%s\ncommit=%s\n' "$EDITION" "$SOURCE" > "$evidence/source.txt"
           status=0
           mvn -B -ntp -pl atf-tests -am \
-            -Dtest=DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest \
+            -Dtest=DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,TestChangePolicyTest \
             -Dsurefire.failIfNoSpecifiedTests=false test |& tee "$evidence/maven.log" || status=$?
           reports="atf-tests/target/surefire-reports"
           files=(source.txt maven.log exit-code.txt)
           for report in \
             TEST-atf.api.tests.governance.documentation.DocumentationAnchorGovernanceTest.xml \
-            TEST-atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest.xml; do
+            TEST-atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest.xml \
+            TEST-atf.api.tests.governance.changes.TestChangePolicyTest.xml; do
             if [[ -s "$reports/$report" ]]; then
               cp -- "$reports/$report" "$evidence/$report"
               files+=("$report")
