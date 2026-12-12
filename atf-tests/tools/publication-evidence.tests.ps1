@@ -58,7 +58,7 @@ Assert-Refusal 'private Surefire properties in public XML' 'unapproved metadata'
 
 $prefix = '<style data-atf-inline="spark-style.css">.atf {}</style><li class="test-item" status="pass" test-id="1"><div class="test-detail"><p class="name">'
 $shopHtml = $prefix + 'ShopCartTest</p><details><summary>Component assertions</summary>Independent comparison</details></div></li>'
-$png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII='
+$png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC'
 $capture = "<a data-atf-screenshot=""base64"" href=""data:image/png;base64,$png"">Capture</a>"
 $autoHtml = $prefix + 'AutoExCartTest</p><details><summary>UI validation</summary>Independent comparison</details>' + $capture + '</div></li>'
 if ((Assert-ExtentEvidence (Bytes $shopHtml) $shop) -ne 0 -or (Assert-ExtentEvidence (Bytes $autoHtml) $autoex) -ne 1) {
@@ -137,16 +137,21 @@ $journey = @{
     checks = @(@{ name = 'Order confirmation'; expected = 'confirmed with invoice'; actualPattern = '^Confirmed INV-[0-9]+$' })
     captures = 1
 }
-$journeyContract = @{ selector = 'atf.shop.PurchaseTest'; cases = 1; journey = $journey }
+$journeyContract = @{
+    selector = 'atf.shop.PurchaseTest'; cases = 1; journey = $journey
+    reportRoot = 'GuestPurchase'; minimumCaptures = 1
+}
 $native = '<testsuite name="atf.shop.PurchaseTest" tests="1" errors="0" failures="0" skipped="0"><testcase classname="atf.shop.PurchaseTest" name="completesGuestOrder"/></testsuite>'
 $journeyCases = @(Read-NativeEvidence (Bytes $native) $journeyContract)
 $orderRow = '<tr><td>Order confirmation</td><td>confirmed with invoice</td><td>Confirmed INV-101</td><td>✅</td></tr>'
 $table = '<table class="helm-evidence-table helm-validation-table"><thead><tr><th>ASSERTION</th><th>EXPECTED</th><th>ACTUAL</th><th>RESULT</th></tr></thead><tbody>' +
     $orderRow + '</tbody></table>'
-$report = (New-FixtureNode 1 $journey.scenario) + (New-FixtureNode 2 'TEST BODY') +
+$report = $prefix + 'GuestPurchase</p>' + (New-FixtureNode 1 $journey.scenario) + (New-FixtureNode 2 'TEST BODY') +
     (New-FixtureNode 3 $journey.step) + (New-FixtureNode 4 $journey.assertionNode) +
-    $table + $capture + (New-FixtureNode 5 'TEARDOWN')
-Assert-JourneyCase $report $journey $journeyCases
+    $table + $capture + (New-FixtureNode 5 'TEARDOWN') + '</div></li>'
+if ((Assert-ExtentEvidence (Bytes $report) $journeyContract $journeyCases) -ne 1) {
+    throw 'The guest order fixture must qualify with its original capture.'
+}
 Assert-Refusal 'renamed native E2E method' 'nonpassing native case' {
     Read-NativeEvidence (Bytes ($native.Replace('completesGuestOrder', 'anotherOrderCase'))) $journeyContract
 }
@@ -169,9 +174,11 @@ Assert-Refusal 'capture moved to another node in TEST BODY' 'original TEST BODY 
 $fixtureReceipt = @{ extent = @{ sha256 = Get-Sha256 (Bytes $report) } }
 $reviewed = $fixtureReceipt | ConvertTo-Json
 $binding = @{ reviewedReceiptSha256 = Get-PublicReceiptDigest $reviewed }
-$foreignPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC'
+$foreignPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC'
 $foreignCaptureReport = $report.Replace($png, $foreignPng)
-Assert-JourneyCase $foreignCaptureReport $journey $journeyCases
+if ((Assert-ExtentEvidence (Bytes $foreignCaptureReport) $journeyContract $journeyCases) -ne 1) {
+    throw 'The replacement fixture must qualify structurally before checking the reviewed binding.'
+}
 Assert-Refusal 'different PNG with a matching report hash' 'Git-reviewed publication binding' {
     $fixtureReceipt.extent.sha256 = Get-Sha256 (Bytes $foreignCaptureReport)
     Assert-PublicReceiptBinding ($fixtureReceipt | ConvertTo-Json) $binding
