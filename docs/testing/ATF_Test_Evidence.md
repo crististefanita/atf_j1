@@ -40,6 +40,8 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publish Shop and AutoEx evidence
 
+[Published evidence verification](../../.github/workflows/j1-publication-evidence.yml) checks the released dossiers. Its verdict names the inspected revision and the tested revision in each receipt.
+
 The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [publication contracts](../../atf-tests/tools/publication-selections.json) define the exact classes, invocation counts, scope and required Extent evidence.
 
 ~~~mermaid
