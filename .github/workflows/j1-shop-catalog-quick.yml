@@ -1,0 +1,83 @@
+name: ATF J1 Shop Catalog Quick
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/j1-shop-catalog-quick.yml'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/atf.yaml'
+      - 'lib/**/*.jar'
+      - 'lib/**/*.pom'
+      - 'lib/library-provenance.json'
+      - 'atf-ui/pom.xml'
+      - 'atf-ui/src/main/**'
+      - 'atf-test-practice-shop/pom.xml'
+      - 'atf-test-practice-shop/src/main/atf/shop/locators/ShopProductSelector.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/component/catalog/ShopProductSelectorTest.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/support/ShopComponentTest.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/support/reporting/ShopExtentTestExtension.java'
+      - 'atf-test-practice-shop/src/main/atf/shop/support/reporting/component/ShopComponentReportFactory.java'
+      - 'atf-test-practice-shop/src/main/atf/shop/config/ShopConfigurationLoader.java'
+      - 'atf-test-practice-shop/src/test/resources/**'
+      - 'atf-tests/tools/selection-evidence.ps1'
+      - 'atf-tests/tools/SelectionEvidenceMain.java'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/j1-shop-catalog-quick.yml'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/atf.yaml'
+      - 'lib/**/*.jar'
+      - 'lib/**/*.pom'
+      - 'lib/library-provenance.json'
+      - 'atf-ui/pom.xml'
+      - 'atf-ui/src/main/**'
+      - 'atf-test-practice-shop/pom.xml'
+      - 'atf-test-practice-shop/src/main/atf/shop/locators/ShopProductSelector.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/component/catalog/ShopProductSelectorTest.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/support/ShopComponentTest.java'
+      - 'atf-test-practice-shop/src/test/atf/shop/tests/support/reporting/ShopExtentTestExtension.java'
+      - 'atf-test-practice-shop/src/main/atf/shop/support/reporting/component/ShopComponentReportFactory.java'
+      - 'atf-test-practice-shop/src/main/atf/shop/config/ShopConfigurationLoader.java'
+      - 'atf-test-practice-shop/src/test/resources/**'
+      - 'atf-tests/tools/selection-evidence.ps1'
+      - 'atf-tests/tools/SelectionEvidenceMain.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: j1-shop-catalog-quick-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shop-catalog:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run and verify the Shop product selector
+        shell: pwsh
+        run: |
+          $dossier = Join-Path $env:RUNNER_TEMP 'j1-shop-catalog-quick'
+          ./atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector atf.shop.tests.component.catalog.ShopProductSelectorTest -Dossier $dossier -ReportDirectory 'artifacts/reports/api/component'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier
+          exit $LASTEXITCODE
+      - name: Retain the catalog selection receipt and reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-shop-catalog-quick-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/j1-shop-catalog-quick/
+          if-no-files-found: error

@@ -13,7 +13,7 @@ Alege traseul după ce vrei să verifici. Folosește o copie izolată când comp
 | Rulez componente cu date locale de test | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-offline-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-offline-selection) | Încep aici cu regulile locale, adaptoarele și contractele de raportare. |
 | Verific API-ul live | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-live-api-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-live-api-selection) | Confirm serviciul, activarea explicită și efectele permise. |
 | Rulez un scenariu în browser | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-browser-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-browser-selection) | Pregătesc browserul și datele de cont când scenariul le cere. |
-| Consult verificarea Shop în Actions | [Dovada Shop Quick](#shop-quick-ci) | Compar commitul și selectorul cu rezultatele originale. |
+| Consult verificarea Shop în Actions | [API](#shop-quick-ci) · [Catalog](#shop-catalog-quick) | Compar commitul și selectorul cu rezultatele originale. |
 | Pregătesc un spațiu de lucru curat | [Procedura de build izolat](ATF_Build_And_Execution_Safety.md) | Copia de lucru, memoria cache Maven și rezultatele rămân în locurile stabilite. |
 | Verific edițiile documentației | [Verificarea edițiilor](../README.md#verificare) | Verdictul perechii indică ambele revizii. Verific rezultatele originale ale fiecărei ediții. |
 | Accept un rezultat sau un raport | [Dovezi pe selecție](../testing/ATF_Test_Evidence.md) | Rezultatele originale susțin concluzia. Pentru aspect sau comenzi, inspectez raportul HTML în browser. |
@@ -39,6 +39,14 @@ flowchart LR
 - Consultă rezultatele JUnit originale și jurnalul lansării împreună cu [fișa selecției](../testing/ATF_Test_Evidence.md#fișa-selecției).
 
 </details>
+
+<a id="shop-catalog-quick"></a>
+
+### Shop Catalog Quick
+
+[Catalog Quick](https://github.com/crististefanita/atf_j1/actions/workflows/j1-shop-catalog-quick.yml) rulează `ShopProductSelectorTest` când se schimbă selectorul de produse, testele lui sau intrările comune de build. Cazurile locale acoperă numele exacte, escaparea caracterelor și numele goale.
+
+Descarcă `j1-shop-catalog-quick-*` pentru XML-ul Surefire original, raportul Extent și jurnalul lansării. Compară commitul și selectorul din `selection.properties`, apoi verifică [fișa selecției](../testing/ATF_Test_Evidence.md#fișa-selecției).
 
 ## Proiectare și întreținere
 
