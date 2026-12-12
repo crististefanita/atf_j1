@@ -40,32 +40,31 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publish Shop and AutoEx evidence
 
-[Published evidence verification](../../.github/workflows/j1-publication-evidence.yml) records its verdict in the Actions artifact.
-
-The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [publication contracts](../../atf-tests/tools/publication-selections.json) define the exact classes, invocation counts, scope and required Extent evidence.
+The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [reviewed catalog](../../atf-tests/tools/publication-selections.json) pins each public receipt and defines the case, phase and evidence the selection must show.
 
 ~~~mermaid
 flowchart LR
-    Run["Selected run"] -->|records| Receipt["Launch receipt"]
-    Receipt -->|enters| Gate{"Qualifies?"}
-    Gate -->|Pass| Index["Public index"]
-    Index -->|feeds| Audit["CI integrity check"]
-    Audit -->|retains| Verdict["Downloadable verdict"]
-    Gate -->|Refused| Dossier["Original dossier"]
+    Run["Original dossier"] -->|supplies| Stage["Qualify and stage"]
+    Stage -->|prepares| Review["Review the staged report"]
+    Review -->|pins receipt| Catalog["Reviewed Git catalog"]
+    Review -->|links dossier| Index["Public index"]
+    Catalog -->|anchors| CI["Verify publication in CI"]
+    Index -->|lists| CI
+    CI -->|retains| Verdict["Downloadable verdict"]
 ~~~
 
 <details>
 <summary><strong>Legend — evidence publication</strong></summary>
 
-- The original receipt binds the tested revision and run ID to Surefire XML and the Extent bytes.
-- A refused selection retains its dossier and creates no public entry.
-- An Actions rejection records the inspected revision, failing phase and diagnostic.
+- The launch receipt binds the revision and run ID to the original Surefire XML and Extent report.
+- `TEST BODY` is the execution phase. The named step holds the evaluated comparisons and any required capture.
+- The [Actions verdict](../../.github/workflows/j1-publication-evidence.yml) lists the reviewed receipt, tested revision, run, exact native cases and evidence step. A refusal records where the check stopped and why.
 
 </details>
 
-1. Run the existing test selection with the [receipt collector](../../atf-tests/tools/selection-evidence.ps1). Keep the original Surefire XML, launch log and Extent HTML in the dossier.
-2. Stage the selection with the [publication gate](../../atf-tests/tools/publication-evidence.ps1). The public JUnit projection keeps case identities and verdicts. The HTML retains its original bytes.
-3. Open the staged report in a browser. Expand through the last comparison, inspect the capture from the applicable step and verify the downloaded files against the public receipt. Link the verified directory from the index.
+1. Collect the selected run in staging. Keep the original Surefire XML, launch log and Extent HTML. [Receipt collector](../../atf-tests/tools/selection-evidence.ps1)
+2. Stage the dossier and open the report locally. Match its case and verdict to JUnit. Expand the evaluated rows and open the required capture in the same step. [Publication command](../../atf-tests/tools/publication-evidence.ps1)
+3. Review the staged receipt against the launch receipt. Record the SHA-256 printed by `-Stage` as `reviewedReceiptSha256`. Review the catalog, dossier and index link together in Git, then run `-Verify`. [Publication catalog](../../atf-tests/tools/publication-selections.json)
 
 <details>
 <summary><strong>Stage and verify a consumer selection</strong></summary>
@@ -73,7 +72,7 @@ flowchart LR
 ~~~powershell
 ./atf-tests/tools/publication-evidence.tests.ps1
 ./atf-tests/tools/publication-evidence.ps1 -Selection shop-component -Dossier ../evidence-shop-component -Stage ../publish-shop-component
-./atf-tests/tools/publication-evidence.ps1 -Verify ../publish-shop-component
+./atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/shop-component -PassThru
 ~~~
 
 </details>

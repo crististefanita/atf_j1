@@ -46,19 +46,15 @@ jobs:
               $root = 'release/test-evidence'
               $dossiers = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)
               $index = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
-              Assert-PublicEvidenceInventory $index @($dossiers.Name)
+              $contracts = Get-Content -LiteralPath atf-tests/tools/publication-selections.json -Raw | ConvertFrom-Json -AsHashtable
+              Assert-PublicEvidenceInventory $index @($dossiers.Name) @($contracts.Keys)
               $verdict.phase = 'dossier'
               foreach ($dossier in $dossiers) {
                   $verdict.dossier = $dossier.Name
-                  $receipt = Get-Content -LiteralPath (Join-Path $dossier.FullName 'receipt.json') -Raw | ConvertFrom-Json
-                  if ($receipt.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }
-                  ./atf-tests/tools/publication-evidence.ps1 -Verify $dossier.FullName | Write-Host
-                  $verdict.selections += [ordered]@{
-                      selection = $receipt.selection
-                      testedCommit = $receipt.source
-                      runId = $receipt.runId
-                      nativeCases = $receipt.native.cases
-                  }
+                  $result = ./atf-tests/tools/publication-evidence.ps1 -Verify $dossier.FullName -PassThru
+                  if ($result.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }
+                  Write-Host "Verified $($result.selection) $($result.runId)"
+                  $verdict.selections += $result
               }
               $verdict.Remove('dossier')
               $verdict.phase = 'complete'

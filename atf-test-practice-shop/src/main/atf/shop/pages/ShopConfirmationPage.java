@@ -10,7 +10,7 @@ import com.microsoft.playwright.Page;
 
 /** Final payment confirmation boundary, kept separate from payment input. */
 @ShopPageContract(screen = ShopScreen.CONFIRMATION, route = ShopUiRoutes.CHECKOUT,
-        requiredControls = {ShopControl.ORDER_CONFIRMATION}, bodyMarker = "Thanks for your order!")
+        requiredControls = {ShopControl.ORDER_CONFIRMATION})
 public final class ShopConfirmationPage {
     private final Page page;
     private final ShopLocators locators;

@@ -8,6 +8,16 @@ function Assert-Digest([byte[]]$Bytes, [string]$Expected, [string]$Label) {
     }
 }
 
+function Get-PublicReceiptDigest([string]$Json) {
+    Get-Sha256 ([Text.Encoding]::UTF8.GetBytes($Json.Replace("`r`n", "`n")))
+}
+
+function Assert-PublicReceiptBinding([string]$Json, $Contract) {
+    if (!$Contract -or (Get-PublicReceiptDigest $Json) -cne $Contract.reviewedReceiptSha256) {
+        throw 'Public receipt differs from the Git-reviewed publication binding.'
+    }
+}
+
 function Assert-SelectionIdentity($Evidence, $Contract) {
     if (!$Contract -or $Evidence.module -cne $Contract.module -or $Evidence.selector -cne $Contract.selector -or
         $Evidence.runId -cnotmatch '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' -or
@@ -55,6 +65,7 @@ function Read-NativeEvidence([byte[]]$Bytes, $Contract, $RawExecution) {
         if ($case.GetAttribute('classname') -cne $class -or !$names.Add($name) -or
             $name -cnotmatch '^[A-Za-z_$][\w$]*(?:\([A-Za-z0-9$._, \[\]]*\))?(?:\[\d+\])?$' -or
             ($method -and $name -cnotmatch ('^' + [regex]::Escape($method) + '(?:[\[(]|$)')) -or
+            ($Contract.journey -and $name -cne $Contract.journey.nativeCase) -or
             $case.SelectSingleNode('failure|error|skipped')) {
             throw 'Unexpected, duplicated or nonpassing native case.'
         }
@@ -81,27 +92,108 @@ function New-PublicNativeEvidence($Cases) {
     ,([Text.Encoding]::UTF8.GetBytes($document.OuterXml + [char]10))
 }
 
-function Assert-ComponentCaseContext([string]$CaseHtml, [string]$Title) {
-    $phases = [regex]::Matches($CaseHtml, '(?is)<a class="node "[^>]*><span>(TEST BODY|TEARDOWN)</span></a>')
+function Get-ExtentTestBody([string]$CaseHtml) {
+    $phases = [regex]::Matches($CaseHtml, '(?is)<a class="node "[^>]*><span>(SETUP|TEST BODY|TEARDOWN)</span></a>')
     $bodies = @($phases | Where-Object { $_.Groups[1].Value -ceq 'TEST BODY' })
-    if ($bodies.Count -ne 1) { throw 'Component evidence must identify one TEST BODY.' }
-    $start = $bodies[0].Index
-    $teardown = $phases | Where-Object { $_.Index -gt $start -and $_.Groups[1].Value -ceq 'TEARDOWN' } | Select-Object -First 1
-    $end = if ($teardown) { $teardown.Index } else { $CaseHtml.Length }
-    $body = $CaseHtml.Substring($start, $end - $start)
-    $observations = [regex]::Matches($body, '(?is)<details\b[^>]*\bclass="[^"]*\batf-observation-evidence\b[^"]*"[^>]*>\s*<summary\b[^>]*>(.*?)</summary>(.*?)</details>')
+    if ($bodies.Count -ne 1) { throw 'The case must identify one TEST BODY.' }
+    $start = $bodies[0].Index + $bodies[0].Length
+    $next = $phases | Where-Object { $_.Index -ge $start } | Select-Object -First 1
+    $end = if ($next) { $next.Index } else { $CaseHtml.Length }
+    $CaseHtml.Substring($start, $end - $start)
+}
+
+function Get-ExtentText([string]$Html) {
+    [Net.WebUtility]::HtmlDecode([regex]::Replace($Html, '<[^>]+>', '')).Trim()
+}
+
+function Get-ExtentNodes([string]$Html) {
+    [regex]::Matches($Html, '(?is)<div class="card-header">\s*<div class="card-toolbar node-info">(?:(?!<div class="card-header">).)*?<span class="badge ([a-z]+)-bg log [^"]*">[^<]+</span>(?:(?!<div class="card-header">).)*?<a class="node " id="\d+"><span>(.*?)</span>') |
+        ForEach-Object {
+            [pscustomobject]@{
+                title = Get-ExtentText $_.Groups[2].Value
+                status = $_.Groups[1].Value
+                index = $_.Index
+            }
+        }
+}
+
+function Read-ExtentValidationRows([string]$Html) {
+    $tables = [regex]::Matches($Html, '(?is)<table class="helm-evidence-table helm-validation-table">\s*<thead>\s*<tr>\s*<th>ASSERTION</th>\s*<th>EXPECTED</th>\s*<th>ACTUAL</th>\s*<th>RESULT</th>\s*</tr>\s*</thead>\s*<tbody>(.*?)</tbody>\s*</table>')
+    if (!$tables.Count) { throw 'Missing evaluated EXPECTED/ACTUAL rows in this evidence node.' }
+    foreach ($table in $tables) {
+        $rows = [regex]::Matches($table.Groups[1].Value, '(?is)<tr\b[^>]*>(.*?)</tr>')
+        if (!$rows.Count) { throw 'Missing evaluated EXPECTED/ACTUAL rows in this evidence node.' }
+        foreach ($row in $rows) {
+            $cells = @([regex]::Matches($row.Groups[1].Value, '(?is)<td\b[^>]*>(.*?)</td>') |
+                ForEach-Object { Get-ExtentText $_.Groups[1].Value })
+            if ($cells.Count -ne 4 -or !$cells[0] -or $cells[3] -cne '✅') {
+                throw 'Expected a named, passing EXPECTED/ACTUAL row in this evidence node.'
+            }
+            [pscustomobject]@{ name = $cells[0]; expected = $cells[1]; actual = $cells[2] }
+        }
+    }
+}
+
+function Assert-ComponentCaseContext([string]$TestBody, [string]$Title) {
+    $observations = [regex]::Matches($TestBody, '(?is)<details\b[^>]*\bclass="[^"]*\batf-observation-evidence\b[^"]*"[^>]*>\s*<summary\b[^>]*>(.*?)</summary>(.*?)</details>')
     $qualified = @($observations | Where-Object {
-        ([regex]::Replace($_.Groups[1].Value, '<[^>]+>', '').Trim()) -ceq $Title -and
+        (Get-ExtentText $_.Groups[1].Value) -ceq $Title -and
         $_.Groups[2].Value -match '(?is)<td\b[^>]*>\s*(?!<)[^<>]+'
     })
     if ($qualified.Count -ne 1) { throw "Expected one populated $Title disclosure in this component TEST BODY." }
 }
 
+function Assert-JourneyCase([string]$Html, $Journey, $Cases) {
+    $nodes = @(Get-ExtentNodes $Html)
+    if ($Cases.Count -ne 1 -or $Cases[0].name -cne $Journey.nativeCase -or !$nodes.Count -or
+        $nodes[0].title -cne $Journey.scenario -or $nodes[0].status -cne 'pass') {
+        throw 'Extent journey case identity or verdict differs from the native case.'
+    }
+    if ($Journey.launchMethod) {
+        $identity = @($nodes | Where-Object title -CEQ 'JUnit launch identity')
+        $qualified = @($nodes | Where-Object title -CEQ 'TEST BODY')
+        if ($identity.Count -ne 1 -or $qualified.Count -ne 1 -or $identity[0].index -ge $qualified[0].index) {
+            throw 'Missing Extent JUnit launch identity before TEST BODY.'
+        }
+        $start = $identity[0].index
+        $end = ($nodes | Where-Object index -GT $start | Select-Object -First 1).index
+        $stamp = $Html.Substring($start, $end - $start)
+        $selected = $Cases[0].class + '#' + $Journey.launchMethod
+        $values = [regex]::Matches($stamp, '(?is)<tr>\s*<td\b[^>]*>\s*SELECTED TEST #1\s*</td>\s*<td\b[^>]*>(.*?)</td>\s*</tr>')
+        if ($values.Count -ne 1 -or (Get-ExtentText $values[0].Groups[1].Value) -cne $selected) {
+            throw 'Extent JUnit launch identity differs from the native case.'
+        }
+    }
+    $phase = Get-ExtentTestBody $Html
+    $steps = @(Get-ExtentNodes $phase)
+    $evidence = @(for ($index = 1; $index -lt $steps.Count; $index++) {
+        $node = $steps[$index]
+        if ($node.title -ceq $Journey.assertionNode -and $node.status -ceq 'pass' -and
+            $steps[$index - 1].title -ceq $Journey.step -and $steps[$index - 1].status -ceq 'pass') {
+            $end = if ($index + 1 -lt $steps.Count) { $steps[$index + 1].index } else { $phase.Length }
+            $phase.Substring($node.index, $end - $node.index)
+        }
+    })
+    if ($evidence.Count -ne 1) { throw 'Expected the qualified Extent step and assertion node in this TEST BODY.' }
+    $rows = @(Read-ExtentValidationRows $evidence[0])
+    foreach ($check in $Journey.checks) {
+        $matching = @($rows | Where-Object { $_.name -ceq $check.name -and $_.expected -ceq $check.expected })
+        if (!$matching.Count -or @($matching | Where-Object actual -CNotMatch $check.actualPattern).Count) {
+            throw "Required evaluated assertion differs in TEST BODY: $($check.name)."
+        }
+    }
+    $capture = '(?i)<a\s[^>]*\bdata-atf-screenshot="base64"[^>]*>'
+    if ([regex]::Matches($evidence[0], $capture).Count -ne $Journey.captures -or
+        [regex]::Matches($Html, $capture).Count -ne [regex]::Matches($phase, $capture).Count) {
+        throw 'Qualified Extent capture must remain in its original TEST BODY assertion node.'
+    }
+}
+
 function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
     $html = [Text.UTF8Encoding]::new($false, $true).GetString($Bytes)
     if (!$html.Contains('data-atf-inline="spark-style.css"')) { throw 'Expected an original Extent Spark report.' }
-    $body = [regex]::Replace($html, '(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>', '')
-    $body = [Net.WebUtility]::HtmlDecode($body)
+    $markup = [regex]::Replace($html, '(?is)<(?:script|style)\b[^>]*>.*?</(?:script|style)>', '')
+    $body = [Net.WebUtility]::HtmlDecode($markup)
     $roots = [regex]::Matches($body, '(?is)<li class="test-item"\s+status="([^"]+)"\s+test-id="[^"]+"[^>]*>\s*<div class="test-detail">\s*<p class="name">([^<]+)</p>')
     if ($roots.Count -ne 1 -or $roots[0].Groups[1].Value -cne 'pass' -or $roots[0].Groups[2].Value -cne $Contract.reportRoot) {
         throw 'Extent consumer, scope or root verdict differs.'
@@ -118,16 +210,17 @@ function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
     if ($body -match '(?i)\b(?:[a-z]:[\\/]+(?:Users|work)[\\/]|file:/|Bearer\s+[a-z0-9._+/=-]{12,}|Basic\s+[a-z0-9+/=]{12,}|[\w.%+-]+@(?:gmail|outlook|yahoo|hotmail)\.)') {
         throw 'Extent contains unredacted private metadata.'
     }
+    if ($Contract.journey) { Assert-JourneyCase $markup $Contract.journey $Cases }
     if ($Contract.component) {
-        $nodes = [regex]::Matches($body, '(?is)<div class="card-header">\s*<div class="card-toolbar node-info">.*?<span class="badge ([a-z]+)-bg log [^"]*">[^<]+</span>.*?<a class="node " id="\d+"><span>(.*?)</span>')
-        $scenarios = @($nodes | Where-Object { $_.Groups[2].Value -notin 'TEST BODY','SETUP','TEARDOWN','Component assertions',$Contract.auditContext })
-        $assertions = @($nodes | Where-Object { $_.Groups[2].Value -ceq 'Component assertions' })
+        $nodes = @(Get-ExtentNodes $markup)
+        $scenarios = @($nodes | Where-Object { $_.title -notin 'TEST BODY','SETUP','TEARDOWN','Component assertions',$Contract.auditContext })
+        $assertions = @($nodes | Where-Object title -CEQ 'Component assertions')
         if ($scenarios.Count -ne $Cases.Count -or $assertions.Count -ne $Cases.Count) {
             throw 'Extent component invocation or assertion inventory differs.'
         }
         for ($caseIndex = 0; $caseIndex -lt $Cases.Count; $caseIndex++) {
             $name = $Cases[$caseIndex].name
-            $title = $scenarios[$caseIndex].Groups[2].Value
+            $title = $scenarios[$caseIndex].title
             if ($name -match '\[(\d+)\]$') {
                 $variant = $Matches[1] -as [int]
                 $expected = if ($Contract.variantTitles) { $Contract.variantTitles[$variant - 1] } else { "[$variant] " }
@@ -136,13 +229,23 @@ function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
                 $expectedTitle = if ($Contract.auditContext) { $name } else { ($name -creplace '\(.*$', '') + '()' }
                 $matchesTitle = $expectedTitle -ceq $title
             }
-            if (!$matchesTitle -or $scenarios[$caseIndex].Groups[1].Value -cne 'pass') {
+            if (!$matchesTitle -or $scenarios[$caseIndex].status -cne 'pass') {
                 throw "Extent invocation identity or verdict differs at position $($caseIndex + 1)."
             }
             if ($Contract.auditContext) {
                 $start = $scenarios[$caseIndex].Index
-                $end = if ($caseIndex + 1 -lt $scenarios.Count) { $scenarios[$caseIndex + 1].Index } else {$body.Length}
-                Assert-ComponentCaseContext ($body.Substring($start, $end - $start)) $Contract.auditContext
+                $end = if ($caseIndex + 1 -lt $scenarios.Count) { $scenarios[$caseIndex + 1].Index } else { $markup.Length }
+                $testBody = Get-ExtentTestBody ($markup.Substring($start, $end - $start))
+                $phaseNodes = @(Get-ExtentNodes $testBody)
+                $comparison = @($phaseNodes | Where-Object title -CEQ 'Component assertions')
+                if ($comparison.Count -ne 1 -or $comparison[0].status -cne 'pass') {
+                    throw 'Expected one passing Component assertions node in this TEST BODY.'
+                }
+                $start = $comparison[0].index
+                $next = $phaseNodes | Where-Object index -GT $start | Select-Object -First 1
+                $end = if ($next) { $next.index } else { $testBody.Length }
+                $null = Read-ExtentValidationRows ($testBody.Substring($start, $end - $start))
+                Assert-ComponentCaseContext $testBody $Contract.auditContext
             }
         }
     }
@@ -177,7 +280,7 @@ function Get-EvidenceCommand($Contract) {
     "./atf-tests/tools/selection-evidence.ps1 -Module $($Contract.module) -Selector '$($Contract.selector)' -Dossier ../evidence-run -ReportDirectory '$($Contract.reportDirectory)' -MavenProperties '$($Contract.property)'"
 }
 
-function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories) {
+function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories, [string[]]$Reviewed) {
     $pattern = '(?m)^\|[^\r\n]*\]\((?<selection>[a-z0-9]+(?:-[a-z0-9]+)*)/receipt\.json\)[ \t]*\|[ \t]*\r?$'
     $indexed = @([regex]::Matches($Index, $pattern) | ForEach-Object { $_.Groups['selection'].Value })
     if (!$indexed.Count) { throw 'The public index has no dossier receipt links.' }
@@ -190,6 +293,9 @@ function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories) 
             else { "Missing dossier: $name." }
         }
         throw ($findings -join ' ')
+    }
+    if (@(Compare-Object @($Directories) @($Reviewed) -CaseSensitive).Count) {
+        throw 'The reviewed selection catalog and public dossiers differ.'
     }
 }
 
@@ -221,4 +327,5 @@ function Assert-PublicEvidence([string]$Directory, $Receipt, $Contract) {
             throw 'Screenshot inventory differs from the publication receipt.'
         }
     }
+    $caseInventory
 }

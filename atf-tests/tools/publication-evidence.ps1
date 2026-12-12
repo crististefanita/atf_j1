@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Selection,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Dossier,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Stage,
-    [Parameter(Mandatory, ParameterSetName = 'Verify')][string]$Verify
+    [Parameter(Mandatory, ParameterSetName = 'Verify')][string]$Verify,
+    [Parameter(ParameterSetName = 'Verify')][switch]$PassThru
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,9 +13,25 @@ $contracts = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'publication-sele
 
 if ($PSCmdlet.ParameterSetName -eq 'Verify') {
     $directory = (Resolve-Path -LiteralPath $Verify).Path
-    $receipt = Get-Content -LiteralPath (Join-Path $directory 'receipt.json') -Raw | ConvertFrom-Json -AsHashtable
-    Assert-PublicEvidence $directory $receipt $contracts[$receipt.selection]
-    Write-Output "Verified $($receipt.selection) $($receipt.runId)"
+    $json = [IO.File]::ReadAllText((Join-Path $directory 'receipt.json'))
+    $receipt = ConvertFrom-Json -InputObject $json -AsHashtable
+    $contract = $contracts[$receipt.selection]
+    Assert-PublicReceiptBinding $json $contract
+    $cases = @(Assert-PublicEvidence $directory $receipt $contract)
+    if ($PassThru) {
+        [pscustomobject]@{
+            selection = $receipt.selection
+            testedCommit = $receipt.source
+            runId = $receipt.runId
+            reviewedReceiptSha256 = $contract.reviewedReceiptSha256
+            nativeCases = $cases.Count
+            caseIdentities = @($cases | ForEach-Object { "$($_.class)#$($_.name)" })
+            evidencePhase = 'TEST BODY'
+            evidenceStep = if ($contract.journey) { $contract.journey.step } else { 'Component assertions' }
+        }
+    } else {
+        Write-Output "Verified $($receipt.selection) $($receipt.runId)"
+    }
     return
 }
 
@@ -79,10 +96,11 @@ try {
     foreach ($entry in $artifacts.GetEnumerator()) {
         [IO.File]::WriteAllBytes((Join-Path $temporary $entry.Key), $entry.Value)
     }
-    $json = ConvertTo-Json -InputObject $receipt -Depth 6
-    [IO.File]::WriteAllText((Join-Path $temporary 'receipt.json'), $json + [Environment]::NewLine)
-    Assert-PublicEvidence $temporary $receipt $contract
+    $json = (ConvertTo-Json -InputObject $receipt -Depth 6) + "`n"
+    [IO.File]::WriteAllText((Join-Path $temporary 'receipt.json'), $json)
+    $null = Assert-PublicEvidence $temporary $receipt $contract
     [IO.Directory]::Move($temporary, $destination)
+    Write-Output "Staged receipt SHA-256 for review: $(Get-PublicReceiptDigest $json)"
 } finally {
     # These are the only paths the temporary directory owns.
     if ([IO.Directory]::Exists($temporary)) {
