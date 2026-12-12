@@ -95,14 +95,17 @@ flowchart LR
     EN["main · EN"] -->|selectează| Pair["Commiturile exacte ale edițiilor"]
     RO["main_RO · RO"] -->|selectează| Pair
     Pair -->|verifică| CI["Revizuirea perechii"]
-    CI -->|păstrează| Evidence["Verdict și diagnostic"]
+    Pair -->|selectează| Anchors["Legături și ancore locale"]
+    CI -->|păstrează| Evidence["Verdict și rapoarte"]
+    Anchors -->|păstrează| Evidence
 ~~~
 
 <details>
 <summary><strong>Legendă — verificarea edițiilor</strong></summary>
 
 - Verificarea perechii compară inventarul Markdown, structura și destinațiile linkurilor.
-- Artefactul identifică ambele commituri, revizuirea înregistrată și diferențele găsite.
+- Maven verifică destinațiile locale și fragmentele la fiecare commit selectat.
+- Verdictul perechii identifică revizuirea înregistrată. Fiecare artefact de ancore indică propriul commit și rezultatele native Surefire.
 
 </details>
 

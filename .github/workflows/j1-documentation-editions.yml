@@ -7,6 +7,9 @@ on:
       - '**/*.md'
       - 'config/atf-governance-policy.json'
       - 'config/documentation-editions.json'
+      - 'pom.xml'
+      - 'atf-tests/pom.xml'
+      - 'atf-tests/src/test/java/atf/api/tests/governance/documentation/**'
       - 'atf-tests/tools/documentation-editions*.mjs'
       - '.github/workflows/j1-documentation-editions.yml'
   workflow_dispatch:
@@ -20,6 +23,9 @@ concurrency:
 
 jobs:
   verify:
+    outputs:
+      en: ${{ steps.pair.outputs.en }}
+      ro: ${{ steps.pair.outputs.ro }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,12 +41,14 @@ jobs:
       - name: Exercise the comparison controls
         run: node --test atf-tests/tools/documentation-editions.test.mjs
       - name: Verify the exact published pair
+        id: pair
         shell: bash
         run: |
           evidence="$RUNNER_TEMP/j1-documentation-editions"
           mkdir -p "$evidence"
           en="$(git rev-parse --verify refs/remotes/origin/main)"
           ro="$(git rev-parse --verify refs/remotes/origin/main_RO)"
+          printf 'en=%s\nro=%s\n' "$en" "$ro" >> "$GITHUB_OUTPUT"
           printf 'main=%s\nmain_RO=%s\n' "$en" "$ro" > "$evidence/pair.txt"
           status=0
           node atf-tests/tools/documentation-editions.mjs verify . "$en" "$ro" \
@@ -55,4 +63,49 @@ jobs:
         with:
           name: j1-documentation-editions-${{ github.run_attempt }}
           path: ${{ runner.temp }}/j1-documentation-editions/
+          if-no-files-found: warn
+
+  anchors:
+    name: Anchors · ${{ matrix.edition }}
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [en, ro]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.verify.outputs[matrix.edition] }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify the local destinations and fragments
+        shell: bash
+        env:
+          EDITION: ${{ matrix.edition }}
+          SOURCE: ${{ needs.verify.outputs[matrix.edition] }}
+        run: |
+          evidence="$RUNNER_TEMP/j1-anchors"
+          mkdir -p "$evidence"
+          test "$(git rev-parse --verify HEAD)" = "$SOURCE"
+          printf 'edition=%s\ncommit=%s\n' "$EDITION" "$SOURCE" > "$evidence/source.txt"
+          mvn -B -ntp -pl atf-tests -am \
+            -Dtest=DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest \
+            -Dsurefire.failIfNoSpecifiedTests=false test |& tee "$evidence/maven.log"
+          reports="atf-tests/target/surefire-reports"
+          test -s "$reports/TEST-atf.api.tests.governance.documentation.DocumentationAnchorGovernanceTest.xml"
+          test -s "$reports/TEST-atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest.xml"
+      - name: Retain the source and Surefire results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-anchors-${{ matrix.edition }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/j1-anchors/
+            atf-tests/target/surefire-reports/TEST-*DocumentationAnchorGovernanceTest.xml
+            atf-tests/target/surefire-reports/TEST-*DocumentationLinkGovernanceTest.xml
           if-no-files-found: warn
