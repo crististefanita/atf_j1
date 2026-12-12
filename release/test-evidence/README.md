@@ -15,6 +15,8 @@ The full `ShopComponentSuite` requires a separate passing run at the 1,100 ms ob
 
 ## Automation Exercise
 
+Find the original search controls and their evidence in the retained dossier. [Historical search controls](autoex-search.md)
+
 | HTML report | Where to start | Result |
 | --- | --- | --- |
 | [Purchase rules](autoex-component/extent-1.html) | Controlled inputs and a local cart fixture. In `[3] Quantity`, open `Purchase evidence` to see the expected quantity, the observed quantity and the verdict. | 18 passed |
