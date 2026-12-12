@@ -97,14 +97,17 @@ flowchart LR
     EN["main · EN"] -->|selects| Pair["Exact edition commits"]
     RO["main_RO · RO"] -->|selects| Pair
     Pair -->|checks| CI["Paired review"]
-    CI -->|retains| Evidence["Verdict and diagnostics"]
+    Pair -->|selects| Anchors["Local links and anchors"]
+    CI -->|retains| Evidence["Verdict and reports"]
+    Anchors -->|retains| Evidence
 ~~~
 
 <details>
 <summary><strong>Legend — edition verification</strong></summary>
 
 - The pair check compares the Markdown inventory, structure and link destinations.
-- The artifact identifies both commits, the recorded review and any differences.
+- Maven checks local destinations and fragments at each selected commit.
+- The pair verdict identifies the recorded review. Each anchor artifact identifies its commit and native Surefire results.
 
 </details>
 
