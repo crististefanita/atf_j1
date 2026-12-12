@@ -333,15 +333,6 @@ flowchart LR
 
 ## Run selection
 
-<details>
-<summary><strong>Details — running</strong></summary>
-
-From the reactor root, run the offline component tests:
-
-```powershell
-mvn -pl atf-test-auto-ex -am "-Dtest=AutoExComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
-```
-
 ### The three main suites
 
 | Suite | Level and scope | Activation / external effect |
@@ -354,9 +345,29 @@ Do not add an empty unit suite for symmetry with Shop. Existing API components
 have this declared level; a separate unit suite is justified only when actual
 unit tests exist. Live suites do not select UI/E2E tests.
 
+<a id="autoex-offline-selection"></a>
+
+### Run offline AutoEx components
+
+Run from the reactor root. The component suite uses controlled inputs.
+
+<details>
+<summary><strong>Maven command</strong></summary>
+
 ```powershell
 mvn -pl atf-test-auto-ex -am "-Dtest=AutoExComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+</details>
+
+<a id="autoex-live-api-selection"></a>
+
+### Run AutoEx live API checks
+
+Choose read-only for a live observation or the account lifecycle for a synthetic registration and cleanup.
+
+<details>
+<summary><strong>Commands and prerequisites</strong></summary>
 
 The live read-only API test is separate and does not create accounts:
 
@@ -377,6 +388,17 @@ overrides are `-Datf.autoex.api.base-url=<url>` and
 `atf.autoex.api.readonly.live.enabled`, while the account test uses
 `atf.autoex.api.live.enabled`. Only the second creates and deletes a synthetic
 account on the selected service.
+
+</details>
+
+<a id="autoex-browser-selection"></a>
+
+### Run AutoEx browser journeys
+
+Prepare the [isolated browser runtime](#isolated-ui-execution). Maven requires the E2E opt-in on the selected service.
+
+<details>
+<summary><strong>Commands and prerequisites</strong></summary>
 
 The live business E2E gate, with one purchase and one report:
 
@@ -413,6 +435,8 @@ API contracts and the `UI_API` precondition are documented in this README.
 `AutoExPurchaseSession` remains an internal boundary of the consumer runtime;
 there is no active TODO for generic extraction. Annotations and JUnit lifecycle
 remain in the test-scoped adapter; the browser and publishing belong to the main runtime.
+
+</details>
 
 ### Shared support and source sets
 

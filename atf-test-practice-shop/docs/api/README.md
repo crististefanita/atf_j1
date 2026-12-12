@@ -121,6 +121,21 @@ The deadline, rejections, and limits are in [UI](../../../atf-ui/README.md#backe
 
 ## Quick verification
 
+<a id="shop-offline-selection"></a>
+
+### Run offline Shop components
+
+From the reactor root, run `ShopComponentSuite` for local contracts. Its fixtures require no Shop account. Prepare the [browser runtime](../execution/README.md#isolated-ui-execution) for the components that drive a local browser.
+
+<details>
+<summary><strong>Maven command</strong></summary>
+
+```text
+mvn -pl atf-test-practice-shop -am "-Dtest=ShopComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+</details>
+
 <details>
 <summary><strong>Details — quick verification</strong></summary>
 
@@ -155,12 +170,6 @@ API unit contracts, without a client or transport:
 
 ```text
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiRoutesTest,ShopApiRequestFactoryTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-```
-
-Component/API contracts without live journeys:
-
-```text
-mvn -pl atf-test-practice-shop -am "-Dtest=ShopComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
 ### API test boundary
@@ -582,6 +591,12 @@ Focused diagnosis of components with API exchanges over controlled transport:
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiClientContractTest,ShopApiContractVariantTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
+<a id="shop-browser-selection"></a>
+
+### Run Shop browser journeys
+
+Prepare the [isolated browser runtime](../execution/README.md#isolated-ui-execution). The suite can create a synthetic account on the selected service. The existing-account scenario needs its local fixture.
+
 One guest UI + API journey:
 
 ```text
@@ -615,6 +630,21 @@ To run individually from Maven with an existing account:
 ```text
 mvn -pl atf-test-practice-shop -am "-Dtest=ShopAuthenticatedPurchaseE2eTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+<a id="shop-live-api-selection"></a>
+
+### Run the live Shop API suite
+
+Prepare the [authenticated fixture](../execution/README.md#supported-overrides). This suite contacts the selected Shop service and can change an isolated cart.
+
+<details>
+<summary><strong>Maven command</strong></summary>
+
+~~~powershell
+mvn -pl atf-test-practice-shop -am "-Dtest=ShopApiLiveSuite" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.practice.authenticated-e2e=true" test
+~~~
+
+</details>
 
 | Test | Boundary and effect | Verification criterion |
 |---|---|---|
