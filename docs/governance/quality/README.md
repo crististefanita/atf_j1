@@ -27,9 +27,14 @@ Use a private Maven repository and a prepared Java 21 environment. The first run
 
 `-DskipTests` compiles tests for analysis; it does not execute them. Run the normal governance and component selectors separately.
 
+<details>
+<summary><strong>Run the Maven quality review</strong></summary>
+
 ```powershell
 mvn -B -ntp -Pquality-review -DskipTests "-Dmaven.repo.local=<private-maven-repository>" verify
 ```
+
+</details>
 
 | Tool | Pin | Scope / output |
 |---|---|---|

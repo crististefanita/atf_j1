@@ -140,9 +140,14 @@ Shared configuration is [config/atf.yaml](config/atf.yaml); [discovery and path 
 
 Use JDK 21 and Maven from an isolated copy with its own output directories and Maven cache. Start with the whole-reactor governance suite; this command includes required modules without requesting the same suite from modules that do not own it.
 
+<details>
+<summary><strong>Run whole-reactor governance</strong></summary>
+
 ```powershell
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
+
+</details>
 
 Then select the owning module and the required component, API or browser suite from its guide. Live journeys require their configured endpoints and browser prerequisites; governance success alone does not establish those journeys. [Safe execution](docs/execution/ATF_Build_And_Execution_Safety.md)
 
