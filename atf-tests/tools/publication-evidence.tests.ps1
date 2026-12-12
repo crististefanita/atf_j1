@@ -74,6 +74,23 @@ Assert-Refusal 'private metadata' 'private metadata' {
 }
 
 
+$index = @'
+| Selection | JUnit | Run receipt |
+| --- | --- | --- |
+| Shop | [XML](shop-component/junit.xml) | [JSON](shop-component/receipt.json) |
+| AutoEx | [XML](autoex-cart/junit.xml) | [Receipt](autoex-cart/receipt.json) |
+'@
+Assert-PublicEvidenceInventory $index @('autoex-cart', 'shop-component')
+Assert-Refusal 'linked dossier deleted' 'Missing dossier: shop-component' {
+    Assert-PublicEvidenceInventory $index @('autoex-cart')
+}
+Assert-Refusal 'dossier missing from public index' 'Unindexed dossier: shop-journey' {
+    Assert-PublicEvidenceInventory $index @('autoex-cart', 'shop-component', 'shop-journey')
+}
+Assert-Refusal 'dossier listed twice' 'Repeated receipt link: shop-component' {
+    Assert-PublicEvidenceInventory ($index + [char]10 + '| Shop | XML | [JSON](shop-component/receipt.json) |') @('autoex-cart', 'shop-component')
+}
+
 $body = '<a class="node " id="1"><span>TEST BODY</span></a>'
 $teardown = '<a class="node " id="2"><span>TEARDOWN</span></a>'
 $context = '<details class="step-detail atf-observation-evidence"><summary><span class="se-title">Purchase evidence</span></summary><table><tr><td>Observed input</td></tr></table></details>'
