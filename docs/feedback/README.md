@@ -10,10 +10,10 @@ record library observations by coordinate, version, hash, and local reproducer.
 
 ## Active findings
 
-| Finding | Local owner | Next evidence |
+| Finding | Status | Next evidence |
 |---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | AutoEx purchase journey | monitor; on recurrence compare the modal and network trace with the focused fresh-browser Extent run |
-| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Consumer launch configuration | run both recovery components from IntelliJ and validate those emitted artifacts with the existing browser acceptance |
+| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Monitoring | Compare the modal and current request with the accepted case if the public-store failure recurs. |
+| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Deferred | Qualify both Extent reports from IntelliJ with the existing browser checks. |
 
 <details>
 <summary><strong>Current test-change scope</strong></summary>
@@ -85,10 +85,7 @@ comparator is separate from the proposed ledger, lifecycle and report projection
 
 ## Closure and history
 
-Move a stable rule into the relevant README and remove a feedback item only when
-its closure evidence passes. Verified test-change controls and their Git bases
-remain in the [baseline](../governance/ATF_Test_Changes_Baseline.md); do not infer a new run
-from a copied folder or a renamed artifact.
+Move a verified rule into the owner guide and retain the original proof with the release. [Governance evidence](../../release/test-evidence/governance-controls.md)
 
 ## Shared governance maintenance
 
@@ -141,10 +138,6 @@ testChanges:
 ```
 
 </details>
-
-## J1-PACKAGE-COHESION-20261209
-
-The Playwright boundary already reviews nine named Java files. Qualify the same exact membership through the published Governance Rules package policy and apply the shared size decision to the reactor test source sets. The existing native test exercises growth, same-size substitution and repair.
 
 <details>
 <summary><strong>Review control for release evidence</strong></summary>
