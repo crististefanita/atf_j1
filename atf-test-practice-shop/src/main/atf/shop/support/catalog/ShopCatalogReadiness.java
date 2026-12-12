@@ -52,7 +52,7 @@ public final class ShopCatalogReadiness implements AutoCloseable {
         for (int refresh = 0; refresh <= MAX_HOME_REFRESHES; refresh++) {
             requireHome();
             page.waitForCondition(() -> product.isVisible() || observation.latest() != null || !atHome(),
-                    new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
+                    new Page.WaitForConditionOptions().setTimeout(remainingMilliseconds(budget)));
             requireHome();
             ShopCatalogObservation.Receipt observed = observation.latest();
             if (observed != null) actions.information("Catalog response #" + observed.attempt(), endpoint.toString(),
@@ -61,7 +61,7 @@ public final class ShopCatalogReadiness implements AutoCloseable {
                             + "; homeRefreshes=" + refresh);
             if (observed == null || observed.status() >= 200 && observed.status() < 300) {
                 page.waitForCondition(() -> product.isVisible() || !atHome(),
-                        new Page.WaitForConditionOptions().setTimeout(budget.remainingMilliseconds()));
+                        new Page.WaitForConditionOptions().setTimeout(remainingMilliseconds(budget)));
                 requireHome();
                 return;
             }
@@ -72,7 +72,7 @@ public final class ShopCatalogReadiness implements AutoCloseable {
             Duration delay = RetryAfterParser.parse(observed.retryAfter(),
                     observed.retryAfter() == null || observed.retryAfter().isBlank()
                             ? Duration.ZERO : Duration.ofMillis(Long.MAX_VALUE), Clock.systemUTC());
-            if (delay.compareTo(Duration.ofMillis((long) budget.remainingMilliseconds())) >= 0) {
+            if (delay.compareTo(Duration.ofMillis((long) remainingMilliseconds(budget))) >= 0) {
                 throw new TimeoutError("Catalog Retry-After exceeds the original readiness deadline");
             }
             if (!delay.isZero()) page.waitForTimeout(delay.toNanos() / 1_000_000d);
@@ -82,8 +82,16 @@ public final class ShopCatalogReadiness implements AutoCloseable {
                     "catalogMethod=" + observed.method() + "; status=" + observed.statusText() + "; refresh=" + (refresh + 1) + "/" + MAX_HOME_REFRESHES);
             observation.resetRequest();
             page.reload(new Page.ReloadOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED)
-                    .setTimeout(budget.remainingMilliseconds()));
+                    .setTimeout(remainingMilliseconds(budget)));
             expectedDocument = observation.documents();
+        }
+    }
+
+    private static double remainingMilliseconds(PlaywrightActionSequence.ObservationBudget budget) {
+        try {
+            return budget.remainingMilliseconds();
+        } catch (IllegalStateException exhausted) {
+            throw new TimeoutError("Catalog readiness exhausted its original deadline", exhausted);
         }
     }
 
