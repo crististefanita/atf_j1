@@ -40,7 +40,7 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 <a id="consumer-publication"></a>
 ## Publicarea dovezilor Shop și AutoEx
 
-[Verificarea dovezilor publicate](../../.github/workflows/j1-publication-evidence.yml) verifică dosarele legate din indexul public. Verdictul indică revizia verificată și revizia testată din fiecare fișă de rulare.
+[Verificarea dovezilor publicate](../../.github/workflows/j1-publication-evidence.yml) păstrează verdictul în artefactul Actions.
 
 [Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Contractele de publicare](../../atf-tests/tools/publication-selections.json) definesc clasele exacte, numărul de invocări, domeniul și dovezile Extent necesare.
 
@@ -49,6 +49,8 @@ flowchart LR
     Run["Rulare selectată"] -->|înregistrează| Receipt["Confirmarea lansării"]
     Receipt -->|intră| Gate{"Calificată?"}
     Gate -->|Trece| Index["Index public"]
+    Index -->|alimentează| Audit["Controlul de integritate în CI"]
+    Audit -->|păstrează| Verdict["Verdict descărcabil"]
     Gate -->|Refuzată| Dossier["Dosar original"]
 ~~~
 
@@ -57,6 +59,7 @@ flowchart LR
 
 - Confirmarea originală leagă revizia testată și ID-ul lansării de XML-ul Surefire și de fișierul Extent.
 - O selecție refuzată își păstrează dosarul și nu creează o intrare publică.
+- Un refuz în Actions consemnează revizia verificată, etapa și diagnosticul.
 
 </details>
 

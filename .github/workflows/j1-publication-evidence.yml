@@ -28,37 +28,49 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Exercise the publication controls
-        shell: pwsh
-        run: ./atf-tests/tools/publication-evidence.tests.ps1
-      - name: Verify the published dossiers
+      - name: Verify the publication
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          . ./atf-tests/tools/publication-evidence-rules.ps1
-          $root = 'release/test-evidence'
-          $dossiers = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)
-          $index = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
-          Assert-PublicEvidenceInventory $index @($dossiers.Name)
-          $selections = foreach ($dossier in $dossiers) {
-              $receipt = Get-Content -LiteralPath (Join-Path $dossier.FullName 'receipt.json') -Raw | ConvertFrom-Json
-              if ($receipt.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }
-              ./atf-tests/tools/publication-evidence.ps1 -Verify $dossier.FullName | Write-Host
-              [ordered]@{
-                  selection = $receipt.selection
-                  testedCommit = $receipt.source
-                  runId = $receipt.runId
-                  nativeCases = $receipt.native.cases
-              }
-          }
           $verdict = [ordered]@{
-              status = 'PASS'
+              status = 'REJECTED'
               scope = 'published-dossier-integrity'
               inspectedCommit = $env:GITHUB_SHA
-              selections = @($selections)
+              phase = 'publication-controls'
+              selections = @()
           }
-          $verdict | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$env:RUNNER_TEMP/j1-publication-evidence.json" -Encoding utf8
+          try {
+              ./atf-tests/tools/publication-evidence.tests.ps1
+              $verdict.phase = 'inventory'
+              . ./atf-tests/tools/publication-evidence-rules.ps1
+              $root = 'release/test-evidence'
+              $dossiers = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)
+              $index = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
+              Assert-PublicEvidenceInventory $index @($dossiers.Name)
+              $verdict.phase = 'dossier'
+              foreach ($dossier in $dossiers) {
+                  $verdict.dossier = $dossier.Name
+                  $receipt = Get-Content -LiteralPath (Join-Path $dossier.FullName 'receipt.json') -Raw | ConvertFrom-Json
+                  if ($receipt.selection -cne $dossier.Name) { throw "Unexpected selection in $($dossier.Name)." }
+                  ./atf-tests/tools/publication-evidence.ps1 -Verify $dossier.FullName | Write-Host
+                  $verdict.selections += [ordered]@{
+                      selection = $receipt.selection
+                      testedCommit = $receipt.source
+                      runId = $receipt.runId
+                      nativeCases = $receipt.native.cases
+                  }
+              }
+              $verdict.Remove('dossier')
+              $verdict.phase = 'complete'
+              $verdict.status = 'PASS'
+          } catch {
+              $verdict.diagnostic = $_.Exception.Message
+              throw
+          } finally {
+              $verdict | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$env:RUNNER_TEMP/j1-publication-evidence.json" -Encoding utf8
+          }
       - name: Retain the publication verdict
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: j1-publication-evidence
