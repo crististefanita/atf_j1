@@ -90,11 +90,29 @@ For a report-producing component or UI test, inspect the generated HTML against 
 
 ## Verification
 
+[Documentation editions in Actions](../.github/workflows/j1-documentation-editions.yml) checks both published commits against their shared review.
+
+~~~mermaid
+flowchart LR
+    EN["main · EN"] -->|selects| Pair["Exact edition commits"]
+    RO["main_RO · RO"] -->|selects| Pair
+    Pair -->|checks| CI["Paired review"]
+    CI -->|retains| Evidence["Verdict and diagnostics"]
+~~~
+
+<details>
+<summary><strong>Legend — edition verification</strong></summary>
+
+- The pair check compares the Markdown inventory, structure and link destinations.
+- The artifact identifies both commits, the recorded review and any differences.
+
+</details>
+
 Run the documentation edition checks from the reactor root:
 
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <english-root> <romanian-root>
-node atf-tests/tools/documentation-editions.test.mjs
+node --test atf-tests/tools/documentation-editions.test.mjs
 ~~~
 
 The governance suite also checks the documented library catalog and direct documentation relationships. See the [ATF Tests README](../atf-tests/README.md) for the exact gates and the [test-change baseline](governance/ATF_Test_Changes_Baseline.md) for protected-test controls.
