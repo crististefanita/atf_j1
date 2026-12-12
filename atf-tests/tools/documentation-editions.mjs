@@ -349,11 +349,21 @@ export function inspectDocumentationEditions(project, englishRef, romanianRef) {
   return {englishCommit, romanianCommit, problems, documents: englishFiles.size, review};
 }
 
-export function verifyReviewedDocumentation(project, englishCommit) {
+export function verifyReviewedDocumentation(project, englishCommit, romanianRef) {
   if (!COMMIT.test(englishCommit ?? '')) throw new Error('A pinned English source commit is required.');
-  const remote = git(project, ['ls-remote', '--exit-code', 'origin', 'refs/heads/main_RO']).toString().trim();
-  const remoteCommit = remote.split(/\s+/)[0];
-  if (!COMMIT.test(remoteCommit)) throw new Error('No published Romanian edition.');
+  let target;
+  if (romanianRef !== undefined) {
+    target = resolveCommit(project, romanianRef);
+  } else {
+    const remote = git(project, ['ls-remote', '--exit-code', 'origin', 'refs/heads/main_RO']).toString().trim();
+    target = remote.split(/\s+/)[0];
+    if (!COMMIT.test(target)) throw new Error('No published Romanian edition.');
+    try {
+      git(project, ['cat-file', '-e', target + '^{commit}']);
+    } catch {
+      git(project, ['fetch', '--no-tags', '--no-write-fetch-head', '--refmap=', 'origin', 'refs/heads/main_RO']);
+    }
+  }
   const reviewPath = documentationEditionsPolicy.reviewPath;
   const bytes = filesAt(project, englishCommit, [reviewPath]).get(reviewPath);
   const recorded = JSON.parse(utf8.decode(bytes));
@@ -361,14 +371,11 @@ export function verifyReviewedDocumentation(project, englishCommit) {
   if (recorded.schemaVersion !== 2 || !COMMIT.test(romanianCommit ?? '')) {
     throw new Error('A pinned Romanian documentation commit is required.');
   }
-  try {
-    git(project, ['cat-file', '-e', remoteCommit + '^{commit}']);
-  } catch {
-    git(project, ['fetch', '--no-tags', '--no-write-fetch-head', '--refmap=', 'origin', 'refs/heads/main_RO']);
-  }
-  git(project, ['merge-base', '--is-ancestor', romanianCommit, remoteCommit]);
-  const checked = inspectDocumentationEditions(project, englishCommit, remoteCommit);
+  git(project, ['merge-base', '--is-ancestor', romanianCommit, target]);
+  const checked = inspectDocumentationEditions(project, englishCommit, target);
   checked.review.romanianCommit = romanianCommit;
+  const peerBytes = filesAt(project, target, [reviewPath]).get(reviewPath);
+  if (!bytes.equals(peerBytes)) checked.problems.push('The editions declare different bilingual review records.');
   if (!isDeepStrictEqual(recorded, checked.review)) {
     checked.problems.push('Documentation changed since the recorded bilingual review.');
   }
@@ -383,9 +390,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   } else if (project && first && ['inspect', 'verify'].includes(command)
       && (command !== 'inspect' || second)) {
     result = command === 'inspect' ? inspectDocumentationEditions(project, first, second)
-      : verifyReviewedDocumentation(project, resolveCommit(project, first));
+      : verifyReviewedDocumentation(project, resolveCommit(project, first), second);
   } else {
-    throw new Error('Use compare <main-worktree> <main_RO-worktree>, inspect <repo> <English ref> <Romanian ref>, or verify <repo> <English commit>.');
+    throw new Error('Use compare <main-worktree> <main_RO-worktree>, inspect <repo> <English ref> <Romanian ref>, or verify <repo> <English commit> [Romanian ref].');
   }
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   if (result.problems.length) process.exitCode = 2;

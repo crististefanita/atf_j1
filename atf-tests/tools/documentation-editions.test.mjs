@@ -268,12 +268,20 @@ test('pins a reviewed Romanian commit and detects later English documentation dr
     'a later English edit cannot rewrite the reviewed commit pair');
 
   git('switch', 'main_RO');
+  write('config/documentation-editions.json', JSON.stringify({...reviewed.review, documents: 3}, null, 2) + '\n');
+  const mismatchedRecord = commit('Publish a different reviewed inventory in Romanian');
+  assert.ok(verifyReviewedDocumentation(root, pinnedEnglishCommit, mismatchedRecord).problems
+    .includes('The editions declare different bilingual review records.'));
+  write('config/documentation-editions.json', JSON.stringify(reviewed.review, null, 2) + '\n');
   write('docs/guide.md', '# Ghid\n\n- Contract românesc revizuit\n');
   commit('Update Romanian documentation without a new review');
   git('switch', 'main');
   assert.ok(verifyReviewedDocumentation(root, pinnedEnglishCommit).problems
     .includes('Documentation changed since the recorded bilingual review.'),
     'the published Romanian branch must still match the pinned documentation review');
+  const explicit = verifyReviewedDocumentation(root, pinnedEnglishCommit, publishedRomanianCommit);
+  assert.deepEqual(explicit.problems, []);
+  assert.equal(explicit.romanianCommit, publishedRomanianCommit);
 });
 
 test('allows branch evidence identities only inside typed test-change controls', () => {

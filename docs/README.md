@@ -88,11 +88,29 @@ Pentru un test de componentă sau UI care generează raport, inspectează HTML-u
 
 ## Verificare
 
+[Edițiile documentației în Actions](../.github/workflows/j1-documentation-editions.yml) verifică ambele commituri publicate față de revizuirea lor comună.
+
+~~~mermaid
+flowchart LR
+    EN["main · EN"] -->|selectează| Pair["Commiturile exacte ale edițiilor"]
+    RO["main_RO · RO"] -->|selectează| Pair
+    Pair -->|verifică| CI["Revizuirea perechii"]
+    CI -->|păstrează| Evidence["Verdict și diagnostic"]
+~~~
+
+<details>
+<summary><strong>Legendă — verificarea edițiilor</strong></summary>
+
+- Verificarea perechii compară inventarul Markdown, structura și destinațiile linkurilor.
+- Artefactul identifică ambele commituri, revizuirea înregistrată și diferențele găsite.
+
+</details>
+
 Rulează verificările pentru edițiile documentației din rădăcina reactorului:
 
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <english-root> <romanian-root>
-node atf-tests/tools/documentation-editions.test.mjs
+node --test atf-tests/tools/documentation-editions.test.mjs
 ~~~
 
 Suita de guvernanță verifică și catalogul bibliotecilor documentate, precum și relațiile directe din documentație. Consultă [README-ul ATF Tests](../atf-tests/README.md) pentru gate-urile exacte și [baseline-ul modificărilor de teste](governance/ATF_Test_Changes_Baseline.md) pentru controalele testelor protejate.
