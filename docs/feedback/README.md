@@ -11,10 +11,10 @@ reproducere locală.
 
 ## Constatări active
 
-| Constatare | Responsabil local | Dovada următoare |
+| Constatare | Stare | Dovada următoare |
 |---|---|---|
-| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Journey-ul de cumpărare AutoEx | monitorizează; la reapariție compară modalul și urma de rețea cu rularea Extent focalizată în browser nou |
-| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Configurarea lansării consumerilor | rulează componentele recovery din IntelliJ și validează artefactele emise cu acceptanța browser existentă |
+| [AUTOEX-UI-CART-CONFIRMATION-2026-11-19](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) | Monitorizare | Compară fereastra și cererea curentă cu cazul acceptat dacă problema reapare în magazinul public. |
+| [J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22](ATF_Reporting_Feedback.md#j1-recovery-ide-report-parity-2026-11-22) | Amânat | Califică rapoartele Extent din IntelliJ cu verificările existente în browser. |
 
 <details>
 <summary><strong>Perimetrul curent al modificării testelor</strong></summary>
@@ -86,10 +86,7 @@ livrat este separat de registrul, lifecycle-ul și proiecția în raport propuse
 
 ## Închidere și istoric
 
-Mută regula stabilă în README-ul relevant și elimină o constatare numai după ce
-trece dovada de închidere. Controalele verificate ale testelor și bazele lor Git
-rămân în [baseline](../governance/ATF_Test_Changes_Baseline.md); nu deduce o rulare nouă din
-copierea unui director sau redenumirea unui artefact.
+Mută regula verificată în ghidul care o deține și păstrează dovada originală în release. [Dovezile guvernanței](../../release/test-evidence/governance-controls.md)
 
 ## Mentenanța guvernanței comune
 
@@ -142,10 +139,6 @@ testChanges:
 ```
 
 </details>
-
-## J1-PACKAGE-COHESION-20261209
-
-Hotarul Playwright are deja nouă fișiere Java revizuite individual. Califică aceiași membri prin regula de pachete din biblioteca Governance Rules și aplică decizia comună și seturilor de surse de test. Testul nativ existent verifică adăugarea, substituția și repararea.
 
 <details>
 <summary><strong>Control de revizie pentru dovezile de release</strong></summary>

@@ -7,20 +7,14 @@ Registrul urmărește problemele deschise și criteriile de închidere. Linkuril
 <a id="j1-recovery-ide-report-parity-2026-11-22"></a>
 ## J1-RECOVERY-IDE-REPORT-PARITY-2026-11-22 — paritatea raportului IntelliJ
 
-**Stare: Deschis; amânat la cererea utilizatorului. Owner:** configurația de lansare.
-Rapoartele Maven au trecut oracolele browser; un raport generat efectiv de IntelliJ
-nu a trecut aceleași verificări pentru ambii consumeri.
+Verificarea IntelliJ este amânată. Responsabilul configurației de lansare validează cele două rapoarte.
 
-- Rulați fiecare componentă recovery din IntelliJ și păstrați calea raportului emis.
-- Furnizați calea către ShopRecoveryActualReportAcceptanceTest sau AutoExRecoveryActualReportAcceptanceTest.
-- Verificați separarea aserțiuni/urmă, expandarea, câmpurile tipizate ordonate, redactarea, verdictul și rădăcina output-ului.
+| Consumator | Dovada necesară pentru închidere |
+| --- | --- |
+| Shop | Rulează componenta de recuperare din IntelliJ și transmite raportul Extent emis către [verificarea Shop în browser](../../atf-test-practice-shop/src/test/atf/shop/tests/component/recovery/ShopRecoveryActualReportAcceptanceTest.java). |
+| AutoEx | Rulează componenta de recuperare din IntelliJ și transmite raportul Extent emis către [verificarea AutoEx în browser](../../atf-test-auto-ex/src/test/java/atf/autoex/tests/component/recovery/AutoExRecoveryActualReportAcceptanceTest.java). |
 
-Păstrați constatarea deschisă până trec ambele artefacte generate de IDE.
-
-<a id="j1-shop-component-suite-browser-budget-2026-11-25"></a>
-## J1-SHOP-COMPONENT-SUITE-BROWSER-BUDGET-2026-11-25 — rezolvat
-
-Verificările de facturare păstrează termenul de 1.100 ms, selecția nativă unică, răspunsul căutării curente și cauza inițială a erorii. Suita completă include cazurile de facturare în browser și inspecția raportului de recuperare. [Calificarea suitei Shop](../../release/test-evidence/shop-component-suite.md)
+Ambele rapoarte trebuie să treacă verificările existente pentru expandare, separarea aserțiunilor de urmă, ordinea câmpurilor tipizate, redactare, verdict și calea de ieșire.
 
 <a id="j1-public-evidence-binding"></a>
 

@@ -7,8 +7,10 @@ Registrul păstrează doar problemele deschise și criteriile lor de închidere.
 <a id="autoex-ui-cart-confirmation-2026-11-19"></a>
 ## AUTOEX-UI-CART-CONFIRMATION-2026-11-19 — confirmarea coșului public
 
-**Stare: Deschis (monitorizare; ultima rerulare focalizată nu a reprodus problema); owner:** traseul de cumpărare AutoEx. O rulare publică anterioară a apăsat butonul coșului și a depășit termenul așteptând modalul ascuns, înaintea înregistrării sau checkout-ului. Componentele locale cu modal imediat/întârziat nici ele nu reproduc problema.
+Într-o rulare anterioară în magazinul public, așteptarea confirmării de coș a expirat după click-ul de adăugare. Constatarea aparține traseului de cumpărare AutoEx.
 
-- Folosește cazul acceptat de recalculare și eliminare din coș ca reper dacă problema reapare. [Verdictul JUnit și raportul Extent publicate](../../release/test-evidence/README.md#automation-exercise)
-- Timeout-ul anterior pe site-ul public rămâne neexplicat. Păstrează constatarea în monitorizare.
-- Următoarea dovadă se colectează doar dacă problema reapare: capturați vizibilitatea exactă a modalului coșului și schimbul de rețea la click-ul care eșuează într-un browser nou, apoi comparați urma cu raportul Extent reușit. Nu includeți crearea contului sau checkout-ul în această reproducere.
+| Dacă problema reapare | Dovada |
+| --- | --- |
+| Acțiunea de adăugare | Capturează acțiunea și vizibilitatea ferestrei de confirmare dintr-un browser nou. |
+| Schimbul curent pentru coș | Capturează cererea și rezultatul ei sau absența răspunsului. |
+| Comparația | Oprește traseul la coș și compară cu [verdictul JUnit și raportul Extent acceptate](../../release/test-evidence/README.md#automation-exercise). |
