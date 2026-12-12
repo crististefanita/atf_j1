@@ -1,0 +1,5048 @@
+# Dovezile guvernanței J1
+
+Controalele păstrează perimetrul exact al reviziei, iar confirmările identifică execuțiile care l-au calificat. [Ghid de lucru](../../docs/governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index)
+
+<a id="governance-qualification"></a>
+
+## Rulări de calificare
+
+### Mentenanța guvernanței comune
+
+J1 păstrează politicile modulelor, identitățile native și protocolul original de dovezi ale execuției și consumă biblioteca comună selectată.
+
+- **Acceptanță:** g3 a trecut toate cele 274 de teste native în fiecare ediție, păstrând oracolele originale, fără eșecuri, erori sau teste omise.
+- **Dovezi:** poarta originală a refuzat un fișier de domeniu în checkout. Recorderul nemodificat a acceptat ambele arhive; identitățile rămân în [controlul verificat](#j1-shared-governance-hardening-20261202). Rulările anterioare rămân diagnostice externe.
+- **Corecție:** oracolele consumatorului au expus un defect de identitate a fragmentelor de adnotări. g3 păstrează numele logice, compunerea imbricată și tratarea ciclurilor și refuză diferențele de nume/pachet. Regula privind relațiile documentației rămâne nemodificată.
+
+[Identitatea receiptului canonic GOV-006](#governance-publication) descrie cohorta capturată de 626 de surse într-un profil neutru:
+
+- 25.949→7.056 secunde și task-uri de compilare 626→1; digesturile surselor, faptelor și constatărilor rămân stabile.
+- Cea mai mică cohortă de benchmark nu arată speedup; nu este promis un prag fix de performanță.
+- Suma vârfurilor măsurate ale pool-urilor heap crește aproximativ 2× pe cohortele mari; nu reprezintă RSS sau heap simultan activ.
+
+### Adopția mecanismelor comune de calitate
+
+Governance Kit G6 citește XML-ul și faptele rapoartelor native. J1 stabilește clasele compilate obligatorii, prospețimea, proveniența și verdictul fiecărei execuții.
+
+- Cele 274 teste din selecția nativă au trecut, cu zero erori sau omisiuni. Testele originale acoperă proprietățile duplicate, constatările fără fișier sursă asociat și inventarul SpotBugs cu clase lipsă, duplicate, străine sau reparate.
+- Aceeași sursă a refuzat scrierea dovezii în copia de lucru cu diagnosticul `TEST-PROOF-OUTPUT`. Înregistratorul a verificat XML-urile pozitive și negative și a legat arhiva de control.
+- Sursa executată a fost `023fc9b4146c6cc65bb63eccfa20ba0680929a07`. Arhiva SHA-256 este `6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c`.
+
+[Controlul verificat](#j1-quality-governance-adoption-20261203) păstrează baza de revizie și selecția originală.
+
+<a id="governance-publication"></a>
+## Dovezile publicației
+
+| Domeniu | Dovadă actuală |
+|---|---|
+| Pereche selectată | [JAR g19](../../lib/atf-governance-kit-1.0.0-g19.jar) · [POM g19](../../lib/atf-governance-kit-1.0.0-g19.pom) |
+| Calificare nativă a producătorului | 198 teste; 0 eșecuri/erori/omise |
+| Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
+
+GOV-006 măsoară un profil neutru. Recipisa originală este accesibilă prin [sursa bibliotecii](../../lib/README.md#shared-library-source), iar acceptanța acestui consumator este indicată mai sus.
+
+<details>
+<summary>GOV-006 — identitatea receiptului complet</summary>
+
+```text
+Library coordinate: atf.api:atf-governance-kit:1.0.0-g2
+Receipt SHA-256: 222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10ca
+```
+
+</details>
+
+<details>
+<summary>Identitate — hash-uri și sigiliul surselor</summary>
+
+```text
+JAR SHA-256: e23f5d10fa11ff5433957e9e23134d74bc89d13f01029069ad8608f00809039c
+POM SHA-256: 0acdb79db57a85a17c6d2d002702e1474973d76b344a6037155819ef3c862f9c
+Source seal: a1f7940959a8408d12b3642c5edc10c68046fe70c812abe67a2655650580bd64
+```
+
+</details>
+
+<a id="baseline-verified-scopes"></a>
+
+## Controale tehnice verificate
+
+<details>
+<summary><strong>Registru YAML — controale VERIFIED și perimetrele lor exacte</strong></summary>
+
+```yaml
+testChanges:
+  - id: AUTOEX-STORE-AVAILABILITY-12
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-25
+    reason: Adaugă numai recuperare bounded pentru pagina queue-full pe document GET observat, origin și rute de citire validate. Păstrează toate scenariile și aserțiunile E2E; nu repetă click-uri, POST, operații de cont, coș sau plată. Probe componente pentru recuperare și epuizare, origin străin, element absent și non-replay, plus configurare strictă.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/navigation/AutoExStoreAvailabilityComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/configuration/AutoExConfigurationLoaderComponentTest.java
+      - atf-test-auto-ex/src/test/resources/atf-auto-ex.yaml
+  - id: CONSUMER-SHOP-API-TEST-11
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-25
+    reason: Mută cele două contracte API și fixture-ul în namespace-ul canonic api.network, păstrând cele 19 metode și decodarea query-ului. Fixture-ul introduce observații prin inspectorul public; o probă nouă distinge query-ul redactat la captură de path-ul și query-ul valorii convertite. Recorderul runtime devine privat; fațada mapperului convertește observații și execuții Core, fără a expune callback-ul sau aliasul intern. Suita păstrează selecția și guvernanța protejează granița nouă; preia unic guard-ul de la CONSUMER-AUTOEX-RUNTIME-10 la aceeași bază.
+    proof: mvn -pl atf-test-practice-shop,atf-tests -am "-Dtest=ShopComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+  - id: CONSUMER-AUTOEX-RUNTIME-10
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-24
+    reason: Mutare explicită AutoEx runtime în main cu port de finalizare și adaptor JUnit subțire; păstrează selecțiile, pașii și aserțiunile business, mapping-ul observat și cleanup-ul Kit. Scope-urile Maven rămân neschimbate; probe noi pentru erori primare/secundare, mapper și publicare din DOM local. Guard-ul cere noua graniță fără allowlist.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    allowDelete: true
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExConsoleBridge.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExCustomerApiSetup.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eRun.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExEvidenceProfile.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExProjectRoot.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExAccountUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExCartUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExExistingCustomerUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExE2eExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExEvidenceProfileAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExRunLifecycleAdapter.java
+  - id: CONSUMER-ACCOUNT-SCOPE-02
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-26
+    reason: Implementează scope-ul explicit și mutarea factory-urilor runtime cerute direct în feedback; păstrează întregul contract anterior ConsumerModuleArchitectureGovernanceTest și îi preia ownership-ul unic de control, păstrează probele Shop de cont, adaugă lifecycle real Jupiter și întărește main fără JUnit/Kit, fără relaxarea pragurilor sau a opt-in-ului extern.
+    proof: mvn -pl atf-test-kit,atf-test-practice-shop,atf-tests -am "-Dtest=ScopedTestValueTest,TestRunScopeComponentTest,ShopComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-kit/pom.xml
+      - atf-test-kit/src/test/java/atf/api/testkit/scope/ScopedTestValueTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/scope/TestRunScopeComponentTest.java
+  - id: REPORT-OBSERVED-OWNER-LIVE-08
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-24
+    reason: Verifică sursa observată/configurată, absența versus captura lipsă și JSON null literal, ownerul API/UI, exchange-urile surori și indicele exact Open in Tests. Include capturi în audit și păstrarea whitespace-ului la sursa UI, sanitizare, semnătură și publisher; păstrează toate cazurile anterioare și baza revizuită explicit. Păstrează lanțul PRIMARY/SECONDARY, quoting-ul independent de ordinea headerelor și ownerul explicit în markup; extragerea duratelor este comună, fără majorarea bugetului de assets.
+    proof: mvn -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=UiNetworkBodyFidelityComponentTest,UiNetworkInspectorComponentTest,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,UiFailureReportContractTest,ShopComponentSuite,AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ReportRequestHeadersTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ObservedRequestEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/request/ObservedRequestFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiWhitespaceBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-ui/src/test/java/atf/api/ui/network/UiNetworkBodyFidelityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+  - id: REPORT-OBSERVED-OWNER-07
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-24
+    reason: Verifică sursa observată/configurată, absența versus captura lipsă și JSON null literal, ownerul API/UI, exchange-urile surori și indicele exact Open in Tests. Include capturi în audit și păstrarea whitespace-ului la sursa UI, sanitizare, semnătură și publisher; păstrează toate cazurile anterioare și baza revizuită explicit. Păstrează lanțul PRIMARY/SECONDARY, quoting-ul independent de ordinea headerelor și ownerul explicit în markup; extragerea duratelor este comună, fără majorarea bugetului de assets.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=UiNetworkBodyFidelityComponentTest,UiNetworkInspectorComponentTest,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,UiFailureReportContractTest" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ReportRequestHeadersTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ObservedRequestEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/request/ObservedRequestFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiWhitespaceBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-ui/src/test/java/atf/api/ui/network/UiNetworkBodyFidelityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eRun.java
+  - id: REPORT-BODY-AUDITOR-OWNER-09
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-24
+    reason: Revizuire explicită a auditorului body față de baza comună live 9b0860b; distinge absența confirmată de captură lipsă și null literal, acoperă JSON fallback fără relaxarea controalelor. Cele trei probe existente ObservedRequestEvidenceComponentTest, ObservedRequestFixture și UiApiVerdictProjectionProbe păstrează ownerul unic REPORT-OBSERVED-OWNER-LIVE-08 și includ întăririle pentru QUERY, retry și headere reale.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ObservedBodyAuditComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/ApiReportContractAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/request/LiveClientHeaderProbe.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/contract/HtmlReportStaticContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/CategoriesAndEvidenceSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiJsonEvidenceAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/mock/MockReportContractAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportEvidenceLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportUiLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiJsonEvidenceExtractor.java
+  - id: AUTOEX-DELETE-DIAGNOSTICS-02
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-26
+    reason: Păstrează cazurile existente și verifică exact o navigare GET de document într-un snapshot complet, distinct de totalul evenimentelor browser; orice request observat continuă să interzică replay-ul. Cazurile negative rămân FAIL, iar cele două E2E business verifică ștergerea la 70%, inclusiv Close JavaScript după vignette natural, fără trafic sau reclamă fabricate.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExAccountDeletionSafetyComponentTest,AutoExAccountUiE2eTest,AutoExExistingCustomerUiApiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExAccountDeletionSafetyComponentTest.java
+  - id: CONSUMER-REPORTING-INTEGRATION-06
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-24
+    allowDelete: true
+    reason: Revizuire separată a diferenței față de commitul live integrat; păstrează migrarea API tipizată și probele noi de cleanup, mută numai suportul neutru și probele la owner și elimină aliasurile de suite fără pierderea selecției; nu rebazează controalele existente și nu relaxează pragurile.
+    proof: mvn -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,ShopComponentSuite,AutoExComponentSuite" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/time/ReportingTimestampComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingTimestampComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExScreenAuditObservations.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiAccountCleanup.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiReadOnlyLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiResponseAssertions.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiAccountCleanupComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiResponseAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiComponentSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiReadOnlyLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExBusinessSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExE2eSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExPurchaseSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/support/api/AutoExApiTestSupport.java
+      - atf-test-kit/src/test/java/atf/api/testkit/AtfTestLayerArchitectureTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/ArmedCleanupTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/CloseOnceResourceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-ui/src/test/java/atf/api/ui/audit/UiScreenAuditTest.java
+  - id: REPORT-INVALID-CAPTURE-03
+    status: VERIFIED
+    base: b9b1325c28d665be6289bb2cf9286666513e7a05
+    expires: 2026-11-24
+    reason: Adaugă payload-uri Base64 invalide și non-PNG în matricea Extent/fallback, fără a elimina cazurile integrate în paralel; verifică absența linkurilor false și păstrarea cauzei originale.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=UiAuditLifecycleTest,ReportEvidenceProfileIntegrationTest,ReportScreenshotTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiAuditLifecycleTest.java
+  - id: REPORT-CLIENT-METADATA-01
+    status: VERIFIED
+    base: a23c76e662516504f55a4369c58ca98bbf2f26ec
+    expires: 2026-10-30
+    reason: Verifică faptul că alternativa generică System Client rămâne neutră când lipsesc metadatele consumatorului.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=ReportEnvironmentSnapshotTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/configuration/ReportEnvironmentSnapshotTest.java
+  - id: AUTOEX-EXISTING-CUSTOMER-DELETE-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-24
+    reason: Adaugă self-service-ul real login/delete și pregătirea API-only cu cleanup armat înainte de create, fără reclame fabricate sau replay. Modificările adaptorului și factory-ului live rămân la controalele existente AUTOEX-VOCABULARY-01 și AUTOEX-CONTRACT-VOCABULARY-02, revalidate de aceeași probă; acceptanța vignette rămâne distinctă.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,AutoExAccountUiE2eTest,AutoExExistingCustomerUiApiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExCustomerApiSetup.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExExistingCustomerUiApiE2eTest.java
+  - id: CONSUMER-REPORTING-RECONCILE-05
+    status: VERIFIED
+    base: a1dd0c3a9de6912e48e17c8e3724addd0fe77bfc
+    expires: 2026-11-24
+    allowDelete: true
+    reason: Revizuire explicită pe commitul live nou; păstrează migrarea API tipizată și toate aserțiunile, extrage lifecycle neutru în Kit și audit neutru în UI, mută probele neutre în Reporting Tests și întărește selecția completă fără excepții suplimentare.
+    proof: mvn -pl atf-reporting-tests -am test; mvn -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,ShopComponentSuite,AutoExComponentSuite" "-Datf.governance.testChanges.baseRef=a1dd0c3a9de6912e48e17c8e3724addd0fe77bfc" "-Dsurefire.failIfNoSpecifiedTests=false" test; mvn -pl atf-reporting-tests -am "-Dtest=ExtentReportAssetCleanupTest,ExtentReportSessionContractTest,UiFailureReportContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyArtifactFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/time/ReportingTimestampComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ExtentReportAssetCleanupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/publication/CleanupPublicationFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/network/NetworkInspectorSummaryRoleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/retry/ApiRetryProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingTimestampComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eRun.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExScreenAuditObservations.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiAccountCleanup.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiReadOnlyLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiResponseAssertions.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiAccountCleanupComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiResponseAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiComponentSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiReadOnlyLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExBusinessSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExE2eSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExPurchaseSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/support/api/AutoExApiTestSupport.java
+      - atf-test-kit/src/test/java/atf/api/testkit/AtfTestLayerArchitectureTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/ArmedCleanupTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/CloseOnceResourceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-ui/src/test/java/atf/api/ui/audit/UiScreenAuditTest.java
+  - id: REPORT-ASSET-CLEANUP-LOCK-05
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-24
+    reason: Probează ambele forme de lock Windows, epuizarea bounded și întreruperea, fără a schimba plafonul cleanup-ului sau a ignora erorile de publicare. Revizuirea exactă a fișierului confirmă același conținut de bază în 5eb3fd3 și b9b1325; controlul folosește baza comună a gate-ului, fără extindere de path-uri; promovarea urmează execuția probelor.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=ExtentReportAssetCleanupTest,AtfReportingComponentSuite,UiFailureReportContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ExtentReportAssetCleanupTest.java
+  - id: REPORT-FAILURE-CLIENT-COMPONENT-04
+    status: VERIFIED
+    base: 7b365028ac8356960614e35023556e757311e633
+    expires: 2026-11-24
+    reason: Păstrează cazurile originale și cele integrate în paralel; adaugă matricea politicilor, snapshot-uri Extent/fallback și cazul fără acțiuni, păstrând Client exact o dată și starea capturii într-un vocabular tipizat.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=AtfReportingComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiAuditLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+  - id: UI-API-TYPED-ONLY-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Cerere directa de eliminare a caii legacy UI_API; migrare mecanica a probelor si test component/guard pentru modelul tipizat unic, fara relaxarea contractelor.
+    proof: mvn -pl atf-reporting-tests,atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=UiApiValidationContractComponentTest,AtfReportingComponentSuite,ShopComponentSuite,AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationFixtures.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+  - id: AUTOEX-DELETE-AFTER-AD-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Verifica siguranta continuarii dupa reclama fara request de stergere pornit; inventarul exact include cele doua clase noi fara relaxarea pragului. Diff-ul celor trei path-uri este identic fata de bazele revizuite 5eb3fd3 si 7b36502.
+    proof: mvn "-pl=atf-test-auto-ex,atf-tests" -am "-Dtest=AutoExComponentSuite,AutoExAccountUiE2eTest,AutoExBusinessSuite,AutoExPurchaseUiApiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExAccountDeletionSafetyComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExAccountUiE2eTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+  - id: REPORT-OPEN-GAPS-COMPONENT-03
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Păstrează toate cazurile Network la ownerul UI component, reclasifică publicarea HTML ca probă componentă și verifică motivul capturii și Client neutru sau explicit redactat. Ștergerea vechiului path Network este deja autorizată de UI-NETWORK-CAPTURE-PROOFS-01.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=AtfReportingComponentSuite,ExtentReportUiFailureEvidenceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/network/ReportNetworkCaptureLocators.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiAuditLifecycleTest.java
+  - id: REPORT-NATIVE-CLOCK-LAYER-03
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Înregistrează exact proba nativă ReportingTimestampComponentTest în inventarul standalone finit, fără a permite alte importuri sau a extinde allowlist-ul browser.
+    proof: mvn -pl atf-test-kit -am test
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/AtfTestLayerArchitectureTest.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingTimestampComponentTest.java
+  - id: UI-JAVASCRIPT-CLICK-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Integreaza activarea DOM explicita cu postconditie atomica si probe neutre la ownerul UI; inlocuieste fallback-ul AutoEx 100 cu profilul 70 fara schimbarea click-urilor business.
+    proof: mvn "-pl=atf-test-auto-ex,atf-tests" -am "-Dtest=PlaywrightJavaScriptClickComponentTest,PlaywrightActionSequenceTest,PlaywrightUiSessionTest,AutoExComponentSuite,AutoExBusinessSuite,AutoExPurchaseUiApiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/api/ui/playwright/PlaywrightJavaScriptClickComponentTest.java
+      - atf-ui/src/test/resources/atf/ui/playwright/javascript-click.html
+      - atf-test-auto-ex/src/test/resources/atf-auto-ex.yaml
+  - id: API-BODY-SECURITY-COMPONENT-02
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Verifica probele live pentru redactarea multipart si fidelitatea whitespace la ownerul Reporting, cu fixture neutra comuna, fara eliminarea sau relaxarea asertiunilor existente.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=ApiMultipartBodyComponentTest,ApiWhitespaceBodyComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyArtifactFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiMultipartBodyComponentTest.java
+  - id: UI-NETWORK-CAPTURE-PROOFS-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    allowDelete: true
+    reason: Probe owner pentru selectie inainte de body si buget, overflow, cursor, redactare si completitudine; elimina helperul generic si proba lui din AutoEx.
+    proof: mvn -pl atf-ui,atf-reporting-tests,atf-test-auto-ex,atf-tests -am "-Dtest=UiNetworkInspectorComponentTest,NetworkCaptureEvidenceTest,AutoExComponentSuite,AutoExPurchaseUiApiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/api/ui/network/UiNetworkInspectorComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/network/NetworkCaptureEvidenceTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExApiTrafficWindow.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExPurchaseBusinessComponentTest.java
+  - id: UI-NETWORK-CAPTURE-CHECKS-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    allowDelete: true
+    reason: Pastreaza aprobarea probelor de selectie si completitudine din incrementul live; proba generica de fereastra este consolidata la ownerul UI.
+    proof: mvn -pl atf-ui,atf-reporting-tests,atf-test-auto-ex -am "-Dtest=UiNetworkInspectionConfigurationTest,UiNetworkInspectorComponentTest,NetworkInspectorSummaryRoleTest,NetworkCaptureEvidenceTest,AutoExComponentSuite,AutoExPurchaseUiApiE2eTest" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/api/ui/config/UiNetworkInspectionConfigurationTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExApiTrafficWindowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/network/NetworkInspectorSummaryRoleTest.java
+  - id: AUTOEX-VOCABULARY-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Centralizează identitatea AutoEx, originea fixture, metodele HTTP, MIME-ul form și câmpurile wire; păstrează oracolul independent și probează override-ul URL, encoding-ul și parametrii intenționat omiși.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,AutoExApiReadOnlyLiveSuite,AtfPackageCohesionGovernanceTest,ConsumerModuleArchitectureGovernanceTest" "-Datf.autoex.api.readonly.live.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/configuration/AutoExConfigurationLoaderComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/support/AutoExApiFixture.java
+  - id: AUTOEX-CONTRACT-VOCABULARY-02
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    reason: Continuă revizuirea vocabularului AutoEx cu rezultate API typed, verdicturi UI comune, localizare search semantică și limite de diagnostic; path-urile deja deținute de AUTOEX-VOCABULARY-01 rămân acolo și sunt revalidate de aceeași probă.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,AutoExApiReadOnlyLiveSuite,AtfPackageCohesionGovernanceTest,ConsumerModuleArchitectureGovernanceTest" "-Datf.autoex.api.readonly.live.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiResponseAssertions.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExCatalogAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExStoreAssertionsComponentTest.java
+  - id: TEST-LAYER-DECLARATIONS-01
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-23
+    allowDelete: true
+    reason: Declară nivelul real al probelor existente, separă meta-adnotările de fixture și păstrează testul browser retry la ownerul UI component fără relaxarea guvernanței.
+    proof: mvn -pl atf-console,atf-core,atf-ui,atf-reporting-tests,atf-test-practice-shop,atf-tests -am "-Dtest=AtfConsoleTestExtensionIntegrationTest,AtfReportPathOptInTest,ThrowableDiagnosticsTest,ApiBodyEvidenceTest,AuthProfilesTest,AtfConsoleEventInteropTest,ExtentUnifiedFlowMultipleScreenshotTest,ShopE2eContextEvidenceProfileTest,CssStringEscaperTest,HtmlElementTest,ApiRetryProjectionContractTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=5eb3fd3cb099fc67b49be3c17de564db63755db7" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleTestExtensionIntegrationTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfReportPathOptInTest.java
+      - atf-core/src/test/java/atf/api/core/diagnostics/ThrowableDiagnosticsTest.java
+      - atf-core/src/test/java/atf/api/core/http/ApiBodyEvidenceTest.java
+      - atf-core/src/test/java/atf/api/core/http/auth/AuthProfilesTest.java
+      - atf-core/src/test/java/atf/api/core/reporting/AtfConsoleEventInteropTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-ui/src/test/java/atf/api/ui/dom/CssStringEscaperTest.java
+      - atf-ui/src/test/java/atf/api/ui/dom/HtmlElementTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/AtfReportPathPolicyResolverTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/TestReportPathOwner.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/TestDisabledReportPathOwner.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/retry/ApiRetryProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/retry/ApiRetryProjectionContractTest.java
+  - id: AUTOEX-CART-SESSION-01
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-23
+    reason: Adauga povesti business reale pentru recalcularea cosului si continuitatea dupa login, pastrand cleanup-ul identitatii si suite API separate.
+    proof: mvn "-pl=atf-test-auto-ex,atf-tests" -am "-Dtest=TestRunInitializationTest,FailureAwareCleanupTest,PlaywrightUiSessionTest,AutoExComponentSuite,AutoExBusinessSuite,AutoExApiReadOnlyLiveSuite,AutoExApiLiveSuite,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.autoex.api.readonly.live.enabled=true" "-Datf.autoex.api.live.enabled=true" "-Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eRun.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExCartUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiComponentSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExBusinessSuite.java
+  - id: UI-FRAME-ZOOM-01
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-23
+    reason: Separa zoom-ul documentului principal de iframe si probeaza geometria pointerului la scara nativa in ownerul UI, fara reclama sau site artificial AutoEx.
+    proof: mvn "-pl=atf-test-auto-ex,atf-tests" -am "-Dtest=TestRunInitializationTest,FailureAwareCleanupTest,PlaywrightUiSessionTest,AutoExComponentSuite,AutoExBusinessSuite,AutoExApiReadOnlyLiveSuite,AutoExApiLiveSuite,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.autoex.api.readonly.live.enabled=true" "-Datf.autoex.api.live.enabled=true" "-Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/api/ui/playwright/PlaywrightUiSessionTest.java
+  - id: CONSUMER-PROOF-CONSOLIDATION-01
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-23
+    reason: Completează probele neutre și cazurile negative fără a dubla contractele consolidate live; păstrează DTO-urile și siguranța artifactelor consumer.
+    proof: mvn -pl atf-test-kit,atf-reporting-tests,atf-test-practice-shop,atf-test-auto-ex,atf-tests -am -Dtest=FailureAwareCleanupTest,TestRunInitializationTest,ApiRetryProjectionContractTest,ApiManualReplayProjectionTest,ReportPhaseDiagnosticPublicationComponentTest,ApiAuthenticationSchemaContractTest,ReportEvidenceProfileTest,ShopComponentSuite,AutoExComponentSuite,AtfReportingComponentSuite,WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/FailureAwareCleanupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/diagnostic/ReportPhaseDiagnosticPublicationComponentTest.java
+  - id: CONSUMER-NEUTRAL-PROOFS-02
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-23
+    allowDelete: true
+    reason: Promoveaza initializarea generica si probele rollback in Test Kit; consolideaza captura si retry la Reporting Tests, pastrand maparea si securitatea artifactelor consumer si intarind ownership-ul.
+    proof: mvn -pl atf-test-practice-shop,atf-test-auto-ex,atf-reporting-tests,atf-tests -am "-Dtest=TestRunInitializationTest,FailureAwareCleanupTest,ReportEvidenceProfileTest,ApiRetryProjectionContractTest,ApiManualReplayProjectionTest,ApiAuthenticationSchemaContractTest,UiScreenshotPolicyIntegrationTest,ShopComponentSuite,AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d" test
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/TestRunInitializationTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/lifecycle/AutoExE2eInitialization.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/lifecycle/AutoExE2eInitializationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/profile/ReportEvidenceProfileTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/retry/ApiRetryProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+  - id: AUTOEX-PURCHASE-DEPTH-01
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-23
+    reason: Valideaza propagarea completa a adreselor si comenzii, clientul si suma facturii, cu diagnostic business si recuperare cleanup pastrand cauza initiala.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,AutoExPurchaseUiE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.autoex.e2e.enabled=true" "-Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExPurchaseBusinessComponentTest.java
+  - id: CONSOLE-COMPOSITION-BOUNDARY-02
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-11-22
+    allowDelete: true
+    reason: Eliminarea dependentei Console catre Reporting; fabrica neutra Core si probe exhaustive in composition root, pastrand testele lifecycle existente si corectand importurile lor.
+    proof: mvn -pl atf-reporting-tests,atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=AtfConsole*Test,AtfReportPathOptInTest,ShopComponentSuite,AutoExComponentSuite,ExtentReportSessionLifecycleTest,ReportEvidenceProfileIntegrationTest,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.governance.testChanges.baseRef=0f6a95265024a78c20754d5c18937d24434a2d2d" test
+    paths:
+      - atf-console/pom.xml
+      - atf-console/src/test/java/atf/api/console/reporting/AtfReportingConsoleSinkAdapterTest.java
+      - atf-core/src/test/java/atf/api/core/reporting/AtfConsoleEventInteropTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExConsoleBridge.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/AtfConsoleBridge.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/AtfConsoleBridgeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+  - id: CORE-HTTP-VOCABULARY-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Probe existente pentru vocabularul HTTP comun extras in paralel; verificare fara modificarea implementarii sau a testelor.
+    proof: mvn -pl atf-core -am -Dtest=ApiUrisTest,HttpHeaderProfilesTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-core/src/test/java/atf/api/core/http/protocol/ApiUrisTest.java
+      - atf-core/src/test/java/atf/api/core/http/protocol/HttpHeaderProfilesTest.java
+  - id: REPORT-AUDIT-RECONCILIATION-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Reconciliere stricta a campurilor si query, navigarea fazei, pastrarea istoricului la captura si deschiderea imaginii deduplicate cu sursa colapsata.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ApiReportContractAuditorTest,ApiReportRenderedEvidenceComponentTest,ExtentReportDisclosureBrowserComponentTest,ReportAssetSizeBudgetTest,SelectedApiTestsReportUiTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/ApiReportContractAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ApiReportRenderedEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/ApiReportRenderedEvidenceProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportEvidenceLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportTreeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiReportContractValidation.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/EvidenceSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditContext.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/lifecycle/UiAuditFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/ExtentSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ExtentReportDisclosureBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+  - id: CONSOLE-DEFAULTS-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Detalii implicite la consola UI/API cu override YAML si wiring verificabil.
+    proof: mvn -pl atf-console,atf-reporting-tests,atf-tests,atf-test-practice-shop -am -Dtest=AtfConsoleConfigurationLoaderTest,AtfConsoleReporterTest,ReportingTestConsoleTest,ApiModuleFactoryTest,ConsoleDefaultsGovernanceTest,ShopConsoleTelemetryTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-console/src/test/java/atf/api/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-console/src/test/java/atf/api/console/AtfConsoleReporterTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/ReportingTestConsole.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/ReportingTestConsoleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiTestFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiModuleFactory.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiModuleFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportAuditSetup.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+  - id: TEST-CHANGE-GOVERNANCE-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Guvernanta explicita a schimbarilor testelor si probe negative ale politicii.
+    proof: mvn -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=521135291e642194294f9734ee1410ede0f19ef6 -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChanges.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChangesTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+  - id: REPORT-AUDIT-INPUT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Verificarea schimbarilor existente pentru selectia inputului auditului UI.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ReportAuditInputsTest,AtfTestLayerArchitectureTest,FailureEvidenceFlowTest,ReportNavigationAggregationFlowTest,StaticUiExtentReportContractTest,DeclarativeUiTestArchitectureTest,UiTestLayerArchitectureTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/FailureEvidenceFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/navigation/ReportNavigationAggregationFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/uireport/StaticUiExtentReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditInputs.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ReportAuditInputsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractInputFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportScreenValidationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ScreenValidationSectionExtractor.java
+  - id: REPORT-EVIDENCE-STATIC-GATE-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Contractul structural trebuie sa respinga zone UI/API absente chiar daca selectorii exista in CSS.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ReportEvidenceStyleContractTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ReportEvidenceStyleContractTest.java
+  - id: UI-CHECKPOINT-CONTEXT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Contextul intern al checkpoint-ului UI nu trebuie publicat ca request HTTP sintetic.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=UiCheckpointEvidenceProjectionTest,ExtentReportUiEvidencePublishingTest,ExtentReportDisclosureBrowserComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/UiCheckpointEvidenceProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+  - id: TEST-LAYER-COMPOSITION-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Inventarul recunoaste stratul canonic prin adnotari compuse fara sa relaxeze unicitatea.
+    proof: mvn -pl atf-test-kit -am -Dtest=AtfTestLayerArchitectureTest test
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/AtfTestLayerArchitectureTest.java
+  - id: REPORT-DISCLOSURE-CONTRACT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Guard-ul static trebuie sa verifice helper-ul live pentru toate panourile directe.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ExtentReportInteractionContractTest,ExtentReportDisclosureBrowserComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportInteractionContractTest.java
+  - id: REPORT-TABLE-ALLOCATION-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Reconcilierea bugetului integrat reutilizeaza canvas si clasificarea antetelor; guard-ul verifica noul mecanism fara praguri relaxate.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ReportAssetSizeInventoryTest,ReportAssetSizeBudgetTest,ValidationTableLayoutComponentTest,TableViewportBrowserComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/ValidationTableLayoutComponentTest.java
+  - id: TABLE-VIEWPORT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Politica comuna de viewport pentru orice tabel de date, inclusiv SETUP si assertions.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ReportTableViewportComponentTest,TableViewportBrowserComponentTest,AtfReportEvidenceCssTest,AtfReportOverviewCssTest,CategoryCardinalityBrowserFixtureTest,ReportApiViewportParityComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/table/ReportTableViewportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportOverviewCssTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/table/TableViewportBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/table/TableViewportLocators.java
+  - id: REPORT-UI-OUTPUT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Separarea configurarii output UI pentru limita de opt clase, fara schimbarea comportamentului sau a validarilor E2E.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am -Dtest=UiReportSubdirectoryTest,SelectedApiTestsReportUiTest,WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=521135291e642194294f9734ee1410ede0f19ef6 -Dsurefire.failIfNoSpecifiedTests=false test
+    allowDelete: true
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiReportSubdirectory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiReportSubdirectoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ReportingTestResources.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportSubdirectory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportOutputDirectory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportSubdirectoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/configurable/CategoryCardinalityBrowserFixtureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/UiFailureReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/section/SelectedApiTestsReportUiTest.java
+  - id: REPORT-EXCHANGE-PARITY-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Expandare semantica globala si aceeasi proiectie a capturii API cu durate necunoscute explicite.
+    proof: mvn -pl atf-reporting-tests,atf-test-practice-shop -am -Dtest=ReportBulkDisclosureComponentTest,ReportTransportTimingTest,ApiExchangeParityComponentTest,ApiReplayRedactionBoundaryTest,ShopComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportBulkDisclosureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ReportBulkDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/disclosure/ReportBulkDisclosureLocators.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/timing/ReportTransportTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiReplayRedactionBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiExchangeParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/parity/ApiExchangeParityLocators.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/acceptance/ApiAcceptancePublisher.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/CoreReportPortsAdapter.java
+  - id: REPORT-DISCLOSURE-ARIA-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Disclosure-urile native Java trebuie sa sincronizeze open si aria-expanded inclusiv in copia selectata.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=EvidenceDisclosureAriaComponentTest,ExtentReportDisclosureBrowserComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/EvidenceDisclosureAriaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/EvidenceDisclosureAriaProbe.java
+  - id: API-AUTH-SCHEMA-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Schema auth comuna trebuie sa pastreze distinct profilul si mecanismul dupa redactare.
+    proof: mvn -pl atf-reporting-tests,atf-test-practice-shop -am -Dtest=ApiAuthenticationSchemaContractTest,ReportAuthObservationTest,ExtentReportUiEvidencePublishingTest,ShopComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ReportAuthObservationTest.java
+  - id: REPORT-API-UNIFORMITY-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Control tehnic pentru decuparea dovezilor API/UI, ownership-ul verdictelor si interactiunile comune.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ReportPhaseDiagnosticTest,ReportPhaseAuditBrowserComponentTest,ExtentReportRuntimeTestsComponentTest,HtmlReportViewsTest,AtfReportMarkupTest,ExtentReportRuntimeScriptTest,ExtentReportRuntimeNavigationComponentTest,ExtentReportDisclosureBrowserComponentTest,ReportApiViewportParityComponentTest,AtfReportEvidenceCssTest,ReportEvidenceMarkupTest,ExtentReportSessionContractTest,HtmlReportSessionTest,AtfReportSemanticSnapshotTest,ExtentReportUiEvidenceRenderingTest,ExtentReportUiFailureEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportViewsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/AtfReportMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/tests/ExtentReportRuntimeTestsComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/section/ExtentReportRuntimeNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportApiViewportParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/viewport/ReportApiViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/disclosure/ReportDisclosureLocators.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/markup/ReportEvidenceMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportSessionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/semantic/AtfReportSemanticSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidenceRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/diagnostic/ReportPhaseDiagnosticTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportPhaseAuditBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/diagnostic/ReportPhaseAuditProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+  - id: PLATFORM-REUSABLE-VOCABULARY-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Centralizează autentificarea, diagnosticul și vocabularul DOM reutilizabil la ownerii atf-core și atf-ui, cu consumatori și guard de ownership verificabili.
+    proof: mvn -pl atf-core,atf-ui,atf-reporting-tests,atf-tests -am -Dtest=ThrowableDiagnosticsTest,AuthProfilesTest,HtmlElementTest,ApiReportRenderedEvidenceComponentTest,ConstantsOwnershipGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-core/src/test/java/atf/api/core/diagnostics/ThrowableDiagnosticsTest.java
+      - atf-core/src/test/java/atf/api/core/http/auth/AuthProfilesTest.java
+      - atf-ui/src/test/java/atf/api/ui/dom/HtmlElementTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureTransportEvidenceInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiJsonEvidenceExtractor.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java
+  - id: ANN-INFRA-EXTRACTION-01
+    status: VERIFIED
+    base: da4327b5dea8476b719779da055d445d8b2d4e48
+    expires: 2026-11-21
+    reason: Extrage output setup și document targets în TestKit cu probe de rezolvare și integrare; boundary-ul de filesystem este verificat prin symlink sau junction.
+    proof: mvn -pl atf-test-kit,atf-reporting-tests,atf-tests -am -Dtest=ReportOutputDirectoryTest,AtfUiConfigurationLoaderTest,UiReportSubdirectoryTest,WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=da4327b5dea8476b719779da055d445d8b2d4e48 -Dsurefire.failIfNoSpecifiedTests=false test
+    allowDelete: true
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/output/ReportOutputDirectoryTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/output/ReportOutputSymlinkFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportSubdirectoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractInputFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditContext.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditPreconditions.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/ApiScenarioSetupCatalog.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportSetupDeclarations.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiSelectionMockPublisherComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiScenarioManifestTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/DeclarativeUiTestArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/ApiScenarioSetupCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiConfiguration.java
+  - id: ANN-CONSOLE-MESSAGES-01
+    status: VERIFIED
+    base: da4327b5dea8476b719779da055d445d8b2d4e48
+    expires: 2026-11-22
+    reason: Implementează policy typed AtfConsoleMessages și aplică printr-un singur sink în Shop UI/API și Reporting API tests.
+    proof: mvn "-pl=atf-test-kit,atf-console,atf-reporting-tests,atf-test-practice-shop,atf-tests" -am "-Dtest=AtfConsoleMessagePolicyResolverTest,AtfConsoleMessagePolicyTest,AtfConsoleTestExtensionIntegrationTest,UsersApiTests,RequestVariantsApiTests,ApiHeadersAndEdgeCasesTests,ShopApiContractReportComponentTest,ShopPurchaseE2eTest,ShopUiOnlyPurchaseE2eTest,ShopUiOnlySingleFlowPurchaseE2eTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=da4327b5dea8476b719779da055d445d8b2d4e48" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-console/pom.xml
+      - atf-test-kit/src/test/java/atf/api/testkit/console/AtfConsoleMessagePolicyResolverTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleMessagePolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/headers/ApiHeadersAndEdgeCasesTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/requests/RequestVariantsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiResourceTestBase.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleTestLifecycleTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleTestExtensionIntegrationTest.java
+  - id: REPORTING-LIVE-SURFACE-01
+    status: VERIFIED
+    base: da4327b5dea8476b719779da055d445d8b2d4e48
+    expires: 2026-11-22
+    reason: Verifică suprafața live de failure evidence, locatori și component tests ale raportării fără a separa implementarea de contractul browser observabil.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am -Dtest=ExtentReportRuntimeEvidenceComponentTest,ExtentReportUiFailureEvidenceTest,FailureEvidenceFlowTest,CategoryCardinalityBrowserFixtureTest,ReportUiLocatorsTest,ApiReportRenderedEvidenceComponentTest,WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=da4327b5dea8476b719779da055d445d8b2d4e48 -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/configurable/CategoryCardinalityBrowserFixtureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/UiFailureReportInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportScreenValidationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportEvidenceLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportTreeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportUiLocators.java
+  - id: AUTOEX-MODULE-BASE-01
+    status: VERIFIED
+    base: da4327b5dea8476b719779da055d445d8b2d4e48
+    expires: 2026-11-22
+    reason: Un singur purchase journey de business este expus prin profile UI, UI+API și screenshot final; probele component și API live rămân suite distincte, iar corelări UI/API nu sunt inventate.
+    proof: mvn "-pl=atf-test-auto-ex" -am "-Dtest=AutoExComponentSuite,AutoExPurchaseSuite" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-test-auto-ex/pom.xml
+      - atf-test-auto-ex/src/test/resources/atf-auto-ex.yaml
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/config/AutoExConfiguration.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/config/AutoExConfigurationLoader.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/locator/AutoExRoutes.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/locator/AutoExSelectors.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/AccountPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/AutoExPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/CartPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/CheckoutPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/HomePage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/ProductPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/ProductsPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExConsoleBridge.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExE2eRun.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExPurchaseJourney.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExProjectRoot.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExTestAccount.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/page/PrivacyChoicesPage.java
+      - atf-test-auto-ex/src/test/java/atf/ui/autoex/support/AutoExVignetteHandler.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseE2eTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: REPORT-LARGE-ARTIFACT-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Verificarea bugetului JVM configurabil si a integritatii dovezilor din rapoarte voluminoase.
+    proof: mvn -pl atf-reporting-tests -am -Dtest=ExtentReportFinalizerBoundaryTest,LargeReportPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportFinalizerBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/publication/LargeReportPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/publication/LargeReportPublicationProbe.java
+  - id: ANN-CHANNEL-01
+    status: VERIFIED
+    base: 521135291e642194294f9734ee1410ede0f19ef6
+    expires: 2026-11-21
+    reason: Canal typed rezolvat si aplicat la adaptoarele Shop cu test neutru si preflight.
+    proof: mvn -pl atf-test-kit,atf-test-practice-shop,atf-reporting-tests,atf-tests -am -Dtest=AtfTestChannelResolverTest,ShopE2eTestSupportTest,ShopArchitectureTest,UiThenDisclosureSanityTest,WholeAtfGovernanceSuiteTest -Datf.governance.testChanges.baseRef=521135291e642194294f9734ee1410ede0f19ef6 -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-kit/src/test/java/atf/api/testkit/channel/AtfTestChannelResolverTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/sanity/UiThenDisclosureSanityTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/ExtentReportingE2eSuite.java
+```
+
+</details>
+
+<details>
+<summary><strong>Controale verificate — Timeline și inspecția duratelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-TIMELINE-PROJECTION-21
+    status: VERIFIED
+    base: 77a297d9273eae12934c0d62a5a11784deeffe85
+    expires: 2026-11-26
+    reason: Probe componente pentru totalul și graficul Timeline din duratele canonice ale claselor, cu valori native învechite, zero, fallback, nume duplicate și refresh idempotent; păstrează cazurile existente și bazele revizuite, fără relaxarea contractului de durată.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=OverviewDurationProjectionComponentTest,ExtentReportDurationRuntimeComponentTest,ExtentReportRuntimeScriptTest,ReportAssetSizeBudgetTest,ApiReportRenderedEvidenceComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=77a297d9273eae12934c0d62a5a11784deeffe85" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/OverviewDurationProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/OverviewDurationProjectionProbe.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.html
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.js
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationProjectionAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationDomInspector.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/inspection/duration-projections.js
+  - id: REPORT-TIMELINE-REVIEW-22
+    status: VERIFIED
+    base: 490a0f274d71ec4bb288b01655e60f768daa74ba
+    expires: 2026-11-26
+    reason: Probe componente pentru totalul și graficul Timeline din duratele canonice ale claselor, cu valori native învechite, zero, fallback, nume duplicate și refresh idempotent; păstrează cazurile existente și bazele revizuite, fără relaxarea contractului de durată.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=OverviewDurationProjectionComponentTest,ExtentReportDurationRuntimeComponentTest,ExtentReportRuntimeScriptTest,ReportAssetSizeBudgetTest,ApiReportRenderedEvidenceComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=490a0f274d71ec4bb288b01655e60f768daa74ba" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/OverviewDurationProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/OverviewDurationProjectionProbe.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.html
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.js
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationProjectionAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationDomInspector.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/inspection/duration-projections.js
+  - id: REPORT-TIMELINE-MIGRATION-23
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-26
+    reason: Probe componente pentru totalul și graficul Timeline din duratele canonice ale claselor, cu valori native învechite, zero, fallback, nume duplicate și refresh idempotent; păstrează cazurile existente și bazele revizuite, fără relaxarea contractului de durată.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=OverviewDurationProjectionComponentTest,ExtentReportDurationRuntimeComponentTest,ExtentReportRuntimeScriptTest,ReportAssetSizeBudgetTest,ApiReportRenderedEvidenceComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/OverviewDurationProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/OverviewDurationProjectionProbe.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.html
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.js
+      - atf-reporting-tests/src/test/resources/atf/reporting/inspection/duration-projections.js
+```
+
+</details>
+
+<details>
+<summary><strong>Controale verificate — namespace-uri și separarea consumerilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-NAMESPACE-MATCH-02
+    status: VERIFIED
+    base: 490a0f274d71ec4bb288b01655e60f768daa74ba
+    expires: 2026-11-26
+    reason: Probe negative pe surse controlate pentru importuri, tipuri calificate, mutarea fișierelor și escape-uri Unicode Java; păstrează restricțiile boundary, exclude doar exemplele din comentarii și literali și respinge sursele cu escape invalid.
+    proof: mvn -pl atf-core,atf-reporting-tests,atf-tests -am "-Dtest=AtfJavaSourceReferencesTest,ArchitectureModuleBoundaryTest,ApiTestBoundaryArchitectureTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=490a0f274d71ec4bb288b01655e60f768daa74ba" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceReferencesTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/architecture/ApiTestBoundaryArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+  - id: GOV-NAMESPACE-REVIEW-16
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-25
+    reason: Probe negative executabile pentru namespace-uri Java, import normal/static/wildcard, package, FQCN și mutări. Comentariile și literalii sunt exemple, nu dependențe; referința reală adiacentă rămâne interzisă. Guard-ul business este întărit, fără excepții sau praguri noi.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest,AtfUiEvidenceResolverTest,AtfJavaSourceReferencesTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=768m" test
+    paths:
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceReferencesTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/architecture/ApiTestBoundaryArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+  - id: GOV-NAMESPACE-MIGRATION-13
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-25
+    allowDelete: true
+    reason: Reconciliere explicită a migrării namespace-urilor și rădăcinilor deja integrate față de baza originală, fără rebazare. Inventarul vechi-nou păstrează metodele și aserțiunile; include exact ambele capete ale mutărilor, documentația din sursele de test și POM-urile afectate. Controalele existente rămân la bazele lor, iar proba cross-phase are owner separat.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest,AtfUiEvidenceResolverTest,AtfJavaSourceReferencesTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=768m" test
+    paths:
+      - atf-console/src/test/java/atf/api/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-console/src/test/java/atf/api/console/AtfConsoleReporterTest.java
+      - atf-console/src/test/java/atf/api/console/ConsoleLifecycleStateTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleMessagePolicyTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleTestExtensionIntegrationTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfConsoleTestLifecycleTest.java
+      - atf-console/src/test/java/atf/api/console/junit/AtfReportPathOptInTest.java
+      - atf-console/src/test/java/atf/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-console/src/test/java/atf/console/AtfConsoleReporterTest.java
+      - atf-console/src/test/java/atf/console/ConsoleLifecycleStateTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleMessagePolicyTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleTestExtensionIntegrationTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleTestLifecycleTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfReportPathOptInTest.java
+      - atf-core/src/test/java/atf/api/core/ApiTransportPolicyTest.java
+      - atf-core/src/test/java/atf/api/core/AtfDurationParserTest.java
+      - atf-core/src/test/java/atf/api/core/AuthenticationAndRetryTest.java
+      - atf-core/src/test/java/atf/api/core/ConfigurationContractTest.java
+      - atf-core/src/test/java/atf/api/core/CoreContractTest.java
+      - atf-core/src/test/java/atf/api/core/ExecutionResilienceTest.java
+      - atf-core/src/test/java/atf/api/core/ReportStatusAggregatorTest.java
+      - atf-core/src/test/java/atf/api/core/config/AtfModuleConfigurationLoaderTest.java
+      - atf-core/src/test/java/atf/api/core/config/module
+      - atf-core/src/test/java/atf/api/core/diagnostics/ThrowableDiagnosticsTest.java
+      - atf-core/src/test/java/atf/api/core/files/AtfFileTreeTest.java
+      - atf-core/src/test/java/atf/api/core/files/AtfJavaSourceInventoryTest.java
+      - atf-core/src/test/java/atf/api/core/files/AtfPathLocatorTest.java
+      - atf-core/src/test/java/atf/api/core/http/ApiBodyEvidenceTest.java
+      - atf-core/src/test/java/atf/api/core/http/ApiExecutorConsoleTelemetryTest.java
+      - atf-core/src/test/java/atf/api/core/http/ApiUrlBuilderTest.java
+      - atf-core/src/test/java/atf/api/core/http/JsonBodyPolicyTest.java
+      - atf-core/src/test/java/atf/api/core/http/RetryAfterParserTest.java
+      - atf-core/src/test/java/atf/api/core/http/auth/AuthProfilesTest.java
+      - atf-core/src/test/java/atf/api/core/http/execution/ApiExecutionTimePolicyTest.java
+      - atf-core/src/test/java/atf/api/core/http/protocol/ApiUrisTest.java
+      - atf-core/src/test/java/atf/api/core/http/protocol/HttpHeaderProfilesTest.java
+      - atf-core/src/test/java/atf/api/core/http/transport/ApiLiveTransportCatalogTest.java
+      - atf-core/src/test/java/atf/api/core/lifecycle/ApiScenarioPhaseExecutorTest.java
+      - atf-core/src/test/java/atf/api/core/lifecycle/CleanupRegistryTest.java
+      - atf-core/src/test/java/atf/api/core/reporting/AtfConsoleEventInteropTest.java
+      - atf-core/src/test/java/atf/api/core/reporting/AtfDurationFormatterTest.java
+      - atf-core/src/test/java/atf/api/core/reporting/contract/AtfReportStatusTest.java
+      - atf-core/src/test/java/atf/api/core/routing/ApiPathTemplateTest.java
+      - atf-core/src/test/java/atf/api/core/security/RedactionStrategiesTest.java
+      - atf-core/src/test/java/atf/api/core/sync/AtfPromotionGuardTest.java
+      - atf-core/src/test/java/atf/api/core/testing/api/ApiScenarioSelectionTest.java
+      - atf-core/src/test/java/atf/api/core/testing/http/RecordingApiTransportTest.java
+      - atf-core/src/test/java/atf/api/core/ui/AtfUiActionRecordTest.java
+      - atf-core/src/test/java/atf/core/ApiTransportPolicyTest.java
+      - atf-core/src/test/java/atf/core/AtfDurationParserTest.java
+      - atf-core/src/test/java/atf/core/AuthenticationAndRetryTest.java
+      - atf-core/src/test/java/atf/core/ConfigurationContractTest.java
+      - atf-core/src/test/java/atf/core/CoreContractTest.java
+      - atf-core/src/test/java/atf/core/ExecutionResilienceTest.java
+      - atf-core/src/test/java/atf/core/ReportStatusAggregatorTest.java
+      - atf-core/src/test/java/atf/core/config/AtfModuleConfigurationLoaderTest.java
+      - atf-core/src/test/java/atf/core/config/module
+      - atf-core/src/test/java/atf/core/diagnostics/ThrowableDiagnosticsTest.java
+      - atf-core/src/test/java/atf/core/files/AtfFileTreeTest.java
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceInventoryTest.java
+      - atf-core/src/test/java/atf/core/files/AtfPathLocatorTest.java
+      - atf-core/src/test/java/atf/core/http/ApiBodyEvidenceTest.java
+      - atf-core/src/test/java/atf/core/http/ApiExecutorConsoleTelemetryTest.java
+      - atf-core/src/test/java/atf/core/http/ApiUrlBuilderTest.java
+      - atf-core/src/test/java/atf/core/http/JsonBodyPolicyTest.java
+      - atf-core/src/test/java/atf/core/http/RetryAfterParserTest.java
+      - atf-core/src/test/java/atf/core/http/auth/AuthProfilesTest.java
+      - atf-core/src/test/java/atf/core/http/execution/ApiExecutionTimePolicyTest.java
+      - atf-core/src/test/java/atf/core/http/protocol/ApiUrisTest.java
+      - atf-core/src/test/java/atf/core/http/protocol/HttpHeaderProfilesTest.java
+      - atf-core/src/test/java/atf/core/http/transport/ApiLiveTransportCatalogTest.java
+      - atf-core/src/test/java/atf/core/lifecycle/ApiScenarioPhaseExecutorTest.java
+      - atf-core/src/test/java/atf/core/lifecycle/CleanupRegistryTest.java
+      - atf-core/src/test/java/atf/core/reporting/AtfConsoleEventInteropTest.java
+      - atf-core/src/test/java/atf/core/reporting/AtfDurationFormatterTest.java
+      - atf-core/src/test/java/atf/core/reporting/contract/AtfReportStatusTest.java
+      - atf-core/src/test/java/atf/core/routing/ApiPathTemplateTest.java
+      - atf-core/src/test/java/atf/core/security/RedactionStrategiesTest.java
+      - atf-core/src/test/java/atf/core/sync/AtfPromotionGuardTest.java
+      - atf-core/src/test/java/atf/core/testing/api/ApiScenarioSelectionTest.java
+      - atf-core/src/test/java/atf/core/testing/http/RecordingApiTransportTest.java
+      - atf-core/src/test/java/atf/core/ui/AtfUiActionRecordTest.java
+      - atf-debug-ui/src/test/java/atf/api/debugui/AtfDebugUiLauncherParallelTest.java
+      - atf-debug-ui/src/test/java/atf/api/debugui/DebugUiMemoryPolicyTest.java
+      - atf-debug-ui/src/test/java/atf/api/debugui/DebugUiParallelStartupTest.java
+      - atf-debug-ui/src/test/java/atf/api/debugui/DebugUiServerTest.java
+      - atf-debug-ui/src/test/java/atf/debugui/AtfDebugUiLauncherParallelTest.java
+      - atf-debug-ui/src/test/java/atf/debugui/DebugUiMemoryPolicyTest.java
+      - atf-debug-ui/src/test/java/atf/debugui/DebugUiParallelStartupTest.java
+      - atf-debug-ui/src/test/java/atf/debugui/DebugUiServerTest.java
+      - atf-mock/src/test/java/atf/api/mock/AtfMockTransportTest.java
+      - atf-mock/src/test/java/atf/api/mock/MockRequestBodyModeTest.java
+      - atf-mock/src/test/java/atf/api/mock/MockRouteIdentityTest.java
+      - atf-mock/src/test/java/atf/api/mock/fixtures/MockTransportTestFixtures.java
+      - atf-mock/src/test/java/atf/mock/AtfMockTransportTest.java
+      - atf-mock/src/test/java/atf/mock/MockRequestBodyModeTest.java
+      - atf-mock/src/test/java/atf/mock/MockRouteIdentityTest.java
+      - atf-mock/src/test/java/atf/mock/fixtures/MockTransportTestFixtures.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiBootstrap.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiBootstrapTest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiModule.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiModuleFactory.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiModuleFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiScenarioLifecycleRunnerTest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/ApiTransportBinding.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/WriteRouteContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/model/PostRequest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/model/PostResponse.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/model/UserRequest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/model/UserResponse.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/routing/ApiRoutes.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/routing/RouteCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/routing/RoutePaths.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/service/PostsService.java
+      - atf-reporting-tests/src/test/java/atf/api/execution/service/UsersService.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ApiManualReplayTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ReportAuthObservationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ReportModelAdaptersTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/ReportRequestSignatureTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/acceptance/ApiAcceptancePlanBuilder.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/acceptance/ApiAcceptancePublisher.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/ApiReportArtifactAuditTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/ApiReportContractAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/ApiReportJsonEvidenceAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/contract/MockApiReportIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyArtifactFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiMultipartBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiReplayRedactionBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/evidence/ApiWhitespaceBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ObservedBodyAuditComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ObservedRequestEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/request/ReportRequestHeadersTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/api/timing/ReportTransportTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/artifact/ReportArtifactIdentityTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/artifact/ReportArtifactInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/artifact/contract/ReportArtifactContractChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/artifact/contract/ReportArtifactContractGroupsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/asset/ReportAssetCompactorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/asset/ReportAssetContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/asset/ReportAssetSizeBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/asset/ReportAssetSizeInventoryTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/CrossTabReconcilerTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/ReportAuditChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/ReportAuditSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/RetryEvidenceValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/ValidationResultConvergenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/audit/ValidationResultTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/browser/StaticHtmlScreenshotAdapter.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/browser/StaticHtmlScreenshotAdapterTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/configuration/AtfReportConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/configuration/ReportEnvironmentSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/contract/AtfReportStatusTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/diagnostic/ReportPhaseDiagnosticPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/diagnostic/ReportPhaseDiagnosticTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ExtentReportAssetsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ReportEvidenceStyleContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ReportEvidenceTableTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ReportScreenshotPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/ReportTraceMetadataRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/markup/ReportEvidenceJsonFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/markup/ReportEvidenceMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/evidence/profile/ReportEvidenceProfileTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/architecture/ExtentReportContractCohesionArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/publication/LargeReportPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentNodeLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportClassMetadataTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportFinalizerBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportInteractionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportNavigationContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/session/ExtentReportSessionLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/extent/time/ReportingTimestampComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/AtfReportingApiFixtureSuite.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/AtfReportingComponentSuite.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/AtfReportingIntegrationSuite.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/AtfReportingUiAuditSuite.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/AtfReportingUnitSuite.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/governance/ReportingCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportComponentContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportNavigationScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportSemanticDocumentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportSemanticSnapshotMapperTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportSessionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/HtmlReportViewsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/contract/HtmlReportStaticContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/html/script/HtmlReportScriptBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/AtfReportAssetTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/AtfReportHtmlVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/AtfReportMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ExtentReportAssetCleanupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ExtentReportCategoryMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ExtentReportMarkupContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/ReportRendererParityTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/markup/table/ReportTableViewportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportExecutionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportExecutionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportJsonBodyFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportModelTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/model/ReportTagNormalizerTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/publication/ReportPublicationCoordinatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/publication/ReportStagingWorkspaceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/core/ExtentReportRuntimeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/failure/ExtentReportFailureRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/performance/ReportRuntimePerformanceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/section/ExtentReportRuntimeNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/section/ExtentReportRuntimeOverviewComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/runtime/tests/ExtentReportRuntimeTestsComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/semantic/ApiOperationDescriptorContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/semantic/AtfGherkinKeywordTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/semantic/AtfReportSemanticSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/ApiReportTestUrls.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/CoreReportPortsAdapter.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/CssContractSupport.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/MockApiReportContractFixtures.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/MockApiReportExecution.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/ReportTestScreenshots.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/TestReportPaths.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/failurecorrelation/UiFailureCorrelationFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/publication/CleanupPublicationFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/publication/LargeReportPublicationProbe.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/request/LiveClientHeaderProbe.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/support/request/ObservedRequestFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/test/AtfModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/test/AtfModuleTestCondition.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfFallbackThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfReportCategoryThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfReportFailsLayoutCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfReportFailsStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfReportFailsThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/AtfReportTestsWarningStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportCssBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportOverviewCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportThemeCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportThemeResponsiveCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/css/AtfReportThemeScenarioCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/evidence/AtfUiEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/tokens/AtfReportColorsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/tokens/AtfReportCssSelectorsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/theme/tokens/AtfReportThemeTokensTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiEvidenceRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentReportUiScreenshotContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiAuditLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiExtentReportSessionCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/UiFallbackFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/category/CategoryFilterContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/plan/ExtentSectionGherkinTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/plan/ReportProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/plan/SectionAuditSpecPlanTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/result/SectionAuditResultTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/runtime/SectionAuditCheckExecutorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/runtime/SectionAuditCheckPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/CategoriesAndEvidenceSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/FailsSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/OverviewSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/ReportProjectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/audit/section/ScreenValidationSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/ReportUiContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/UiCheckpointEvidenceProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/UiReportArtifactContractTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/UiReportContractSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/contract/UiReportContractValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/failure/UiCheckpointFailureTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/failure/UiFailureReportSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/model/ReportSectionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/network/NetworkInspectorSummaryRoleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/network/ReportNetworkInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/screenshot/UiScreenshotPolicyIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/support/ExtentReportUiEvidenceTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/api/reporting/ui/validation/UiApiValidationFixtures.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/ApiRouteCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/data/ApiFixtureData.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/data/ApiFixtureDataTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/flows/ApiFlowAssertions.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/flows/ApiFlowAssertionsTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/flows/ApiRequestFlowFixtures.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/flows/ApiRequestFlowScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/flows/ApiRequestFlowsTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/headers/ApiHeaderRoutes.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/headers/ApiHeadersAndEdgeCaseScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/headers/ApiHeadersAndEdgeCasesTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/lifecycle/LifecycleApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/negative/ApiNegativeMatrixTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/negative/ApiNegativeRoutes.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/negative/ApiNegativeScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/posts/PostsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/posts/PostsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/requests/RequestVariantRoutes.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/requests/RequestVariantsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/requests/RequestVariantsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/users/UsersApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/api/users/UsersApiTests.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/architecture/ApiTestBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/architecture/ArchitectureTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/ApiBootstrapConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/ApiScenarioSetupCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/ApiTestResources.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/AtfConsoleBridge.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/AtfConsoleBridgeTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/AtfConsoleBridgeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/ReportingTestConsole.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/console/ReportingTestConsoleTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiAcceptanceFixtureSupportTest.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiReportTestContext.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiResourceTestBase.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/ApiTestFixture.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/junit/AtfExtentReportTestExtension.java
+      - atf-reporting-tests/src/test/java/atf/api/tests/support/setup/ApiScenarioSetupCatalog.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ApiManualReplayTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportAuthObservationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportModelAdaptersTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportRequestSignatureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/acceptance/ApiAcceptancePlanBuilder.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/acceptance/ApiAcceptancePublisher.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportArtifactAuditTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportContractAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportJsonEvidenceAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/MockApiReportIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiBodyArtifactFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiMultipartBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiReplayRedactionBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiWhitespaceBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiBootstrap.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiBootstrapTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModule.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModuleFactory.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModuleFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiScenarioLifecycleRunnerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiTransportBinding.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/WriteRouteContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/PostRequest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/PostResponse.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/UserRequest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/UserResponse.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/ApiRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/RouteCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/RoutePaths.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/service/PostsService.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/service/UsersService.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ObservedBodyAuditComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ObservedRequestEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ReportRequestHeadersTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/ApiRouteCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/data/ApiFixtureData.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/data/ApiFixtureDataTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiFlowAssertions.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiFlowAssertionsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowFixtures.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowsTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeaderRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeadersAndEdgeCaseScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeadersAndEdgeCasesTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/lifecycle/LifecycleApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeMatrixTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/posts/PostsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/posts/PostsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/users/UsersApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/users/UsersApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/architecture/ArchitectureTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiBootstrapConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiScenarioSetupCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiTestResources.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridge.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridgeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridgeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/ReportingTestConsole.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/ReportingTestConsoleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiAcceptanceFixtureSupportTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiReportTestContext.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiResourceTestBase.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiTestFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/AtfExtentReportTestExtension.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/setup/ApiScenarioSetupCatalog.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/timing/ReportTransportTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/ReportArtifactIdentityTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/ReportArtifactInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/contract/ReportArtifactContractChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/contract/ReportArtifactContractGroupsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetCompactorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/CrossTabReconcilerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ReportAuditChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ReportAuditSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/RetryEvidenceValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ValidationResultConvergenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ValidationResultTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/browser/StaticHtmlScreenshotAdapter.java
+      - atf-reporting-tests/src/test/java/atf/reporting/browser/StaticHtmlScreenshotAdapterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/AtfReportConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/contract/AtfReportStatusTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/diagnostic/ReportPhaseDiagnosticPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/diagnostic/ReportPhaseDiagnosticTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ExtentReportAssetsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportEvidenceStyleContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportEvidenceTableTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportScreenshotPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportTraceMetadataRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportEvidenceJsonFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportEvidenceMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/profile/ReportEvidenceProfileTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/architecture/ExtentReportContractCohesionArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/publication/LargeReportPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentNodeLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportClassMetadataTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportFinalizerBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportInteractionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportNavigationContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/time/ReportingTimestampComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingApiFixtureSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingComponentSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingIntegrationSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingUiAuditSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingUnitSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/ReportingCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportComponentContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportNavigationScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSemanticDocumentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSemanticSnapshotMapperTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSessionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportViewsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/ReportRendererParityTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/contract/HtmlReportStaticContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/script/HtmlReportScriptBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportAssetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportHtmlVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportAssetCleanupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportCategoryMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportMarkupContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/table/ReportTableViewportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportExecutionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportExecutionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportJsonBodyFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportTagNormalizerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportStagingWorkspaceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/failure/ExtentReportFailureRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/performance/ReportRuntimePerformanceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/section/ExtentReportRuntimeNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/section/ExtentReportRuntimeOverviewComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/tests/ExtentReportRuntimeTestsComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/ApiOperationDescriptorContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfGherkinKeywordTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfReportSemanticSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/ApiReportTestUrls.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/CoreReportPortsAdapter.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/CssContractSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/MockApiReportContractFixtures.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/MockApiReportExecution.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/ReportTestScreenshots.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/TestReportPaths.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/UiFailureCorrelationFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/publication/CleanupPublicationFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/publication/LargeReportPublicationProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/request/LiveClientHeaderProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/request/ObservedRequestFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/test/AtfModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/test/AtfModuleTestCondition.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfFallbackThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportCategoryThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsLayoutCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportTestsWarningStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportCssBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportOverviewCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeResponsiveCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeScenarioCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfUiEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportColorsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportCssSelectorsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportThemeTokensTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiEvidenceRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiScreenshotContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiAuditLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiExtentReportSessionCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiFallbackFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/category/CategoryFilterContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/ExtentSectionGherkinTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/ReportProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/SectionAuditSpecPlanTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/result/SectionAuditResultTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/runtime/SectionAuditCheckExecutorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/runtime/SectionAuditCheckPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/CategoriesAndEvidenceSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/FailsSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/OverviewSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/ReportProjectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/ScreenValidationSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/ReportUiContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiCheckpointEvidenceProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportArtifactContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportContractSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportContractValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiCheckpointFailureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiFailureReportSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/model/ReportSectionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/network/NetworkInspectorSummaryRoleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/network/ReportNetworkInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/screenshot/UiScreenshotPolicyIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/support/ExtentReportUiEvidenceTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/validation/UiApiValidationFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportAuditSetupTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportCompositionBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportDurationCompositionArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportUiArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/DeclarativeUiTestArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/E2eSuiteBudgetArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/UiSelectorBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/UiTestLayerArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ApiReportRenderedEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/CategoryOutcomeFlowAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/OverviewScreenValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/OverviewSecondaryContractValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ReportAuditInputsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/UiApiVerdictProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/UiFailureCorrelationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/config/UiReportEnvironmentSnapshotFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiExchangeParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiReportDurationArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiReportDurationProjectionPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/EvidenceDisclosureAriaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ExtentReportDisclosureBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportApiViewportParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportBulkDisclosureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportPhaseAuditBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/ApiReportDurationProjectionPolicy.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/retry/ApiRetryProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/table/TableViewportBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/ValidationTableLayoutComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/locators/ReportUiLocatorsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiScenarioManifest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiScenarioManifestTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiSelectionMockPublisherComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/UiReportAuditSpec.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/DomInspectorMigrationBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/ExtractionValidationConvergenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/SectionAuditArchitectureGuardTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/contract/SectionAuditRegistryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/contract/SectionSourceResolverTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportAuditInputsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportingTestResourcesIdeLaunchTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportingTestResourcesTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/ExtentReportingE2eSuite.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/configurable/CategoryCardinalityBrowserFixtureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/FailureEvidenceFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/UiFailureReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/navigation/ReportNavigationAggregationFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/sanity/UiThenDisclosureSanityTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/section/SelectedApiTestsReportUiTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/uireport/StaticUiExtentReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportAuditSetup.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportExplorationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportSetupDeclarations.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiContractFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiTestProfile.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditContext.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditInputSource.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditInputs.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportUiActionAdapters.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiJsonEvidenceAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiReportContractValidation.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiReportContractValidationTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/mock/MockReportContractAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ApiReportDurationAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/CategoryFilterAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/CategoryOutcomeFlowAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ExistingReportStructureAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/OverviewScreenValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/OverviewSecondaryContractValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ReportStyleValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ApiReportEnvironmentSnapshotFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoader.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ReportingTestResources.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiConfiguration.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiConfigurationYamlReader.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/environment/UiReportEnvironmentSnapshotFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportSubdirectoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/configurable/CategoryCardinalityReportFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/data/UiTestData.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/diagnostic/ReportPhaseAuditProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/EvidenceDisclosureAriaProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ReportBulkDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationDomInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationProjectionAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationResponsiveInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureFlowInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureTransportEvidenceInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/UiFailureReportInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableApiAggregateReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableViewportBrowserProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/projection/ApiReportStatusBadgeGeometryAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/projection/ReportProjectionMatrixInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/ApiReportRenderedEvidenceProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiFailureCorrelationProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/viewport/ReportApiViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/lifecycle/UiAuditFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportCategoryLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportEvidenceLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportFailureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportLocatorSupport.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportPageLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportScreenValidationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportTreeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportUiLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/disclosure/ReportDisclosureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/table/TableViewportLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ExistingReportUiFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ReportNavigationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ThenDisclosureFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/performance/ReportRuntimePerformanceBrowserProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/sanity/UiThenDisclosureReportFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiJsonEvidenceExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiReportStructureExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/CategoriesSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/EvidenceSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/FilterSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/OverviewSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ScreenValidationSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/VisualEvidenceSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/fixtures/MissingApiSetupDeclaration.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/CategoriesSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/EvidenceSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/ExtentSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/FailsSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/OverviewSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/ScreenValidationSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/SectionAuditRegistry.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/TestsSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/publish/ExtentSectionAuditPublisher.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/publish/SectionAuditPublisher.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditPreconditions.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/source/ReportSourceResolver.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/UiReportContractDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractInputFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportNavigationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportStyleValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportTabInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/contract/UiReportInput.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/contract/UiReportInputResolver.java
+      - atf-reporting/pom.xml
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingStandaloneDependencyTest.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingStandaloneEnvironmentSnapshotTest.java
+      - atf-reporting/src/test/java/atf/api/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneEnvironmentSnapshotTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/api/AutoExApiReadOnlyLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExAccountCleanupDecisionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExCatalogAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExPrivacyConsentHandlerComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExPurchaseTraceStepTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExStoreAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiContractComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiResponseAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExCatalogApiPreconditionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExAccountDeletionSafetyComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCheckoutAddressComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExStoreAvailabilityComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExAccountUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExCartUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExExistingCustomerUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExE2eExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunLifecycleAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/suites/AutoExApiLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/suites/AutoExComponentSuite.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/suites/AutoExE2eSuite.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/AutoExApiFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/api/AutoExApiTestSupport.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/api/AutoExApiReadOnlyLiveContractTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExAccountCleanupDecisionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExCatalogAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExPrivacyConsentHandlerComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExPurchaseTraceStepTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/AutoExStoreAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExApiResponseAssertionsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/api/AutoExCatalogApiPreconditionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/configuration/AutoExConfigurationLoaderComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExAccountDeletionSafetyComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExCheckoutAddressComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/journey/AutoExPurchaseBusinessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExAccountUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExCartUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExExistingCustomerUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExE2eExtension.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExEvidenceProfileAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/extension/AutoExRunLifecycleAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExApiLiveSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExComponentSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/suites/AutoExE2eSuite.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/support/AutoExApiFixture.java
+      - atf-test-auto-ex/src/test/java/atf/ui/tests/autoex/support/api/AutoExApiTestSupport.java
+      - atf-test-auto-ex/src/test/resources/atf-auto-ex.yaml
+      - atf-test-kit/src/test/java/atf/api/testkit/channel/AtfTestChannelResolverTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/config/AtfTestKitConfigurationLoaderTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/config/AtfTestSelectionTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/console/AtfConsoleMessagePolicyResolverTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/evidence/AtfUiEvidenceContractTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/files/AtfTestResourceReaderTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/ArmedCleanupTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/AtfE2eActivationPolicyTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/CloseOnceResourceTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/FailureAwareCleanupTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/lifecycle/TestRunInitializationTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/output/ReportOutputDirectoryTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/output/ReportOutputSymlinkFixture.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/AtfReportPathPolicyResolverTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/TestDisabledReportPathOwner.java
+      - atf-test-kit/src/test/java/atf/api/testkit/reporting/TestReportPathOwner.java
+      - atf-test-kit/src/test/java/atf/api/testkit/scope/ScopedTestValueTest.java
+      - atf-test-kit/src/test/java/atf/api/testkit/scope/TestRunScopeComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/channel/AtfTestChannelResolverTest.java
+      - atf-test-kit/src/test/java/atf/testkit/config/AtfTestKitConfigurationLoaderTest.java
+      - atf-test-kit/src/test/java/atf/testkit/config/AtfTestSelectionTest.java
+      - atf-test-kit/src/test/java/atf/testkit/console/AtfConsoleMessagePolicyResolverTest.java
+      - atf-test-kit/src/test/java/atf/testkit/evidence/AtfUiEvidenceContractTest.java
+      - atf-test-kit/src/test/java/atf/testkit/files/AtfTestResourceReaderTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ArmedCleanupTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/AtfE2eActivationPolicyTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/CloseOnceResourceTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/FailureAwareCleanupTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/TestRunInitializationTest.java
+      - atf-test-kit/src/test/java/atf/testkit/output/ReportOutputDirectoryTest.java
+      - atf-test-kit/src/test/java/atf/testkit/output/ReportOutputSymlinkFixture.java
+      - atf-test-kit/src/test/java/atf/testkit/reporting/AtfReportPathPolicyResolverTest.java
+      - atf-test-kit/src/test/java/atf/testkit/reporting/TestDisabledReportPathOwner.java
+      - atf-test-kit/src/test/java/atf/testkit/reporting/TestReportPathOwner.java
+      - atf-test-kit/src/test/java/atf/testkit/scope/ScopedTestValueTest.java
+      - atf-test-kit/src/test/java/atf/testkit/scope/TestRunScopeComponentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceRules.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChangesTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DynamicPathDocumentationArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-tests/src/test/java/atf/ui/tests/support/reporting/ReportUiActionAdapters.java
+      - atf-ui/src/test/java/atf/api/ui/audit/UiScreenAuditTest.java
+      - atf-ui/src/test/java/atf/api/ui/config/UiBrowserConfigurationTest.java
+      - atf-ui/src/test/java/atf/api/ui/config/UiNetworkInspectionConfigurationTest.java
+      - atf-ui/src/test/java/atf/api/ui/config/UiRetryPolicyTest.java
+      - atf-ui/src/test/java/atf/api/ui/dom/CssStringEscaperTest.java
+      - atf-ui/src/test/java/atf/api/ui/dom/HtmlElementTest.java
+      - atf-ui/src/test/java/atf/api/ui/network/UiNetworkBodyFidelityComponentTest.java
+      - atf-ui/src/test/java/atf/api/ui/network/UiNetworkInspectorComponentTest.java
+      - atf-ui/src/test/java/atf/api/ui/playwright/PlaywrightActionSequenceTest.java
+      - atf-ui/src/test/java/atf/api/ui/playwright/PlaywrightJavaScriptClickComponentTest.java
+      - atf-ui/src/test/java/atf/api/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/api/ui/playwright/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/audit/UiScreenAuditTest.java
+      - atf-ui/src/test/java/atf/ui/config/UiBrowserConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/config/UiNetworkInspectionConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/config/UiRetryPolicyTest.java
+      - atf-ui/src/test/java/atf/ui/dom/CssStringEscaperTest.java
+      - atf-ui/src/test/java/atf/ui/dom/HtmlElementTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkBodyFidelityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkInspectorComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightActionSequenceTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightJavaScriptClickComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/UiScreenValidationTest.java
+      - atf-validation/src/test/java/atf/api/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/api/validation/ResponseContractTest.java
+      - atf-validation/src/test/java/atf/api/validation/ValidationFailureEvidenceTest.java
+      - atf-validation/src/test/java/atf/api/validation/ValidationOutcomePolicyTest.java
+      - atf-validation/src/test/java/atf/api/validation/ValidationTableTest.java
+      - atf-validation/src/test/java/atf/api/validation/ai/AiEvaluationEvaluatorTest.java
+      - atf-validation/src/test/java/atf/api/validation/contract/ResponseContractRuleSetTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationFailureEvidenceTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationOutcomePolicyTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationTableTest.java
+      - atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java
+      - atf-validation/src/test/java/atf/validation/contract/ResponseContractRuleSetTest.java
+  - id: CONSUMER-CART-QUERY-20
+    status: VERIFIED
+    base: 77a297d9273eae12934c0d62a5a11784deeffe85
+    expires: 2026-11-26
+    reason: Completează proba readback-ului cu query de cantitate redactat, păstrând vecinii cu produs prefixat, metodă greșită și document. Demonstrează regresia înaintea fixului și acceptarea căii URI exacte după fix, fără replay sau relaxarea selecției.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExRuntimeBoundaryComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=77a297d9273eae12934c0d62a5a11784deeffe85" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+  - id: CONSUMER-INVOICE-IO-19
+    status: VERIFIED
+    base: 77a297d9273eae12934c0d62a5a11784deeffe85
+    expires: 2026-11-26
+    reason: După integrarea paralelă, proba facturii testează citirea reală a fișierului prin nume și Path; adaptorul Playwright rămâne în Page Object. Păstrează cele patru cazuri și toate aserțiunile, fără import Playwright în componenta de IO și fără relaxarea guard-ului.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExInvoiceComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=77a297d9273eae12934c0d62a5a11784deeffe85" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExInvoiceComponentTest.java
+  - id: CONSUMER-CART-ACCOUNT-14
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-25
+    reason: Pilot business pentru observația coșului, gate fail-fast înainte de checkout și păstrarea cauzei la eșec de publicare; owner de cont per execuție, comun instanțelor Page Object. Nu elimină scenarii ori aserțiuni E2E.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest,AtfUiEvidenceResolverTest,AtfJavaSourceReferencesTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=768m" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExInvoiceComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartDomComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExAccountLifecycleComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartFlowComponentTest.java
+  - id: CONSUMER-EVIDENCE-PLAN-15
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-25
+    reason: Configurare independentă a axelor evidence și rezolvare de adnotări directe/compuse înainte de resurse; Overview comun fidel fraților. Păstrează probele existente și adaugă cazuri de moștenire, conflict și valori mixte.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest,AtfUiEvidenceResolverTest,AtfJavaSourceReferencesTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=768m" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiActionDetailsIsolationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ReportEnvironmentSnapshotTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/configuration/AutoExConfigurationLoaderComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExEvidenceProfileAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-kit/src/test/java/atf/testkit/evidence/AtfUiEvidenceResolverTest.java
+  - id: CONSUMER-EVIDENCE-CURRENT-17
+    status: VERIFIED
+    base: 490a0f274d71ec4bb288b01655e60f768daa74ba
+    expires: 2026-11-26
+    reason: Probe suplimentare pentru portul UI restrâns, factura observată și gate-ul pur, corelarea exactă GET/XHR a coșului, configurația evidence și izolarea detaliilor per scenariu în Extent și fallback; păstrează selecțiile E2E și controalele existente la bazele lor.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest,AtfUiEvidenceResolverTest,AtfJavaSourceReferencesTest" "-Datf.governance.testChanges.baseRef=490a0f274d71ec4bb288b01655e60f768daa74ba" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=768m" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ReportEnvironmentSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiActionDetailsIsolationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartDomComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExInvoiceComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExEvidenceProfileAdapter.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-kit/src/test/java/atf/testkit/evidence/AtfUiEvidenceResolverTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+  - id: REPORTING-LAUNCHER-REVIEW-18
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-26
+    reason: Revizuiește noua probă de discovery față de baza originală a migrării; aliasul existent este deja acoperit de controlul migrării, iar controlul paralel al launcherului rămâne la baza lui. Proba nu deschide browser și nu modifică selecțiile E2E.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportingUiLauncherSelectionTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java
+  - id: CONSUMER-E2E-COMPOSED-DECLARATION-22
+    status: VERIFIED
+    base: fdbafdbaa4bdf617c9fd103ba0b917cc2efdc766
+    expires: 2026-11-26
+    reason: Compune numai infrastructura repetată a celor șase E2E AutoEx; păstrează canalele, evidence-ul local, ordinea, lista suitei și lansarea din IntelliJ, probate prin adnotarea reală a consumerului.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=fdbafdbaa4bdf617c9fd103ba0b917cc2efdc766" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExEvidenceProfileComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExAccountUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExCartUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExExistingCustomerUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiApiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExE2eTest.java
+  - id: REPORT-PATH-WIRING-05
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Păstrează oracolele existente; explicitează override-ul direct și păstrează conflictul meta fără override. Adaugă probe pe adaptoarele reale pentru publicare finală, lifecycle dinamic și owneri comuni, fără relaxarea inventarului ori activarea raportării unit. Observarea sincronă a stdout aparține Console, cu restaurare inclusiv la excepție.
+    proof: mvn -pl atf-test-kit,atf-console,atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AtfReportPathPolicyResolverTest,AtfReportPathOptInTest,AtfConsoleReporterTest,AtfConsoleTestExtensionIntegrationTest,AtfReportPathLifecycleIntegrationTest,AtfConsoleOutputCaptureTest,AutoExReportPathComponentTest,AutoExE2eReportPathComponentTest,ShopReportPathComponentTest,ExtentReportSessionLifecycleTest,ComponentAssertionStepReportTest,AssertionAuditPublicationComponentTest,AutoExApiReportScopeComponentTest,ShopE2eTestSupportTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/reporting/AtfReportPathPolicyResolverTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfReportPathLifecycleIntegrationTest.java
+      - atf-console/src/test/java/atf/console/capture/AtfConsoleOutputCaptureTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+  - id: REPORT-PREVIEW-LIVE-REVIEW-06
+    status: VERIFIED
+    base: e311d1d4305ba850876ae54faf1dbe0acec62bc0
+    expires: 2026-11-26
+    reason: Revizuiește explicit cele patru probe adăugate în live după snapshot; păstrează controlul lor original cu baza 3219 fără rebazare. Probele trec pe compoziția reconciliată, inclusiv 240/18, secret peste limită, redacție, Fails și verdict integral; nu schimbă oracole, selecții sau guard-uri.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportingPreviewBudgetTest,LegacyPreviewBudgetComponentTest,UiFailureCorrelationComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=e311d1d4305ba850876ae54faf1dbe0acec62bc0" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportingPreviewBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/preview/LegacyPreviewBudgetComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/preview/LegacyPreviewBudgetProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/preview/ReportPreviewLocators.java
+  - id: BOUNDED-PREVIEW-SEARCH-01
+    status: VERIFIED
+    base: e311d1d4305ba850876ae54faf1dbe0acec62bc0
+    expires: 2026-11-26
+    reason: Adaugă probe pentru bugetul total al preview-ului, redacție înaintea tăierii, context FAIL și click unic cu postcondiție; adaptează intenționat portul de catalog al testului existent, păstrând ordinea business și oracolele. Agregarea componentelor existentă este verificată fără a modifica guvernanța sau selecțiile canonice. Proba de setup cere contextul capturat cu secvență, țintă, timp și așteptare; mesajul nativ rămâne într-un diagnostic INFO separat, cu aceleași verificări de redactare și fără dump brut.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-ui,atf-reporting-tests,atf-tests -am "-Dtest=AssertionPreviewBudgetTest,BoundedFailureEvidenceComponentTest,UiSetupFailureEvidenceComponentTest,PlaywrightClickPostconditionComponentTest,AutoExSearchReadinessComponentTest,AutoExPagePortsComponentTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=e311d1d4305ba850876ae54faf1dbe0acec62bc0" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AssertionPreviewBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/preview/BoundedFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExSearchReadinessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExPagePortsComponentTest.java
+  - id: TIMING-LIVE-REVIEW-07
+    status: VERIFIED
+    base: e311d1d4305ba850876ae54faf1dbe0acec62bc0
+    expires: 2026-11-26
+    reason: Revizuiește exact delta live a timing-ului și adaptarea probelor de markup la proiecția comună. Păstrează timpul execuției distinct de publicare, cazurile zero/necunoscut, invocările izolate, totalurile și fontul lizibil al valorilor; verifică probele browser, consumerii și cele trei contracte existente, fără modificarea guard-urilor.
+    proof: mvn -pl atf-test-kit,atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=InvocationTimerTest,ComponentPhaseTimingExtensionComponentTest,ReportPhaseTimingTest,ReportPhaseTimingComponentTest,AutoExComponentPhaseTimingComponentTest,ShopComponentPhaseTimingComponentTest,ExtentReportSessionContractTest,ExtentReportRuntimeScriptTest,AtfReportEvidenceCssTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=e311d1d4305ba850876ae54faf1dbe0acec62bc0" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/timing/ReportPhaseTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ReportPhaseTimingComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/timing/ReportPhaseTimingLocators.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ComponentPhaseTimingExtensionComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/timing/InvocationTimerTest.java
+  - id: COMPONENT-SCOPE-AND-SELECTORS-01
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Agregă numai sesiunea componentelor la ownerul class/suite, păstrează auditul per invocare și constructorul Reporting owned, restaurează inventarul complet al suitei Shop și întărește parserul împotriva comentariilor fără relaxarea acoperirii; adaugă probe de lifecycle, parametrizare, paralelism, notificare și regresii adiacente; aliniază proba scriptului la ownerul component și centralizează selectorii probelor de randare, fără relaxarea guard-urilor.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=AutoExComponentSuite,ShopComponentSuite,ScopedTestResourceTest,ScopedComponentAuditExtensionComponentTest,AtfJavaSourceReferencesTest,AssertionAuditRunComponentTest,ExtentReportSessionContractTest,ReportUiLocatorsTest,UiSelectorBoundaryArchitectureTest,ComponentAssertionStepReportTest,NarrowEvidenceReadabilityComponentTest,ReportTableViewportComponentTest,ReportApiViewportParityComponentTest,TableViewportBrowserComponentTest,ReportAssetSizeInventoryTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/readability/ReportReadabilityLocators.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/AssertionAuditRunComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentReportScopeComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/scope/ScopedTestResourceTest.java
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceReferencesTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExComponentTest.java
+
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/suites/AutoExComponentSuite.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+  - id: DOC-LINK-ANCHOR-01
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Întărește rezolvarea linkurilor README fără relaxarea regulilor existente; adaugă probe negative pentru fragment dispărut, Unicode, duplicate și exemple fenced.
+    proof: mvn -pl atf-tests -am "-Dtest=DocumentationAnchorGovernanceTest,DocumentationTargetGovernanceTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/MarkdownAnchorIndex.java
+  - id: UI-LOCATOR-NATIVE-01
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Adaugă probe browser pentru absență tranzitorie/permanentă, unicitate, document și țintă înlocuite; păstrează toate probele anterioare. Click/fill/select folosesc unicitatea și bugetul nativ; selectul fără confirmare este FAIL fără replay, iar limita driverului rămâne explicit deschisă.
+    proof: mvn -pl atf-ui,atf-test-auto-ex,atf-tests -am "-Dtest=PlaywrightLocatorReadinessComponentTest,PlaywrightActionSequenceTest,PlaywrightJavaScriptClickComponentTest,AutoExCheckoutReadinessComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightLocatorReadinessComponentTest.java
+      - atf-ui/src/test/resources/atf/ui/playwright/locator-readiness.html
+  - id: UI-FRAME-POINTER-METADATA-01
+    status: VERIFIED
+    base: 490a0f274d71ec4bb288b01655e60f768daa74ba
+    expires: 2026-11-26
+    reason: Afirmă în proba Reporting viewportul și scala CSS efectiv rezolvate prin override; nu confundă această metadata cu repararea coordonatelor pointerului în iframe.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=UiReportEnvironmentSnapshotFactoryTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=490a0f274d71ec4bb288b01655e60f768daa74ba" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/config/UiReportEnvironmentSnapshotFactoryTest.java
+  - id: REPORT-RAW-PREVIEW-05
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Adaugă probe pentru porturile UI directe și proiecția Fails în Extent/fallback. Bugetul include elipsa, redactarea precede limitarea, limitele 240/18 sunt propagate prin disclosure, iar verdictul integral și bugetul JSON sunt păstrate; nu modifică probele existente sau plafoanele asset-urilor.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportingPreviewBudgetTest,LegacyPreviewBudgetComponentTest,HtmlReportSessionTest,ExtentReportSessionLifecycleTest,ReportEvidenceJsonFormatterTest,ComponentAssertionStepReportTest,UiFailureCorrelationComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportingPreviewBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/preview/LegacyPreviewBudgetComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/preview/LegacyPreviewBudgetProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/preview/ReportPreviewLocators.java
+  - id: REPORT-NARROW-READABILITY-02
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Adaugă probe nominale și negative pentru celule etichetate la lățimea panoului; păstrează limitele de scroll, lipsa overflow-ului și valorile. Pe suprafața mobilă, etichetele repetate înlocuiesc numai antetul vizual sticky, iar verificarea existentă cere eticheta fiecărei celule; desktop-ul păstrează antetul sticky.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=NarrowEvidenceReadabilityComponentTest,ReportTableViewportComponentTest,ReportApiViewportParityComponentTest,TableViewportBrowserComponentTest,ReportAssetSizeInventoryTest,ComponentAssertionStepReportTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/NarrowEvidenceReadabilityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/NarrowEvidenceFailureFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/viewport/ReportApiViewportProbe.java
+  - id: REPORT-ASSET-ASSERTION-DISCLOSURE-01
+    status: VERIFIED
+    base: 466a045e95a7336b183a7d75e0b369f8deb3082c
+    expires: 2026-11-26
+    reason: Rebugetează explicit numai plafoanele depășite de inventarul sursă și de disclosure-ul tipizat al aserțiunilor; păstrează CSS și totalul nativ și probează publicarea compactată.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportAssetSizeInventoryTest,ComponentAssertionStepReportTest,ExtentReportDisclosureBrowserComponentTest,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java
+  - id: REPORT-COMPONENT-ASSERTION-STEP-01
+    status: VERIFIED
+    base: 466a045e95a7336b183a7d75e0b369f8deb3082c
+    expires: 2026-11-26
+    reason: Verifică disclosure-ul Extent pentru faze goale și noduri cu evidence, plus pasul tipizat de aserțiuni în Extent și fallback; FAIL păstrează ownerul component, valorile exacte și deep-link-ul către tabel, fără request HTTP sintetic.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ComponentAssertionStepReportTest,ExtentReportDisclosureBrowserComponentTest,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ExtentReportDisclosureBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/ComponentAssertionStepReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+  - id: REPORTING-LAUNCHER-06
+    status: VERIFIED
+    base: 490a0f274d71ec4bb288b01655e60f768daa74ba
+    expires: 2026-11-26
+    reason: Declară ExtentReportingE2eSuite drept gate UI canonic și păstrează vechiul launcher ca alias compatibil; proba de discovery compară metodele și template-urile parametrizate fără browser ori reducerea selecției.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportingUiLauncherSelectionTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=490a0f274d71ec4bb288b01655e60f768daa74ba" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingUiAuditSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java
+  - id: REPORT-UNIFIED-TABLES-01
+    status: VERIFIED
+    base: 9d444354620b904f736302a2217f35e38ee5a875
+    expires: 2026-11-26
+    reason: Adaugă numai teste de componentă noi pentru agregarea fluxului exclusiv UI între faze, paritatea Extent/fallback, captura terminală, politica fără captură și regresiile eșec UI+API; testele existente rămân intacte.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=UiCrossPhaseCompactFlowComponentTest,ReportEvidenceProfileIntegrationTest,ExtentUnifiedFlowMultipleScreenshotTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9d444354620b904f736302a2217f35e38ee5a875" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+  - id: REPORT-UI-FAILURE-CORRELATION-10
+    status: VERIFIED
+    base: 9b0860bfc734df570c7512b76aa5dbb559527b7d
+    expires: 2026-11-25
+    reason: Corelare explicită prin identitatea aserțiunii UI publicate în scenariul curent; probe neutre pentru propagare directă și wrapped, excepții independente, identități egale ca text, canale distincte și cleanup; păstrează toate cazurile anterioare. Corelarea AutoEx este păstrată de runtime-ul main; mutarea și probele consumerului sunt urmărite separat de CONSUMER-AUTOEX-RUNTIME-10.
+    proof: mvn -pl atf-reporting-tests,atf-test-auto-ex,atf-tests -am "-Dtest=AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,AutoExComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9b0860bfc734df570c7512b76aa5dbb559527b7d" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiCheckpointFailureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/UiFailureCorrelationFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiFailureCorrelationProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/UiFailureCorrelationComponentTest.java
+  - id: REPORT-LIVE-CONTROL-04
+    status: VERIFIED
+    base: b9b1325c28d665be6289bb2cf9286666513e7a05
+    expires: 2026-11-24
+    allowDelete: true
+    reason: Revizuiește explicit diff-ul curent al relocării Network cu toate cele cinci cazuri și fațada de locatori, al probei Client și al inventarului finit standalone. Nu modifică guard-urile; reexecută probele pentru baza curentă, fără rebazarea automată a controalelor anterioare.
+    proof: mvn -pl atf-reporting-tests,atf-test-kit -am "-Dtest=AtfReportingComponentSuite,AtfTestLayerArchitectureTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/network/ReportNetworkCaptureLocators.java
+      - atf-test-kit/src/test/java/atf/testkit/AtfTestLayerArchitectureTest.java
+  - id: SHOP-CAPTURE-01
+    status: VERIFIED
+    base: 0f6a95265024a78c20754d5c18937d24434a2d2d
+    expires: 2026-10-30
+    reason: Probează agregarea fazelor Shop, ownership-ul API și cazul setup eșuat fără body ori screenshot terminal.
+    proof: mvn -pl atf-reporting-tests,atf-test-practice-shop -am "-Dtest=ShopComponentSuite,ReportEvidenceProfileIntegrationTest,ExtentUnifiedFlowMultipleScreenshotTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+  - id: REPORT-UI-ACTION-REDACTION-01
+    status: VERIFIED
+    base: a23c76e662516504f55a4369c58ca98bbf2f26ec
+    expires: 2026-10-30
+    reason: Verifică mascarea datelor cardului/CVC înainte de înregistrarea dovezilor UI, inclusiv pe traseele cu excepții și urme de diagnostic, precum și în artefactul HTML randat.
+    proof: mvn -pl atf-ui -am "-Dtest=PlaywrightActionSequenceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test; mvn -pl atf-reporting-tests -am "-Dtest=ExtentReportUiEvidenceRenderingTest,ReportEnvironmentSnapshotTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightActionSequenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiEvidenceRenderingTest.java
+  - id: COMPONENT-PHASE-TIMING-01
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Adaugă probe cu ceas monoton controlat pentru fazele Kit și ieșirile FAIL/SKIP/lifecycle, paritate semantică și browser Extent/fallback fără dublarea publicării, plus adaptorul consumer AutoEx. Shop are probă omoloagă în modulul său; nu relaxează bugetele asset-urilor, plafonul 240 sau probele existente ale scope-ului suitei.
+    proof: mvn -pl atf-test-kit,atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=InvocationTimerTest,ComponentPhaseTimingExtensionComponentTest,ReportPhaseTimingTest,ReportPhaseTimingComponentTest,AutoExComponentSuite,ShopComponentSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/timing/InvocationTimerTest.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ComponentPhaseTimingExtensionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/timing/ReportPhaseTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ReportPhaseTimingComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/timing/ReportPhaseTimingLocators.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+  - id: REPORT-ADJACENT-ORACLES-07
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Aliniază trei probe existente cu implementarea live fără a schimba producția pentru oracle. Duratele necunoscute și sursele execuție/publicare păstrează gate-uri de structură; valorile, precedence și lipsa dublării sunt probate în browser. Indexul Fails păstrează DURATION exclusiv pentru API prin helperul comun; CSS protejează containerul, fontul comun lizibil și border zero fără declarații redundante, respingând vechea regulă 8px. Celelalte cazuri, bugetele și controalele rămân intacte.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=AtfReportingUnitSuite,ExtentReportSessionContractTest,ReportPhaseTimingComponentTest,OverviewDurationProjectionComponentTest,NarrowEvidenceReadabilityComponentTest,LegacyPreviewBudgetComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+  - id: COMPONENT-EXECUTION-DIAGNOSTIC-08
+    status: VERIFIED
+    base: e311d1d4305ba850876ae54faf1dbe0acec62bc0
+    expires: 2026-11-26
+    reason: Adaugă probe pentru erori și aborturi ascunse de handler-ele JUnit, cu aceeași cauză și durată măsurată. Randarea separă diagnosticul de comparațiile PASS, omite câmpurile HTTP fără request și păstrează fazele goale fără expandare, 42 de rânduri accesibile și plafonul 240 în Extent/fallback. Se verifică și adaptoarele reale Shop/AutoEx individual și prin suită; nu se relaxează probele anterioare.
+    proof: mvn -pl atf-test-kit,atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=HandledComponentFailureComponentTest,ComponentExecutionDiagnosticReportTest,AutoExComponentPhaseTimingComponentTest,ShopComponentPhaseTimingComponentTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=e311d1d4305ba850876ae54faf1dbe0acec62bc0" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/HandledComponentFailureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ComponentExecutionDiagnosticReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ComponentDiagnosticLocators.java
+  - id: CONSUMER-COHESION-INVENTORY-01
+    status: VERIFIED
+    base: 466a045e95a7336b183a7d75e0b369f8deb3082c
+    expires: 2026-11-26
+    reason: Actualizează inventarul exact al pachetului journey AutoEx cu AutoExAccountJourney deja prezent în sursele main; păstrează limita de coeziune și verificările tuturor pachetelor.
+    proof: mvn -pl atf-tests -am "-Dtest=AtfPackageCohesionGovernanceTest,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+  - id: CONSUMER-CHECKOUT-READINESS-06
+    status: VERIFIED
+    base: 3219ef1ff546369d00a006cfc7434644251c6f9a
+    expires: 2026-11-26
+    reason: Adaugă probe browser locale pentru checkout întârziat, absent și ambiguu, după failure live matched 0 cu butonul prezent în captura ulterioară; păstrează clickul unic, comparațiile business și lipsa replay-ului mutațiilor.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExCheckoutReadinessComponentTest,AutoExCartDomComponentTest,AutoExPurchaseUiAdapterComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=3219ef1ff546369d00a006cfc7434644251c6f9a" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutReadinessComponentTest.java
+  - id: REPORT-ASSET-CLEANUP-COMPONENT-06
+    status: VERIFIED
+    base: 5eb3fd3cb099fc67b49be3c17de564db63755db7
+    expires: 2026-11-24
+    reason: Adaugă numai fixture-ul Spark offline pentru două cazuri componente ale pipeline-ului de publicare; probele existente ale cleanup-ului și sesiunii păstrează controalele lor exacte, fără dublare de owner sau rebazare automată.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=ExtentReportAssetCleanupTest,ExtentReportSessionContractTest,UiTimeoutReportComponentTest,UiFailureReportContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/support/publication/CleanupPublicationFixture.java
+  - id: REPORT-SCOPE-ATOMICITY-14
+    status: VERIFIED
+    base: f5214994b4516c5ad1ecdad2e36b4866ee0d2a70
+    expires: 2026-11-28
+    reason: Adaugă regresii prin porturile publice Extent/fallback pentru completări repetate, mutații tardive, copii deschiși, close idempotent, FAIL la scope incomplet și consola best-effort. Refuzul păstrează snapshot-ul și permite publicarea; nu relaxează oracole sau plafoane.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=ReportScopeAtomicityComponentTest,AtfReportSemanticSnapshotTest,ExtentReportSessionLifecycleTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=f5214994b4516c5ad1ecdad2e36b4866ee0d2a70" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/lifecycle/ReportScopeAtomicityComponentTest.java
+  - id: REPORT-REQUEST-UI-EVIDENCE-16
+    status: VERIFIED
+    base: f5214994b4516c5ad1ecdad2e36b4866ee0d2a70
+    expires: 2026-11-28
+    reason: Probează în browser setup-ul prin fațada publică Extent/fallback la 240/18. Acțiunile, comparațiile și captura sunt inspectabile; redactarea precede plafonul, verdictul evaluat dincolo de preview rămâne FAIL chiar cu caller PASS, iar tastatura și absența HTTP fabricat sunt verificate.
+    proof: mvn -pl atf-reporting-tests -am "-Dtest=UiSetupFallbackParityComponentTest,AtfReportSemanticSnapshotTest,ReportScopeAtomicityComponentTest,UiAuditLifecycleTest,LegacyPreviewBudgetComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupFallbackParityComponentTest.java
+  - id: REPORT-E2E-PHASE-TIMING-15
+    status: VERIFIED
+    base: f5214994b4516c5ad1ecdad2e36b4866ee0d2a70
+    expires: 2026-11-28
+    reason: Adaugă probe cu ceas controlat pentru fazele UI, excluderea capturilor/publicării și propagarea prin fațada UI. Instrumentează numai adaptorul lifecycle Shop existent, păstrând narațiunea business, oracolele, numărul de module și limita 240.
+    proof: mvn -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=UiPhaseExecutionTest,UiPhaseTimingLifecycleComponentTest,ReportPhaseTimingComponentTest,AutoExRuntimeBoundaryComponentTest,ShopE2eContextEvidenceProfileTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=f5214994b4516c5ad1ecdad2e36b4866ee0d2a70" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/timing/UiPhaseExecutionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/timing/UiPhaseTimingLifecycleComponentTest.java
+  - id: REPORT-TABLE-COLUMNS-21
+    status: VERIFIED
+    base: 0a0998e2b5ba584a6cc97c30f4bb2b12074ab22e
+    expires: 2026-11-28
+    reason: Păstrează antetele vizibile și celulele în coloane conform corecției explicite a utilizatorului. Înlocuiește oracolul vertical cu geometrie de coloane și scroll local accesibil, păstrând fonturile, valorile, plafonul, verdictul și probele negative existente.
+    proof: mvn -pl atf-reporting-tests,atf-tests -am "-Dtest=EvidenceColumnSizingComponentTest,ValidationTableLayoutComponentTest,TableViewportBrowserComponentTest,NarrowEvidenceReadabilityComponentTest,ReportApiViewportParityComponentTest,AtfReportEvidenceCssTest,ReportAssetSizeInventoryTest,ComponentAssertionStepReportTest,LegacyPreviewBudgetComponentTest,WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/NarrowEvidenceReadabilityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/viewport/ReportApiViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableViewportBrowserProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/ValidationTableLayoutComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ValidationTableLayoutInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/EvidenceColumnSizingComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/EvidenceColumnSizingProbe.java
+
+  - id: PROMOTION-PREFLIGHT-SAFETY-28
+    status: VERIFIED
+    base: 0baa54b3ec94a74352ecc190cef4dba78e3158a4
+    expires: 2026-11-12
+    reason: Respinge un plan de staging aprobat, dar incomplet, înainte de fiecare scriere live, păstrând verificările de conflict și atomicitatea per fișier.
+    proof: mvn -B -pl atf-core,atf-tests -am "-Dtest=AtfPromotionPreflightTest,AtfPromotionGuardTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=0baa54b3ec94a74352ecc190cef4dba78e3158a4" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-core/src/test/java/atf/core/sync/AtfPromotionPreflightTest.java
+
+  - id: UI-REQUEST-DELIVERY-29
+    status: VERIFIED
+    base: 0baa54b3ec94a74352ecc190cef4dba78e3158a4
+    expires: 2026-11-12
+    reason: Păstrează ownership-ul observat la pornirea cererii și izolează erorile subscriber-ilor din runtime, fără să fabrice dovezi HTTP sau să schimbe verdictul de retenție.
+    proof: mvn -B -pl atf-ui,atf-tests -am "-Dtest=UiNetworkDeliveryComponentTest,UiRequestIdentityComponentTest,UiNetworkInspectorComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=0baa54b3ec94a74352ecc190cef4dba78e3158a4" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkInspectorComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/delivery/UiNetworkDeliveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/identity/UiRequestIdentityComponentTest.java
+
+  - id: AUTOEX-CHECKOUT-OWNER-30
+    status: VERIFIED
+    base: 0baa54b3ec94a74352ecc190cef4dba78e3158a4
+    expires: 2026-11-12
+    reason: Solicită clientul deținut și coșul curent înainte de activarea unică a checkout-ului, păstrând aserțiunile independente și precedența eșecurilor.
+    proof: mvn -B -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExCheckoutAccessComponentTest,AutoExCheckoutUiGateComponentTest,AutoExPurchaseTraceStepTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=0baa54b3ec94a74352ecc190cef4dba78e3158a4" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutAccessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/AutoExPurchaseTraceStepTest.java
+
+```
+
+</details>
+
+### Observarea identității, cleanup și navigare
+
+Controalele leagă probele independente de readiness, eliberarea resurselor și
+revenirea la comparația originală de perimetrul exact al revizuirii.
+
+<details>
+<summary><strong>Registru YAML — atașare indivizibilă și probe de boundary extinse</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-CAPTURE-ATTACH-38
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-29
+    reason: Extinde proba existentă cu refuzul capturii înaintea ultimei înscrieri, close reentrant la fiecare hook, eșec înainte/după înscriere și toate cauzele rollback direct suppressed. Comportamentul live anterior este refuzat în cinci cazuri.
+    proof: mvn -B -pl atf-ui,atf-test-auto-ex,atf-reporting-tests,atf-test-practice-shop,atf-tests -am "-Dtest=UiNetworkLifecycleComponentTest,AutoExCustomerIdentityObservationComponentTest,UiPublicationFailureComponentTest,UiFailurePublicationComponentTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+  - id: AUTOEX-IDENTITY-DEADLINE-38
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-29
+    reason: Extinde fixture-ul și testul existent cu owner străin întârziat și vizibilitate după deadline. Expected-ul nu înlocuiește observația, iar ambele refuzuri păstrează zero activări fără timeout mărit.
+    proof: mvn -B -pl atf-ui,atf-test-auto-ex,atf-reporting-tests,atf-test-practice-shop,atf-tests -am "-Dtest=UiNetworkLifecycleComponentTest,AutoExCustomerIdentityObservationComponentTest,UiPublicationFailureComponentTest,UiFailurePublicationComponentTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExCustomerIdentityObservationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+  - id: REPORT-PUBLICATION-ACQUISITION-38
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-29
+    reason: Extinde matricea publică la failure delegat, achiziția fiecărui scope, aceeași instanță Error și erori distincte de cleanup copil/părinte. Păstrează cazurile directe și protocolul live comun fără implementare paralelă.
+    proof: mvn -B -pl atf-ui,atf-test-auto-ex,atf-reporting-tests,atf-test-practice-shop,atf-tests -am "-Dtest=UiNetworkLifecycleComponentTest,AutoExCustomerIdentityObservationComponentTest,UiPublicationFailureComponentTest,UiFailurePublicationComponentTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/publication/UiPublicationFailureComponentTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Registru YAML — controale VERIFIED pentru cele trei priorități</strong></summary>
+
+```yaml
+testChanges:
+  - id: AUTOEX-IDENTITY-OBSERVATION-37
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-06
+    reason: Protejează observația bounded a identității prin pagina reală, refuzul identității străine sau indisponibile și activarea unică a checkout-ului. Păstrează cele cinci comparații ale gate-ului și scenariile existente. Adaugă probe browser pentru text întârziat, document înlocuit și identitate străină întârziată, păstrând deadline-ul și activarea unică. Clarifică mesajele auditabile ale comparațiilor existente din gate-ul checkout, fără schimbarea valorilor, ordinii sau numărului evaluărilor.
+    proof: mvn "-Dtest=AutoExCustomerIdentityObservationComponentTest,AutoExCheckoutUiGateComponentTest,UiNetworkLifecycleComponentTest,UiFailurePublicationComponentTest,PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExCustomerIdentityObservationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+  - id: UI-CAPTURE-CLEANUP-32
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-06
+    reason: Probe independente pentru atașare parțială, toate dezabonările, callback-uri după close și conservarea RuntimeException/Error fără self-suppression. Acoperă și timeline-ul folosit direct, rollback-ul propriei înscrieri și refuzul accesării unui Response de browser după close.
+    proof: mvn "-Dtest=AutoExCustomerIdentityObservationComponentTest,AutoExCheckoutUiGateComponentTest,UiNetworkLifecycleComponentTest,UiFailurePublicationComponentTest,PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+  - id: REPORT-FAILURE-OWNERSHIP-NAVIGATION-37
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-06
+    reason: Protejează publisherul de failure direct și delegat prin porturi fără cleanup în cascadă și navigarea exactă în SETUP/TEST BODY/TEARDOWN pentru UI/API/component, inclusiv controale negative și tastatură. Extinde navigarea la diagnostice typed fără comparații și fallback cu diagnostice intercalate, preview configurat, reload și oracole negative. Reconcilierea păstrează matricea publică de achiziție/cleanup extinsă live, verificată și la baza acestui audit.
+    proof: mvn "-Dtest=AutoExCustomerIdentityObservationComponentTest,AutoExCheckoutUiGateComponentTest,UiNetworkLifecycleComponentTest,UiFailurePublicationComponentTest,UiPublicationFailureComponentTest,PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/publication/UiPublicationFailureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/publication/UiFailurePublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationComponentTest.java
+```
+
+</details>
+
+<a id="baseline-cart-invoice"></a>
+
+## Controlul corecției coșului și facturii
+
+<details>
+<summary><strong>Control tehnic — confirmare cauzală și download măsurat</strong></summary>
+
+Shop păstrează probele la ownerul său; controlul YAML enumeră numai căile
+protejate AutoEx/UI, conform `TestChangePolicy.protectedPath(...)`.
+
+```yaml
+testChanges:
+  - id: CONSUMER-CART-INVOICE-40
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Probe deterministe pentru confirmarea request-ului de coș după o singură activare și recuperarea exclusivă a GET-ului facturii queue-full în deadline-ul inițial. Fixture-ul quantity primește un răspuns HTTP real controlat, păstrând assertions existente; backlink-ul compară exact fragmentul URI decodat și ordinalul, inclusiv ID-ul fallback encodat; Download păstrează cauza, timing-ul și cleanup-ul listenerului, fără replay de mutații.
+    proof: mvn -B "-Dtest=ShopCartAcknowledgementComponentTest,ShopProductQuantityComponentTest,ShopOrderRequestStartComponentTest,AutoExInvoiceDownloadComponentTest,AutoExPagePortsComponentTest,PlaywrightDownloadComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — părinții destinației în preflight</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-PROMOTION-PARENTS-41
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Extinde proba publică de preflight cu părinte fișier existent sau schimbat după captură, inclusiv ancestor intermediar; păstrează toate sursele și fișierele live la refuz, fără creare de părinți în preflight sau tranzacție pretinsă pentru lot.
+    proof: mvn -B -pl atf-core,atf-test-practice-shop,atf-tests -am "-Dtest=AtfPromotionPreflightTest,AtfPromotionGuardTest,ShopLegacyMarkerComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-core/src/test/java/atf/core/sync/AtfPromotionPreflightTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control YAML — verdict terminal și dovadă nested</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-TERMINAL-EXCHANGE-39
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-13
+    reason: Refuză un exchange fără răspuns și fără verdict explicit ori aserțiuni evaluate. Probele negative detectează succesul implicit și pierderea copilului API; Extent și fallback păstrează diagnosticul, istoricul, vecinii PASS și bugetul configurat prin toate căile UI.
+    proof: mvn -B -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=ReportingStandaloneVerdictComponentTest,UiTerminalExchangeReportComponentTest,UiApiValidationContractComponentTest,TerminalExecutionProjectionTest,TerminalApiExecutionReportTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneVerdictComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/execution/UiTerminalExchangeFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/execution/UiTerminalExchangeReportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/execution/UiTerminalExchangeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/execution/UiTerminalExchangeProbe.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — revalidarea facturii și download-ului la HEAD</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-CART-INVOICE-40-HEAD
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-13
+    reason: Revalidează la baza HEAD probele live nemodificate pentru factura AutoEx și download-ul Playwright, integrate în timpul incrementului Reporting. Cele șapte cazuri invoice și opt cazuri download trec cu biblioteca actualizată; controlul bazei inițiale este păstrat separat, fără suprascrierea surselor consumerilor.
+    proof: mvn -B -pl atf-ui,atf-test-auto-ex,atf-tests -am "-Dtest=PlaywrightDownloadComponentTest,AutoExInvoiceDownloadComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control YAML — verdict terminal la baza revizuirii</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-TERMINAL-EXCHANGE-39-REVIEW
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    reason: Refuză un exchange fără răspuns și fără verdict explicit ori aserțiuni evaluate. Probele negative detectează succesul implicit și pierderea copilului API; Extent și fallback păstrează diagnosticul, istoricul, vecinii PASS și bugetul configurat prin toate căile UI.
+    proof: mvn -B -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=ReportingStandaloneVerdictComponentTest,UiTerminalExchangeReportComponentTest,UiApiValidationContractComponentTest,TerminalExecutionProjectionTest,TerminalApiExecutionReportTest,AutoExComponentReportScopeComponentTest,ShopComponentReportScopeComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneVerdictComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/execution/UiTerminalExchangeFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/execution/UiTerminalExchangeReportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/execution/UiTerminalExchangeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/execution/UiTerminalExchangeProbe.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — select înlocuit înaintea activării native</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-NATIVE-SELECT-CONTINUITY-42
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Probe browser pentru observație read-only înaintea unicei selecții native, inclusiv select dezactivat, ascuns, opțiune întârziată, fieldset/ARIA, frame și document înlocuite. Contractul vechi de FAIL la înlocuire unică devine succes confirmat; ambiguitatea și rezultatul nativ gol rămân FAIL fără replay. Păstrează cauza, redacția, label-ul nativ și deadline-ul inițial, fără actualizare de driver.
+    proof: mvn -B -pl atf-ui,atf-tests -am "-Dtest=PlaywrightSelectContinuityComponentTest,PlaywrightLocatorReadinessComponentTest,PlaywrightActionSequenceTest,PlaywrightReadinessBudgetComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightLocatorReadinessComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightActionSequenceTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityBrowser.java
+      - atf-ui/src/test/resources/atf/ui/playwright/select-continuity.html
+```
+
+</details>
+
+## Control tehnic verificat — ancorele documentației
+
+<details>
+<summary><strong>Control tehnic — ancorele atlaselor și documentelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-ATLAS-LINKS-42
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Extinde verificarea linkurilor și fragmentelor la toate documentele docs, cu titlu redenumit și excluderea output-urilor probate negativ; păstrează parserul Unicode și include probele în suita whole-ATF.
+    proof: mvn -B -pl atf-tests -am "-Dtest=DocumentationLinkGovernanceTest,DocumentationAnchorGovernanceTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLocalLinks.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>
+
+## Control tehnic verificat — ownership diagnostic
+
+<details>
+<summary><strong>Control tehnic — diagnostic generic la Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-DIAGNOSTIC-OWNER-43
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Mută descrierea generică a grafului de excepții AutoEx/Shop la Reporting și probele neutre la Reporting Tests, păstrând verificările adaptoarelor reale, redacția înainte de 240 și publicarea Extent/fallback fără reguli business în bibliotecă.
+    proof: mvn -B -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=ReportFailureDescriptionTest,ReportFailureDescriptionComponentTest,AutoExApiContractReportPublisherComponentTest,AutoExTerminalExecutionComponentTest,ShopTerminalExecutionComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/api/AutoExApiContractReportExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiContractReportPublisherComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportFailureDescriptionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportFailureDescriptionComponentTest.java
+```
+
+</details>
+
+## Control tehnic verificat — lifecycle observeri UI și Shop
+
+<details>
+<summary><strong>Control tehnic — lifecycle observeri</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-OBSERVER-LIFECYCLE-39
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-29
+    reason: Probe negative noi pentru cleanup complet, cauza primară, erori identice și distincte, atașare parțială și callback-uri inerte. Compune același scope runtime UI în observerul pasiv și catalogul Shop, fără schimbări în Reporting, fără eliminarea testelor și fără relaxarea contractelor ori a deadline-urilor.
+    proof: mvn -pl atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=UiListenerScopeComponentTest,UiRecoveryObserverLifecycleComponentTest,ShopCatalogLifecycleComponentTest,ShopPostalLookupComponentTest,PlaywrightSelectContinuityComponentTest,ShopCatalogReadinessComponentTest,ShopBackendRecoveryComponentTest,AutoExBackendRecoveryComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/lifecycle/UiListenerScopeComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryObserverLifecycleComponentTest.java
+```
+
+</details>
+
+## Control tehnic verificat — geometria nativă a contextului UI
+
+<details>
+<summary><strong>Control tehnic — geometrie nativă a contextului</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-NATIVE-VIEWPORT-GEOMETRY-44
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Înlocuiește zoom-ul CSS injectat cu scalarea nativă a contextului, cu viewport CSS și DPR explicite. Păstrează zoomPercent, dimensiunile cerute ale capturii și driverul; documentează rotunjirea nativă. Probe independente pentru pointer trusted, focus, tastatură, captură și refuzul overlay-ului în frame-uri reale same/cross-origin, fără force, dispatch sau replay. Contractele vechi ale scriptului se înlocuiesc cu probe ale comportamentului fără mutarea DOM-ului.
+    proof: mvn -pl atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=UiViewportScaleTest,PlaywrightPointerGeometryComponentTest,PlaywrightUiSessionTest,PlaywrightJavaScriptClickComponentTest,AutoExPointerGeometryComponentTest,ShopPointerGeometryComponentTest,AutoExSystemMetadataComponentTest,ShopReportSystemMetadataTest,AutoExE2eOverviewNarrativeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/config/geometry/UiViewportScaleTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightJavaScriptClickComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/geometry/AutoExPointerGeometryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/geometry/AutoExPointerGeometryFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/system/AutoExSystemMetadataComponentTest.java
+```
+
+</details>
+
+## Control tehnic verificat — documentul produsului AutoEx
+
+<details>
+<summary><strong>Control tehnic — tranziție de produs bounded</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-PRODUCT-DOCUMENT-51
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Tranziția produsului confirmă documentul GET și numele configurat după un click unic. Captura istorică demonstrează pagina Cloudflare 520; recuperarea compune politica read-only existentă în deadline-ul acțiunii. Păstrează refuzul POST/originii/rutei nesigure, lipsa ori produsul greșit și FAIL la epuizare; portul paginii declară intenția business, fără click sau mutație repetată. Observațiile 520/525/queue-full sunt INFO, nu PASS business. Reclama post-click folosește Close explicit în același deadline, cu un singur pointer de produs, refuzul lipsei/ambiguității și fără dublarea timing-ului. Snapshot-ul DOM citește identitatea și textul într-o singură rezolvare, fără expected ori parsarea mesajului; refuză heading-ul ambiguu și recuperează queue-full întârziat cu whitespace normalizat, păstrând cele 1100 ms ale probei. Deadline-ul și epuizarea după observații succesive sunt transferate în ObservationBudgetComponentTest prin ownerul real clickAndAwait; browserul nu mai folosește cursa slow-520 ori pragul wall-clock ca oracle temporal. Pregătirea fără input și deadline-urile 1100/3000 ms rămân explicite.
+    proof: mvn -B -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExProductTransitionComponentTest,AutoExPagePortsComponentTest,AutoExSearchReadinessComponentTest,AutoExStoreAvailabilityComponentTest,AutoExInvoiceDownloadComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExPagePortsComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExProductTransitionComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExProductTransitionSite.java
+```
+
+</details>
+
+<a id="baseline-reporting"></a>
+
+## Controlul consolidării Reporting
+
+<details>
+<summary><strong>Control tehnic — publicare neutră, query privat și JAR fizic</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-CONSOLIDATION-50
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    reason: Extrage publicarea si sumarul neutru in Reporting, conserva perechile query disponibile si amprenta opaca a capturii redactate, protejeaza redactarea semantica si navigarea cauzei terminale. Guard-ul inspecteaza modulul propriu, fara reactor artificial. Probele adaptorului raman la consumer, fara relaxarea guvernantei. Controlul negativ ascunde faza independent de display-ul navigarii, iar backlink-ul deschide direct tabelul original.
+    proof: mvn -B -pl atf-reporting-tests,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=*JsonEvidence*Test,*ObservedQuery*Test,*AssertionAuditStep*Test,ReportAssertionSummaryTest,ReportingNumericConfigurationTest,ReportingStandalone*Test,StandaloneBoundaryRulesTest,ReportingLibraryDistributionIntegrationTest,TerminalFailure*Test,ReportRequestSignatureTest,ReportModelAdaptersTest,ExtentReportSessionContractTest,UiApiVerdictProjectionComponentTest,ReportUiLocatorsTest,PublishedFailureNavigation*Test,ComponentAssertionStepReportTest,*ComponentReportScopeComponentTest,*ComponentPhaseTimingComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/network/UiObservedQueryFingerprintComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/ComponentAssertionStepReportTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/terminal/TerminalFailureIndexComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/query/ObservedQueryEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/AssertionAuditStepComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ReportingNumericConfigurationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/DistributionProcesses.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportAssertionSummaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/security/JsonEvidenceRedactionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/security/JsonEvidenceRedactorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/TerminalFailureFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/TerminalFailureNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/TerminalFailureIndexProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/terminal/TerminalFailureLocators.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/StandaloneBoundaryRules.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/StandaloneBoundaryRulesTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExObservedQueryComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+```
+
+</details>
+
+## Control tehnic verificat — pregătirea gate-ului de geometrie
+
+[Contractul fixture-ului UI](../../atf-ui/README.md#gate-ul-fixture-ului-de-geometrie)
+separă pregătirea de activarea unică; păstrează bugetele și oracolele native.
+
+<details>
+<summary><strong>Control tehnic verificat — pregătire și pointer independente</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-GEOMETRY-PREPARATION-52
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Separă documentele inițializate, trei observații egale ale layout-ului și captura nativă de unicul pointer trusted. Păstrează 850ms, toate scalele/frame-urile, refuzurile overlay/disabled/detached, documentele standards/quirks și markerii pixel independenți. Preia path-urile fixture/matrice din controlul 44; probează inițializarea întârziată, layout-ul permanent instabil și consumul nereînnoit al celor 5s de navigare. Fără force, trial click, activare DOM, retry ori modificarea driverului.
+    proof: mvn -B -pl atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=PlaywrightPointerGeometryComponentTest,PointerGeometryPreparationComponentTest,UiViewportScaleTest,PlaywrightUiSessionTest,PlaywrightJavaScriptClickComponentTest,UiListenerScopeComponentTest,UiRecoveryObserverLifecycleComponentTest,ShopCatalogLifecycleComponentTest,AutoExPointerGeometryComponentTest,ShopPointerGeometryComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java
+```
+
+</details>
+
+## Control tehnic verificat — ownerul probei de compactare
+
+[UI](../../atf-ui/README.md#inspectorul-de-rețea--limită-generică-de-responsabilitate)
+verifică prezentarea; [Shop](../../atf-test-practice-shop/docs/api/README.md#boundary-ul-probelor-api)
+verifică datele coșului și activarea reală. Excepția Shop din testChanges
+nu înlocuiește review-ul ori proba comportamentală.
+
+<details>
+<summary><strong>Control tehnic verificat — oracole și ownerul probei</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-OBSERVATION-OWNERSHIP-53
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Mută compactarea neutră de la Shop la UI și probează jurnalul raw, 201→500, politica dezactivată și repetițiile neconsecutive cu oracole independente. Shop păstrează read-back-ul după cursor și numără activările/request-urile reale exact, inclusiv zero numai pentru absent; elimină STAMP și projectRoot private nefolosite. Păstrează timeout-urile, verdictul și excepția Shop din testChanges; singurul path protejat nou al incrementului este proba UI.
+    proof: mvn -B -pl atf-test-practice-shop,atf-tests -am "-Dtest=UiNetworkPresentationStreamComponentTest,UiNetworkInspectorComponentTest,ShopUiNetworkSettlementComponentTest,ShopCartAcknowledgementComponentTest,ShopE2eContextEvidenceProfileTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java
+```
+
+</details>
+
+## Controlul selectorilor de navigare
+
+<details>
+<summary><strong>Control tehnic — celule selectate la ownerul locatorilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-CONSUMER-SELECTORS-52
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    reason: Inlocuieste selectia celulelor din inspector cu fatada locatorilor existenta, pastrand exact randul, verdictul, geometria si controalele negative. Guard-ul nu este relaxat; consumerul binar pastreaza aceleasi probe.
+    proof: mvn -B -pl atf-reporting-tests,atf-tests -am "-Dtest=UiSelectorBoundaryArchitectureTest,PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationProbe.java
+```
+
+</details>
+
+## Determinism, readiness și contracte documentare
+
+<details>
+<summary><strong>Control tehnic — CORE-CANCELLATION-TEST-51</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-CANCELLATION-TEST-51
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Confirmă intrarea transportului prin barieră și transferă orice rezultat/eroare a workerului prin FutureTask către JUnit. Păstrează timeout-ul API de 2s și join-ul bounded de 1s; verifică separat zero-dispatch, future-ul predat anulat și snapshot-ul terminal, fără sleep de sincronizare.
+    proof: mvn -B -pl atf-core -am "-Dtest=ExecutionResilienceTest,ApiTerminalExecutionEvidenceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-core/src/test/java/atf/core/ExecutionResilienceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — DOC-FACTUAL-CONTRACT-35</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-FACTUAL-CONTRACT-35
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Adaugă un guard restrâns pentru numărul declarat al modulelor și scope-ul Kit din matricea arhitecturii, comparate independent cu POM-urile reale. Mutanții modifică numai documentul, inclusiv lipsa și duplicarea afirmației. Extinde suita whole-ATF fără relaxarea guard-urilor existente și preia exact path-ul suitei din controlul DOC-ATLAS-LINKS-42 la aceeași bază.
+    proof: mvn -B -pl atf-tests -am "-Dtest=DocumentedBuildContractTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — UI-READINESS-REUSE-30</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-READINESS-REUSE-30
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Unifică numai compoziția INFO reutilizată de cele două adaptoare și separă observația pasivă Shop de decizia de refresh. Păstrează toate testele existente, endpoint-urile, metodele GET/QUERY vs GET/HEAD, limitele și expected-urile; noua probă neutră verifică INFO, sursa politicii și cauza originală, fără dispatch ori PASS implicit.
+    proof: mvn -B -pl atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=ObservationBudgetComponentTest,UiRecoveryRecordingComponentTest,UiBackendRecoveryComponentTest,UiRecoveryObserverLifecycleComponentTest,PlaywrightReadinessBudgetComponentTest,ShopCatalogReadinessComponentTest,ShopCatalogLifecycleComponentTest,ShopBackendRecoveryComponentTest,AutoExBackendRecoveryComponentTest,AutoExSearchReadinessComponentTest,AutoExStoreAvailabilityComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryRecordingComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — CONSUMER-PROFILE-SMOKE-52</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-PROFILE-SMOKE-52
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Adaugă o componentă cu browser real și HTTP loopback 500/200, lansată prin extensia E2E reală. Verifică failure individual UI/UI_API și failure urmat de succes în profil opus, cu context și localStorage izolate, un GET per invocare, verdict original, captură și un HTML per lansare; păstrează selecțiile business și toate probele existente. Markerii verdictului și captura se verifică în markup fără scripturi/stiluri, cu control negativ care păstrează runtime-ul.
+    proof: mvn -B -pl atf-test-auto-ex -am "-Dtest=AutoExEvidenceProfileIsolationComponentTest,AutoExEvidenceProfileComponentTest,AutoExRunLifecycleAdapterComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExEvidenceProfileIsolationComponentTest.java
+```
+
+</details>
+
+## Control tehnic verificat — pregătire body-only
+
+<details>
+<summary><strong>Control tehnic — fazele declarate de consumer</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-BODY-ONLY-PREPARATION
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Adaugă o probă neutră cu HTML real Extent/fallback pentru pregătirea declarată în TEST BODY, cu assertions și refuz păstrate. Nu ascunde faze SETUP declarate explicit și nu mută politica Shop în Reporting. Proba consumerului verifică separat alegerea fazelor prin profil.
+    proof: mvn -pl atf-test-practice-shop,atf-reporting-tests,atf-tests -am "-Dtest=ShopE2eContextEvidenceProfileTest,ShopE2eSetupAssertionsTest,ShopE2eFailureReportComponentTest,ShopE2eFailureBoundaryTest,UiCrossPhaseCompactFlowComponentTest,UiSetupFailureEvidenceComponentTest,ReportEvidenceProfileIntegrationTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=384m" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+```
+
+</details>
+## Control tehnic verificat — setup cont, confirmare comandă/coș și cleanup pe profile AutoEx
+
+<details>
+<summary><strong>Control tehnic — failure business și proprietatea contului</strong></summary>
+
+```yaml
+testChanges:
+  - id: AUTOEX-ORDER-REJECTION-PROFILES
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Extinde fixture-ul browser local și matricea UI/UI_API pentru înregistrarea contului prin AccountPage, failure după setup, confirmarea comenzii și gate-ul coșului, prin validator/checkpoint și pagina/adaptorul/flow-ul reale. Înregistrarea armează cleanup-ul prin acțiunea reală; identitatea străină refuză ștergerea, păstrând cauza primară și eroarea secundară, inclusiv diagnosticul cleanup-ului în HTML după publicarea capturii inițiale. Păstrează probele queue-full, foreign identity și refuzul de replay. Verifică POST unic, oprirea înaintea checkout-ului invalid, cauza și snapshot-ul, captura anterioară cleanup-ului, ștergerea owned și contextul proaspăt ulterior. Oracolul statusului inspectează markup fără scripturi/stiluri. Nu reduce selecția E2E și nu modifică Reporting.
+    proof: mvn -pl atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=AutoExAccountCleanupRecoveryComponentTest,ShopE2eContextEvidenceProfileTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.test.heap.max=384m" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExCleanupBrowserFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAccountCleanupRecoveryComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — CONSUMER-PURCHASE-PORT-55</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-PURCHASE-PORT-55
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Aliniază dublura Purchase cu intenția typed openFirstProduct introdusă de tranziția produsului, verificând produsul configurat și o singură delegare. Păstrează toate oracolele business, refuzul mutației și timeout-ul real al modalului; adaugă refuzul tranziției cu aceeași cauză și fără checkpoint ori add ulterior.
+    proof: mvn -B -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExProductTransitionComponentTest,AutoExPurchaseUiAdapterComponentTest,AutoExPagePortsComponentTest,WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — UI-CLICK-DEADLINE-56</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-CLICK-DEADLINE-56
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Preia exact proba ObservationBudget din controlul UI-READINESS-REUSE-30, păstrând limita de coeziune a pachetului. Separă ceasul monoton al clickAndAwait prin constructori package-private; producția folosește System.nanoTime. Probează bugetul comun 1100 ms, epuizare în pointer, la revenirea callback-ului și după observații succesive, cauza originală și o singură activare. În browser, cazul slow-520 și pragurile wall-clock sunt înlocuite de această dovadă deterministă; oracolele document/produs/request rămân la consumer, cu timeout neschimbat și pregătire fără input.
+    proof: mvn -pl atf-test-auto-ex,atf-tests -am "-Dtest=ObservationBudgetComponentTest,AutoExProductTransitionComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/ObservationBudgetComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — CONSUMER-BUSINESS-FAILURES-55</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSUMER-BUSINESS-FAILURES-55
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-30
+    reason: Adaugă probe negative Account/Cart/Purchase UI/UI_API, individual și prin suită, cu journey real, expected independent, captură originală și contoare distincte pentru evenimente browser și navigări business. Probează timeout-urile efectiv trimise browserului pentru două recuperări GET în același buget și refuză reînnoirea prin mutant separat. Corectează listenerul de ștergere pentru query-uri browser cu pipe, probând traficul extern, owned și redirectul fără pierderea cauzei. Actualizează inventarul exact și întărește capabilitățile portului Account; păstrează selecțiile, toate guard-urile și excepția Git Shop. Citirea HTML în probele de acceptanță exclude scripturi/stiluri pentru a nu confunda selectorul FAIL cu dovada publicată; controlul negativ al artifactului păstrează JavaScript-ul.
+    proof: mvn -B -pl atf-ui,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=ObservationBudgetComponentTest,AutoExBusinessFaultComponentTest,ShopBusinessFaultComponentTest,ShopE2eContextEvidenceProfileTest,AutoExAccountDeletionSafetyComponentTest,AutoExAccountCleanupRecoveryComponentTest,AutoExReadOnlyBudgetBoundaryComponentTest,AutoExPagePortsComponentTest,AutoExProductTransitionComponentTest,AutoExPurchaseUiAdapterComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExBorrowedBudgetProbe.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExReadOnlyBudgetBoundaryComponentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — REPORT-JAR-QUALITY-54</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-JAR-QUALITY-54
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    reason: Cerinta explicita de a corecta Reporting si Reporting Tests la producator si a sincroniza consumerul binar. Pastreaza toate oracolele; auditul sursei se executa nativ la producator, iar runtime-ul si consumerul Maven folosesc JAR-ul real. Repara refuzul constructorului, selectia dovezii si fixture-urile fara relaxarea pragurilor sau excluderea testelor.
+    proof: mvn -B -pl atf-reporting-tests,atf-tests -am "-Dtest=AtfReportingUnitSuite,AtfReportingComponentSuite,AtfReportingIntegrationSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/table/PublishedEvidenceTableLocators.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/FailsSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiReportStructureExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureFlowInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurenavigation/FailureJourneyLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/FailsSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/EvidenceTableVisibilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/navigation/FailureLinkIdentity.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/navigation/FailureLinkIdentityTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+      - atf-reporting/pom.xml
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportConstructionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiExtentReportSessionCompositionTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/source/ReportingSourceArchitectureTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/source/ReportingModuleSource.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneDependencyTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/DomInspectorMigrationBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportingDistributionProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportingLibraryDistributionIntegrationTest.java
+      - atf-reporting-tests/src/test/resources/atf/reporting/distribution/JarConsumer.java.txt
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ReportingTestResources.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportingTestResourcesIdeLaunchTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/section/ExtentReportRuntimeNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiFallbackFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiScreenshotContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiFailureCorrelationProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/diagnostic/ReportPhaseAuditProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ComponentExecutionDiagnosticReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/verdict/VerdictReportLocators.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — REPORT-METADATA-PLACEMENT-J3</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-METADATA-PLACEMENT-J3
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    allowDelete: true
+    reason: Separa cele doua oracole existente pentru metadatele afisate ale clasei de probele mutatiilor sesiunii. Pastreaza continutul testelor si descoperirea prin suita unit; locul eliberat permite proba package-private a refuzului constructorului fara exceptie de coeziune.
+    proof: mvn -B -pl atf-reporting-tests,atf-tests -am "-Dtest=AtfReportingUnitSuite,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=addd434eaeec7a67fa58eb85256b843ae30c3db5" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportClassMetadataTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/metadata/ExtentReportClassMetadataTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — REPORT-NAVIGATION-RECONCILIATION-47</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-NAVIGATION-RECONCILIATION-47
+    status: VERIFIED
+    base: ddba3dee4dd4ecd544a8b1c22d31bae226eed5cf
+    expires: 2026-11-13
+    reason: Urmareste diferenta fata de baza proprie pentru navigarea typed si diagnostice. Markerii publici, parsarea backlink-ului si locatorii expliciti protejeaza identitatea dovezii; criteriul 47 pastreaza separat diagnosticele, multi-screenshot si containment-ul fallback inca nedemonstrate complet.
+    proof: mvn -B -pl atf-reporting-tests -am "-Dtest=PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,ReportUiLocatorsTest,ExtentReportSessionContractTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/FailureNavigationFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurenavigation/FailureNavigationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — REPORT-ORIGINAL-ROW-ORDINAL-J4</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-ORIGINAL-ROW-ORDINAL-J4
+    status: VERIFIED
+    base: addd434eaeec7a67fa58eb85256b843ae30c3db5
+    expires: 2026-11-13
+    reason: Reproduce pe raportul AutoEx ca ordinalul 2 selecteaza copia derivata a primei erori. Adauga doua grupuri UI omonime cu cate un singur FAIL, fara comparatie PASS care sa impiedice crearea sumarului; verifica dovada originala, ordinea inversa, reload si bugetele 18/240. Nu extinde timpii sau pragurile.
+    proof: mvn -B -pl atf-reporting-tests -am "-Dtest=PublishedFailureNavigationComponentTest,PublishedFailureNavigationEdgeComponentTest,ReportAssetSizeInventoryTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/FailureNavigationFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurenavigation/FailureNavigationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-GOVERNANCE-PERIMETER-61
+
+<details>
+<summary><strong>Control YAML — guvernanță source/binary fără relaxare</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-GOVERNANCE-PERIMETER-61
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-20
+    reason: Cerința explicită repară ținta Reporting absentă și mutantul numeric fără relaxarea oracolelor. Păstrează selecția suitei și verifică perimetrul Maven source/binary, coordonata explicită, refuzul modulelor lipsă/duplicate și sursa shadow, apoi sincronizează regulile comune în producător.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Datf.test.heap.max=384m" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-COMMON-SYNC-64
+
+<details>
+<summary><strong>Control YAML — sincronizarea contractelor comune live</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-COMMON-SYNC-64
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-13
+    reason: Sincronizeaza incremental sursele live deja reconciliate ale UI, Kit si adaptoarelor de acceptanta, pastrand toate testele existente si noile probe negative. Regresiile generice Reporting raman exclusiv la producator; aceste teste protejeaza lifecycle-ul comun si fixture-urile aplicatiilor.
+    proof: mvn -B -pl atf-test-kit,atf-ui,atf-test-auto-ex,atf-test-practice-shop,atf-tests -am "-Dtest=ScopedAcceptanceRunTest,PlaywrightUiSessionTest,AutoExBusinessFaultComponentTest,ShopBusinessFaultComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessArtifactAudit.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-FLAT-REPORTING-63
+
+<details>
+<summary><strong>Control YAML — distribuție plată și regresii externe păstrate</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-FLAT-REPORTING-63
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-13
+    allowDelete: true
+    reason: Path-ul suitei whole-ATF este preluat de DOC-UI-GEOMETRY-62 la aceeași bază; selecțiile de deployment se păstrează. Utilizatorul a cerut explicit JAR/POM direct in lib si eliminarea harness-ului numai din J1 dupa verificarea integrala. Toate testele, mock-urile si contractele Reporting raman canonice in demo2 si ruleaza pe JAR-ul fizic in TMP. Catalogul final are exact zece module; niciun test de aplicatie, guard, expected, prag sau timeout nu este eliminat ori relaxat.
+    proof: mvn -B -pl atf-reporting-tests -am "-Dtest=atf.reporting.**.*Test,atf.reporting.**.*Tests,atf.ui.tests.extent.**.*Test,atf.ui.tests.extent.**.*Tests" "-Dsurefire.failIfNoSpecifiedTests=false" test; apoi mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test in consumerul TMP fara harness.
+    paths:
+      - atf-reporting-tests/pom.xml
+      - atf-reporting-tests/src/test/java/atf/reporting/api/acceptance/ApiAcceptancePlanBuilder.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/acceptance/ApiAcceptancePublisher.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ApiManualReplayProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ApiManualReplayTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/auth/ApiAuthenticationSchemaContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportArtifactAuditTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportContractAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/ApiReportJsonEvidenceAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/contract/MockApiReportIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiBodyArtifactFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiBodyMediaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiMultipartBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiReplayRedactionBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/evidence/ApiWhitespaceBodyComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiBootstrap.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiBootstrapTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModule.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModuleFactory.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiModuleFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiScenarioLifecycleRunnerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/ApiTransportBinding.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/PostRequest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/PostResponse.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/UserRequest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/model/UserResponse.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/ApiRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/RouteCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/routing/RoutePaths.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/service/PostsService.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/service/UsersService.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/terminal/TerminalExecutionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/terminal/TerminalFailureIndexComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/execution/WriteRouteContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/query/MockQueryAssociationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/query/ObservedQueryEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/query/ReportQueryContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportAuthObservationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportModelAdaptersTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/ReportRequestSignatureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ObservedBodyAuditComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ObservedRequestEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/request/ReportRequestHeadersTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/ApiRouteCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/data/ApiFixtureData.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/data/ApiFixtureDataTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiFlowAssertions.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiFlowAssertionsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowFixtures.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/flows/ApiRequestFlowsTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeaderRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeadersAndEdgeCaseScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/headers/ApiHeadersAndEdgeCasesTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/lifecycle/LifecycleApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeMatrixTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/negative/ApiNegativeScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/posts/PostsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/posts/PostsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantRoutes.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantsApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/requests/RequestVariantsApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/users/UsersApiScenarios.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/api/users/UsersApiTests.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/architecture/ApiTestBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/architecture/ArchitectureTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiBootstrapConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiScenarioSetupCatalogTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/ApiTestResources.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridge.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridgeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/AtfConsoleBridgeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/ReportingTestConsole.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/console/ReportingTestConsoleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiAcceptanceFixtureSupportTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiReportTestContext.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiResourceTestBase.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/ApiTestFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/junit/AtfExtentReportTestExtension.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/tests/support/setup/ApiScenarioSetupCatalog.java
+      - atf-reporting-tests/src/test/java/atf/reporting/api/timing/ReportTransportTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/contract/ReportArtifactContractChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/contract/ReportArtifactContractGroupsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/ReportArtifactIdentityTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/artifact/ReportArtifactInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetCompactorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/AssertionAuditRunComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/AssertionAuditStepComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/CrossTabReconcilerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ReportAuditChecksTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ReportAuditSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/RetryEvidenceValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ValidationResultConvergenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/audit/ValidationResultTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/browser/StaticHtmlScreenshotAdapter.java
+      - atf-reporting-tests/src/test/java/atf/reporting/browser/StaticHtmlScreenshotAdapterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/AtfReportConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ReportEnvironmentSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ReportingNumericConfigurationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ui/ReportUiEnvironmentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/contract/AtfReportStatusTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/diagnostic/ReportPhaseDiagnosticPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/diagnostic/ReportPhaseDiagnosticTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/DistributionProcesses.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportingDistributionProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportingLibraryDistributionIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportAssertionSummaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportFailureDescriptionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/diagnostic/ReportFailureDescriptionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ExtentReportAssetsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportEvidenceJsonFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportEvidenceMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/markup/ReportingPreviewBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/profile/ReportEvidenceProfileTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportEvidenceStyleContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportEvidenceTableTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportScreenshotPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/evidence/ReportTraceMetadataRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/architecture/ExtentReportContractCohesionArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/metadata/ExtentReportClassMetadataTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/publication/LargeReportPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentNodeLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportConstructionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportFailureProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportFinalizerBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportInteractionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportNavigationContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/session/ExtentReportSessionLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/extent/time/ReportingTimestampComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/gherkin/ReportGherkinSequenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingApiFixtureSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingComponentSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingIntegrationSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingUiAuditSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/AtfReportingUnitSuite.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/ReportingCoverageMatrixTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/contract/HtmlReportStaticContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportComponentContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportNavigationScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSemanticDocumentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSemanticSnapshotMapperTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportSessionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/HtmlReportViewsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/ReportRendererParityTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/html/script/HtmlReportScriptBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/lifecycle/ReportingScopeAtomicityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/lifecycle/ReportScopeAtomicityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/lifecycle/ScopeAtomicityFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AssertionPreviewBudgetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportAssetTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportHtmlVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/AtfReportMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportAssetCleanupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportCategoryMarkupTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/ExtentReportMarkupContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/markup/table/ReportTableViewportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportExecutionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportExecutionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportJsonBodyFormatterTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/model/ReportTagNormalizerTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportStagingWorkspaceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportDurationRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeVocabularyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/failure/ExtentReportFailureRuntimeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/performance/ReportRuntimePerformanceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/section/ExtentReportRuntimeNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/section/ExtentReportRuntimeOverviewComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/tests/ExtentReportRuntimeTestsComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/security/JsonEvidenceRedactionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/security/JsonEvidenceRedactorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/ApiOperationDescriptorContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfGherkinKeywordTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfReportSemanticSnapshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/ApiReportTestUrls.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/CoreReportPortsAdapter.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/CssContractSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/execution/UiTerminalExchangeFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/FailureNavigationFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/TerminalFailureFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/failurecorrelation/UiFailureCorrelationFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/MockApiReportContractFixtures.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/MockApiReportExecution.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/navigation/FailureLinkIdentity.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/navigation/FailureLinkIdentityTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/publication/CleanupPublicationFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/publication/LargeReportPublicationProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/ReportTestScreenshots.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/request/LiveClientHeaderProbe.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/request/ObservedRequestFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/TestReportPaths.java
+      - atf-reporting-tests/src/test/java/atf/reporting/test/AtfModuleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/test/AtfModuleTestCondition.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfFallbackThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportCategoryThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsLayoutCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportFailsThemeTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/AtfReportTestsWarningStatusCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportCssBuilderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportOverviewCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeResponsiveCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/css/AtfReportThemeScenarioCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfReportEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/evidence/AtfUiEvidenceCssTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportColorsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportCssSelectorsTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/theme/tokens/AtfReportThemeTokensTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/timing/ReportPhaseTimingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/category/CategoryFilterContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/ExtentSectionGherkinTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/ReportProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/plan/SectionAuditSpecPlanTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/result/SectionAuditResultTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/runtime/SectionAuditCheckExecutorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/runtime/SectionAuditCheckPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/CategoriesAndEvidenceSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/FailsSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/OverviewSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/ReportProjectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/audit/section/UiValidationSectionValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/ReportUiContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiCheckpointEvidenceProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportArtifactContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportContractSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiReportContractValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiEvidencePublishingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiEvidenceRenderingTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentReportUiScreenshotContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiCheckpointFailureTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiFailureContextTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiFailureReportSpecTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failure/UiSetupFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failurecontext/UiFailureContextFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failurecontext/UiFailureContextReportTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/failurecontext/UiTimeoutReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/model/ReportSectionModelTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/network/NetworkInspectorSummaryRoleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/network/ReportNetworkInspectorTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/preview/BoundedFailureEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/preview/ReportingPreviewConfigurationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/ReportEvidenceProfileIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiActionDetailsIsolationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/publication/UiFailurePublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/publication/UiPublicationFailureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/screenshot/UiScreenshotPolicyIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/support/ExtentReportUiEvidenceTestSupport.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/timing/UiPhaseExecutionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/timing/UiPhaseTimingLifecycleComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiAuditLifecycleTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiExtentReportSessionCompositionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiFallbackFailureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/validation/UiApiValidationContractComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/validation/UiApiValidationFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportAuditSetupTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportCompositionBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportDurationCompositionArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/ApiReportUiArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/DeclarativeUiTestArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/E2eSuiteBudgetArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/UiSelectorBoundaryArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/architecture/UiTestLayerArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/ComponentAssertionStepReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ApiReportRenderedEvidenceComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/CategoryOutcomeFlowAuditorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/OverviewScreenValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/OverviewSecondaryContractValidatorTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/ReportAuditInputsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/UiApiVerdictProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/audit/UiFailureCorrelationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/config/UiReportEnvironmentSnapshotFactoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/execution/TerminalApiExecutionReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/execution/UiTerminalExchangeReportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/TerminalFailureNavigationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/UiFailureContextComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/UiTimeoutReportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiExchangeParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiReportDurationArchitectureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ApiReportDurationProjectionPolicyTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/ApiReportDurationProjectionPolicy.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/duration/OverviewDurationProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/EvidenceDisclosureAriaComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ExtentReportDisclosureBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/network/NetworkCaptureEvidenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportApiViewportParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportBulkDisclosureComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/ReportPhaseAuditBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/retry/ApiRetryProjectionContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/table/TableViewportBrowserComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/EvidenceColumnSizingComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/EvidenceTableVisibilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/PublishedEvidenceTableComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/layout/ValidationTableLayoutComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupFallbackParityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/locators/ReportUiLocatorsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiScenarioManifest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiScenarioManifestTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/ApiSelectionMockPublisherComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/plan/UiReportAuditSpec.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/preview/LegacyPreviewBudgetComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/recovery/BackendRecoveryObservationReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/DomInspectorMigrationBoundaryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/ExtractionValidationConvergenceTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/architecture/SectionAuditArchitectureGuardTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/contract/SectionAuditRegistryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/section/contract/SectionSourceResolverTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportAuditInputsTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportingTestResourcesIdeLaunchTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/support/ReportingTestResourcesTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ComponentExecutionDiagnosticReportTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ReportPhaseTimingComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/verdict/QueryFailureReportComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/verdict/ReportingVerdictProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/configurable/CategoryCardinalityBrowserFixtureTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/ExtentReportingE2eSuite.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/FailureEvidenceFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/failure/UiFailureReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/navigation/ReportNavigationAggregationFlowTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/sanity/UiThenDisclosureSanityTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/section/SelectedApiTestsReportUiTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/e2e/uireport/StaticUiExtentReportContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportAuditSetup.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportExplorationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportSetupDeclarations.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiContractFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/ApiReportUiTestProfile.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/contract/AbstractApiReportUiContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/api/UiReportAuditFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiJsonEvidenceAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiReportContractValidation.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/api/ApiReportContractValidationTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/mock/MockReportContractAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/query/QueryFailureReportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditContext.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditInputs.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportAuditInputSource.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/ReportUiActionAdapters.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ApiReportDurationAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/CategoryFilterAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/CategoryOutcomeFlowAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ExistingReportStructureAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/FailsScreenValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/OverviewScreenValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/OverviewSecondaryContractValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/audit/screen/ReportStyleValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ApiReportEnvironmentSnapshotFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationContext.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoader.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/environment/UiReportEnvironmentSnapshotFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/output/UiReportSubdirectoryTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/ReportingTestResources.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiAuditSuiteConfiguration.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiConfiguration.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/UiConfigurationYamlReader.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/configurable/CategoryCardinalityFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/configurable/CategoryCardinalityReportFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/data/UiTestData.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/failure/UiFailureReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/diagnostic/ReportPhaseAuditProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/EvidenceDisclosureAriaProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ExtentReportDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/disclosure/ReportBulkDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationDomInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationProjectionAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/ApiReportDurationResponsiveInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/duration/OverviewDurationProjectionProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/execution/UiTerminalExchangeProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureDetailsDisplayInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureFlowInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/FailureTransportEvidenceInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failure/UiFailureReportInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurecontext/UiFailureContextProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurecontext/UiTimeoutReportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/TerminalFailureIndexProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/EvidenceColumnSizingProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableApiAggregateReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ScrollableTableViewportBrowserProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/layout/ValidationTableLayoutInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/parity/ApiExchangeParityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/preview/LegacyPreviewBudgetProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/projection/ApiReportStatusBadgeGeometryAuditor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/projection/ReportProjectionMatrixInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/NarrowEvidenceFailureFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/NarrowEvidenceReadabilityProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/ApiReportRenderedEvidenceProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiApiVerdictProjectionProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/reconciliation/UiFailureCorrelationProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/PublishedEvidenceTableFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/PublishedEvidenceTableMeasurements.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/PublishedEvidenceTableMutation.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/PublishedEvidenceTableOracle.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/PublishedEvidenceTableProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/viewport/ReportApiViewportProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/lifecycle/UiAuditFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ComponentDiagnosticLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/diagnostic/ReportPhaseAuditLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/disclosure/ReportBulkDisclosureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/disclosure/ReportDisclosureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/execution/TerminalExecutionLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/execution/UiTerminalExchangeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurecontext/ReportFailureContextLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurenavigation/FailureJourneyLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/failurenavigation/FailureNavigationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/network/ReportNetworkCaptureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/parity/ApiExchangeParityLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/preview/ReportPreviewLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/query/QueryReportLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/readability/ReportReadabilityLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportCategoryLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportEvidenceLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportFailureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportLocatorSupport.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportPageLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportTreeLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportUiLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/ReportUiValidationLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/table/PublishedEvidenceTableLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/table/TableViewportLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/terminal/TerminalFailureLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/timing/ReportPhaseTimingLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/locators/verdict/VerdictReportLocators.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ExistingReportUiFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ReportNavigationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/navigation/ThenDisclosureFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/performance/ReportRuntimePerformanceBrowserProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/sanity/UiThenDisclosureReportFixtures.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiJsonEvidenceExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/ApiReportStructureExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/CategoriesSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/EvidenceSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/FilterSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/OverviewSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/UiValidationSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/extract/VisualEvidenceSectionExtractor.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/fixtures/MissingApiSetupDeclaration.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/CategoriesSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/EvidenceSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/ExtentSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/FailsSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/OverviewSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/SectionAuditRegistry.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/TestsSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/module/UiValidationSectionAuditModule.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/publish/ExtentSectionAuditPublisher.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/publish/SectionAuditPublisher.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditDynamicEngine.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/runtime/SectionAuditPreconditions.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/section/source/ReportSourceResolver.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiComputedStyleColorEvidence.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractFixture.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportContractInputFactory.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportNavigationFlow.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportStyleValidator.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/browser/UiReportTabInspector.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/contract/UiReportInput.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/contract/UiReportInputResolver.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/uireport/UiReportContractDynamicEngine.java
+      - atf-reporting-tests/src/test/resources/atf-mock.yaml
+      - atf-reporting-tests/src/test/resources/atf-reporting-ui.yaml
+      - atf-reporting-tests/src/test/resources/atf/reporting/distribution/JarConsumer.java.txt
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.html
+      - atf-reporting-tests/src/test/resources/atf/reporting/fixtures/overview-duration.js
+      - atf-reporting-tests/src/test/resources/atf/reporting/inspection/duration-projections.js
+      - atf-test-auto-ex/pom.xml
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnership.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnershipTest.java
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — DOC-UI-GEOMETRY-62</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-UI-GEOMETRY-62
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-30
+    reason: Extinde prevenirea factuală selectivă la geometria UI și YAML-ul consumerilor, fără parser universal ori dependență către Reporting Tests. Compară implicitul generic cu modelul executabil și configurația livrată cu YAML-ul live; probele negative modifică numai documentul și păstrează source, linie, declared și observed în diagnostic. Extinde suita canonică, păstrează selecțiile de deployment deja livrate și preia exact path-ul suitei la baza curentă, fără controale eligibile duplicate. Nu relaxează niciun gate existent.
+    proof: mvn -B -pl atf-tests -am "-Dtest=DocumentedUiGeometryContractTest,DocumentedBuildContractTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContracts.java
+```
+
+</details>
+<details>
+<summary><strong>Control tehnic — AUTOEX-INVOICE-TOKEN-67</strong></summary>
+
+```yaml
+testChanges:
+  - id: AUTOEX-INVOICE-TOKEN-67
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-30
+    reason: Păstrează cele patru cazuri existente și adaugă negative pentru clauza monetară completă, inclusiv sufixe, fracții suplimentare și spații interne. Oracolul independent cere numai Invoice amount FAIL, actual fidel în model și în ambii adaptori; nominalele păstrează prefixul valutar, scala BigDecimal și punctuația propoziției. Testele noi refuză implementarea anterioară, folosesc citirea reală UTF-8 și aserțiuni auditate, fără relaxarea selecțiilor, replay sau modificarea Reporting.
+    proof: mvn -B -pl atf-test-auto-ex,atf-tests -am "-Dtest=AutoExInvoiceComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExInvoiceComponentTest.java
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-LEAN-REPORTING-DISTRIBUTION-69
+
+<details>
+<summary><strong>Control YAML — distribuție minimă cu integritate păstrată</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-LEAN-REPORTING-DISTRIBUTION-69
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-20
+    reason: Cerința explicită păstrează numai JAR și POM în lib și o singură proveniență la rădăcină. Catalogul native și amprenta intrărilor sunt incluse în proveniență; verificările de hash, POM embedded, CodeSource, dependențe și refuz al mutațiilor se păstrează. Două probe noi verifică distribuția minimă și catalogul lipsă chiar după recalcularea hash-ului; niciun expected, prag, timeout sau test nu este relaxat.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — CORE-REDACTION-LITERAL-66</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-REDACTION-LITERAL-66
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-30
+    reason: Păstrează cele cinci cazuri existente și adaugă măști literale cu dolar, referințe de grup și backslash pentru credențiale, PII, căi, JSON structural și fallback malformat. Oracolele verifică valoarea exactă și prefixele independente, fără quoteReplacement în expected; negativele refuză implementarea anterioară. Păstrează controalele pentru masca implicită, activare și opțiuni, fără renderer în testele unitare Core sau modificări Reporting.
+    proof: mvn -B -pl atf-core,atf-tests -am "-Dtest=RedactionStrategiesTest,CoreContractTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-core/src/test/java/atf/core/security/RedactionStrategiesTest.java
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-CONSUMER-GUIDE-78
+
+<details>
+<summary><strong>Control YAML — Core reconciliat și profil foundation explicit</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-CONSUMER-GUIDE-78
+    status: VERIFIED
+    base: b79f593c4049213c6595f0387b17a820e665ad21
+    expires: 2026-11-20
+    reason: Cerința explicită reconciliază Core și păstrează J2 fără Shop/AutoEx, pe Git-ul său existent. Profilul foundation este declarat în POM, cu 8 module și 9 numai pentru harness-ul TMP; profilul implicit journeys rămâne cu 10/11, iar producătorul cu 12. Sunt refuzate profilul necunoscut, override-ul sursei, un modul comun lipsă, directoarele și namespace-urile shadow. Guard-urile păstrează integral probele modulelor declarate; excluderile explicite sunt validate, iar mutanții de suite, scope și geometrie rămân activi prin fixture-uri independente în TMP. Masca literală și comparația FAIL înainte de preview au regresii la owner. Nu elimină teste și nu relaxează selecții, praguri, timeout-uri sau oracole.
+    proof: mvn -B -pl atf-core,atf-tests,atf-test-auto-ex,atf-test-practice-shop -am "-Dtest=RedactionStrategiesTest,CoreContractTest,WholeAtfGovernanceSuiteTest,AutoExInvoiceComponentTest,ShopConfigurationTest,ShopApiBodyRedactionReportTest" "-Datf.governance.testChanges.baseRef=b79f593c4049213c6595f0387b17a820e665ad21" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+```
+
+</details>
+
+
+## Control tehnic verificat — J1-CURRENT-BASE-RECONCILIATION-82
+
+<details>
+<summary><strong>Control YAML — review explicit pe baza curentă J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-CURRENT-BASE-RECONCILIATION-82
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-20
+    reason: Reconcilierea cerută revizuiește explicit diferența J1 față de HEAD-ul curent d93c17a, inclusiv incrementul local Core literal, distribuția J6 minimă și profilul foundation declarat pentru J2. Controalele istorice b79 rămân intacte. Cele patru strategii, toate negativele Core, hash/POM/CodeSource, excluderea strictă a aplicațiilor și fixture-urile de scope/geometrie sunt probate în TMP; niciun test, oracol, prag sau timeout nu este redus.
+    proof: mvn -B -pl atf-core,atf-tests -am "-Dtest=RedactionStrategiesTest,CoreContractTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=d93c17ad2c69f6cfe920281bd93e9fadbb29de32" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control tehnic — CORE-BOUNDARY-HARDENING-79</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-BOUNDARY-HARDENING-79
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Cerința explicită reconciliază măștile literale și diagnosticul quoted, MIME-ul, headerele efective și vocabularul HTTP independent de locale. Păstrează cazurile existente; negativele independente refuză sursa anterioară, comparația precede redacția și nicio cerere nu este repetată.
+    proof: mvn -B -pl atf-core,atf-mock,atf-validation,atf-debug-ui,atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,RedactionStrategiesTest,QuotedAuthorizationRedactionTest,MediaTypesTest,HttpClientRequestHeadersTest,AuthProfilesTest,ResponseContractRuleSetTest,MockMediaTypeContractTest,DebugUiServerTest" "-Datf.governance.testChanges.baseRef=d93c17ad2c69f6cfe920281bd93e9fadbb29de32" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-mock/src/test/java/atf/mock/MockMediaTypeContractTest.java
+      - atf-validation/src/test/java/atf/validation/contract/ResponseContractRuleSetTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control tehnic — DEBUG-URI-IMPLEMENTATION-81</strong></summary>
+
+```yaml
+testChanges:
+  - id: DEBUG-URI-IMPLEMENTATION-81
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Păstrează traversarea refuzată și adaugă identități distincte plus/spațiu/procent, GET și HEAD, target malformat și decodare unică. Fixture-ul nu mai scrie un outside.txt comun în TMP; timeout-ul bounded aparține numai socketului probei.
+    proof: mvn -B -pl atf-core,atf-mock,atf-validation,atf-debug-ui,atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,RedactionStrategiesTest,QuotedAuthorizationRedactionTest,MediaTypesTest,HttpClientRequestHeadersTest,AuthProfilesTest,ResponseContractRuleSetTest,MockMediaTypeContractTest,DebugUiServerTest" "-Datf.governance.testChanges.baseRef=d93c17ad2c69f6cfe920281bd93e9fadbb29de32" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-debug-ui/src/test/java/atf/debugui/DebugUiServerTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control tehnic — GOV-SOURCE-INVENTORY-80</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-SOURCE-INVENTORY-80
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Separă descoperirea POM de sursa Java declarată și reconciliază explicit oracolul care ascundea package-uri legale. Proba compilează patru surse, cere setul exact și patru încălcări detectate; output-ul modulului rămâne exclus, fără relaxarea pragurilor sau selecțiilor.
+    proof: mvn -B -pl atf-core,atf-mock,atf-validation,atf-debug-ui,atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,RedactionStrategiesTest,QuotedAuthorizationRedactionTest,MediaTypesTest,HttpClientRequestHeadersTest,AuthProfilesTest,ResponseContractRuleSetTest,MockMediaTypeContractTest,DebugUiServerTest" "-Datf.governance.testChanges.baseRef=d93c17ad2c69f6cfe920281bd93e9fadbb29de32" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control tehnic — AUTOEX-AUDIT-CREDENTIALS-85</strong></summary>
+
+```yaml
+testChanges:
+  - id: AUTOEX-AUDIT-CREDENTIALS-85
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Auditul raportului a identificat parole sintetice publicate de comparațiile formularului. Oracolul păstrează egalitatea integrală a map-ului original, cu layout/câmpuri nesensibile separat de rezultatul boolean complet. Nu relaxează transportul ori valoarea așteptată; negativele refuză mismatch, absență, gol neașteptat și casing incorect, cu mesaje fără credentiale.
+    proof: mvn -B -pl atf-test-auto-ex -am "-Dtest=AutoExApiContractComponentTest,AutoExApiContractReportPublisherComponentTest,AutoExInvoiceComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiContractComponentTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control tehnic — CORE-LIB-C1-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-LIB-C1-J1
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Publică Core parentless C1 cu sursa și testele native păstrate în pachetul bibliotecii Core; consumatorii verifică binarul real și păstrează probele negative, cataloagele și controalele de ownership.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-console/pom.xml
+      - atf-mock/pom.xml
+      - atf-test-auto-ex/pom.xml
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureOwnershipBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-ui/pom.xml
+      - atf-validation/pom.xml
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic — CORE-SOURCE-RETIREMENT-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-SOURCE-RETIREMENT-J1
+    status: VERIFIED
+    base: d93c17ad2c69f6cfe920281bd93e9fadbb29de32
+    expires: 2026-11-30
+    reason: Publică Core parentless C1 cu sursa și testele native păstrate în pachetul bibliotecii Core; consumatorii verifică binarul real și păstrează probele negative, cataloagele și controalele de ownership.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    allowDelete: true
+    paths:
+      - atf-core/pom.xml
+      - atf-core/src/test/java/atf/core/ApiTransportPolicyTest.java
+      - atf-core/src/test/java/atf/core/AtfDurationParserTest.java
+      - atf-core/src/test/java/atf/core/AuthenticationAndRetryTest.java
+      - atf-core/src/test/java/atf/core/config/AtfModuleConfigurationLoaderTest.java
+      - atf-core/src/test/java/atf/core/config/module
+      - atf-core/src/test/java/atf/core/ConfigurationContractTest.java
+      - atf-core/src/test/java/atf/core/CoreContractTest.java
+      - atf-core/src/test/java/atf/core/diagnostics/ThrowableDiagnosticsTest.java
+      - atf-core/src/test/java/atf/core/ExecutionResilienceTest.java
+      - atf-core/src/test/java/atf/core/files/AtfFileTreeTest.java
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceInventoryTest.java
+      - atf-core/src/test/java/atf/core/files/AtfJavaSourceReferencesTest.java
+      - atf-core/src/test/java/atf/core/files/AtfPathLocatorTest.java
+      - atf-core/src/test/java/atf/core/http/ApiBodyEvidenceTest.java
+      - atf-core/src/test/java/atf/core/http/ApiExecutorConsoleTelemetryTest.java
+      - atf-core/src/test/java/atf/core/http/ApiUrlBuilderTest.java
+      - atf-core/src/test/java/atf/core/http/auth/AuthProfilesTest.java
+      - atf-core/src/test/java/atf/core/http/diagnostics/ApiDiagnosticIsolationTest.java
+      - atf-core/src/test/java/atf/core/http/execution/ApiExecutionTimePolicyTest.java
+      - atf-core/src/test/java/atf/core/http/execution/ApiTerminalExecutionEvidenceTest.java
+      - atf-core/src/test/java/atf/core/http/JsonBodyPolicyTest.java
+      - atf-core/src/test/java/atf/core/http/protocol/ApiUrisTest.java
+      - atf-core/src/test/java/atf/core/http/protocol/HttpHeaderProfilesTest.java
+      - atf-core/src/test/java/atf/core/http/request/MediaTypesTest.java
+      - atf-core/src/test/java/atf/core/http/RetryAfterParserTest.java
+      - atf-core/src/test/java/atf/core/http/transport/ApiLiveTransportCatalogTest.java
+      - atf-core/src/test/java/atf/core/http/transport/HttpClientRequestHeadersTest.java
+      - atf-core/src/test/java/atf/core/lifecycle/ApiScenarioPhaseExecutorTest.java
+      - atf-core/src/test/java/atf/core/lifecycle/CleanupRegistryTest.java
+      - atf-core/src/test/java/atf/core/reporting/AtfConsoleEventInteropTest.java
+      - atf-core/src/test/java/atf/core/reporting/AtfDurationFormatterTest.java
+      - atf-core/src/test/java/atf/core/reporting/contract/AtfReportStatusTest.java
+      - atf-core/src/test/java/atf/core/ReportStatusAggregatorTest.java
+      - atf-core/src/test/java/atf/core/routing/ApiPathTemplateTest.java
+      - atf-core/src/test/java/atf/core/security/QuotedAuthorizationRedactionTest.java
+      - atf-core/src/test/java/atf/core/security/RedactionStrategiesTest.java
+      - atf-core/src/test/java/atf/core/sync/AtfPromotionGuardTest.java
+      - atf-core/src/test/java/atf/core/sync/AtfPromotionPreflightTest.java
+      - atf-core/src/test/java/atf/core/testing/api/ApiScenarioSelectionTest.java
+      - atf-core/src/test/java/atf/core/testing/http/RecordingApiTransportTest.java
+      - atf-core/src/test/java/atf/core/ui/AtfUiActionRecordTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic verificat — REPORT-J7-J1-ADOPTION</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J7-J1-ADOPTION
+    status: VERIFIED
+    base: ea386996d4fac01e2fd7191ff863e8b6604a0c7b
+    expires: 2026-11-30
+    reason: Adoptă Reporting J7 fizic pentru observații neutre și disclosure imbricat, fără module ori modificări de scenarii; păstrează Core C1 și verifică separat Shop și AutoEx.
+    proof: 'mvn "-Dtest=ShopConfigurationTest#yamlDefinesOwnedJourneyAndSyntheticFixtureInSourceResources,AutoExApiContractReportPublisherComponentTest#publisherForwardsTheAutoExContractAndDoesNotExposeFormCredentials" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic verificat — CONTRACTS-J1-96</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONTRACTS-J1-96
+    status: VERIFIED
+    base: 5da91113d35416c9fbe7e2008d30ea5f3673d6b4
+    expires: 2026-11-30
+    reason: Reconcilează Validation strict din candidatul J2 la owner/consumer, cu missing-null-document invalid distincte și subset de schemă refuzat explicit; adaugă toleranța numerică denumită în Kit, fără relaxarea verdicturilor ori a preview-ului 240. Sincronizează inventarul finit J7 cu testul standalone Observation deja publicat; păstrează egalitatea exactă și limita de coeziune.
+    proof: 'mvn -B -ntp -pl atf-validation,atf-tests -am "-Dtest=JsonPresenceContractTest,JsonSchemaContractTest,AuditedAssertionsTest,AtfTestLayerArchitectureTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/AuditedAssertionsTest.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — MIME-CORE-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: MIME-CORE-J1
+    status: VERIFIED
+    base: 5da91113d35416c9fbe7e2008d30ea5f3673d6b4
+    expires: 2026-11-30
+    reason: Adoptă clasificarea MIME prin Core la owner și consumeri; păstrează contains literal. Probele Core disting înainte/după dispatch la 10 ms, cu clock controlat, snapshot, anulare și cauza diagnosticului originale; fără schimbarea implementării Core, a Reporting, a modulelor ori a preview-ului 240.
+    proof: 'mvn -B -ntp -pl atf-validation,atf-tests -am "-Dtest=JsonMediaTypeContractTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-validation/src/test/java/atf/validation/media/JsonMediaTypeContractTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control verificat — MIME-LIVE-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: MIME-LIVE-J1
+    status: VERIFIED
+    base: f58973a5c96665d28ec7852fb3ebfd6ac651234b
+    expires: 2026-11-30
+    reason: Revalidează aceleași schimbări MIME și probe Core după commit-ul live concurent; sursele verificate sunt neschimbate. Păstrează controalele istorice la bazele originale, fără Reporting source sau teste generice noi.
+    proof: 'mvn -B -ntp -pl atf-validation,atf-tests -am "-Dtest=JsonMediaTypeContractTest,TestChangeGovernanceTest,Documentation*Test" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-validation/src/test/java/atf/validation/media/JsonMediaTypeContractTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control VERIFIED — adopția J8</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J8-J1-ADOPTION
+    status: VERIFIED
+    base: 5da91113d35416c9fbe7e2008d30ea5f3673d6b4
+    expires: 2026-11-30
+    reason: Adoptă perechea J8 fizică și reconciliază catalogul nativ finit cu Observation existent și noua probă ValidationDisclosure. Păstrează egalitatea exactă, Core C1, nouă module și toate probele consumerului.
+    proof: mvn -B -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,ShopConfigurationTest,AutoExApiContractReportPublisherComponentTest" "-Datf.governance.testChanges.baseRef=5da91113d35416c9fbe7e2008d30ea5f3673d6b4" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control verificat — Reporting J8 după reconcilierea live</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J8-LIVE-ATF-J1
+    status: VERIFIED
+    base: f58973a5c96665d28ec7852fb3ebfd6ac651234b
+    expires: 2026-11-30
+    reason: Revalidează schimbările J8 după commit-ul concurent al consumerului, păstrând controalele istorice la bazele originale. Catalogul finit include Observation și ValidationDisclosure, fără wildcard; fixture-ul J2 pregătește payload-ul înaintea deadline-ului neschimbat de 250 ms. Assertions, preview 240, modulele și pragurile de guvernanță sunt păstrate.
+    proof: mvn -B -pl atf-tests -am "-Dtest=TestChangeGovernanceTest,AtfTestLayerArchitectureTest,Documentation*Test" "-Datf.governance.testChanges.baseRef=f58973a5c96665d28ec7852fb3ebfd6ac651234b" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control verificat — KIT-BODY-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-BODY-J1
+    status: VERIFIED
+    base: b616d459f0e3a23a194199badbd728a7d0b6c910
+    expires: 2026-11-30
+    reason: Adaugă politica neutră opt-in TEST BODY, cu comparație structurală actual=0 la lipsa auditului; păstrează implicit ANY_PHASE, verdicturile FAIL/SKIP, cauza originală și preview 240. Nativele permanente sunt la owner Kit, fără Reporting ori ASR.
+    proof: 'mvn -B -ntp -pl atf-test-kit test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/TestBodyAssertionRequirementTest.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/TestBodyAssertionRequirementComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control VERIFIED — Core C2 și Reporting J9</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-C2-J9-ATF-J1
+    status: VERIFIED
+    base: b616d459f0e3a23a194199badbd728a7d0b6c910
+    expires: 2026-11-30
+    reason: Adoptă aceiași bytes Core C2 și Reporting J9, catalogul nativ finit și contractele Mock stricte, cu precizie numerică independentă și nominalele păstrate. Fără praguri relaxate sau surse shadow.
+    proof: mvn -B -pl atf-tests,atf-mock,atf-validation -am "-Dtest=WholeAtfGovernanceSuiteTest,MockNumericContractComponentTest,MockJsonFixtureComponentTest,MockJsonCatalogComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-mock/src/test/java/atf/mock/json/MockNumericContractComponentTest.java
+      - atf-mock/src/test/java/atf/mock/json/MockJsonFixtureComponentTest.java
+      - atf-mock/src/test/java/atf/mock/json/MockJsonCatalogComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control VERIFIED — Kit assertion requirement</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-REQUIREMENT-COHESION-ATF-J1
+    status: VERIFIED
+    base: b616d459f0e3a23a194199badbd728a7d0b6c910
+    expires: 2026-11-30
+    reason: Separă semantic regresiile assertion requirement prin API-ul public Kit, păstrând integral cele zece cazuri și fixture-urile negative controlate prin Launcher. Pragul opt nu este relaxat; numele claselor și selecțiile finite rămân stabile.
+    proof: mvn -B -pl atf-test-kit -am test
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/requirements/TestBodyAssertionRequirementTest.java
+      - atf-test-kit/src/test/java/atf/testkit/assertions/requirements/TestBodyAssertionRequirementComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — Reporting J10</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J10-ATF-J1
+    status: VERIFIED
+    base: db35dd515e644a8eb0b5e1a08ddee5c453dece25
+    expires: 2026-11-30
+    reason: Adoptă J10 și catalogul nativ finit, cu bridge binar deprecated verificat prin inventar exact și negative de creștere sau substituție. Limita opt și API-ul vechi rămân; Core C2 și domeniul consumerului sunt păstrate.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Reporting J12 — adoption control</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J12-ATF-J1
+    status: VERIFIED
+    base: f38618c41cc9fd567c15caf34f0b9a5dfb8bf1d6
+    expires: 2026-11-30
+    reason: Adoptă aceeași pereche de artefacte J12 verificată prin dovezile pachetului, fără schimbări ale oracolelor business ori ale Core C2.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — CORE-C3-ATF-J1</strong></summary>
+
+```yaml
+testChanges:
+  - id: CORE-C3-ATF-J1
+    status: VERIFIED
+    base: 14b9b79ba3b97c0916d285a4b14f9d0e4d8dafa6
+    expires: 2026-11-30
+    reason: Adoptă profilul explicit și corecțiile Core cerute, păstrând oracolele independente, nominalele și controalele negative; fără praguri relaxate sau surse shadow.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — Reporting J13</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J13-CATALOG-ATF-J1
+    status: VERIFIED
+    base: 14b9b79ba3b97c0916d285a4b14f9d0e4d8dafa6
+    expires: 2026-11-30
+    reason: Adaugă exclusiv noua probă nativă de integritate PNG în catalogul finit al bibliotecii; păstrează clasificarea separată, pragul opt și oracolele consumerului.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — adopție Reporting J16</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORTING-J15-BINARY-ADOPTION
+    status: VERIFIED
+    base: adc93ad42efdeca54539268cfcd5bac4f4dacd4a
+    expires: 2026-11-30
+    reason: Actualizează numai versiunea dependenței Reporting la candidatul J16 verificat pe JAR fizic; păstrează modulele, selecțiile, assertions și preview 240, cu sanity distinct al consumerului.
+    proof: mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+```
+
+Reporting J16 acceptance (historical execution record) păstrează scope-ul propriu și limitele live.
+
+</details>
+
+<details>
+<summary><strong>Control verificat — UI-FIRST-PAINT-144</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-FIRST-PAINT-144
+    status: VERIFIED
+    base: f2aaa41e1f0939b93ccdab509492f862c09d18cc
+    expires: 2026-11-30
+    reason: Separă pregătirea nativă limitată a fixture-ului de inputul măsurat, păstrează oracolele pentru evenimente de încredere și ținte blocate și demonstrează că încărcarea, atașarea și captura nu reînnoiesc niciodată deadline-ul de setup.
+    proof: mvn -B -pl atf-ui -am "-Dtest=PlaywrightPagePreparationTest,PlaywrightPagePreparationComponentTest,PlaywrightClickPostconditionComponentTest,ObservationBudgetComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+```
+
+Contractul UI din [README](../../atf-ui/README.md) și testele permanente păstrează
+oracolele independente pentru pixeli, evenimente native și deadline. Modificările
+fixture-urilor AutoEx păstrează controlul existent `AUTOEX-SEARCH-LIVE-BASE-143`
+la baza sa inițială; acest control acoperă doar traseele UI.
+
+</details>
+
+<details>
+<summary><strong>Control verificat — dovezi de captură cu context complet</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-SCREEN-CONTEXT-145
+    status: VERIFIED
+    base: f2aaa41e1f0939b93ccdab509492f862c09d18cc
+    expires: 2026-11-30
+    reason: Adaugă oracole independente pentru colțurile PNG și contextul înconjurător la 70/100 la sută; păstrează toate cazurile geometrice existente, valorile implicite de scalare, deadline-urile acțiunilor native și verificările înălțimii întregului document.
+    proof: 'mvn -B -pl atf-ui -am "-Dtest=PlaywrightPointerGeometryComponentTest#viewportCaptureRetainsEveryEdgeAndSurroundingPageContext+fullPageCaptureKeepsDocumentHeightInsteadOfCroppingToTheOutputViewport" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+```
+
+Contractul UI din [README](../../atf-ui/README.md) și testele sale păstrează
+pixelii cadrului PNG complet, scalarea configurată și acceptanța independentă în viewer.
+
+</details>
+
+<details>
+<summary><strong>Control verificat — REPORT-J20-ADOPTION-J1-20261104</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-J20-ADOPTION-J1-20261104
+    status: CLOSED
+    base: c22b8765fbd3828319778b51078aa1707312ef05
+    expires: 2026-11-30
+    reason: Adoptă perechea J20 verificată fără sursa sau harness-ul Reporting; păstrează scope-ul local și Core C3.
+    proof: mvn -B -pl atf-tests -am "-Dtest=ReportingHarnessOwnershipTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+```
+
+Acceptarea Reporting J20 (înregistrare istorică a execuției).
+
+</details>
+
+
+<details>
+<summary><strong>CONSOLE-MOCK-LIBRARIES-J1 — ownership-ul sursei și acceptanța binarului</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONSOLE-MOCK-LIBRARIES-J1
+    status: VERIFIED
+    base: 8b373eacf690c624d0d659141332f94cc4ec2e45
+    expires: 2026-11-30
+    reason: Centralizează implementarea și testele native identice pentru Console și Mock în pachetele bibliotecilor; păstrează oracole independente pentru sursă/JAR, CodeSource fizic, verificări negative de integritate și guvernanță specifică fiecărui consumer. Ștergerile native din consumer păstrează catalogul complet al pachetului și copiile de recuperare din TMP.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=PlatformLibraryContractTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    allowDelete: true
+    paths:
+      - atf-console/pom.xml
+      - atf-console/src/test/java/atf/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-console/src/test/java/atf/console/AtfConsoleReporterTest.java
+      - atf-console/src/test/java/atf/console/ConsoleLifecycleStateTest.java
+      - atf-console/src/test/java/atf/console/capture/AtfConsoleOutputCaptureTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleMessagePolicyTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleTestExtensionIntegrationTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfConsoleTestLifecycleTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfReportPathLifecycleIntegrationTest.java
+      - atf-console/src/test/java/atf/console/junit/AtfReportPathOptInTest.java
+      - atf-console/src/test/java/atf/console/junit/NestedConsoleContextIntegrationTest.java
+      - atf-debug-ui/pom.xml
+      - atf-mock/pom.xml
+      - atf-mock/src/test/java/atf/mock/AtfMockTransportTest.java
+      - atf-mock/src/test/java/atf/mock/MockMediaTypeContractTest.java
+      - atf-mock/src/test/java/atf/mock/MockRequestBodyModeTest.java
+      - atf-mock/src/test/java/atf/mock/MockRouteIdentityTest.java
+      - atf-mock/src/test/java/atf/mock/fixtures/MockTransportTestFixtures.java
+      - atf-mock/src/test/java/atf/mock/json/MockJsonCatalogComponentTest.java
+      - atf-mock/src/test/java/atf/mock/json/MockJsonFixtureComponentTest.java
+      - atf-mock/src/test/java/atf/mock/json/MockNumericContractComponentTest.java
+      - atf-test-auto-ex/pom.xml
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ConstantsOwnershipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - pom.xml
+```
+
+Verificarea pachetelor păstrează toate gate-urile native pentru sursă/JAR și rezultatele independente ale consumer-ilor, inclusiv constatările J1 încă nerezolvate pentru UI/layer. Controalele istorice își păstrează bazele originale.
+
+</details>
+
+
+<details>
+<summary><strong>LIBRARY-OWNERSHIP-README-J1 — documentație dedicată și owner comun</strong></summary>
+
+```yaml
+testChanges:
+  - id: LIBRARY-OWNERSHIP-README-J1
+    status: VERIFIED
+    base: e9666ad15583274f792614f1971428c5104b0428
+    expires: 2026-11-30
+    reason: Solicită exact patru perechi JAR/POM plate, plus README-ul dedicat și ownership-ul bibliotecilor asupra sursei și feedback-ului; păstrează identitatea fizică a binarului, oracole negative independente și acceptanța consumer-ilor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=PlatformLibraryContractTest,PlatformLibraryIntegrityTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+```
+
+Controalele negative resping README-ul absent, documentele suplimentare, un director în locul README-ului și atribuirea codului ori feedback-ului unui consumer. Bibliotecile distribuite își păstrează coordonatele și hash-urile.
+
+</details>
+
+
+<details>
+<summary><strong>Ghiduri ale bibliotecilor — index scurt și ghiduri per bibliotecă</strong></summary>
+
+```yaml
+testChanges:
+  - id: LIBRARY-USAGE-GUIDES-J1
+    status: VERIFIED
+    base: 1bc152136a12cc3919f4e76fe8361daa770c5def
+    expires: 2026-11-30
+    reason: Păstrează inventarul exact al binarelor plate și solicită doar indexul plus cele patru ghiduri de utilizare numite; păstrează verificări negative independente pentru lipsuri, directoare și fișiere suplimentare, CodeSource fizic și ownership-ul sursei/feedback-ului.
+    proof: 'mvn -B -ntp -Dtest=PlatformLibraryContractTest,PlatformLibraryIntegrityTest,LibraryDocumentationExampleTest,LibraryDocumentationInventoryTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/LibraryDocumentationInventoryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+```
+
+Exemplele sunt extrase din README-uri și verificate pe JAR-urile fizice. Schimbarea păstrează perechile publicate și oracolele existente.
+
+</details>
+
+<details>
+<summary><strong>Reporting — adopția perechii binare</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORTING-BINARY-ADOPTION-J1
+    status: VERIFIED
+    base: 5773a1567e14b570b17608b25058158bb2b1c114
+    expires: 2026-12-12
+    reason: Folosește JAR-ul Reporting curent și POM-ul corespunzător. Păstrează CodeSource-ul fizic și contractele publisher-ului.
+    proof: 'mvn -B -ntp -Dtest=TestChangeGovernanceTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest test'
+    paths:
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Controlul modificării — identitatea lansării consumerului</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-LAUNCH-IDENTITY-20261122
+    status: VERIFIED
+    base: 4189144639e87441339b7b6feefbd6de2f8545a8
+    expires: 2026-12-22
+    reason: Publică local identitatea imuabilă JUnit, verifică explicit lipsa datelor descoperite și guvernează proprietatea consumerului.
+    proof: mvn -B -ntp -pl atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=ShopLaunchMetadataComponentTest,AutoExLaunchMetadataComponentTest,ShopEvidenceProfileIsolationComponentTest,AutoExE2eReportPathComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=4189144639e87441339b7b6feefbd6de2f8545a8" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/reporting/AutoExLaunchMetadata.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/reporting/AutoExLaunchReportProbe.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Controlul modificării — planul real</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-LAUNCH-TESTPLAN-20261122
+    status: VERIFIED
+    base: a96c08ccdfb7ff56f4604d69898ab82b2d51b2b2
+    expires: 2026-12-22
+    reason: Consumă snapshot-ul neutru al planului și verifică selectorii, numerele și expandarea fără surse Kit paralele.
+    proof: mvn -B -ntp -pl atf-test-practice-shop,atf-test-auto-ex,atf-tests -am "-Dtest=ShopLaunchMetadataComponentTest,AutoExLaunchMetadataComponentTest,ShopEvidenceProfileIsolationComponentTest,AutoExE2eReportPathComponentTest,WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=a96c08ccdfb7ff56f4604d69898ab82b2d51b2b2" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/reporting/AutoExLaunchMetadata.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/reporting/AutoExLaunchReportProbe.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+```
+
+</details>
+
+<details>
+<summary><strong>Navigare către sursa canonică a bibliotecilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-LIBRARY-SOURCE-NOTE-20261122
+    status: VERIFIED
+    base: 446d81b6d1c1fd263115e6847ec68632b0bbdcb2
+    expires: 2026-12-22
+    reason: Permite exclusiv nota cerută către sursa canonică în ghidurile directe ale bibliotecilor, păstrând controale negative pentru alte proiecte, rute greșite, exemple delimitate și alte documente.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=446d81b6d1c1fd263115e6847ec68632b0bbdcb2" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Igiena indexului de feedback activ</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-FEEDBACK-INDEX-HYGIENE-20261122
+    status: VERIFIED
+    base: 199c4fcd2859ff5967250c82070045ab0c691887
+    expires: 2026-12-22
+    reason: Respinge jurnalele rezultatelor livrate din indexul activ, păstrând identificatorii datați ai lacunelor deschise, linkurile responsabililor și exemplele literale.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=199c4fcd2859ff5967250c82070045ab0c691887" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Prezentarea principală — diagrame complementare și responsabilitatea reală a dovezilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-ROOT-OVERVIEW-20261122
+    status: VERIFIED
+    base: df325b64b194e4810c95071d662f98f9d4ee459d
+    expires: 2026-12-22
+    reason: Aplică prezentarea aprofundată cerută explicit, păstrând scopul local și o pagină delimitată; protejează verificările deținute efectiv de aplicație prin probe pentru săgeți inversate, trasee inventate, perspective repetate și etichete localizate.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=df325b64b194e4810c95071d662f98f9d4ee459d" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Guvernanța diagramelor — fence-uri acceptate și exemple literale</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-README-DIAGRAM-FENCES-20261122
+    status: VERIFIED
+    base: 9276561131b16de54130b987189e54ebab6d37d5
+    expires: 2026-12-22
+    reason: Recunoaște ambele delimitări Mermaid și exemplele literale, păstrează relațiile etichetate și legendele adiacente și aliniază README-ul surselor de distribuție guvernat cu același contract vizual.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest" "-Datf.governance.testChanges.baseRef=9276561131b16de54130b987189e54ebab6d37d5" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+
+```
+
+</details>
+
+
+<details>
+<summary><strong>Orientare și tehnologii — controale ale schimbării</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-ROOT-SECTIONS-EN-20261129
+    status: VERIFIED
+    base: a267e8f6f75fc33a66c52a715a41a97fdfe5795a
+    expires: 2026-12-29
+    reason: Protejează orientarea vizibilă, blocul tehnologic închis, responsabilii selectați și controalele invalide/corectate, fără eliminarea sau relaxarea regresiilor existente.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=a267e8f6f75fc33a66c52a715a41a97fdfe5795a" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+  - id: J1-ROOT-SECTIONS-RO-20261129
+    status: VERIFIED
+    base: be821588d8c2358526b05eb03bb5709d9c8c3004
+    expires: 2026-12-29
+    reason: Protejează orientarea vizibilă, blocul tehnologic închis, responsabilii selectați și controalele invalide/corectate, fără eliminarea sau relaxarea regresiilor existente.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=RootReadmeGovernanceTest,SourceLanguageGovernanceTest" "-Datf.governance.testChanges.baseRef=be821588d8c2358526b05eb03bb5709d9c8c3004" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Reguli de lucru și proveniență — controalele schimbării</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-WORKSPACE-LAYOUT-EN-20261130
+    status: VERIFIED
+    base: d46e7f0b68011d574577a2093e95ce40a166b062
+    expires: 2026-12-30
+    reason: Mută regulile în documentația guvernată și proveniența lângă biblioteci; păstrează probele existente, actualizează cititorii și adaugă respingerea copiilor lipsă, mutate sau duplicate cu reparări reale.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=d46e7f0b68011d574577a2093e95ce40a166b062" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+  - id: J1-WORKSPACE-LAYOUT-RO-20261130
+    status: VERIFIED
+    base: a3cad08f31f6598e6d192d132440984d074d7995
+    expires: 2026-12-30
+    reason: Mută regulile în documentația guvernată și proveniența lângă biblioteci; păstrează probele existente, actualizează cititorii și adaugă respingerea copiilor lipsă, mutate sau duplicate cu reparări reale.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=DocumentationContextArtifactGovernanceTest,DocumentationTargetGovernanceTest,SourceLanguageGovernanceTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,ReportingGovernanceSurfaceTest,CoreGovernanceSurfaceTest" "-Datf.governance.testChanges.baseRef=a3cad08f31f6598e6d192d132440984d074d7995" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Configurația din config — controalele schimbării</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-CONFIG-LAYOUT-EN-20261130
+    status: VERIFIED
+    base: 4f55d135177902be7d5a8e445c48b6538f5c07fe
+    expires: 2026-12-30
+    reason: Adoptă binarele și configurația din config, păstrează bazele proiectului și limitele căilor; aliniază inventarul autonom finit cu ReportConfigurationLayoutTest din artefactul selectat și menține verificarea setului exact, fără ștergerea regresiilor.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=4f55d135177902be7d5a8e445c48b6538f5c07fe" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+  - id: J1-CONFIG-LAYOUT-RO-20261130
+    status: VERIFIED
+    base: fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9
+    expires: 2026-12-30
+    reason: Adoptă binarele și configurația din config, păstrează bazele proiectului și limitele căilor; aliniază inventarul autonom finit cu ReportConfigurationLayoutTest din artefactul selectat și menține verificarea setului exact, fără ștergerea regresiilor.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=fce9e1bfa25fb05cdc4cf2c59639e38e62fe57e9" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/console/ConsoleDefaultsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Organizare și lizibilitate — controale de schimbare</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-EN-20261201
+    status: VERIFIED
+    base: a55f1ce6b0b89f1b7447f439b39d002074455690
+    expires: 2026-12-31
+    allowDelete: true
+    reason: Extinde guvernanța cu separarea sintactică a metodelor, organizarea documentației și igiena feedback-ului; păstrează oracolele, corectează numai spațiile și mută două teste ale API-ului public în pachete semantice fără expunerea seam-urilor interne.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=a55f1ce6b0b89f1b7447f439b39d002074455690" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExObservedQueryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExCleanupBrowserFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExSearchResponseComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutAccessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/recovery/AutoExBackendRecoveryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExEvidenceProfileIsolationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/system/AutoExE2eOverviewNarrativeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessArtifactAudit.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/geometry/AutoExPointerGeometryFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExProductTransitionSite.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnership.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnershipTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacingTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-ui/src/test/java/atf/ui/config/geometry/UiViewportScaleTest.java
+      - atf-ui/src/test/java/atf/ui/config/recovery/UiRecoveryConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiObservedQueryFingerprintComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/delivery/UiNetworkDeliveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/ObservationBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightReadinessBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/evidence/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/lifecycle/UiListenerScopeComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryObserverLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryRecordingComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/UiRecoveryLoopTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/RecoveryBrowserFixture.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/UiBackendRecoveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityBrowser.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityFixture.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationPreviewRedactionTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
+  - id: J1-QUALITY-RO-20261201
+    status: VERIFIED
+    base: a7730a058e20bb3e27f1d2bc5820291adce2d2ff
+    expires: 2026-12-31
+    allowDelete: true
+    reason: Extinde guvernanța cu separarea sintactică a metodelor, organizarea documentației și igiena feedback-ului; păstrează oracolele, corectează numai spațiile și mută două teste ale API-ului public în pachete semantice fără expunerea seam-urilor interne.
+    proof: mvn -B -ntp -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=a7730a058e20bb3e27f1d2bc5820291adce2d2ff" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExApiReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/api/AutoExObservedQueryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/business/AutoExBusinessFaultComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExCartFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExAvailabilityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/navigation/AutoExCleanupBrowserFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExInvoiceDownloadComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/pages/AutoExSearchResponseComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutAccessComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExCheckoutUiGateComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseFlowComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/recovery/AutoExBackendRecoveryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentPhaseTimingComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExComponentReportScopeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExE2eReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExEvidenceProfileIsolationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExLaunchMetadataComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/AutoExReportPathComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/reporting/system/AutoExE2eOverviewNarrativeComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessArtifactAudit.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExExtentTestExtension.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/business/AutoExBusinessFault.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/geometry/AutoExPointerGeometryFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/identity/AutoExCustomerIdentityFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/invoice/AutoExInvoiceDownloadFixture.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/support/product/AutoExProductTransitionSite.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnership.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingHarnessOwnershipTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContractTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedUiGeometryContracts.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationContextArtifactGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacingTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-ui/src/test/java/atf/ui/config/geometry/UiViewportScaleTest.java
+      - atf-ui/src/test/java/atf/ui/config/recovery/UiRecoveryConfigurationTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/UiObservedQueryFingerprintComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/delivery/UiNetworkDeliveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/network/lifecycle/UiNetworkLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/ObservationBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightClickPostconditionComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightPagePreparationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightReadinessBudgetComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/PlaywrightUiSessionTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/download/PlaywrightDownloadComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/evidence/UiScreenValidationTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PlaywrightPointerGeometryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/geometry/PointerGeometryPreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/lifecycle/UiListenerScopeComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightPagePreparationComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryObserverLifecycleComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/recovery/UiRecoveryRecordingComponentTest.java
+      - atf-ui/src/test/java/atf/ui/playwright/selection/PlaywrightSelectContinuityComponentTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/UiRecoveryLoopTest.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/RecoveryBrowserFixture.java
+      - atf-ui/src/test/java/atf/ui/recovery/browser/UiBackendRecoveryComponentTest.java
+      - atf-ui/src/test/java/atf/ui/tests/support/download/UiDownloadPortFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/geometry/PointerGeometryFixture.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityBrowser.java
+      - atf-ui/src/test/java/atf/ui/tests/support/selection/SelectContinuityFixture.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationPreviewRedactionTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — admiterea obligatorie a surselor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SOURCE-SCOPE-ADMISSION-20261201
+    status: VERIFIED
+    base: 3c357c5566aef8620d7b262a6acc5c6e84250baa
+    expires: 2026-12-31
+    reason: Reject unknown project roots and empty mandatory source inventories; retain valid module launches, optional inventories and real invalid/repair controls without weakening existing oracles.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=3c357c5566aef8620d7b262a6acc5c6e84250baa" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Controale verificate — dovezi executate, calitate și ghidurile consumerilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-VERIFIED-NATIVE-EVIDENCE-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă autorizarea de calificarea executată; leagă arborele Git și diferența revizuită, identitatea controlului, selectorii nativi, rezultatele pozitive și de respingere și octeții originali ai rapoartelor, păstrând istoricul și verificările existente.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSelections.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidence.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-MAINTAINED-QUALITY-PROFILE-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Fixează analiza surselor și a bytecode-ului pentru fiecare modul local, păstrează rezultatele native originale, respinge intrările absente sau omise și încălcările responsabilităților compilate și menține controale reale invalide/corectate, fără transformarea totalurilor de avertismente în note.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-CONSUMER-DOCUMENTATION-OWNERS-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă orientarea concisă a modulelor de contractele detaliate; păstrează secțiunile și ancorele originale, verifică ghidurile deținute de module și respinge pierderea indexului sau depășirea grupurilor de opt intrări.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-PREPARED-BROWSER-EXECUTION-20261201
+    status: VERIFIED
+    evidenceSha256: 243e8995d08f1d72c31316d38e7d3a0a743c3938a8c085ec6ff9cc0015c857ea
+    base: 466b0317ccb51c45856677d22a7ef53b6d70b469
+    expires: 2026-12-31
+    reason: Separă pregătirea browserului de execuție, păstrează selecția Node a SDK-ului și bugetele existente și verifică refuzul nativ și raportarea Extent a achiziției eșuate, cu aserțiune expandabilă și cauza inițială.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=PlaywrightRuntimePreparationComponentTest,PlaywrightUiSessionTest,ShopE2eFailureReportComponentTest,AutoExRunLifecycleAdapterComponentTest,ShopApiAssertionsTest" "-Datf.governance.testChanges.baseRef=466b0317ccb51c45856677d22a7ef53b6d70b469" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightRuntimePreparationComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRunLifecycleAdapterComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Controale verificate — instantanee de validare și analiza izolării SDK</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-VALIDATION-SNAPSHOT-20261201
+    status: VERIFIED
+    evidenceSha256: 479bccc1a0599b2e19bc9e4b1607aeb73091eb6270fd8552cb471d74953d6c33
+    base: fbb2825ca4caf6c3603b0ca211811681f6e34694
+    expires: 2026-12-31
+    reason: Desprinde dovezile imutabile ale deciziei de starea colecției, păstrează constructorii compatibili și previzualizarea și verifică publicarea unică PASS/WARNING/FAIL, menținând verificările existente pentru cauză și închidere.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-validation,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=ValidationDecisionSnapshotTest,ValidationProtocolTest,ValidationOutcomePolicyTest,ShopE2eFailureReportComponentTest,AutoExRunLifecycleAdapterComponentTest" "-Datf.governance.testChanges.baseRef=fbb2825ca4caf6c3603b0ca211811681f6e34694" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-validation/src/test/java/atf/validation/evaluation/ValidationDecisionSnapshotTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+```
+
+```yaml
+testChanges:
+  - id: J1-SDK-ISOLATION-ANALYSIS-20261201
+    status: VERIFIED
+    evidenceSha256: 479bccc1a0599b2e19bc9e4b1607aeb73091eb6270fd8552cb471d74953d6c33
+    base: fbb2825ca4caf6c3603b0ca211811681f6e34694
+    expires: 2026-12-31
+    reason: Caracterizează întreruperea SDK-ului public printr-un fixture nativ deținut, verifică eliberarea procesului izolat și browserul pregătit și respinge dependențele de implementarea privată; păstrează deschisă anularea din producție până la calificarea izolării atomice și a graniței tipizate cu gazda.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,PlaywrightRuntimePreparationComponentTest,PlaywrightInitializationIsolationComponentTest" "-Datf.governance.testChanges.baseRef=fbb2825ca4caf6c3603b0ca211811681f6e34694" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-ui/src/test/java/atf/ui/playwright/preparation/PlaywrightInitializationIsolationComponentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — execuție UI izolată</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-PRODUCTION-UI-WORKER-20261201
+    status: VERIFIED
+    evidenceSha256: fcbe0637ff69c0ea2960e075d5e5920aec5ac8aca1164c5493556b80c43309f0
+    base: 52c52fe008addba660d380e940f9239117d9309b
+    expires: 2026-12-31
+    reason: Izolează atomic selecțiile UI complete, respinge disponibilitatea SDK întârziată înaintea publicării chiar fără interogarea gazdei, păstrează expirările tipizate și cauzele originale și califică anularea descendenților bazată pe disponibilitatea observată, cu bugetele de producție și browser neschimbate.
+    proof: mvn -o -B -ntp -pl atf-tests,atf-ui,atf-test-practice-shop,atf-test-auto-ex -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,UiWorkerProtocolTest,UiWorkerContainmentComponentTest,WindowsJobLifetimeComponentTest,ShopWorkerReportComponentTest,AutoExWorkerReportComponentTest" "-Datf.governance.testChanges.baseRef=52c52fe008addba660d380e940f9239117d9309b" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-test-auto-ex/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/RootReadmeSections.java
+      - atf-ui/pom.xml
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExIsolatedUiLauncher.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExUiWorkerMain.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/worker/AutoExWorkerReportComponentTest.java
+      - atf-ui/src/test/java/atf/ui/worker/UiWorkerContainmentComponentTest.java
+      - atf-ui/src/test/java/atf/ui/worker/UiWorkerProtocolTest.java
+      - atf-ui/src/test/java/atf/ui/worker/WorkerFixture.java
+      - atf-ui/src/test/java/atf/ui/worker/WorkerHostFixture.java
+      - atf-ui/src/test/java/atf/ui/worker/WindowsJobLifetimeComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — legende schematice ale diagramelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SCHEMATIC-LEGENDS-20261202
+    status: VERIFIED
+    evidenceSha256: c6463622c0932c02ab2d370b18aa3dd0bb5b3e8fddca0a6e7e49ca08ed863bb2
+    base: 3c8db2e253e15a73ffadc70630388775edcad146
+    expires: 2026-12-31
+    reason: Revizia explicită a documentației cere legende colapsate cu bullets schematice în întregul J1; întărește verificările de structură și densitate prin fixture-uri independente de respingere și reparare, păstrând semantica diagramelor și contractele deținute de surse.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=3c8db2e253e15a73ffadc70630388775edcad146" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
+```
+
+</details>
+
+<a id="baseline-governance-adoption"></a>
+
+## GOV-LIBRARY-ADOPTION-20261202 — guvernanță comună, verificare nativă
+
+Algoritmii portabili sunt furnizați de biblioteca comună; wrapper-ele, inventarele și regulile proiectului rămân locale. Verificarea păstrează controalele negative și identitățile native.
+
+<details>
+<summary><strong>Control verificat — baza Git și căile exacte</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-LIBRARY-ADOPTION-20261202
+    status: VERIFIED
+    evidenceSha256: 486b7a52f7d567c4b93b6c5d3933ee800438f112c382ee831095990207bec9dd
+    base: a60570cf02ecc81e196160ff09c44025f37e2bd5
+    expires: 2026-12-16
+    reason: Replace duplicated portable governance with shared algorithms while preserving native controls and local policies.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=GovernanceLibraryAdoptionTest,ArchitectureModuleBoundaryTest,AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,CoreGovernanceSurfaceTest,DocumentationStyleGovernanceTest,DocumentationProseGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationReadmeStructureGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDirectRelationshipGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationTargetGovernanceTest,DocumentedLibraryCatalogTest,CodeGovernanceSuiteCoverageTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/relationship/DocumentationDirectRelationshipGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalogTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedLibraryCatalog.java
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationDiagramGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationGovernanceSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationProseGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationStyleGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/legend/DiagramLegendRules.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLocalLinks.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/MarkdownAnchorIndex.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/structure/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - pom.xml
+```
+
+</details>
+
+<details>
+<summary><strong>Control verificat — excluderea Linguist pentru release</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-RELEASE-LINGUIST-GUARD-20261202
+    status: VERIFIED
+    evidenceSha256: c6736510d8431a2d1013e3595aef1567d6eb834709e4cf39ddbab43b858459fa
+    base: 653f9b0283decba39cda737d245d94f26ff8737c
+    expires: 2026-12-31
+    reason: Protejează excluderea Linguist cerută explicit pentru release prin verificarea nativă a atributelor Git, fixture-uri independente invalide și reparate și includerea obligatorie în suita completă; păstrează clasificarea surselor din afara release.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest" "-Datf.governance.testChanges.baseRef=653f9b0283decba39cda737d245d94f26ff8737c" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/release/ReleaseLinguistGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/CodeGovernanceSuiteCoverageTest.java
+```
+
+</details>
+
+<a id="j1-shared-governance-hardening-20261202"></a>
+<details>
+<summary><strong>Control verificat — întărirea guvernanței comune</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SHARED-GOVERNANCE-HARDENING-20261202
+    status: VERIFIED
+    evidenceSha256: a66ccf0ed3b6539b990fcf25aca97a8beeea0b277e79e515843277f269efb053
+    base: fd98123ff7133240b12e1c5ebdc12b3d06eaa90d
+    expires: 2026-12-16
+    reason: Partajează analiza surselor în lot și regulile dependențelor literale, păstrând controalele native și politica locală.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraph.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/JavaMethodSpacing.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/libraries/PublicationPairAcceptance.java
+```
+
+</details>
+
+<a id="j1-quality-governance-adoption-20261203"></a>
+<details>
+<summary><strong>Control verificat — decodarea rapoartelor native</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-QUALITY-GOVERNANCE-ADOPTION-20261203
+    status: VERIFIED
+    evidenceSha256: 6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c
+    base: e1acee33b674c85693f958ffcefa2c5bee9d6915
+    expires: 2026-12-17
+    reason: Deleagă XML-ul securizat, faptele rapoartelor native și hash-urile individuale către biblioteca comună. Păstrează regulile locale pentru proveniență, surse și bytecode, verdictele pozitive/de respingere, declarațiile native originale și lansarea portabilă din fișier Java.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/quality/QualityReportsGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceReports.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/TestChangeEvidenceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>
+
+
+<details>
+<summary><strong>Control verificat — guvernanța dovezilor de execuție</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-SELECTION-EVIDENCE-20261204
+    status: VERIFIED
+    evidenceSha256: 922ff88c7f4c00e31a76d6e5ed4c78681ba6565682ec6ee15dd6641b2dd4e9bc
+    base: dcc5388ae19264ac358114123522546c25754654
+    expires: 2026-12-31
+    reason: Asigură păstrarea contractului artefactelor native și a legăturii către colector în ghidul dovezilor.
+    proof: mvn -o -B -ntp -pl atf-tests -am "-Dtest=DocumentationTargetGovernanceTest,DocumentationLanguageGovernanceTest,DocumentationLinkGovernanceTest,DocumentationOrganizationGovernanceTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,PlatformLibraryContractTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest" "-Datf.governance.testChanges.baseRef=dcc5388ae19264ac358114123522546c25754654" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>
+
+## J1-PACKAGE-COHESION-20261209
+
+```yaml
+testChanges:
+  - id: J1-PACKAGE-COHESION-20261209-EN
+    status: VERIFIED
+    base: e88dca217fd6f9808d975b07a002b70d711eb4f4
+    expires: '2027-03-09'
+    reason: Aplică regula de coeziune a pachetelor din biblioteca Governance Rules și păstrează lista aprobată de clase Playwright.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    evidenceSha256: c67b38bed0bcb8020242fabd61561349d1935817197e8cc1f6aa80f3854e230d
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+  - id: J1-PACKAGE-COHESION-20261209-RO
+    status: VERIFIED
+    base: 79ded86cd60845855f27766f5ae7e40dc94152b5
+    expires: '2027-03-09'
+    reason: Aplică regula de coeziune a pachetelor din biblioteca Governance Rules și păstrează lista aprobată de clase Playwright.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    evidenceSha256: 60a990aca5aaacd85815e87129d0a21c1387f5a2f2209271d663b95ba767e02c
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java
+```

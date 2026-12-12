@@ -21,34 +21,9 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 <a id="publication-evidence"></a>
 ## Dovezile publicației
 
-| Domeniu | Dovadă actuală |
-|---|---|
-| Pereche selectată | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
-| Calificare nativă a producătorului | 198 teste; 0 eșecuri/erori/omise |
-| Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
+Testele locale folosesc profilul și oracolele originale cu perechea selectată. [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom)
 
-GOV-006 măsoară un profil neutru. Recipisa originală este accesibilă prin [sursa bibliotecii](README.md#shared-library-source), iar acceptanța acestui consumator este indicată mai sus.
-
-<details>
-<summary>GOV-006 — identitatea receiptului complet</summary>
-
-```text
-Library coordinate: atf.api:atf-governance-kit:1.0.0-g2
-Receipt SHA-256: 222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10ca
-```
-
-</details>
-
-<details>
-<summary>Identitate — hash-uri și sigiliul surselor</summary>
-
-```text
-JAR SHA-256: e23f5d10fa11ff5433957e9e23134d74bc89d13f01029069ad8608f00809039c
-POM SHA-256: 0acdb79db57a85a17c6d2d002702e1474973d76b344a6037155819ef3c862f9c
-Source seal: a1f7940959a8408d12b3642c5edc10c68046fe70c812abe67a2655650580bd64
-```
-
-</details>
+Înregistrarea de release păstrează calificarea producătorului, identitățile binarelor și confirmarea benchmarkului GOV-006. [Dovezile publicației](../release/test-evidence/governance-controls.md#governance-publication)
 
 ## Contract verificabil
 

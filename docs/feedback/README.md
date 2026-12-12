@@ -94,27 +94,11 @@ copierea unui director sau redenumirea unui artefact.
 
 ## Mentenanța guvernanței comune
 
-J1 păstrează politicile modulelor, identitățile native și protocolul original de dovezi ale execuției și consumă biblioteca comună selectată.
-
-- **Acceptanță:** g3 a trecut toate cele 274 de teste native în fiecare ediție, păstrând oracolele originale, fără eșecuri, erori sau teste omise.
-- **Dovezi:** poarta originală a refuzat un fișier de domeniu în checkout. Recorderul nemodificat a acceptat ambele arhive; identitățile rămân în [controlul verificat](../governance/ATF_Test_Changes_Baseline.md#j1-shared-governance-hardening-20261202). Rulările anterioare rămân diagnostice externe.
-- **Corecție:** oracolele consumatorului au expus un defect de identitate a fragmentelor de adnotări. g3 păstrează numele logice, compunerea imbricată și tratarea ciclurilor și refuză diferențele de nume/pachet. Regula privind relațiile documentației rămâne nemodificată.
-
-[Identitatea receiptului canonic GOV-006](../../lib/README.Governance.md#publication-evidence) descrie cohorta capturată de 626 de surse într-un profil neutru:
-
-- 25.949→7.056 secunde și task-uri de compilare 626→1; digesturile surselor, faptelor și constatărilor rămân stabile.
-- Cea mai mică cohortă de benchmark nu arată speedup; nu este promis un prag fix de performanță.
-- Suma vârfurilor măsurate ale pool-urilor heap crește aproximativ 2× pe cohortele mari; nu reprezintă RSS sau heap simultan activ.
+Biblioteca partajată furnizează verificările portabile. J1 stabilește politicile modulelor, selecțiile native și criteriile de acceptare. [Calificarea guvernanței](../../release/test-evidence/governance-controls.md#governance-qualification)
 
 ## Adopția mecanismelor comune de calitate
 
-Governance Kit G6 citește XML-ul și faptele rapoartelor native. J1 stabilește clasele compilate obligatorii, prospețimea, proveniența și verdictul fiecărei execuții.
-
-- Cele 274 teste din selecția nativă au trecut, cu zero erori sau omisiuni. Testele originale acoperă proprietățile duplicate, constatările fără fișier sursă asociat și inventarul SpotBugs cu clase lipsă, duplicate, străine sau reparate.
-- Aceeași sursă a refuzat scrierea dovezii în copia de lucru cu diagnosticul `TEST-PROOF-OUTPUT`. Înregistratorul a verificat XML-urile pozitive și negative și a legat arhiva de control.
-- Sursa executată a fost `023fc9b4146c6cc65bb63eccfa20ba0680929a07`. Arhiva SHA-256 este `6fb441241c297836f39ecd92bfd3d6e50c155c7b38f4fbf014ea95a009166a7c`.
-
-[Controlul verificat](../governance/ATF_Test_Changes_Baseline.md#j1-quality-governance-adoption-20261203) păstrează baza de revizie și selecția originală.
+Biblioteca citește rapoartele native. J1 verifică prezența claselor compilate, actualitatea rapoartelor, proveniența și verdictul execuției. Poarta locală cere XML-ul original și confirmarea păstrată a execuției. [Calificarea și dovezile păstrate](../../release/test-evidence/governance-controls.md#governance-qualification)
 
 <details>
 <summary><strong>Controlul publicării Governance Kit</strong></summary>
@@ -163,3 +147,34 @@ testChanges:
 ## J1-PACKAGE-COHESION-20261209
 
 Hotarul Playwright are deja nouă fișiere Java revizuite individual. Califică aceiași membri prin regula de pachete din biblioteca Governance Rules și aplică decizia comună și seturilor de surse de test. Testul nativ existent verifică adăugarea, substituția și repararea.
+
+<details>
+<summary><strong>Control de revizie pentru dovezile de release</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-RELEASE-CONTROLS-EN
+    status: ACTIVE
+    base: ee6b22c5b8067ca541aa522c50d2f54636f28541
+    expires: 2027-01-03
+    reason: Citește controalele istorice din registrul de release și păstrează eligibilitatea și refuzul duplicatelor.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=TestChangePolicyTest,TestChangeGovernanceTest,TestChangeEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+  - id: J1-RELEASE-CONTROLS-RO
+    status: ACTIVE
+    base: 9448707eac4f919ff284755fb98c06d5ed03eeb5
+    expires: 2027-01-03
+    reason: Citește controalele istorice din registrul de release și păstrează eligibilitatea și refuzul duplicatelor.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=TestChangePolicyTest,TestChangeGovernanceTest,TestChangeEvidenceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/evidence/EvidenceSnapshot.java
+```
+
+</details>

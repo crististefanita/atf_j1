@@ -4,6 +4,8 @@
 
 Păstrează distincte rezultatul execuției, dovezile publicate și inspecția randată. Folosește artefactul produs de invocarea selectată și verificările deținute de modulul respectiv.
 
+Păstrează criteriile de acceptare în ghidurile proiectului. Consemnează datele rulărilor, reviziile testate, amprentele și măsurătorile împreună cu dovezile execuției. [Indexul dovezilor de release](../../release/test-evidence/README.md)
+
 ## Dovezi după selecție
 
 | Selecție | Dovezi de inspectat | Ce stabilește |

@@ -394,13 +394,11 @@ Ambiguitățile prozei și afirmațiile neselectate păstrează review-ul manual
 |---|---|---|
 | Cerință funcțională | [feedback-ul ownerului](../docs/feedback/README.md) | lacună observabilă, responsabil, criteriu și dovadă lipsă |
 | Control tehnic activ | documentul feedback al ownerului din [`docs/feedback`](../docs/feedback/README.md) | numai intrări `ACTIVE` pentru diff-uri în lucru, alături de cerința pe care o autorizează |
-| Control tehnic verificat | [Registrul verificat](../docs/governance/ATF_Test_Changes_Baseline.md) | context business, roluri, lifecycle și intrări `VERIFIED` colapsate |
+| Control tehnic verificat | [Registrul de release](../release/test-evidence/governance-controls.md) | perimetrul revizuit și dovezile de execuție |
 | Comportament stabil | README-ul sau contractul ownerului | regula implementată și demonstrată |
 
-Parserul descoperă blocurile YAML în toate documentele Markdown din
-`docs/feedback` și în `docs/governance/ATF_Test_Changes_Baseline.md`. Procedura proiectului
-ține controalele `ACTIVE` lângă feedback-ul ownerului și controalele `VERIFIED`
-în baseline; nu este necesar un registru activ separat.
+Parserul citește controalele `ACTIVE` din feedback-ul responsabilului, iar pe cele
+verificate din registrul de release. [Fluxul de schimbare a testelor](../docs/governance/ATF_Test_Changes_Baseline.md)
 
 <details>
 <summary><strong>Schema controlului și efectul câmpurilor</strong></summary>

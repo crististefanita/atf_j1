@@ -30,7 +30,7 @@ public class TestChangePolicyTest {
         assertTrue(failure.getFirst().contains(PATH));
         assertTrue(failure.getFirst().contains(BASE));
         assertTrue(failure.getFirst().contains("relevant owner document in docs/feedback/**/*.md"));
-        assertTrue(failure.getFirst().contains("ATF_Test_Changes_Baseline.md"));
+        assertTrue(failure.getFirst().contains(FeedbackTestChangeRequests.RELEASE_REGISTER));
     }
 
     @Test
@@ -122,7 +122,8 @@ public class TestChangePolicyTest {
             throws Exception {
         Path feedback = Files.createDirectories(temp.resolve("docs/feedback"));
         Path active = feedback.resolve("ATF_Reporting_Feedback.md");
-        Path baseline = Files.createDirectories(feedback.resolveSibling("governance")).resolve("ATF_Test_Changes_Baseline.md");
+        Path baseline = temp.resolve(FeedbackTestChangeRequests.RELEASE_REGISTER);
+        Files.createDirectories(baseline.getParent());
         String verified = markdown(PATH).replace("CHECK-01", "VERIFIED-01")
                 .replace("status: ACTIVE", "status: VERIFIED");
         Files.writeString(active, markdown(PATH));
@@ -133,7 +134,7 @@ public class TestChangePolicyTest {
         var controls = FeedbackTestChangeRequests.read(feedback);
         assertEquals(Set.of("CHECK-01", "VERIFIED-01"), controls.stream()
                 .map(TestChangeRequest::id).collect(toSet()));
-        assertEquals(Set.of("feedback/ATF_Reporting_Feedback.md", "governance/ATF_Test_Changes_Baseline.md"),
+        assertEquals(Set.of("feedback/ATF_Reporting_Feedback.md", FeedbackTestChangeRequests.RELEASE_REGISTER),
                 controls.stream().map(TestChangeRequest::source)
                         .collect(toSet()));
         assertEquals(Set.of("ACTIVE", "VERIFIED"), controls.stream()
@@ -146,6 +147,17 @@ public class TestChangePolicyTest {
         Files.writeString(active, verified);
         IOException duplicate = assertThrows(IOException.class, () -> FeedbackTestChangeRequests.read(feedback));
         assertTrue(duplicate.getMessage().contains("TEST-CHANGE-ID: duplicate VERIFIED-01"));
+    }
+
+    @Test
+    void rejectsAnActiveControlInTheReleaseRegister(@TempDir Path temp) throws Exception {
+        Path feedback = Files.createDirectories(temp.resolve("docs/feedback"));
+        Path archived = temp.resolve(FeedbackTestChangeRequests.RELEASE_REGISTER);
+        Files.createDirectories(archived.getParent());
+        Files.writeString(archived, markdown(PATH));
+
+        var refusal = assertThrows(IOException.class, () -> FeedbackTestChangeRequests.read(feedback));
+        assertTrue(refusal.getMessage().contains("TEST-CHANGE-ARCHIVE"));
     }
 
     @Test

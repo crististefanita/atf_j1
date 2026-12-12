@@ -4,6 +4,8 @@
 
 Folosește **Download raw** pentru fișierul HTML și deschide-l local. În **Tests**, alege scenariul, deschide **TEST BODY** și urmărește reperul din tabel.
 
+Arhiva de guvernanță păstrează controalele revizuite pentru schimbarea testelor și confirmările lor de calificare. [Dovezile guvernanței](governance-controls.md#governance-qualification)
+
 ## Practice Shop
 
 | Raport HTML | De unde începi | Rezultat |

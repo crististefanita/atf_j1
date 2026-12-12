@@ -207,10 +207,8 @@ capturile de rulare nu se copiază în README-uri.
 ## Promovarea și redeschiderea contractului
 
 O regulă trece din feedback în acest document numai după ce codul live și proba
-potrivită o demonstrează. Feedback-ul păstrează gap-urile active și criteriul
-lor de închidere; controalele tehnice `VERIFIED` necesare baseline-ului stau în
-[`ATF_Test_Changes_Baseline.md`](../governance/ATF_Test_Changes_Baseline.md), nu în
-feedback-ul funcțional sau în backlog.
+potrivită o demonstrează. Feedback-ul urmărește problemele deschise și criteriile
+de închidere. Ghidul arată cum ajung controalele verificate în release. [Fluxul de schimbare a testelor](../governance/ATF_Test_Changes_Baseline.md#baseline-lifecycle)
 
 Dacă un artifact istoric contrazice acest contract, este marcat stale și nu
 redeschide singur un ToDo. Redeschiderea cere o abatere reproductibilă în codul
