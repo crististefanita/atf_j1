@@ -121,7 +121,7 @@
     ],
     "reportDirectory": "artifacts/reports/ui/auto-ex",
     "property": "-Datf.autoex.e2e.enabled=true",
-    "reviewedReceiptSha256": "5d84c293ca2c77d69d7343c9f3954fc4ee05f3bd2527d236ede4a949e4a0389b",
+    "reviewedReceiptSha256": "8fcc4dba6790cdd55b2cbf1ca80c380819e641fef80e60d983876fcb704cbaf8",
     "journey": {
       "nativeCase": "recalculatesAndRemovesCartProduct(AutoExE2eRun)",
       "scenario": "adding the same product recalculates the cart and removal empties it",

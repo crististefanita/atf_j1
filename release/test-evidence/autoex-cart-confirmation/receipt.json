@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "selection": "autoex-cart-confirmation",
-  "source": "9866dcb55df83a006196b5999739dafc79369e2f",
-  "runId": "d94b561f-09d2-4cb0-a312-8bb6f2653951",
+  "source": "308d45d3d7dcefd1027387ce4fcb1f80dfcb32d6",
+  "runId": "a85cd132-a002-4eb3-b77c-0348a447972d",
   "module": "atf-test-auto-ex",
   "selector": "atf.autoex.tests.e2e.AutoExCartUiApiE2eTest#recalculatesAndRemovesCartProduct",
   "scope": "UI+API",
@@ -11,16 +11,16 @@
   "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector 'atf.autoex.tests.e2e.AutoExCartUiApiE2eTest#recalculatesAndRemovesCartProduct' -Dossier ../evidence-run -ReportDirectory 'artifacts/reports/ui/auto-ex' -MavenProperties '-Datf.autoex.e2e.enabled=true'",
   "native": {
     "path": "junit.xml",
-    "originalSha256": "18597eee53b97960432261478ab9af8231034d1ab3dd92ef4de045c4e3c4f36d",
+    "originalSha256": "8aee3c970afd1c3df292f1938df7542eb3830199a3a56e4f5b85a4ac3befa7b4",
     "sha256": "126d145d878492d107237ae6b6c62012365a2a5673e8635aa571d8300cab1067",
     "cases": 1
   },
   "extent": [
     {
       "path": "extent-1.html",
-      "sha256": "d324c83f0b593cc73d1a2ff73f627458f6afa535f334e4d46b62db176023e805",
-      "screenshots": 7
+      "sha256": "b3e6f8f55eb63d3157b963f9db150df878158ce8d9dbc7db518bc7d67a8a9599",
+      "screenshots": 6
     }
   ],
-  "launchLogSha256": "cff76d9a2119e61d266f43f667fe47c79b4d030e4dd4b052f95d3461e36934fa"
+  "launchLogSha256": "77744889155e03ec57fcd7a3dbfebfea41d896bb1229ec3de9a7d1f59e2aee09"
 }
