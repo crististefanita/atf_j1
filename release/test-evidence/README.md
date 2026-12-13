@@ -29,6 +29,8 @@ Consultă dosarul pentru controalele originale ale căutării și dovezile lor. 
 
 [Incidentul coșului](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) rămâne în monitorizare.
 
+[Probele locale pentru coș](autoex-cart-local.md#local-cart-probes) verifică separat în CI lipsa răspunsului și lipsa confirmării.
+
 <details>
 <summary><strong>Fișierele rulărilor și reproducere</strong></summary>
 
