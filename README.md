@@ -40,7 +40,7 @@ The [root POM](pom.xml) declares five local modules. The table describes local o
 | API transport | [ATF Core](lib/atf-core-1.0.0-c6.pom) · `UrlConnectionTransport` | Executes live Shop/AutoEx requests; each application owns its API expectations. |
 | Configuration and data | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c6.pom) | Loads configuration and maps request, response and evidence data. |
 | Audited assertions | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Classifies tests, captures launch context and records component assertions. |
-| Report rendering | ExtentReports through [ATF Reporting](lib/atf-reporting-1.0.0-j27.pom) | Renders scenario evidence and auditable assertions in Extent HTML. |
+| Report rendering | ExtentReports through [ATF Reporting](lib/README.Reporting.md) | Renders scenario evidence and auditable assertions in Extent HTML. |
 | Report inspection | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Serves generated HTML read-only; scenario verdicts and rendered acceptance remain separate. |
 | Documentation | [Markdown · Mermaid](docs/practices/README_Atf_DocumentationBestPractices.md) | Maintains guides and architecture diagrams. |
 | Documentation maintenance | Node.js · [edition tools](atf-tests/tools/documentation-editions.mjs) | Runs standalone EN/RO parity checks and their [regression tests](atf-tests/tools/documentation-editions.test.mjs). |

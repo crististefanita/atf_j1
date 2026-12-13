@@ -12,6 +12,8 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 | Observed HTTP | `request.execution(ReportExecutionEvidence)`, with `ReportResponse` |
 | Screenshots | `UiExtentReportSession`; full PNG |
 
+The root POM selects the version and the [local manifest](library-provenance.json) binds its JAR and POM. The [producer dossier](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j32/README.md) records the source, native verdicts and J1 acceptance.
+
 ## Minimal example
 
 Individual run: `try (var run = open(output)) { publish(run, actual); }`. A suite keeps the run open and opens one scenario per invocation:
