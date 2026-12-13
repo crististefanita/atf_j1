@@ -10,7 +10,7 @@ Registrul arată constatările de mentenanță, cine le urmărește și ce dovez
 
 | Constatare | Stare | Prioritate / 100 | Următoarea verificare |
 |---|---|---:|---|
-| [Confirmarea coșului AutoEx](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | În monitorizare | 60 | Dacă reapare, compară răspunsul și confirmarea în aceeași adăugare în coș. |
+| [Confirmarea coșului AutoEx](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | În monitorizare | 60 | CI rulează local ambele cazuri lipsă. La recidivă în magazin, compară răspunsul și confirmarea în același pas al coșului. |
 | [Paritatea rapoartelor din IntelliJ](ATF_Reporting_Feedback.md#intellij-report-parity) | Amânată | 47 | Validează rapoartele Shop și AutoEx cu verificările existente în browser când IntelliJ este disponibil. |
 
 **Grila de prioritate.** Impact 40 + lacună rămasă 30 + fezabilitate 20 + documentație de completat 10.
@@ -33,6 +33,18 @@ Păstrează regula verificată în ghidul responsabil și dovada originală în 
 
 <details>
 <summary><strong>Controale active pentru modificarea testelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-AUTOEX-CART-LOCAL-CI
+    status: ACTIVE
+    base: 5845e70c0a9bc27e3d52dff383ca1a4b9f2a6eca
+    expires: 2027-01-03
+    reason: Permite selectarea separată a cazurilor de răspuns și confirmare lipsă și verifică verdictele din raport fără trafic extern.
+    proof: mvn -B -ntp -pl atf-test-auto-ex,atf-tests -am -Dtest=AutoExRuntimeBoundaryComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+```
 
 ```yaml
 testChanges:

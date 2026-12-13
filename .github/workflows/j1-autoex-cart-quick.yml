@@ -1,0 +1,105 @@
+name: ATF J1 AutoEx Cart Quick
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+    paths:
+      - '.github/workflows/j1-autoex-cart-quick.yml'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/atf.yaml'
+      - 'lib/*.jar'
+      - 'lib/*.pom'
+      - 'lib/library-provenance.json'
+      - 'atf-ui/pom.xml'
+      - 'atf-ui/src/main/**'
+      - 'atf-test-auto-ex/pom.xml'
+      - 'atf-test-auto-ex/src/**'
+      - 'atf-tests/tools/selection-evidence.ps1'
+      - 'atf-tests/tools/SelectionEvidenceMain.java'
+  push:
+    branches: [main, main_RO]
+    paths:
+      - '.github/workflows/j1-autoex-cart-quick.yml'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/atf.yaml'
+      - 'lib/*.jar'
+      - 'lib/*.pom'
+      - 'lib/library-provenance.json'
+      - 'atf-ui/pom.xml'
+      - 'atf-ui/src/main/**'
+      - 'atf-test-auto-ex/pom.xml'
+      - 'atf-test-auto-ex/src/**'
+      - 'atf-tests/tools/selection-evidence.ps1'
+      - 'atf-tests/tools/SelectionEvidenceMain.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: j1-autoex-cart-quick-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cart:
+    name: Cart · ${{ matrix.case }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: missing-response
+            method: missingCartResponseDoesNotReusePreviousAdd
+          - case: missing-confirmation
+            method: successfulCartResponseWithoutConfirmationFailsTheUiCheck
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Provision Chromium for the pinned Playwright driver
+        shell: pwsh
+        run: |
+          $classpathFile = Join-Path $env:RUNNER_TEMP 'j1-autoex-playwright-classpath.txt'
+          mvn -B -ntp -pl atf-ui -am validate
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          mvn -B -ntp -f atf-ui/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$classpathFile"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $classpath = (Get-Content -LiteralPath $classpathFile -Raw).Trim()
+          java -cp $classpath com.microsoft.playwright.CLI install chromium
+          exit $LASTEXITCODE
+      - name: Run and verify the isolated cart probe
+        shell: pwsh
+        env:
+          CART_METHOD: ${{ matrix.method }}
+        run: |
+          $dossier = Join-Path $env:RUNNER_TEMP 'j1-autoex-cart'
+          $selector = "atf.autoex.tests.component.lifecycle.AutoExRuntimeBoundaryComponentTest#$env:CART_METHOD"
+          $launch = @{
+            Module = 'atf-test-auto-ex'
+            Selector = $selector
+            Dossier = $dossier
+            ReportDirectory = 'atf-test-auto-ex/target/autoex-cart-local/ui'
+            MavenProperties = @('-Datf.test.reportDirectory=target/autoex-cart-local', '-Datf.autoex.e2e.enabled=false')
+          }
+          ./atf-tests/tools/selection-evidence.ps1 @launch
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $receipt = Get-Content -LiteralPath (Join-Path $dossier 'execution.properties') -Raw | ConvertFrom-StringData
+          if ($receipt.source -cne $env:GITHUB_SHA -or $receipt.selector -cne $selector) {
+            throw 'The verified dossier does not match the selected checkout and native case.'
+          }
+      - name: Retain the native test and Extent report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j1-autoex-cart-${{ matrix.case }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/j1-autoex-cart/
+          if-no-files-found: warn

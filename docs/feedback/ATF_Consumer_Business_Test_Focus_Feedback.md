@@ -11,7 +11,7 @@ Coșul de vizitator și parcursul de cumpărare folosesc aceeași verificare la 
 
 **În monitorizare · Prioritate 60/100** (impact 32 · lacună 12 · fezabilitate 16 · documentație de completat 0).
 
-Într-o rulare anterioară în magazinul public, așteptarea confirmării a expirat. Verificarea UI+API consemnează împreună cererea GET corespunzătoare și confirmarea vizibilă. Lipsa răspunsului sau a confirmării oprește pasul.
+Într-o rulare anterioară în magazinul public, așteptarea confirmării a expirat. Verificarea UI+API consemnează împreună cererea GET corespunzătoare și confirmarea vizibilă. Lipsa răspunsului sau a confirmării oprește pasul. Cele două probe locale din CI verifică aceste cazuri separat. [Dovezi locale](../../release/test-evidence/autoex-cart-local.md)
 
 | Dacă problema reapare | Dovadă |
 |---|---|
