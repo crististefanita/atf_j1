@@ -36,6 +36,19 @@ Păstrează regula verificată în ghidul responsabil și dovada originală în 
 
 ```yaml
 testChanges:
+  - id: J1-AUTOEX-CART-CONFIRMATION
+    status: ACTIVE
+    base: 458b1d14cdbcbfe1e557c0ac24e7cb2925c26646
+    expires: 2027-01-03
+    reason: Verifică dacă fiecare adăugare în coș își păstrează răspunsul și lipsa confirmării rămâne un eșec UI.
+    proof: mvn -B -ntp -pl atf-test-auto-ex,atf-tests -am -Dtest=AutoExRuntimeBoundaryComponentTest,AutoExPurchaseUiAdapterComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+```
+
+```yaml
+testChanges:
   - id: J1-TEST-MATRIX
     status: ACTIVE
     base: 5c87579ff6f260fe7edadfdbe2ab3614b199003e

@@ -135,7 +135,8 @@ class AutoExPurchaseUiAdapterComponentTest {
                             case "fill": events.add("fill:" + args[1]); return null;
                             case "click": events.add("add"); return null;
                             case "observesApiTraffic": return api;
-                            case "awaitCartExchange":
+                            case "observeCartExchange":
+                                ((Runnable) args[1]).run();
                                 events.add("await:" + args[0]);
                                 return new AutoExPurchaseSession.CartMutationObservation("1", status > 0,
                                         status, "fixture transport", status > 0 ? 17 : -1);

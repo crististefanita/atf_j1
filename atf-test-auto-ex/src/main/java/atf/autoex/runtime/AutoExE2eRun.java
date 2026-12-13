@@ -438,20 +438,24 @@ public final class AutoExE2eRun implements AutoExPurchaseSession {
         causalNetworkBaseline = browser.networkInspector().observationCursor();
     }
 
-    public AutoExPurchaseSession.CartMutationObservation awaitCartExchange(String productId) {
+    @Override
+    public CartMutationObservation observeCartExchange(String productId, Runnable addProduct) {
         if (!apiEnabled) throw new IllegalStateException("Cart exchange observation requires UI_API evidence");
         String route = AutoExRoutes.ADD_TO_CART.path() + productId;
-        var observed = browser.networkInspector().awaitAfter(networkCursor,
+        var inspector = browser.networkInspector();
+        int beforeAdd = inspector.observationCursor();
+        addProduct.run();
+        var observed = inspector.awaitAfter(beforeAdd,
                 observation -> isCartExchange(observation, route), null);
-        return observed.map(exchange -> new AutoExPurchaseSession.CartMutationObservation(
+        return observed.map(exchange -> new CartMutationObservation(
                         productId, true, exchange.status(), exchange.failureReason(), exchange.sequence()))
-                .orElseGet(() -> new AutoExPurchaseSession.CartMutationObservation(productId, false,
+                .orElseGet(() -> new CartMutationObservation(productId, false,
                         -1, "no settled matching GET XHR/FETCH within the bounded wait", -1));
     }
 
     /** Publishes transport and modal outcomes together under the click's causal checkpoint. */
     public void cartAddCheckpoint(AutoExTraceStep step,
-                                  AutoExPurchaseSession.CartMutationObservation mutation,
+                                  CartMutationObservation mutation,
                                   List<AtfAssertion> uiAssertions) {
         if (!apiEnabled) throw new IllegalStateException("Cart API checkpoint requires UI_API evidence");
         Objects.requireNonNull(step, "step");

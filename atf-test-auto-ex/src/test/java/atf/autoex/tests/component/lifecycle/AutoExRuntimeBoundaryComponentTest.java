@@ -117,14 +117,17 @@ class AutoExRuntimeBoundaryComponentTest {
             Throwable failure = null;
             try {
                 var inspector = browser.networkInspector();
-                assertTrue(inspector.capture(cartObservation(configuration, "10", GET.value(), XHR)).isPresent());
-                assertTrue(inspector.capture(cartObservation(configuration, "1", POST.value(), XHR)).isPresent());
-                assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), DOCUMENT)).isPresent());
-                assertFalse(run.awaitCartExchange("1").responseObserved());
-                var completed = inspector.capture(cartObservation(configuration, "1?quantity=2", GET.value(), XHR))
-                        .orElseThrow();
-                assertTrue(completed.url().endsWith("?redacted-query"));
-                var mutation = run.awaitCartExchange("1");
+                var missing = run.observeCartExchange("1", () -> {
+                    assertTrue(inspector.capture(cartObservation(configuration, "10", GET.value(), XHR)).isPresent());
+                    assertTrue(inspector.capture(cartObservation(configuration, "1", POST.value(), XHR)).isPresent());
+                    assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), DOCUMENT)).isPresent());
+                });
+                assertFalse(missing.responseObserved());
+                var mutation = run.observeCartExchange("1", () -> {
+                    var completed = inspector.capture(cartObservation(configuration, "1?quantity=2", GET.value(), XHR))
+                            .orElseThrow();
+                    assertTrue(completed.url().endsWith("?redacted-query"));
+                });
                 assertTrue(mutation.successfulResponse(), mutation.toString());
                 assertEquals(200, mutation.status());
             } catch (Exception | Error unexpected) {
@@ -198,19 +201,22 @@ class AutoExRuntimeBoundaryComponentTest {
                         new CartMutationCase("HTTP 201", 201, "", true),
                         new CartMutationCase("HTTP 503", 503, "", false),
                         new CartMutationCase("request failed", -1, "net::ERR_CONNECTION_RESET", false),
-                        new CartMutationCase("response missing", null, "", false));
+                        new CartMutationCase("response missing after a previous add", null, "", false),
+                        new CartMutationCase("HTTP 200 without confirmation", 200, "", false));
                 for (CartMutationCase testCase : cases) {
                     browser.page().setContent(cartMutationDom(testCase.successful()));
                     var product = new ProductPage(run);
-                    product.addQuantityToCart(1);
-                    captureCartNeighbors(browser, configuration);
-                    if (testCase.status() != null) {
-                        var kind = testCase.status() < 0 ? FETCH : XHR;
-                        browser.networkInspector().capture(cartObservation(configuration, "1", GET.value(), kind,
-                                testCase.status(), testCase.reason()));
-                    }
-
-                    var mutation = run.awaitCartExchange("1");
+                    // This earlier success for the same product cannot satisfy the next add.
+                    browser.networkInspector().capture(cartObservation(configuration, "1", GET.value(), XHR, 200, ""));
+                    var mutation = run.observeCartExchange("1", () -> {
+                        product.addQuantityToCart(1);
+                        captureCartNeighbors(browser, configuration);
+                        if (testCase.status() != null) {
+                            var kind = testCase.status() < 0 ? FETCH : XHR;
+                            browser.networkInspector().capture(cartObservation(configuration, "1", GET.value(), kind,
+                                    testCase.status(), testCase.reason()));
+                        }
+                    });
                     if (testCase.status() == null) {
                         assertFalse(mutation.responseObserved(), testCase.name());
                     } else {
@@ -250,7 +256,10 @@ class AutoExRuntimeBoundaryComponentTest {
         assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "UI validation", "pass-bg");
         assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "API validation", "fail-bg");
         assertCheckpointStatus(html, "AND cart add correlation — request failed", null, "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — response missing", null, "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — response missing after a previous add", null, "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", null, "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", "UI validation", "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", "API validation", "pass-bg");
     }
 
     private static void assertCheckpointStatus(String html, String checkpoint, String validation,
