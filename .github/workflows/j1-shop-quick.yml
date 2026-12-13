@@ -57,7 +57,7 @@ jobs:
       - name: Verify the Shop fixture listener lifecycle
         shell: pwsh
         run: |
-          mvn -B -ntp -pl atf-test-practice-shop -am -Dtest=ShopBillingLookupSiteLifecycleComponentTest -Dsurefire.failIfNoSpecifiedTests=false test
+          mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBillingLookupSiteLifecycleComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
           exit $LASTEXITCODE
       - name: Run and verify the Shop API report component
         shell: pwsh
