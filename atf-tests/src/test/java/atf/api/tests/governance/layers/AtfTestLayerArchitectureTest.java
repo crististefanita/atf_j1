@@ -1,10 +1,12 @@
 package atf.api.tests.governance.layers;
 
 import atf.api.tests.governance.distribution.ReportingGovernanceSurface;
+import atf.api.tests.governance.documentation.links.MarkdownAnchorIndex;
 
 import atf.testkit.AtfIntegrationTest;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.layers.JavaLayerRules;
+import atf.governance.maven.MavenProject;
 import atf.api.tests.governance.AtfGovernanceTestSupport;
 
 import org.junit.jupiter.api.Test;
@@ -17,6 +19,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,6 +34,11 @@ public class AtfTestLayerArchitectureTest {
     static final JavaLayerRules.ExecutionProfile EXECUTION = new JavaLayerRules.ExecutionProfile(
             Set.of("Suite", "SelectPackages"), Set.of("Test", "ParameterizedTest", "TestFactory", "TestTemplate", "RepeatedTest"), "Nested");
     private static final String STANDALONE_REPORTING_LAYER = "standalone-independent";
+    private static final String MATRIX_ANCHOR = "<a id=\"detailed-module--test-level-matrix\"></a>";
+    private static final Pattern MATRIX_MODULE =
+            Pattern.compile("\\[`([^`]+)`]\\(\\.\\./\\.\\./([^/]+)/README\\.md\\)");
+    private static final List<String> MATRIX_COLUMNS =
+            List.of("@AtfUnitTest", "@AtfComponentTest", "@AtfIntegrationTest", "@AtfE2eTest");
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
@@ -181,6 +189,50 @@ public class AtfTestLayerArchitectureTest {
         }
         assertTrue(matrix.values().stream().allMatch(layers -> !layers.isEmpty()),
                 () -> "matrix contains an empty module layer: " + matrix);
+
+        var modules = MavenProject.read(projectRoot.resolve("pom.xml")).modules();
+        var nonReactor = new TreeSet<>(matrix.keySet());
+        nonReactor.removeAll(modules);
+        if (reporting.source()) nonReactor.remove("atf-reporting");
+        assertTrue(nonReactor.isEmpty(), () -> "Test matrix contains an unexpected owner: " + nonReactor);
+
+        Map<String, Set<String>> reactor = new TreeMap<>();
+        modules.forEach(module -> reactor.put(module, matrix.getOrDefault(module, Set.of())));
+        assertEquals(reactor, documentedLevels(projectRoot.resolve("docs/testing/ATF_TestingGuide.md")),
+                "The testing guide must match executable layer declarations in the Maven reactor");
+    }
+
+    private static Map<String, Set<String>> documentedLevels(Path guide) throws Exception {
+        var lines = MarkdownAnchorIndex.withoutFences(Files.readAllLines(guide));
+        int anchor = lines.indexOf(MATRIX_ANCHOR);
+        assertTrue(anchor >= 0 && anchor == lines.lastIndexOf(MATRIX_ANCHOR)
+                        && anchor + 1 < lines.size() && lines.get(anchor + 1).startsWith("## "),
+                "Declare the testing matrix anchor once, immediately before its section heading");
+
+        var table = lines.stream().skip(anchor + 2L)
+                .takeWhile(line -> !line.startsWith("## "))
+                .dropWhile(line -> !line.startsWith("|"))
+                .takeWhile(line -> line.startsWith("|")).toList();
+        assertTrue(table.size() > 2, "The testing matrix section must contain module rows");
+
+        Map<String, Set<String>> documented = new TreeMap<>();
+        for (String row : table.subList(2, table.size())) {
+            var cells = row.split("(?<!\\\\)\\|", -1);
+            assertEquals(8, cells.length, "Document all four levels and the proof boundary: " + row);
+            var module = MATRIX_MODULE.matcher(cells[1].strip());
+            assertTrue(module.matches(), "Each module row must link its README: " + row);
+            assertEquals(module.group(1), module.group(2), "The README must belong to the named module");
+            assertFalse(cells[6].isBlank(), "Describe the observable verification boundary: " + row);
+            Set<String> levels = new TreeSet<>();
+            for (int column = 0; column < MATRIX_COLUMNS.size(); column++) {
+                String marker = cells[column + 2].strip();
+                assertTrue(Set.of("✅", "—").contains(marker), "Use explicit coverage markers: " + row);
+                if (marker.equals("✅")) levels.add(MATRIX_COLUMNS.get(column));
+            }
+            assertFalse(documented.containsKey(module.group(1)), "Duplicate module row: " + module.group(1));
+            documented.put(module.group(1), levels);
+        }
+        return documented;
     }
 
     public static boolean isConcreteExecutable(String source) {

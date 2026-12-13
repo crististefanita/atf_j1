@@ -34,7 +34,7 @@ Cele două module ale aplicațiilor păstrează Test Kit în scopul de test. Dep
 | Bibliotecă | Coordonată selectată | Utilizare în J1 |
 |---|---|---|
 | Core | atf.api:atf-core:1.0.0-c6 | Contracte API pentru cereri, răspunsuri, execuție și configurare |
-| Reporting | atf.api:atf-reporting:1.0.0-j27 | Modelul Extent și publicarea rapoartelor HTML consumate de testele locale |
+| Reporting | [`atf.api:atf-reporting`](../../lib/README.Reporting.md) | Modelul Extent și publicarea rapoartelor HTML consumate de testele locale |
 | Console | atf.api:atf-console:1.0.0-c3 | Ieșire diagnostică structurată |
 | Mock | atf.api:atf-mock:1.0.0-m3 | Transport fals determinist în guvernanță și scenarii de test |
 | Test Kit | atf.api:atf-test-kit:1.0.0-k6 | Adnotări pentru teste, resolvere, suport și guvernanța limbii sursei |

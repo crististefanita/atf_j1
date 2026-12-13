@@ -30,7 +30,8 @@ sau versiuni ulterioare. Diagnosticul pornește de la versiunea
 API-ul folosit poate fi inspectat din binar:
 
 ```powershell
-javap -classpath lib/atf-reporting-1.0.0-j27.jar 'atf.reporting.contract.AtfReportPorts$Session'
+$version = ([xml](Get-Content -Raw pom.xml)).project.properties.'atf.reporting.version'
+javap -classpath "lib/atf-reporting-$version.jar" 'atf.reporting.contract.AtfReportPorts$Session'
 ```
 
 Exemplul folosește versiunea inclusă; după upgrade folosește coordonata

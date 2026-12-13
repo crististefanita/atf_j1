@@ -26,13 +26,25 @@ Registrul arată constatările de mentenanță, cine le urmărește și ce dovez
 | Identitatea bibliotecilor și acceptanța locală | [Catalogul bibliotecilor](../../lib/README.md) și testele modulelor |
 | Raportare și dovezi de execuție | [Ghidul testării](../execution/ATF_Testing_Guide.md) |
 | Capturi de ecran complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
-| Documentația și edițiile de limbă | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
+| Documentație, ediții lingvistice și matricea de testare | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
 | Decizii despre modificarea testelor și dovezi verificate | [Regulile de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
 
 Păstrează regula verificată în ghidul responsabil și dovada originală în [dosarul de dovezi din release](../../release/test-evidence/README.md).
 
 <details>
 <summary><strong>Controale active pentru modificarea testelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-TEST-MATRIX
+    status: ACTIVE
+    base: 5c87579ff6f260fe7edadfdbe2ab3614b199003e
+    expires: 2027-01-03
+    reason: Refuză diferențele dintre matricea publicată și declarațiile executabile ale reactorului.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
 
 ```yaml
 testChanges:

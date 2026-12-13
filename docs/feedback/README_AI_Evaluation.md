@@ -46,8 +46,8 @@ frumos nu ridică scorul implementării. Modificarea testelor de guvernanță ur
 
 | ID | Lacună | Prioritate | Dovadă necesară |
 |---|---|---:|---|
-| `AI-WORKFLOW-01` | lipsește o propunere de schimbare delimitată pentru agent | P1 | propunere validă/invalidă și diagnostice |
-| `AI-WORKFLOW-02` | predarea nu poate fi citită de mașină | P1 | predare completă cu diff/gates/evidence |
+| `AI-WORKFLOW-01` | lipsește o propunere de schimbare delimitată pentru agent | P1 | O propunere validă fixează baza acceptată și candidatul. O bază depășită este refuzată. |
+| `AI-WORKFLOW-02` | predarea nu poate fi citită de mașină | P1 | Predarea leagă arborele testat, versiunea regulii, verdictele verificărilor și dovezile. Un candidat schimbat cere o verificare nouă. |
 | `AI-WORKFLOW-03` | lipsește validarea responsabilului/stratului/planului de probe pentru propunerea agentică | P1 | teste de guvernanță fail-closed, distincte de inventarul general al modulelor |
 | `AI-WORKFLOW-04` | agentul nu are feedback compilat standard | P1 | feedback cu regula, faptul, remedierea și următoarea probă |
 | `AI-WORKFLOW-05` | impactul documentar al agent-delta nu are un control executabil | P2 | probă de derivă documentară |

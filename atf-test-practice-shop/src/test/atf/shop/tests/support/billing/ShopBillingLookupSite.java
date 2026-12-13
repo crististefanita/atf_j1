@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 
 /** Controlled application debounce, HTTP completion and form application, with a native-fill race injection. */
 public final class ShopBillingLookupSite implements AutoCloseable {
@@ -20,11 +21,10 @@ public final class ShopBillingLookupSite implements AutoCloseable {
     private final Page actual;
     private final Page port;
     private final URI origin;
+    private final Consumer<ConsoleMessage> inputObserver = this::recordInput;
 
     public ShopBillingLookupSite(Page page, String mode) throws Exception {
         actual = page;
-        page.onConsoleMessage(message -> { if(message.text().startsWith("billing-input:"))
-            inputEvents.computeIfAbsent(message.text().substring(14),ignored -> new AtomicInteger()).incrementAndGet(); });
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         origin = URI.create("http://127.0.0.1:" + server.getAddress().getPort());
         server.setExecutor(executor);
@@ -53,7 +53,6 @@ public final class ShopBillingLookupSite implements AutoCloseable {
                 exchange.sendResponseHeaders(status, bytes.length); exchange.getResponseBody().write(bytes);
             } catch (java.io.IOException closedAfterDeadline) { /* a negative case can close before the controlled response */ }
         });
-        server.start();
         port = (Page) Proxy.newProxyInstance(Page.class.getClassLoader(), new Class<?>[]{Page.class}, (proxy, method, args) -> {
             Object result = invoke(method, actual, args);
             if (!mode.equals("race") || !method.getName().equals("locator") || !args[0].toString().equals("input[data-test='state']")) return result;
@@ -63,6 +62,25 @@ public final class ShopBillingLookupSite implements AutoCloseable {
                 return invoke(operation, target, values);
             });
         });
+        try {
+            actual.onConsoleMessage(inputObserver);
+            server.start();
+        } catch (RuntimeException | Error initializationFailure) {
+            try {
+                close();
+            } catch (RuntimeException | Error cleanupFailure) {
+                initializationFailure.addSuppressed(cleanupFailure);
+            }
+            throw initializationFailure;
+        }
+    }
+
+    private void recordInput(ConsoleMessage message) {
+        String text = message.text();
+        String prefix = "billing-input:";
+        if (text.startsWith(prefix)) {
+            inputEvents.computeIfAbsent(text.substring(prefix.length()), ignored -> new AtomicInteger()).incrementAndGet();
+        }
     }
 
     private static Object invoke(Method method, Object target, Object[] arguments) throws Throwable {
@@ -87,5 +105,16 @@ public final class ShopBillingLookupSite implements AutoCloseable {
 
     public List<String> address() { return List.of(actual.locator("#street").inputValue(), actual.locator("#city").inputValue(), state()); }
 
-    @Override public void close() { server.stop(0); executor.shutdownNow(); }
+    @Override
+    public void close() {
+        try {
+            actual.offConsoleMessage(inputObserver);
+        } finally {
+            try {
+                server.stop(0);
+            } finally {
+                executor.shutdownNow();
+            }
+        }
+    }
 }

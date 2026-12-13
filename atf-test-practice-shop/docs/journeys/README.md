@@ -341,6 +341,8 @@ Observația folosește [scope-ul UI](../../../atf-ui/README.md#scope-ul-listener
 `inputsApplied`, separat de pornirea browserului și navigarea fixture-ului, și
 păstrează stabilizarea cu succes în bugetul configurat de 1,1 secunde.
 
+Un [test separat al fixture-ului](../../src/test/atf/shop/tests/support/billing/ShopBillingLookupSiteLifecycleComponentTest.java) folosește o pagină simulată și verifică dacă închiderea fixture-ului elimină o singură dată listenerul înregistrat.
+
 ### Sincronizarea input-urilor
 
 ```mermaid

@@ -4,6 +4,7 @@
 
 Folosește matricea pentru a localiza acoperirea executabilă, apoi consultă ghidul modulului pentru comenzi și precondiții. [Strategia de testare](README.md) stabilește cum alegi dovada necesară.
 
+<a id="detailed-module--test-level-matrix"></a>
 ## Matrice detaliată modul × nivel de testare
 
 Bifa arată că sursele de test executabile din modulul Maven declară nivelul. Linia indică absența unei declarații la acel nivel. [POM-ul reactorului](../../pom.xml) stabilește lista modulelor.
@@ -16,7 +17,7 @@ Bifa arată că sursele de test executabile din modulul Maven declară nivelul. 
 | [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | Componente de consumator, API direct și parcursuri în browser pentru achiziție sau raport. |
 | [`atf-tests`](../../atf-tests/README.md) | ✅ | ✅ | ✅ | — | Guvernanța surselor și documentației, contracte de bibliotecă și granițele reactorului. |
 
-- Consultă declarațiile prin [verificarea existentă a nivelurilor](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
+- CI compară nivelurile afișate cu declarațiile executabile prin [verificarea nivelurilor](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
 - Suitele selectează cazuri. Cazurile executabile, invocările parametrizate și utilitarele de fixture au roluri distincte.
 - [Indexul bibliotecilor binare](../../lib/README.md) enumeră artefactele consumate. J1 furnizează propriile dovezi de integrare pentru ele.
 
