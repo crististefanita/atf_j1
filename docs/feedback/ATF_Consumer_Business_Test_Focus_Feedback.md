@@ -2,7 +2,7 @@
 
 ## At a glance
 
-The purchase journey maintains the cart check and its comparison case.
+The guest cart and purchase journeys share the add-to-cart check.
 
 <a id="autoex-ui-cart-confirmation-2026-11-19"></a>
 <a id="autoex-cart-confirmation"></a>
@@ -11,10 +11,10 @@ The purchase journey maintains the cart check and its comparison case.
 
 **Monitoring · Priority 60/100** (impact 32 · gap 12 · feasibility 16 · documentation debt 0).
 
-A public-store run timed out while waiting for confirmation after adding a product. The failure blocks the purchase journey when it occurs. The accepted replay supplies the comparison case.
+An earlier public-store run timed out while waiting for the confirmation. The UI+API check now records the matching GET and the visible confirmation together. A missing response or modal fails the step.
 
 | If the failure recurs | Evidence |
 |---|---|
-| Add a product in a fresh browser | Record the action and whether the confirmation appeared. |
-| Inspect the cart exchange | Capture the request and its result or the absence of a response. |
-| Stop at the cart | Compare with the [accepted JUnit verdict and Extent report](../../release/test-evidence/README.md#automation-exercise). |
+| Replay the guest cart | Use a fresh browser and select the affected add in `TEST BODY`. |
+| Check the response and modal | Expand `API validation` and `UI validation` in that add. |
+| Compare the same step | Open the [reviewed live Extent report](../../release/test-evidence/autoex-cart-confirmation/extent-1.html). |

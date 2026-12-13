@@ -10,7 +10,7 @@ Find the remaining maintenance items, who owns them and what evidence closes the
 
 | Finding | Status | Priority / 100 | Next check |
 |---|---|---:|---|
-| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | Capture the confirmation and the cart request if the public-store failure recurs. |
+| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | If it recurs, compare the response and modal under the same cart addition. |
 | [IntelliJ report parity](ATF_Reporting_Feedback.md#intellij-report-parity) | Deferred | 47 | Validate the Shop and AutoEx reports with the existing browser checks when IntelliJ is available. |
 
 **Priority scale.** Impact 40 + remaining gap 30 + feasibility 20 + documentation debt 10.

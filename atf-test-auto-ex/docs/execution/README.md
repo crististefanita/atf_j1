@@ -288,8 +288,7 @@ indicates that the document is unavailable, not that locators have changed.
 
 - Typed `UiRetryPolicy` is separate from retries for ordinary actions; it does
   not repeat clicks, search, the test, account creation, or payment.
-- An add-to-cart rejected with `503` does not confirm the cart change. In UI+API,
-  the inspector retains the response; an uncertain mutation is not retried automatically.
+- `Add → GET and visible confirmation → cart`. UI+API checks the matching response and modal in the same `CART_ADD` step. A refused or uncertain mutation stops the flow. [Cart evidence](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
 - `AutoExStoreAvailabilityComponentTest` uses browser-intercepted documents:
   recovery, exhaustion, GET with side effects, POST, foreign origin, and absent
   element. Live proof remains in the E2E suite.
