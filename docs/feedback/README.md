@@ -10,7 +10,7 @@ Find the remaining maintenance items, who owns them and what evidence closes the
 
 | Finding | Status | Priority / 100 | Next check |
 |---|---|---:|---|
-| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | If it recurs, compare the response and modal under the same cart addition. |
+| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | Both missing cases run in local CI. If the store issue recurs, compare the response and modal in the same cart step. |
 | [IntelliJ report parity](ATF_Reporting_Feedback.md#intellij-report-parity) | Deferred | 47 | Validate the Shop and AutoEx reports with the existing browser checks when IntelliJ is available. |
 
 **Priority scale.** Impact 40 + remaining gap 30 + feasibility 20 + documentation debt 10.
@@ -33,6 +33,18 @@ Keep verified rules in the owner guide and retain the original proof in the [rel
 
 <details>
 <summary><strong>Active test-change controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-AUTOEX-CART-LOCAL-CI
+    status: ACTIVE
+    base: 9c876977dfca3bbdb3d78e2626966cb4a0d21ca8
+    expires: 2027-01-03
+    reason: Keep the missing response and missing confirmation independently selectable and verify their rendered verdicts without external traffic.
+    proof: mvn -B -ntp -pl atf-test-auto-ex,atf-tests -am -Dtest=AutoExRuntimeBoundaryComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+```
 
 ```yaml
 testChanges:

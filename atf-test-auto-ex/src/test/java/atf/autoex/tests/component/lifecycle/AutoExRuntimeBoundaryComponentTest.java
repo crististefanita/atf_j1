@@ -15,6 +15,7 @@ import atf.autoex.runtime.AutoExObservedExchangeMapper;
 import atf.ui.network.UiNetworkObservation;
 import atf.ui.network.UiNetworkCapturePolicy;
 import atf.ui.config.UiBrowserConfiguration;
+import atf.ui.config.UiNetworkInspectionConfiguration;
 import atf.ui.config.UiNetworkSettlementPolicy;
 import atf.autoex.config.AutoExConfiguration;
 import atf.autoex.locator.AutoExRoutes;
@@ -29,6 +30,7 @@ import atf.autoex.page.ProductPage;
 import atf.autoex.tests.extension.AutoExRunLifecycleAdapter;
 import org.junit.jupiter.api.Test;
 
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -36,6 +38,8 @@ import java.util.Map;
 import java.time.Instant;
 import java.time.Duration;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static atf.testkit.assertions.AuditedAssertions.assertFalse;
@@ -167,17 +171,57 @@ class AutoExRuntimeBoundaryComponentTest {
     }
 
     @Test
-    void cartMutationAndModalOutcomesStayTogetherForSuccessHttpFailureRequestFailureAndMissingResponse()
-            throws Exception {
-        var source = AutoExE2eRun.withNetworkInspection(AutoExConfigurationLoader.load());
+    void cartMutationAndModalOutcomesStayTogetherForSuccessAndTransportErrors() throws Exception {
+        String html = renderCartMutationCases("cart-mutation-correlation", List.of(
+                new CartMutationCase("HTTP 201", 201, "", true),
+                new CartMutationCase("HTTP 503", 503, "", false),
+                new CartMutationCase("request failed", -1, "net::ERR_CONNECTION_RESET", false)));
+        assertTrue(html.contains("Cart add response"));
+        assertTrue(html.contains("HTTP 201"));
+        assertTrue(html.contains("HTTP 503"));
+        assertTrue(html.contains("net::ERR_CONNECTION_RESET"));
+        assertTrue(html.contains("Add-to-cart confirmation"));
+        assertTrue(html.contains("Click"));
+        assertCheckpointStatus(html, "WHEN cart add correlation — HTTP 201", null, "pass-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", null, "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "UI validation", "pass-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "API validation", "fail-bg");
+        assertCheckpointStatus(html, "AND cart add correlation — request failed", null, "fail-bg");
+    }
+
+    @Test
+    void missingCartResponseDoesNotReusePreviousAdd() throws Exception {
+        String html = renderCartMutationCases("cart-missing-response", List.of(
+                new CartMutationCase("response missing after a previous add", null, "", false)));
+        String step = "WHEN cart add correlation — response missing after a previous add";
+        assertTrue(html.contains("no settled matching GET XHR/FETCH"));
+        assertCheckpointStatus(html, step, null, "fail-bg");
+        assertCheckpointStatus(html, step, "UI validation", "pass-bg");
+        assertCheckpointStatus(html, step, "API validation", "fail-bg");
+    }
+
+    @Test
+    void successfulCartResponseWithoutConfirmationFailsTheUiCheck() throws Exception {
+        String html = renderCartMutationCases("cart-missing-confirmation", List.of(
+                new CartMutationCase("HTTP 200 without confirmation", 200, "", false)));
+        String step = "WHEN cart add correlation — HTTP 200 without confirmation";
+        assertTrue(html.contains("<td>&lt;missing&gt;</td>"), "The report must show the absent modal value");
+        assertCheckpointStatus(html, step, null, "fail-bg");
+        assertCheckpointStatus(html, step, "UI validation", "fail-bg");
+        assertCheckpointStatus(html, step, "API validation", "pass-bg");
+    }
+
+    private String renderCartMutationCases(String reportName, List<CartMutationCase> cases) throws Exception {
+        var source = AutoExConfigurationLoader.load();
         var base = source.browser();
-        var network = base.networkInspection()
+        var fixtureOrigin = URI.create("http://127.0.0.1");
+        var network = UiNetworkInspectionConfiguration.forHosts(Set.of(fixtureOrigin.getHost()))
                 .withCapturePolicy(UiNetworkCapturePolicy.asynchronous().includingDocuments())
                 .withSettlementPolicy(UiNetworkSettlementPolicy.bounded(Duration.ofMillis(80), Duration.ofMillis(5)));
-        var browserConfiguration = new UiBrowserConfiguration(base.baseUrl(), base.browser(), true,
-                base.timeout(), base.navigationTimeout(), base.viewportWidth(), base.viewportHeight(), base.zoomPercent(),
-                base.screenshotOnFailure(), base.retryPolicy(), network);
-        var configuration = new AutoExConfiguration(source.baseUrl(), false, browserConfiguration,
+        var browserConfiguration = new UiBrowserConfiguration(fixtureOrigin, base.browser(), true,
+                Duration.ofSeconds(2), base.navigationTimeout(), base.viewportWidth(), base.viewportHeight(),
+                base.zoomPercent(), base.screenshotOnFailure(), base.retryPolicy(), network);
+        var configuration = new AutoExConfiguration(fixtureOrigin, false, browserConfiguration,
                 source.uiReportBaseDirectory(), source.catalog(), source.registration(), source.payment(),
                 source.storeAvailabilityPolicy(), source.evidence());
         var profile = AutoExEvidenceProfile.forRun(ReportEvidenceFlowMode.SCREEN_CHECKPOINTS,
@@ -187,7 +231,7 @@ class AutoExRuntimeBoundaryComponentTest {
         Files.createDirectories(output);
         Path reportPath;
         try (var reports = AutoExReportSession.open(output,
-                AutoExReportSession.fileName("cart-mutation-correlation"), AtfConsoleSink.noOp(),
+                AutoExReportSession.fileName(reportName), AtfConsoleSink.noOp(),
                 profile, browserConfiguration)) {
             reportPath = reports.report().reportPath();
             var scenario = reports.report().startScenario("CartMutationCorrelation",
@@ -197,24 +241,26 @@ class AutoExRuntimeBoundaryComponentTest {
             var run = new AutoExE2eRun(configuration, browser, scenario, scenario.startPhase("TEST BODY"),
                     profile, true, AutoExRunLifecycleAdapter.INSTANCE);
             try {
-                var cases = List.of(
-                        new CartMutationCase("HTTP 201", 201, "", true),
-                        new CartMutationCase("HTTP 503", 503, "", false),
-                        new CartMutationCase("request failed", -1, "net::ERR_CONNECTION_RESET", false),
-                        new CartMutationCase("response missing after a previous add", null, "", false),
-                        new CartMutationCase("HTTP 200 without confirmation", 200, "", false));
+                var outgoingRequests = new AtomicInteger();
+                browser.page().context().route("**/*", route -> {
+                    outgoingRequests.incrementAndGet();
+                    route.abort();
+                });
                 for (CartMutationCase testCase : cases) {
                     browser.page().setContent(cartMutationDom(testCase.successful()));
                     var product = new ProductPage(run);
                     // This earlier success for the same product cannot satisfy the next add.
-                    browser.networkInspector().capture(cartObservation(configuration, "1", GET.value(), XHR, 200, ""));
+                    assertTrue(browser.networkInspector().capture(
+                            cartObservation(configuration, "1", GET.value(), XHR, 200, "")).isPresent(),
+                            "The journal must contain the earlier add");
                     var mutation = run.observeCartExchange("1", () -> {
                         product.addQuantityToCart(1);
                         captureCartNeighbors(browser, configuration);
                         if (testCase.status() != null) {
                             var kind = testCase.status() < 0 ? FETCH : XHR;
-                            browser.networkInspector().capture(cartObservation(configuration, "1", GET.value(), kind,
-                                    testCase.status(), testCase.reason()));
+                            assertTrue(browser.networkInspector().capture(cartObservation(configuration,
+                                    "1", GET.value(), kind, testCase.status(), testCase.reason())).isPresent(),
+                                    "The fixture must admit the current observation");
                         }
                     });
                     if (testCase.status() == null) {
@@ -225,6 +271,9 @@ class AutoExRuntimeBoundaryComponentTest {
                     }
                     var confirmation = mutation.successfulResponse()
                             ? product.addConfirmationAfterResponse() : product.addConfirmationIfVisible();
+                    if (mutation.successfulResponse() && !testCase.successful()) {
+                        assertTrue(confirmation.isEmpty(), "A successful response cannot stand in for the modal");
+                    }
                     var uiCheck = AutoExStoreAssertions.cartMutationConfirmation(
                             mutation.successfulResponse(), confirmation);
                     var step = new LocalStep(AtfGherkinKeyword.WHEN,
@@ -236,30 +285,15 @@ class AutoExRuntimeBoundaryComponentTest {
                                 () -> run.cartAddCheckpoint(step, mutation, List.of(uiCheck)), testCase.name());
                     }
                 }
+                assertEquals(0, outgoingRequests.get(), "The cart fixture must make no browser requests");
                 run.finish(null);
             } catch (Exception | Error failure) {
                 run.finish(failure);
                 throw failure;
             }
         }
-        String html = Files.readString(reportPath).replaceAll(
+        return Files.readString(reportPath).replaceAll(
                 "(?is)<script\\b[^>]*>.*?</script>|<style\\b[^>]*>.*?</style>", "");
-        assertTrue(html.contains("Cart add response"));
-        assertTrue(html.contains("HTTP 201"));
-        assertTrue(html.contains("HTTP 503"));
-        assertTrue(html.contains("net::ERR_CONNECTION_RESET"));
-        assertTrue(html.contains("no settled matching GET XHR/FETCH"));
-        assertTrue(html.contains("Add-to-cart confirmation"));
-        assertTrue(html.contains("Click"));
-        assertCheckpointStatus(html, "WHEN cart add correlation — HTTP 201", null, "pass-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", null, "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "UI validation", "pass-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 503", "API validation", "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — request failed", null, "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — response missing after a previous add", null, "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", null, "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", "UI validation", "fail-bg");
-        assertCheckpointStatus(html, "AND cart add correlation — HTTP 200 without confirmation", "API validation", "pass-bg");
     }
 
     private static void assertCheckpointStatus(String html, String checkpoint, String validation,

@@ -11,7 +11,7 @@ The guest cart and purchase journeys share the add-to-cart check.
 
 **Monitoring · Priority 60/100** (impact 32 · gap 12 · feasibility 16 · documentation debt 0).
 
-An earlier public-store run timed out while waiting for the confirmation. The UI+API check now records the matching GET and the visible confirmation together. A missing response or modal fails the step.
+An earlier public-store run timed out while waiting for the confirmation. The UI+API check now records the matching GET and the visible confirmation together. A missing response or modal fails the step. The two local CI probes cover those cases independently. [Local evidence](../../release/test-evidence/autoex-cart-local.md)
 
 | If the failure recurs | Evidence |
 |---|---|
