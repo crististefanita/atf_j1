@@ -9184,7 +9184,8 @@
     "otherPomChanges": false
   },
   "reproducibility": {
-    "freshParentlessBuilds": 1,
+    "freshParentlessBuilds": 2,
+    "identicalBytes": true,
     "verifiedSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1"
   },
   "verificationRetention": {
