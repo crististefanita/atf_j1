@@ -290,8 +290,7 @@ indisponibilitatea documentului, nu schimbarea locatorilor.
 
 - Politica tipizată `UiRetryPolicy` este separată de retry-ul acțiunilor obișnuite;
   nu reexecută click-uri, căutarea, testul, crearea contului ori plata.
-- Add-to-cart refuzat cu `503` nu confirmă modificarea coșului. În UI+API,
-  inspectorul păstrează răspunsul; o mutație incertă nu se repetă automat.
+- `Adaugă → GET și confirmare vizibilă → coș`. UI+API verifică răspunsul și confirmarea în același pas `CART_ADD`. O mutație refuzată sau incertă oprește traseul. [Dovada pentru coș](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
 - `AutoExStoreAvailabilityComponentTest` folosește documente interceptate în
   browser: recuperare, epuizare, GET cu efect lateral, POST, origin străin și
   element absent. Proba live rămâne în suita E2E.

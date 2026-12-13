@@ -10,7 +10,7 @@ Registrul arată constatările de mentenanță, cine le urmărește și ce dovez
 
 | Constatare | Stare | Prioritate / 100 | Următoarea verificare |
 |---|---|---:|---|
-| [Confirmarea coșului AutoEx](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | În monitorizare | 60 | Capturează confirmarea și cererea pentru coș dacă problema reapare în magazinul public. |
+| [Confirmarea coșului AutoEx](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | În monitorizare | 60 | Dacă reapare, compară răspunsul și confirmarea în aceeași adăugare în coș. |
 | [Paritatea rapoartelor din IntelliJ](ATF_Reporting_Feedback.md#intellij-report-parity) | Amânată | 47 | Validează rapoartele Shop și AutoEx cu verificările existente în browser când IntelliJ este disponibil. |
 
 **Grila de prioritate.** Impact 40 + lacună rămasă 30 + fezabilitate 20 + documentație de completat 10.

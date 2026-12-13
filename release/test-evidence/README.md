@@ -22,6 +22,7 @@ Consultă dosarul pentru controalele originale ale căutării și dovezile lor. 
 | Raport HTML | De unde începi | Rezultat |
 | --- | --- | --- |
 | [Regulile achiziției](autoex-component/extent-1.html) | Date controlate și un caz local de coș. În `[3] Quantity`, deschide `Purchase evidence` pentru cantitatea așteptată, cantitatea observată și verdict. | 18 trecute |
+| [Confirmarea coșului în UI+API](autoex-cart-confirmation/extent-1.html) | Coș de vizitator în magazinul public. La fiecare adăugare, extinde `UI validation` și `API validation` pentru confirmare și răspunsul GET. | 1 trecut |
 | [Recalcularea coșului și eliminarea produsului](autoex-cart/extent-1.html) | Magazin public. Urmărește `Quantity` și `Line total` înainte și după a doua adăugare, apoi deschide verificarea `Empty cart` și captura ei. | 1 trecut |
 | [Achiziție și ștergerea contului](autoex-purchase/extent-1.html) | Magazin public. În `UI validation`, citește `Order confirmation`, `Invoice amount` și `Account cleanup`. Captura arată revenirea în magazin după ștergere. | 1 trecut |
 | [Inspecția raportului de catalog](autoex-report-inspection/extent-1.html) | Raport local cu date controlate. Deschide `GET /api/productsList — Exchange 2` și extinde `API assertions` pentru comparația selectată. | 1 trecut |
@@ -36,6 +37,7 @@ Consultă dosarul pentru controalele originale ale căutării și dovezile lor. 
 | Dovezi pentru comandă | [XML](shop-component/junit.xml) | [JSON](shop-component/receipt.json) |
 | Achiziție ca oaspete | [XML](shop-journey/junit.xml) | [JSON](shop-journey/receipt.json) |
 | Regulile achiziției | [XML](autoex-component/junit.xml) | [JSON](autoex-component/receipt.json) |
+| Confirmarea coșului în UI+API | [XML](autoex-cart-confirmation/junit.xml) | [JSON](autoex-cart-confirmation/receipt.json) |
 | Recalcularea coșului și eliminarea produsului | [XML](autoex-cart/junit.xml) | [JSON](autoex-cart/receipt.json) |
 | Achiziție și ștergerea contului | [XML](autoex-purchase/junit.xml) | [JSON](autoex-purchase/receipt.json) |
 | Inspecția raportului de catalog | [XML](autoex-report-inspection/junit.xml) | [JSON](autoex-report-inspection/receipt.json) |

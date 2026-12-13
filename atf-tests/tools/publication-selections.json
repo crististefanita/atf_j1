@@ -98,6 +98,46 @@
     "auditContext": "Purchase evidence",
     "reviewedReceiptSha256": "d9d7ab3a21b83d99b6a5b651fa0c19c57e236722291ff6fa09314ee3b1db0ead"
   },
+  "autoex-cart-confirmation": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.e2e.AutoExCartUiApiE2eTest#recalculatesAndRemovesCartProduct",
+    "scope": "UI+API",
+    "environment": "https://automationexercise.com",
+    "browser": "Playwright Chromium headless",
+    "cases": 1,
+    "reportRoot": "AutoExCartUiApiE2eTest",
+    "views": 1,
+    "minimumCaptures": 1,
+    "markers": [
+      "recalculatesAndRemovesCartProduct",
+      "https://automationexercise.com",
+      "Blue Top",
+      "THEN removing the selected product leaves the cart empty",
+      "EXPECTED",
+      "ACTUAL",
+      "Cart add response",
+      "Add-to-cart confirmation",
+      "HTTP 2xx from GET /add_to_cart/1"
+    ],
+    "reportDirectory": "artifacts/reports/ui/auto-ex",
+    "property": "-Datf.autoex.e2e.enabled=true",
+    "reviewedReceiptSha256": "5d84c293ca2c77d69d7343c9f3954fc4ee05f3bd2527d236ede4a949e4a0389b",
+    "journey": {
+      "nativeCase": "recalculatesAndRemovesCartProduct(AutoExE2eRun)",
+      "scenario": "adding the same product recalculates the cart and removal empties it",
+      "launchMethod": "recalculatesAndRemovesCartProduct(atf.autoex.runtime.AutoExE2eRun)",
+      "step": "THEN removing the selected product leaves the cart empty",
+      "assertionNode": "UI validation",
+      "checks": [
+        {
+          "name": "Empty cart",
+          "expected": "Cart is empty!",
+          "actualPattern": "^Cart is empty!(?: Click here to buy products\\.)?$"
+        }
+      ],
+      "captures": 1
+    }
+  },
   "autoex-cart": {
     "module": "atf-test-auto-ex",
     "selector": "atf.autoex.tests.e2e.AutoExCartUiE2eTest#recalculatesAndRemovesCartProduct",

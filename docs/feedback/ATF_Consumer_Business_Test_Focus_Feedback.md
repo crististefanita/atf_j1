@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Scenariul de cumpărare stabilește verificarea coșului și cazul de referință.
+Coșul de vizitator și parcursul de cumpărare folosesc aceeași verificare la adăugare.
 
 <a id="autoex-ui-cart-confirmation-2026-11-19"></a>
 <a id="autoex-cart-confirmation"></a>
@@ -11,10 +11,10 @@ Scenariul de cumpărare stabilește verificarea coșului și cazul de referinț�
 
 **În monitorizare · Prioritate 60/100** (impact 32 · lacună 12 · fezabilitate 16 · documentație de completat 0).
 
-Într-o rulare în magazinul public, așteptarea confirmării a expirat după adăugarea unui produs. Când apare, problema blochează traseul de cumpărare. Reluarea validată oferă cazul de comparație.
+Într-o rulare anterioară în magazinul public, așteptarea confirmării a expirat. Verificarea UI+API consemnează împreună cererea GET corespunzătoare și confirmarea vizibilă. Lipsa răspunsului sau a confirmării oprește pasul.
 
 | Dacă problema reapare | Dovadă |
 |---|---|
-| Adaugă un produs într-un browser proaspăt deschis | Înregistrează acțiunea și dacă a apărut confirmarea. |
-| Verifică schimbul de mesaje pentru coș | Capturează cererea și rezultatul ei sau absența unui răspuns. |
-| Oprește traseul la coș | Compară cu [verdictul JUnit și raportul Extent acceptate](../../release/test-evidence/README.md#automation-exercise). |
+| Reia coșul de vizitator | Deschide un browser nou și alege adăugarea afectată din `TEST BODY`. |
+| Verifică răspunsul și confirmarea | Extinde `API validation` și `UI validation` la acea adăugare. |
+| Compară același pas | Deschide [raportul Extent verificat în magazinul public](../../release/test-evidence/autoex-cart-confirmation/extent-1.html). |
