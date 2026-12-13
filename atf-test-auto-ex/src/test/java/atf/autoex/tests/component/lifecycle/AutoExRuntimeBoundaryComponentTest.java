@@ -13,6 +13,7 @@ import atf.autoex.runtime.AutoExE2eRun;
 import atf.autoex.runtime.AutoExReportSession;
 import atf.autoex.runtime.AutoExObservedExchangeMapper;
 import atf.ui.network.UiNetworkObservation;
+import atf.ui.network.UiNetworkInspector;
 import atf.ui.network.UiNetworkCapturePolicy;
 import atf.ui.config.UiBrowserConfiguration;
 import atf.ui.config.UiNetworkInspectionConfiguration;
@@ -122,14 +123,12 @@ class AutoExRuntimeBoundaryComponentTest {
             try {
                 var inspector = browser.networkInspector();
                 var missing = run.observeCartExchange("1", () -> {
-                    assertTrue(inspector.capture(cartObservation(configuration, "10", GET.value(), XHR)).isPresent());
-                    assertTrue(inspector.capture(cartObservation(configuration, "1", POST.value(), XHR)).isPresent());
-                    assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), DOCUMENT)).isPresent());
+                    captureCartNeighbors(inspector, configuration);
                 });
                 assertFalse(missing.responseObserved());
                 var mutation = run.observeCartExchange("1", () -> {
-                    var completed = inspector.capture(cartObservation(configuration, "1?quantity=2", GET.value(), XHR))
-                            .orElseThrow();
+                    var completed = inspector.capture(cartObservation(configuration, "1?quantity=2", GET.value(), XHR)
+                            .withRequestIdentity(inspector.requestStarted())).orElseThrow();
                     assertTrue(completed.url().endsWith("?redacted-query"));
                 });
                 assertTrue(mutation.successfulResponse(), mutation.toString());
@@ -192,8 +191,8 @@ class AutoExRuntimeBoundaryComponentTest {
     @Test
     void missingCartResponseDoesNotReusePreviousAdd() throws Exception {
         String html = renderCartMutationCases("cart-missing-response", List.of(
-                new CartMutationCase("response missing after a previous add", null, "", false)));
-        String step = "WHEN cart add correlation — response missing after a previous add";
+                new CartMutationCase("response missing after an earlier request settles", null, "", false)));
+        String step = "WHEN cart add correlation — response missing after an earlier request settles";
         assertTrue(html.contains("no settled matching GET XHR/FETCH"));
         assertCheckpointStatus(html, step, null, "fail-bg");
         assertCheckpointStatus(html, step, "UI validation", "pass-bg");
@@ -249,17 +248,21 @@ class AutoExRuntimeBoundaryComponentTest {
                 for (CartMutationCase testCase : cases) {
                     browser.page().setContent(cartMutationDom(testCase.successful()));
                     var product = new ProductPage(run);
-                    // This earlier success for the same product cannot satisfy the next add.
-                    assertTrue(browser.networkInspector().capture(
-                            cartObservation(configuration, "1", GET.value(), XHR, 200, "")).isPresent(),
-                            "The journal must contain the earlier add");
+                    var inspector = browser.networkInspector();
+                    var earlierRequest = inspector.requestStarted();
+                    product.enterQuantity(1);
                     var mutation = run.observeCartExchange("1", () -> {
-                        product.addQuantityToCart(1);
-                        captureCartNeighbors(browser, configuration);
+                        product.clickAddToCart();
+                        assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), XHR, 202, "")
+                                .withRequestIdentity(earlierRequest)).isPresent(),
+                                "The earlier request settles after the new add");
+                        assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), XHR)).isPresent(),
+                                "A same-route observation can arrive without a known start");
+                        captureCartNeighbors(inspector, configuration);
                         if (testCase.status() != null) {
                             var kind = testCase.status() < 0 ? FETCH : XHR;
-                            assertTrue(browser.networkInspector().capture(cartObservation(configuration,
-                                    "1", GET.value(), kind, testCase.status(), testCase.reason())).isPresent(),
+                            assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(),
+                                    kind, testCase.status(), testCase.reason()).withRequestIdentity(inspector.requestStarted())).isPresent(),
                                     "The fixture must admit the current observation");
                         }
                     });
@@ -324,11 +327,13 @@ class AutoExRuntimeBoundaryComponentTest {
                 + "'>Added! Product added to cart</div>";
     }
 
-    private static void captureCartNeighbors(PlaywrightUiSession browser, AutoExConfiguration configuration) {
-        var inspector = browser.networkInspector();
-        inspector.capture(cartObservation(configuration, "10", GET.value(), XHR));
-        inspector.capture(cartObservation(configuration, "1", POST.value(), XHR));
-        inspector.capture(cartObservation(configuration, "1", GET.value(), DOCUMENT));
+    private static void captureCartNeighbors(UiNetworkInspector inspector, AutoExConfiguration configuration) {
+        assertTrue(inspector.capture(cartObservation(configuration, "10", GET.value(), XHR)
+                .withRequestIdentity(inspector.requestStarted())).isPresent());
+        assertTrue(inspector.capture(cartObservation(configuration, "1", POST.value(), XHR)
+                .withRequestIdentity(inspector.requestStarted())).isPresent());
+        assertTrue(inspector.capture(cartObservation(configuration, "1", GET.value(), DOCUMENT)
+                .withRequestIdentity(inspector.requestStarted())).isPresent());
     }
 
     private record CartMutationCase(String name, Integer status, String reason, boolean successful) { }

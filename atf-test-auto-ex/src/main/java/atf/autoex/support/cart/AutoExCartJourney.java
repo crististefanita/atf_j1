@@ -80,8 +80,8 @@ public final class AutoExCartJourney {
     /** Publishes the outcome of one add before navigation can leave the product. */
     public static void addAndConfirmProduct(AutoExCartJourneyPort run, ProductPage details, Catalog product) {
         if (run.observesApiTraffic()) {
-            var mutation = run.observeCartExchange(product.productId(),
-                    () -> details.addQuantityToCart(product.quantity()));
+            details.enterQuantity(product.quantity());
+            var mutation = run.observeCartExchange(product.productId(), details::clickAddToCart);
             var confirmation = mutation.successfulResponse()
                     ? details.addConfirmationAfterResponse() : details.addConfirmationIfVisible();
             run.cartAddCheckpoint(AutoExPurchaseTraceStep.CART_ADD, mutation,

@@ -27,7 +27,7 @@ Consultă dosarul pentru controalele originale ale căutării și dovezile lor. 
 | [Achiziție și ștergerea contului](autoex-purchase/extent-1.html) | Magazin public. În `UI validation`, citește `Order confirmation`, `Invoice amount` și `Account cleanup`. Captura arată revenirea în magazin după ștergere. | 1 trecut |
 | [Inspecția raportului de catalog](autoex-report-inspection/extent-1.html) | Raport local cu date controlate. Deschide `GET /api/productsList — Exchange 2` și extinde `API assertions` pentru comparația selectată. | 1 trecut |
 
-[Incidentul coșului](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) rămâne în monitorizare.
+[Constatarea despre coș](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) leagă verificarea pornirii cererii de regresie și de comparația în magazin.
 
 [Probele locale pentru coș](autoex-cart-local.md#local-cart-probes) verifică separat în CI lipsa răspunsului și lipsa confirmării.
 

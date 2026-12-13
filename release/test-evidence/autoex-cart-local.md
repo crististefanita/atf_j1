@@ -7,7 +7,7 @@ Chromium folosește o pagină locală și observații de rețea controlate. Scen
 
 | Scenariu | Pasul coșului | UI validation | API validation |
 |---|---|---|---|
-| Răspunsul curent lipsește după un răspuns anterior reușit | FAIL | PASS | FAIL |
+| Răspunsul curent lipsește, iar o cerere anterioară se termină | FAIL | PASS | FAIL |
 | HTTP 200 fără confirmare vizibilă | FAIL | FAIL | PASS |
 
 Când răspunsul lipsește, verdictul UI PASS arată că pagina a ținut ascuns mesajul de succes.

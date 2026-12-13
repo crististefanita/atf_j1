@@ -290,7 +290,7 @@ indisponibilitatea documentului, nu schimbarea locatorilor.
 
 - Politica tipizată `UiRetryPolicy` este separată de retry-ul acțiunilor obișnuite;
   nu reexecută click-uri, căutarea, testul, crearea contului ori plata.
-- `Adaugă → GET și confirmare vizibilă → coș`. UI+API verifică răspunsul și confirmarea în același pas `CART_ADD`. O mutație refuzată sau incertă oprește traseul. [Dovada din magazin](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
+- `Click → GET corespunzător și confirmare vizibilă → coș`. GET trebuie să pornească după începutul acțiunii de click. UI+API le verifică împreună în pasul `CART_ADD`. Dacă magazinul nu răspunde la timp, compară `Cart add response` și `Add-to-cart confirmation` în acel pas. [Dovada din magazin](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
 - CI verifică local două cazuri: un răspuns anterior reușit urmat de lipsa răspunsului curent și HTTP 200 fără confirmare vizibilă. Chromium rulează scenariul cu cererile browserului blocate. [Probe și dovezi locale](../../../release/test-evidence/autoex-cart-local.md)
 - `AutoExStoreAvailabilityComponentTest` folosește documente interceptate în
   browser: recuperare, epuizare, GET cu efect lateral, POST, origin străin și

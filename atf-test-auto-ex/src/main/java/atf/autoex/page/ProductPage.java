@@ -40,7 +40,15 @@ public final class ProductPage extends AutoExPage {
     }
 
     public void addQuantityToCart(int quantity) {
+        enterQuantity(quantity);
+        clickAddToCart();
+    }
+
+    public void enterQuantity(int quantity) {
         fill(AutoExSelectors.QUANTITY, Integer.toString(quantity), "requested quantity is entered");
+    }
+
+    public void clickAddToCart() {
         click(AutoExSelectors.ADD_TO_CART, "product is added to the cart");
     }
 

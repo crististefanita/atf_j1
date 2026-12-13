@@ -9,12 +9,14 @@ Coșul de vizitator și parcursul de cumpărare folosesc aceeași verificare la 
 
 ## Confirmarea coșului
 
-**În monitorizare · Prioritate 60/100** (impact 32 · lacună 12 · fezabilitate 16 · documentație de completat 0).
+**Rezolvat în J1 · Prioritate inițială 60/100.**
 
-Într-o rulare anterioară în magazinul public, așteptarea confirmării a expirat. Verificarea UI+API consemnează împreună cererea GET corespunzătoare și confirmarea vizibilă. Lipsa răspunsului sau a confirmării oprește pasul. Cele două probe locale din CI verifică aceste cazuri separat. [Dovezi locale](../../release/test-evidence/autoex-cart-local.md)
+Un GET pornit înainte de click putea sosi târziu și fi asociat adăugării curente. J1 verifică acum identitatea de pornire a cererii la click. Un răspuns întârziat al cererii anterioare sau fără identitate nu poate confirma adăugarea.
 
-| Dacă problema reapare | Dovadă |
+| Caz | Comportament verificat |
 |---|---|
-| Reia coșul de vizitator | Deschide un browser nou și alege adăugarea afectată din `TEST BODY`. |
-| Verifică răspunsul și confirmarea | Extinde `API validation` și `UI validation` la acea adăugare. |
-| Compară același pas | Deschide [raportul Extent verificat în magazinul public](../../release/test-evidence/autoex-cart-confirmation/extent-1.html). |
+| Cererea anterioară se termină după click | Pasul coșului eșuează dacă răspunsul curent lipsește. |
+| GET curent reușit fără confirmare | Verificarea UI eșuează în același pas al coșului. |
+| Coș de vizitator în magazin | [Reluarea verificată](../../release/test-evidence/autoex-cart-confirmation/extent-1.html) arată ambele adăugări și coșul gol. |
+
+[Regresia locală](../../release/test-evidence/autoex-cart-local.md#local-cart-probes)
