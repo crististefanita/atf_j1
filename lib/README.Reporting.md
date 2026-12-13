@@ -12,6 +12,8 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 | HTTP observat | `request.execution(ReportExecutionEvidence)`, cu `ReportResponse` |
 | Capturi | `UiExtentReportSession`; PNG integral |
 
+POM-ul rădăcină selectează versiunea, iar [manifestul local](library-provenance.json) identifică perechea JAR/POM. [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j32/README.md) leagă sursa, verdictele native și acceptanța J1.
+
 ## Exemplu minim
 
 Individual: `try (var run = open(output)) { publish(run, actual); }`. Suita păstrează run-ul și deschide un scenariu per invocare:
