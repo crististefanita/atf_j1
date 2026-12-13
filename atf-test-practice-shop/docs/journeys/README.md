@@ -344,6 +344,8 @@ and the existing `awaitVisible` budget; it receives no additional timeout.
 `inputsApplied`, separately from browser startup and fixture navigation, and
 keeps successful settlement within its configured 1.1-second budget.
 
+A [separate fixture test](../../src/test/atf/shop/tests/support/billing/ShopBillingLookupSiteLifecycleComponentTest.java) verifies on a simulated page that closing the fixture detaches its original listener exactly once.
+
 ### Input synchronization
 
 ```mermaid

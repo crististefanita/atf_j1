@@ -46,8 +46,8 @@ the owner rule in the [ATF Tests README](../../atf-tests/README.md#test-change-g
 
 | ID | Gap | Priority | Required evidence |
 |---|---|---:|---|
-| `AI-WORKFLOW-01` | no bounded change proposal for the agent | P1 | valid/invalid proposal and diagnostics |
-| `AI-WORKFLOW-02` | handoff is not machine-readable | P1 | complete handoff with diff/gates/evidence |
+| `AI-WORKFLOW-01` | no bounded change proposal for the agent | P1 | A valid proposal pins the accepted base and the candidate. A stale base is rejected. |
+| `AI-WORKFLOW-02` | handoff is not machine-readable | P1 | The handoff binds the tested tree, rule version, gate results and evidence. A changed candidate needs fresh verification. |
 | `AI-WORKFLOW-03` | agentic proposal lacks owner/layer/proof-plan validation | P1 | fail-closed governance tests, separate from the general module inventory |
 | `AI-WORKFLOW-04` | agent lacks standard compiled feedback | P1 | feedback with rule, fact, fix, and next proof |
 | `AI-WORKFLOW-05` | agent-delta documentation impact has no executable guard | P2 | documentation drift proof |

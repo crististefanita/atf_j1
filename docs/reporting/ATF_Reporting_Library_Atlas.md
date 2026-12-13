@@ -28,7 +28,8 @@ a class name in a stack trace does not imply that source is available in J1.
 The API in use can be inspected from the binary:
 
 ```powershell
-javap -classpath lib/atf-reporting-1.0.0-j27.jar 'atf.reporting.contract.AtfReportPorts$Session'
+$version = ([xml](Get-Content -Raw pom.xml)).project.properties.'atf.reporting.version'
+javap -classpath "lib/atf-reporting-$version.jar" 'atf.reporting.contract.AtfReportPorts$Session'
 ```
 
 The example uses the included version; after an upgrade, use the coordinate

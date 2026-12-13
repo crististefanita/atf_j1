@@ -26,13 +26,25 @@ Find the remaining maintenance items, who owns them and what evidence closes the
 | Library identity and local acceptance | [Library catalog](../../lib/README.md) and module tests |
 | Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) |
 | Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
-| Documentation and language editions | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
+| Documentation, language editions and test matrix | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
 | Test-change decisions and verified evidence | [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
 
 Keep verified rules in the owner guide and retain the original proof in the [release evidence](../../release/test-evidence/README.md).
 
 <details>
 <summary><strong>Active test-change controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-TEST-MATRIX
+    status: ACTIVE
+    base: 2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0
+    expires: 2027-01-03
+    reason: Reject discrepancies between the published test matrix and executable reactor declarations.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
 
 ```yaml
 testChanges:

@@ -4,6 +4,7 @@
 
 Use the matrix to locate executable coverage, then use the selected module's guide for commands and prerequisites. The [test strategy](README.md) defines how to choose the required proof.
 
+<a id="detailed-module--test-level-matrix"></a>
 ## Detailed module × test level matrix
 
 A check mark means that executable test sources in the Maven module declare the level. A dash means that the module has no declaration at that level. The [reactor POM](../../pom.xml) owns module membership.
@@ -16,7 +17,7 @@ A check mark means that executable test sources in the Maven module declare the 
 | [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | Consumer components, direct API and browser purchase or report journeys. |
 | [`atf-tests`](../../atf-tests/README.md) | ✅ | ✅ | ✅ | — | Source and documentation governance, library contracts and reactor boundaries. |
 
-- Read declarations through the [existing layer check](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
+- CI matches the displayed levels to executable declarations through the [layer check](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
 - Suites select cases. Executable cases, parameterized invocations, and fixture helpers have distinct roles.
 - The [binary library index](../../lib/README.md) lists consumed artifacts. J1 supplies its own integration evidence for them.
 
