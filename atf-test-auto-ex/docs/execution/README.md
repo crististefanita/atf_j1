@@ -288,7 +288,7 @@ indicates that the document is unavailable, not that locators have changed.
 
 - Typed `UiRetryPolicy` is separate from retries for ordinary actions; it does
   not repeat clicks, search, the test, account creation, or payment.
-- `Add → GET and visible confirmation → cart`. UI+API checks the matching response and modal in the same `CART_ADD` step. A refused or uncertain mutation stops the flow. [Live cart evidence](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
+- `Click → matching GET and visible confirmation → cart`. The GET must start after the click boundary. UI+API checks both in the same `CART_ADD` step. If the store times out, compare `Cart add response` and `Add-to-cart confirmation` in that step. [Live cart evidence](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
 - The local cart CI checks an earlier successful response followed by no current response, and HTTP 200 without a visible confirmation. Chromium runs the fixture with browser requests blocked. [Local probes and evidence](../../../release/test-evidence/autoex-cart-local.md)
 - `AutoExStoreAvailabilityComponentTest` uses browser-intercepted documents:
   recovery, exhaustion, GET with side effects, POST, foreign origin, and absent

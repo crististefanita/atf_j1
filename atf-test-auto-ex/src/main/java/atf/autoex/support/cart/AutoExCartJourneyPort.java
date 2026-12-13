@@ -11,7 +11,7 @@ import java.util.List;
 public interface AutoExCartJourneyPort extends AutoExAccountJourneyPort, AutoExCatalogSearchPort {
     boolean observesApiTraffic();
 
-    CartMutationObservation observeCartExchange(String productId, Runnable addProduct);
+    CartMutationObservation observeCartExchange(String productId, Runnable clickAdd);
 
     void cartAddCheckpoint(AutoExTraceStep step, CartMutationObservation mutation, List<AtfAssertion> uiAssertions);
 

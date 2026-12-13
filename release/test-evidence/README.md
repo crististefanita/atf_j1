@@ -27,7 +27,7 @@ Find the original search controls and their evidence in the retained dossier. [H
 | [Purchase and account cleanup](autoex-purchase/extent-1.html) | Live store. In `UI validation`, read `Order confirmation`, `Invoice amount` and `Account cleanup`. The capture shows the return to the store after cleanup. | 1 passed |
 | [Catalog report inspection](autoex-report-inspection/extent-1.html) | Local report with controlled data. Open `GET /api/productsList — Exchange 2` and expand `API assertions` for the selected comparison. | 1 passed |
 
-The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) remains under monitoring.
+The [cart finding](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) links the request-start check to its regression and live comparison.
 
 The [local cart probes](autoex-cart-local.md#local-cart-probes) cover both missing cases independently in CI.
 

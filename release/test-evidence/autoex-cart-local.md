@@ -7,7 +7,7 @@ Chromium uses a local page and controlled network observations. The fixture bloc
 
 | Fixture | Cart step | UI validation | API validation |
 |---|---|---|---|
-| Current response missing after an earlier success | FAIL | PASS | FAIL |
+| Current response missing while an earlier request settles | FAIL | PASS | FAIL |
 | HTTP 200 without a visible confirmation | FAIL | FAIL | PASS |
 
 When the response is missing, UI PASS means that the page correctly withheld the success message.

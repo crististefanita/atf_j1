@@ -66,7 +66,7 @@ class AutoExPurchaseUiAdapterComponentTest {
             adapter.verifySelectedProduct();
             probe.events.clear();
             assertSame(probe.gateFailure, assertThrows(IllegalStateException.class, adapter::addAndConfirmProduct));
-            assertEquals(List.of("fill:2", "add", "await:1", "visible", "cartCheckpoint"), probe.events);
+            assertEquals(List.of("fill:2", "observe:1", "add", "await:1", "visible", "cartCheckpoint"), probe.events);
             assertEquals("confirmation absent", probe.rows.getFirst().actual());
             assertTrue(probe.rows.getFirst().passed());
             // The transport gate still fails even though absence of a false success modal is correct.
@@ -85,7 +85,7 @@ class AutoExPurchaseUiAdapterComponentTest {
                     () -> browser.page().locator("#missing-confirmation").innerText());
         }
         assertSame(probe.gateFailure, assertThrows(IllegalStateException.class, adapter::addAndConfirmProduct));
-        assertEquals(List.of("fill:2", "add", "await:1", "waitModal", "cartCheckpoint"), probe.events);
+        assertEquals(List.of("fill:2", "observe:1", "add", "await:1", "waitModal", "cartCheckpoint"), probe.events);
         assertFalse(probe.rows.getFirst().passed());
     }
 
@@ -136,6 +136,7 @@ class AutoExPurchaseUiAdapterComponentTest {
                             case "click": events.add("add"); return null;
                             case "observesApiTraffic": return api;
                             case "observeCartExchange":
+                                events.add("observe:" + args[0]);
                                 ((Runnable) args[1]).run();
                                 events.add("await:" + args[0]);
                                 return new AutoExPurchaseSession.CartMutationObservation("1", status > 0,

@@ -9,12 +9,14 @@ The guest cart and purchase journeys share the add-to-cart check.
 
 ## Cart confirmation
 
-**Monitoring · Priority 60/100** (impact 32 · gap 12 · feasibility 16 · documentation debt 0).
+**Resolved in J1 · Original priority 60/100.**
 
-An earlier public-store run timed out while waiting for the confirmation. The UI+API check now records the matching GET and the visible confirmation together. A missing response or modal fails the step. The two local CI probes cover those cases independently. [Local evidence](../../release/test-evidence/autoex-cart-local.md)
+A GET started before the cart click could settle late and be selected for that click. J1 now checks request-start identity at the click. A delayed or unidentified response cannot confirm the add.
 
-| If the failure recurs | Evidence |
+| Case | Verified behavior |
 |---|---|
-| Replay the guest cart | Use a fresh browser and select the affected add in `TEST BODY`. |
-| Check the response and modal | Expand `API validation` and `UI validation` in that add. |
-| Compare the same step | Open the [reviewed live Extent report](../../release/test-evidence/autoex-cart-confirmation/extent-1.html). |
+| Earlier request settles after the click | The cart step fails when the current response is missing. |
+| Current GET succeeds with no modal | The UI check fails in the same cart step. |
+| Live guest cart | The [reviewed replay](../../release/test-evidence/autoex-cart-confirmation/extent-1.html) shows both additions and the empty cart. |
+
+[Local regression](../../release/test-evidence/autoex-cart-local.md#local-cart-probes)

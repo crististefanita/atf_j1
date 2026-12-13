@@ -10,7 +10,6 @@ Find the remaining maintenance items, who owns them and what evidence closes the
 
 | Finding | Status | Priority / 100 | Next check |
 |---|---|---:|---|
-| [AutoEx cart confirmation](ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-cart-confirmation) | Monitoring | 60 | Both missing cases run in local CI. If the store issue recurs, compare the response and modal in the same cart step. |
 | [IntelliJ report parity](ATF_Reporting_Feedback.md#intellij-report-parity) | Deferred | 47 | Validate the Shop and AutoEx reports with the existing browser checks when IntelliJ is available. |
 
 **Priority scale.** Impact 40 + remaining gap 30 + feasibility 20 + documentation debt 10.
@@ -33,6 +32,19 @@ Keep verified rules in the owner guide and retain the original proof in the [rel
 
 <details>
 <summary><strong>Active test-change controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: J1-AUTOEX-CART-REQUEST-START
+    status: ACTIVE
+    base: d4f6bae5359d94e5829d6b11211af7442852780c
+    expires: 2027-01-03
+    reason: Reject same-product responses that arrive after the add when their requests began earlier or have no start identity.
+    proof: mvn -B -ntp -pl atf-test-auto-ex,atf-tests -am -Dtest=AutoExRuntimeBoundaryComponentTest,AutoExPurchaseUiAdapterComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+```
 
 ```yaml
 testChanges:

@@ -439,18 +439,21 @@ public final class AutoExE2eRun implements AutoExPurchaseSession {
     }
 
     @Override
-    public CartMutationObservation observeCartExchange(String productId, Runnable addProduct) {
+    public CartMutationObservation observeCartExchange(String productId, Runnable clickAdd) {
         if (!apiEnabled) throw new IllegalStateException("Cart exchange observation requires UI_API evidence");
         String route = AutoExRoutes.ADD_TO_CART.path() + productId;
         var inspector = browser.networkInspector();
-        int beforeAdd = inspector.observationCursor();
-        addProduct.run();
-        var observed = inspector.awaitAfter(beforeAdd,
-                observation -> isCartExchange(observation, route), null);
+        var beforeClick = inspector.requestMarker();
+        int pendingResponses = inspector.observationCursor();
+        clickAdd.run();
+        var observed = inspector.awaitAfter(pendingResponses,
+                observation -> isCartExchange(observation, route)
+                        && observation.requestIdentity().filter(start -> start.isAfter(beforeClick)).isPresent(),
+                null);
         return observed.map(exchange -> new CartMutationObservation(
                         productId, true, exchange.status(), exchange.failureReason(), exchange.sequence()))
                 .orElseGet(() -> new CartMutationObservation(productId, false,
-                        -1, "no settled matching GET XHR/FETCH within the bounded wait", -1));
+                        -1, "no settled matching GET XHR/FETCH started after the cart click boundary", -1));
     }
 
     /** Publishes transport and modal outcomes together under the click's causal checkpoint. */
