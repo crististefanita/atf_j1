@@ -11,6 +11,7 @@ import atf.autoex.page.CheckoutPage;
 import atf.autoex.page.ProductPage;
 import atf.autoex.page.ProductsPage;
 import atf.autoex.support.account.AutoExTestAccount;
+import atf.autoex.support.cart.AutoExCartJourney;
 import atf.autoex.support.checkout.AutoExCheckoutAssertions;
 import atf.autoex.support.checkout.AutoExInvoiceAssertions;
 import atf.autoex.support.checkout.AutoExPurchaseAssertions;
@@ -45,18 +46,7 @@ public final class AutoExPurchaseUiFlow implements AutoExPurchaseFlow.Port {
     }
 
     @Override public void addAndConfirmProduct() {
-        var product = inputs.product();
-        details.addQuantityToCart(product.quantity());
-        if (run.observesApiTraffic()) {
-            var mutation = run.awaitCartExchange(product.productId());
-            var confirmation = mutation.successfulResponse()
-                    ? details.addConfirmationAfterResponse() : details.addConfirmationIfVisible();
-            run.cartAddCheckpoint(AutoExPurchaseTraceStep.CART_ADD, mutation,
-                    List.of(AutoExStoreAssertions.cartMutationConfirmation(mutation.successfulResponse(), confirmation)));
-        } else {
-            run.checkpoint(AutoExPurchaseTraceStep.CART_ADD,
-                    List.of(AutoExStoreAssertions.cartAddition(details.addConfirmation())));
-        }
+        AutoExCartJourney.addAndConfirmProduct(run, details, inputs.product());
     }
 
     @Override public void verifyCartAndProceed() {

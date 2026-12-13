@@ -5,6 +5,7 @@ import atf.autoex.config.AutoExConfiguration.Catalog;
 import atf.autoex.page.AccountPage;
 import atf.autoex.page.CartPage;
 import atf.autoex.page.HomePage;
+import atf.autoex.page.ProductPage;
 import atf.autoex.page.ProductsPage;
 import atf.autoex.support.account.AutoExTestAccount;
 import atf.autoex.support.checkout.AutoExCheckoutAssertions;
@@ -72,11 +73,24 @@ public final class AutoExCartJourney {
 
     private static CartPage addProduct(AutoExCartJourneyPort run, ProductsPage products, Catalog product) {
         var details = products.openFirstProduct();
-        details.addQuantityToCart(product.quantity());
-        String confirmation = details.addConfirmation();
-        run.checkpoint(AutoExPurchaseTraceStep.CART_ADD,
-                List.of(AutoExStoreAssertions.cartAddition(confirmation)));
+        addAndConfirmProduct(run, details, product);
         return details.viewCartFromConfirmation();
+    }
+
+    /** Publishes the outcome of one add before navigation can leave the product. */
+    public static void addAndConfirmProduct(AutoExCartJourneyPort run, ProductPage details, Catalog product) {
+        if (run.observesApiTraffic()) {
+            var mutation = run.observeCartExchange(product.productId(),
+                    () -> details.addQuantityToCart(product.quantity()));
+            var confirmation = mutation.successfulResponse()
+                    ? details.addConfirmationAfterResponse() : details.addConfirmationIfVisible();
+            run.cartAddCheckpoint(AutoExPurchaseTraceStep.CART_ADD, mutation,
+                    List.of(AutoExStoreAssertions.cartMutationConfirmation(mutation.successfulResponse(), confirmation)));
+        } else {
+            details.addQuantityToCart(product.quantity());
+            run.checkpoint(AutoExPurchaseTraceStep.CART_ADD,
+                    List.of(AutoExStoreAssertions.cartAddition(details.addConfirmation())));
+        }
     }
 
     private static void verifyIdentity(AutoExCartJourneyPort run, AccountPage page, AutoExTestAccount account) {

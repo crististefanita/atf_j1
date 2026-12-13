@@ -36,6 +36,19 @@ Keep verified rules in the owner guide and retain the original proof in the [rel
 
 ```yaml
 testChanges:
+  - id: J1-AUTOEX-CART-CONFIRMATION
+    status: ACTIVE
+    base: 38be8344d63cb2183b67dddbfe3c2c69fd170668
+    expires: 2027-01-03
+    reason: Verify that each cart addition owns its response and that a missing modal remains a UI failure.
+    proof: mvn -B -ntp -pl atf-test-auto-ex,atf-tests -am -Dtest=AutoExRuntimeBoundaryComponentTest,AutoExPurchaseUiAdapterComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
+      - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+```
+
+```yaml
+testChanges:
   - id: J1-TEST-MATRIX
     status: ACTIVE
     base: 2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0
