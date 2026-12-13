@@ -54,11 +54,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verify the Shop fixture listener lifecycle
-        shell: pwsh
-        run: |
-          mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBillingLookupSiteLifecycleComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
-          exit $LASTEXITCODE
       - name: Run and verify the Shop API report component
         shell: pwsh
         run: |
@@ -66,6 +61,11 @@ jobs:
           ./atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop -Selector atf.shop.tests.api.component.reporting.ShopApiContractReportComponentTest -Dossier $dossier -ReportDirectory 'artifacts/reports/api'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier
+          exit $LASTEXITCODE
+      - name: Verify the Shop fixture listener lifecycle
+        shell: pwsh
+        run: |
+          mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBillingLookupSiteLifecycleComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
           exit $LASTEXITCODE
       - name: Retain the native selection receipt and reports
         if: ${{ !cancelled() }}
