@@ -29,6 +29,8 @@ Find the original search controls and their evidence in the retained dossier. [H
 
 The [cart incident](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) remains under monitoring.
 
+The [local cart probes](autoex-cart-local.md#local-cart-probes) cover both missing cases independently in CI.
+
 <details>
 <summary><strong>Run files and reproduction</strong></summary>
 

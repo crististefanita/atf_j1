@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source": "981bae3012a200652e2abbe1006533d3fcd468bb",
+  "sourcePath": "atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java",
+  "scope": "Chromium with local DOM and controlled network observations",
+  "publicStoreAccess": false,
+  "reportingVersion": "1.0.0-j32",
+  "archive": "autoex-cart-local-reports.zip",
+  "archiveSha256": "ab89192ce0b7fd350632e7af6749f8d8d8b8788e93df518854c4f72d2acf87cf",
+  "cases": [
+    {
+      "name": "missing-response",
+      "selector": "atf.autoex.tests.component.lifecycle.AutoExRuntimeBoundaryComponentTest#missingCartResponseDoesNotReusePreviousAdd",
+      "runId": "67c804bf-3472-4f62-98b2-0a723e607b9f",
+      "native": {
+        "path": "missing-response.junit.xml",
+        "originalSha256": "0fb07bc55e19b91251a6f67c8a33f6eb4fcc4ace115266bda7850377a80b53d1",
+        "sha256": "3e4a6ff447951fa9f6e714920eb0b7c15dc905167f20c28c7c90bcf6cc7e7d34",
+        "tests": 1,
+        "verdict": "PASS"
+      },
+      "extent": {
+        "path": "missing-response.html",
+        "originalSha256": "950cf9e7f1a1508cf283caae04215d2492ea5fca4a971f8a4d1625b13863b9cc",
+        "sha256": "950cf9e7f1a1508cf283caae04215d2492ea5fca4a971f8a4d1625b13863b9cc",
+        "step": "WHEN cart add correlation — response missing after a previous add",
+        "verdict": "FAIL",
+        "ui": "PASS",
+        "api": "FAIL"
+      }
+    },
+    {
+      "name": "missing-confirmation",
+      "selector": "atf.autoex.tests.component.lifecycle.AutoExRuntimeBoundaryComponentTest#successfulCartResponseWithoutConfirmationFailsTheUiCheck",
+      "runId": "1972451c-5cce-4519-94ec-f803d38e5447",
+      "native": {
+        "path": "missing-confirmation.junit.xml",
+        "originalSha256": "5b7ddd28a8bcc919a400632438b6a86180c4c88e0e42c7da6bb5ad1895511b01",
+        "sha256": "25006b3964c1c5ea0b0a195d5520b6d525c5e182435ab49717a166034e8cd530",
+        "tests": 1,
+        "verdict": "PASS"
+      },
+      "extent": {
+        "path": "missing-confirmation.html",
+        "originalSha256": "caff3665f351084e9693e62cf49013e6ed57dce80e1ba5b1ea44ebfb62157cfc",
+        "sha256": "5f48acc93552f3815f7a4fd79e990a5cc3dd5ef83f5684a7ac833db4ad4f1103",
+        "step": "WHEN cart add correlation — HTTP 200 without confirmation",
+        "verdict": "FAIL",
+        "ui": "FAIL",
+        "api": "PASS"
+      }
+    }
+  ]
+}
