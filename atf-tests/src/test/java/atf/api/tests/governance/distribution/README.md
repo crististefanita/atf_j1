@@ -11,7 +11,7 @@ POM, artifact files, and provenance.
 | Library | Coordinate | Local pair |
 |---|---|---|
 | Core | `atf.api:atf-core:1.0.0-c6` | `lib/atf-core-1.0.0-c6.jar` + POM |
-| Reporting | `atf.api:atf-reporting:1.0.0-j32` | `lib/atf-reporting-1.0.0-j32.jar` + POM |
+| Reporting | `atf.api:atf-reporting:1.0.0-j34` | `lib/atf-reporting-1.0.0-j34.jar` + POM |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` + POM |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` + POM |
 | Test Kit | `atf.api:atf-test-kit:1.0.0-k6` | `lib/atf-test-kit-1.0.0-k6.jar` + POM |

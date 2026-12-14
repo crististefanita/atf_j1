@@ -19,7 +19,7 @@ records artifact hashes and package origin.
 |---|---|---|---|
 | Core | `atf.api:atf-core:1.0.0-c6` | `lib/atf-core-1.0.0-c6.jar` | `lib/atf-core-1.0.0-c6.pom` |
 | Governance Kit | `atf.api:atf-governance-kit:1.0.0-g19` | `lib/atf-governance-kit-1.0.0-g19.jar` | `lib/atf-governance-kit-1.0.0-g19.pom` |
-| Reporting | `atf.api:atf-reporting:1.0.0-j32` | `lib/atf-reporting-1.0.0-j32.jar` | `lib/atf-reporting-1.0.0-j32.pom` |
+| Reporting | `atf.api:atf-reporting:1.0.0-j34` | `lib/atf-reporting-1.0.0-j34.jar` | `lib/atf-reporting-1.0.0-j34.pom` |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` | `lib/atf-console-1.0.0-c3.pom` |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` | `lib/atf-mock-1.0.0-m3.pom` |
 | Test Kit | `atf.api:atf-test-kit:1.0.0-k6` | `lib/atf-test-kit-1.0.0-k6.jar` | `lib/atf-test-kit-1.0.0-k6.pom` |
