@@ -26,7 +26,7 @@
         <junit.version>5.11.0</junit.version>
         <jackson.version>2.17.2</jackson.version>
         <atf.core.version>1.0.0-c6</atf.core.version>
-        <atf.reporting.version>1.0.0-j32</atf.reporting.version>
+        <atf.reporting.version>1.0.0-j34</atf.reporting.version>
         <atf.console.version>1.0.0-c3</atf.console.version>
         <atf.mock.version>1.0.0-m3</atf.mock.version>
         <atf.testkit.version>1.0.0-k6</atf.testkit.version>
@@ -216,7 +216,3 @@
         </profile>
     </profiles>
 </project>
-
-
-
-
