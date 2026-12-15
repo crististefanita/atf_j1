@@ -26,7 +26,7 @@ Find the remaining maintenance items, who owns them and what evidence closes the
 | Reporting and launch evidence | [Testing guide](../execution/ATF_Testing_Guide.md) |
 | Complete screenshot evidence | [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) |
 | Documentation, language editions and test matrix | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md) |
-| Test-change decisions and verified evidence | [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
+| Test-change decisions and verified evidence | [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) · [Actions review](../governance/quality/README.md#test-change-actions-review) |
 
 Keep verified rules in the owner guide and retain the original proof in the [release evidence](../../release/test-evidence/README.md).
 

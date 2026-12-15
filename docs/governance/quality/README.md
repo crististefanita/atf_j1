@@ -78,6 +78,19 @@ A proof command in YAML is not proof of execution. Historical VERIFIED controls 
 
 Archives are external execution artifacts, not delivered consumer dossiers. The checks detect accidental omission, drift, foreign scope and modified bytes; they do not claim cryptographic attestation against a party able to fabricate every input. Method selectors require explicit support before use; current controls select complete classes.
 
+<a id="test-change-actions-review"></a>
+### Review in Actions
+
+Run [J1 protected test-change review](../../../.github/workflows/j1-test-change-review.yml) on the candidate branch. The workflow pins that commit and checks the base before Maven runs.
+
+| Input or result | What to use |
+|---|---|
+| Review base | Full SHA of the reviewed commit strictly before the candidate in Git history. |
+| Receipt run | ID of an earlier J1 run with `j1-test-change-receipts` for an applicable VERIFIED control. |
+| Verdict artifact | Scope, exit codes, hashes and the original Surefire XML when the native gate ran. |
+
+The archive carries `<digest>/receipt.xml` and the original passing and rejection XML. Actions downloads it outside the checkout for the J1 gate to verify.
+
 ## ClassStats inventory ownership
 
 The common model exposes SpotBugs `ClassStats.class` entries in original order with duplicates preserved. J1 reconciles that population with its required compiled classes.
