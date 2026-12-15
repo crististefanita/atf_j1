@@ -78,6 +78,19 @@ O comandă de dovadă în YAML nu dovedește execuția. Controalele VERIFIED ist
 
 Arhivele sunt artefacte externe de execuție, fără dosare consumer livrate. Verificările detectează omisiuni accidentale, derivă, acoperire străină și octeți modificați; nu pretind atestare criptografică împotriva unei părți care poate fabrica toate intrările. Selectorii de metode necesită suport explicit înainte de utilizare; controalele curente selectează clase complete.
 
+<a id="test-change-actions-review"></a>
+### Revizie în Actions
+
+Pornește [revizia testelor protejate J1](../../../.github/workflows/j1-test-change-review.yml) pe ramura candidatului. Fluxul fixează acel commit și verifică baza înainte de Maven.
+
+| Intrare sau rezultat | Ce folosești |
+|---|---|
+| Bază de revizie | SHA-ul complet al commitului revizuit, strict anterior candidatului în istoricul Git. |
+| Rularea cu recipisa | ID-ul unei rulări J1 anterioare cu `j1-test-change-receipts` pentru un control VERIFIED aplicabil. |
+| Artefactul verdictului | Domeniul, codurile de ieșire, amprentele și XML-ul Surefire original când a rulat testul nativ. |
+
+Arhiva conține `<digest>/receipt.xml` și XML-urile originale de acceptare și de refuz. Actions o descarcă în afara checkout-ului pentru verificarea nativă J1.
+
 ## Responsabilitatea pentru inventarul ClassStats
 
 Modelul comun expune intrările SpotBugs `ClassStats.class` în ordinea originală, cu duplicatele păstrate. J1 reconciliază această populație cu clasele compilate obligatorii.

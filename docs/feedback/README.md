@@ -26,7 +26,7 @@ Registrul arată constatările de mentenanță, cine le urmărește și ce dovez
 | Raportare și dovezi de execuție | [Ghidul testării](../execution/ATF_Testing_Guide.md) |
 | Capturi de ecran complete | [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) |
 | Documentație, ediții lingvistice și matricea de testare | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md) |
-| Decizii despre modificarea testelor și dovezi verificate | [Regulile de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) |
+| Decizii despre modificarea testelor și dovezi verificate | [Regulile de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md#baseline-evidence-index) · [Revizie în Actions](../governance/quality/README.md#test-change-actions-review) |
 
 Păstrează regula verificată în ghidul responsabil și dovada originală în [dosarul de dovezi din release](../../release/test-evidence/README.md).
 

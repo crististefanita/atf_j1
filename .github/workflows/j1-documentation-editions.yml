@@ -13,6 +13,8 @@ on:
       - 'atf-tests/src/test/java/atf/api/tests/governance/changes/**'
       - 'atf-tests/src/test/java/atf/api/tests/governance/layers/**'
       - 'atf-tests/tools/documentation-editions*.mjs'
+      - 'atf-tests/tools/test-change-review-base*.sh'
+      - '.github/workflows/j1-test-change-review.yml'
       - '.github/workflows/j1-documentation-editions.yml'
   workflow_dispatch:
 
@@ -42,6 +44,8 @@ jobs:
           package-manager-cache: false
       - name: Exercise the comparison controls
         run: node --test atf-tests/tools/documentation-editions.test.mjs
+      - name: Exercise the protected review boundary
+        run: bash atf-tests/tools/test-change-review-base.test.sh
       - name: Verify the exact published pair
         id: pair
         shell: bash
