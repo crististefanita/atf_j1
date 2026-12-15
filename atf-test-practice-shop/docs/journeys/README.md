@@ -364,7 +364,8 @@ flowchart LR
 - **Debounce + pending** covers the application's 300 ms debounce and the settlement of owned requests under one deadline.
 - `configured-fields` also waits for the loading indicator to disappear, then enters street/city/state once; no lookup is legitimate.
 - `postal-lookup` requires the complete current response and matching DOM. Old identical values are accepted only after that proof, without typing over autofill.
-- Event callbacks track the requests. Response and form reads happen after the event wait returns. A newly pending request or a different response invalidates the comparison.
+- Event callbacks track requests until the wait returns. The test then reads the response and form.
+- A new pending request or a different response invalidates the comparison.
 - `ShopBillingSynchronizationComponentTest` exercises duplicate and delayed requests, document replacement, the state-field race and manual entry without lookup.
 
 </details>

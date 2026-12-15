@@ -13,7 +13,7 @@ Governance Kit provides one implementation of portable documentation and source 
 
 ## Integration
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, with no JUnit runtime dependency.
+- Coordinate: `atf.api:atf-governance-kit:1.0.0-g20`; Java 21, with no JUnit runtime dependency.
 - Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
@@ -21,9 +21,9 @@ Governance Kit provides one implementation of portable documentation and source 
 <a id="publication-evidence"></a>
 ## Publication evidence
 
-Local wrappers use the original profile and oracles with the selected pair. [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom)
+Local wrappers use the original profile and oracles with the selected pair. [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom)
 
-The release record holds the producer qualification, binary identities and GOV-006 benchmark receipt. [Publication evidence](../release/test-evidence/governance-controls.md#governance-publication)
+The producer qualifies the exact pair. [Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/governance-legend-markup/README.md).
 
 ## Verifiable contract
 
