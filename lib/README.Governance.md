@@ -13,7 +13,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 ## Integrare
 
-- Coordonată: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, fără dependență runtime de JUnit.
+- Coordonată: `atf.api:atf-governance-kit:1.0.0-g20`; Java 21, fără dependență runtime de JUnit.
 - Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
 - Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
@@ -21,9 +21,9 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 <a id="publication-evidence"></a>
 ## Dovezile publicației
 
-Testele locale folosesc profilul și oracolele originale cu perechea selectată. [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom)
+Testele locale folosesc profilul și oracolele originale cu perechea selectată. [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom)
 
-Înregistrarea de release păstrează calificarea producătorului, identitățile binarelor și confirmarea benchmarkului GOV-006. [Dovezile publicației](../release/test-evidence/governance-controls.md#governance-publication)
+Producătorul califică perechea exactă. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/governance-legend-markup/README.md).
 
 ## Contract verificabil
 

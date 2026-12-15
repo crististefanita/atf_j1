@@ -361,7 +361,8 @@ flowchart LR
 - **Debounce + pending** acoperă temporizarea de 300 ms a aplicației și finalizarea cererilor urmărite în același termen.
 - `configured-fields` așteaptă și dispariția indicatorului de încărcare, apoi introduce street/city/state o singură dată; absența lookup-ului este legitimă.
 - `postal-lookup` cere răspunsul curent complet și concordanța DOM. Valori vechi identice sunt acceptate numai după acea dovadă, fără tastare peste autofill.
-- Callback-urile urmăresc cererile. Răspunsul și formularul se citesc după încheierea așteptării evenimentelor. O cerere nouă în curs sau un alt răspuns invalidează comparația.
+- Callback-urile urmăresc cererile până se încheie așteptarea. Testul citește apoi răspunsul și formularul.
+- O cerere nouă în curs sau un alt răspuns invalidează comparația.
 - `ShopBillingSynchronizationComponentTest` verifică cererile duplicate sau întârziate, înlocuirea documentului, cursa la completarea statului și introducerea manuală fără lookup.
 
 </details>
