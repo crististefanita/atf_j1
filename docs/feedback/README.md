@@ -44,6 +44,22 @@ testChanges:
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+  - id: J1-REPORTING-J35-EN
+    status: ACTIVE
+    base: a055a58f1053588216cbd029ca05607af9bd4354
+    expires: 2027-01-16
+    reason: Select the original producer-qualified Reporting pair and verify the consumer package identity.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=ReportingGovernanceSurfaceTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
+  - id: J1-REPORTING-J35-RO
+    status: ACTIVE
+    base: 585ba755e642eecaec7e8505cd7b471ad37b30e9
+    expires: 2027-01-16
+    reason: Select the original producer-qualified Reporting pair and verify the consumer package identity.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=ReportingGovernanceSurfaceTest,PlatformLibraryIntegrityTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - pom.xml
 ```
 
 ```yaml

@@ -12,13 +12,13 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 | HTTP observat | `request.execution(ReportExecutionEvidence)`, cu `ReportResponse` |
 | Capturi | `UiExtentReportSession`; PNG integral |
 
-POM-ul rădăcină selectează versiunea, iar [manifestul local](library-provenance.json) identifică perechea JAR/POM. [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j34/README.md) leagă sursa, verdictele native și acceptanța J1.
+POM-ul rădăcină selectează versiunea, iar [manifestul local](library-provenance.json) identifică perechea JAR/POM. [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) leagă sursa, verdictele native și acceptanța J1.
 
 ## Pachetul Reporting adoptat
 
-[JAR-ul](atf-reporting-1.0.0-j34.jar) și [POM-ul](atf-reporting-1.0.0-j34.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j34/README.md) le leagă de sursă și de testele native.
+[JAR-ul](atf-reporting-1.0.0-j35.jar) și [POM-ul](atf-reporting-1.0.0-j35.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) le leagă de sursă și de testele native.
 
-Build-ul proiectului selectează această versiune. Vezi [verificarea consumatorului](../release/reporting-j34/README.md).
+Build-ul proiectului selectează această versiune. Vezi [verificarea consumatorului](../release/reporting-j35/README.md).
 
 ## Exemplu minim
 
