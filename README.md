@@ -10,6 +10,7 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 - **Responsabilitatea aplicației:** Shop și AutoEx dețin configurația, paginile, contractele API, scenariile și rezultatele așteptate. Acțiunile comune de browser întorc observații; aplicația decide dacă respectă contractul său.
 - **Rezultate auditabile:** suitele aplicațiilor care au raportarea în contract publică rapoarte HTML Extent. Verificările auditate de componentă apar într-un pas colapsabil **Component assertions**; testele unitare nu publică rapoarte Extent.
 - **Inspectare independentă:** un vizualizator de rapoarte doar pentru citire expune HTML-ul generat; guvernanța verifică reactorul, limitele codului, convențiile testelor și documentația.
+- **Verificarea dovezilor de execuție:** [JAR-ul Reporting încărcat în JVM](lib/README.Reporting.md#adopted-reporting-package) · [JUnit și Extent din aceeași rulare](docs/testing/ATF_Test_Evidence.md#selection-receipt).
 
 <a id="local-modules"></a>
 <a id="module-locale"></a>
