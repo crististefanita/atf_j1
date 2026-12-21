@@ -6,6 +6,28 @@ Responsabilitatea Extent, dovezi expandabile, capturi și căile de ieșire.
 
 [Prezentarea modulului](../../README.md) · [Indexul documentației](../README.md)
 
+<a id="autoex-same-run-evidence"></a>
+
+## Dovezi din aceeași rulare AutoEx
+
+Pentru cumpărarea publicată cu o singură captură finală, deschide [recipisa rulării](../../../release/test-evidence/autoex-purchase/receipt.json), [proiecția JUnit](../../../release/test-evidence/autoex-purchase/junit.xml) și [raportul Extent](../../../release/test-evidence/autoex-purchase/extent-1.html). Recipisa identifică sursa testată, modulul, selectorul și UUID-ul lansării.
+
+Din rădăcina repository-ului, verifică selecția așteptată cu [verificatorul publicării](../../../atf-tests/tools/publication-evidence.ps1).
+
+~~~powershell
+pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
+~~~
+
+Folosește selecția cerută pentru revizie. Verificatorul refuză o recipisă Shop oferită pentru această selecție AutoEx. Recipisa revizuită în Git leagă lansarea de octeții JUnit și Extent.
+
+Pentru un dosar AutoEx original, preia selectorul și UUID-ul așteptate din lansarea examinată. Trimite-le [colectorului selecției](../../../atf-tests/tools/selection-evidence.ps1) împreună cu modulul AutoEx.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Module atf-test-auto-ex -Selector $selector -RunId $runId
+~~~
+
+[Fișa selecției](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) descrie fișierele native, iar [fluxul publicării](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) arată cum recipisa revizuită califică exemplarele publicate.
+
 ## Overview și narațiune E2E
 
 AutoEx și Shop publică același vocabular operațional în Overview/System.

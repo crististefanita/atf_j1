@@ -1,6 +1,7 @@
 [CmdletBinding(DefaultParameterSetName = 'Stage')]
 param(
-    [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Selection,
+    [Parameter(Mandatory, ParameterSetName = 'Stage')]
+    [Parameter(ParameterSetName = 'Verify')][string]$Selection,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Dossier,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Stage,
     [Parameter(Mandatory, ParameterSetName = 'Verify')][string]$Verify,
@@ -15,6 +16,9 @@ if ($PSCmdlet.ParameterSetName -eq 'Verify') {
     $directory = (Resolve-Path -LiteralPath $Verify).Path
     $json = [IO.File]::ReadAllText((Join-Path $directory 'receipt.json'))
     $receipt = ConvertFrom-Json -InputObject $json -AsHashtable
+    if ($Selection -and $receipt.selection -cne $Selection) {
+        throw "Expected publication selection '$Selection', received '$($receipt.selection)'."
+    }
     $contract = $contracts[$receipt.selection]
     Assert-PublicReceiptBinding $json $contract
     $cases = @(Assert-PublicEvidence $directory $receipt $contract)
