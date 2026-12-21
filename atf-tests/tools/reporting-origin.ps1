@@ -21,8 +21,10 @@ function New-ReportingOriginObserver([string]$Directory, [string]$Java) {
 }
 
 function Assert-ReportingOrigin([string]$Root, [string]$Log, [string]$Source,
-                                [string]$Module, [string]$Selector, [string]$RunId) {
-    $observations = @(Get-Content -LiteralPath $Log | Where-Object { $_ -clike "ATF-REPORTING-ORIGIN`t*" })
+                                [string]$Module, [string]$Selector, [string]$RunId, [switch]$PublicProjection) {
+    $bytes = [IO.File]::ReadAllBytes($Log)
+    $observations = @(([Text.Encoding]::UTF8.GetString($bytes) -split '\r?\n') |
+        Where-Object { $_ -clike "ATF-REPORTING-ORIGIN`t*" })
     if ($observations.Count -ne 1 -or $Source -cnotmatch '^[0-9a-f]{40,64}$') {
         throw 'GOV-EVIDENCE-REPORTING-ORIGIN: The receipt needs one observed JVM origin and a pinned source.'
     }
@@ -39,6 +41,19 @@ function Assert-ReportingOrigin([string]$Root, [string]$Log, [string]$Source,
     $adopted = ($manifest -join "`n") | ConvertFrom-Json
     if ($adopted.coordinate -cnotmatch '^atf\.api:atf-reporting:.+$' -or $fields[8] -cne $adopted.binarySha256) {
         throw 'GOV-EVIDENCE-REPORTING-ORIGIN: Loaded JAR differs from the Reporting package adopted at the tested source.'
+    }
+    if ($PublicProjection) {
+        return [ordered]@{
+            class = $fields[6]
+            codeSource = [IO.Path]::GetFileName(([Uri]$fields[7]).LocalPath)
+            coordinate = $adopted.coordinate
+            jarSha256 = $fields[8]
+            module = $fields[3]
+            selector = $fields[4]
+            source = $fields[2]
+            runId = $fields[1]
+            launchLogSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+        }
     }
     "Verified Reporting origin $($adopted.coordinate) $($fields[8]) in JVM $($fields[5]) for $RunId"
 }

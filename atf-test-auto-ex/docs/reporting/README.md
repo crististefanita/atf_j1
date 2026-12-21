@@ -18,7 +18,7 @@ From the repository root, verify the expected selection with the [publication ve
 pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
 ~~~
 
-Use the selection named by the review. The verifier rejects a Shop receipt offered for this AutoEx selection. The Git-reviewed receipt binds the launch to the JUnit and Extent bytes.
+Use the selection named by the review. The verifier rejects a Shop receipt offered for this AutoEx selection. The Git-reviewed receipt binds the launch to the JUnit and Extent bytes and includes the [published CodeSource](#autoex-public-reporting-origin).
 
 For an original AutoEx dossier, take the expected selector and run UUID from the launch under review. Pass them to the [selection collector](../../../atf-tests/tools/selection-evidence.ps1) with the AutoEx module.
 
@@ -27,6 +27,16 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Mod
 ~~~
 
 The [selection receipt](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) describes the native files and the [publication flow](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) shows how the reviewed receipt qualifies the published copies.
+
+<a id="autoex-public-reporting-origin"></a>
+
+### Published CodeSource for the same purchase
+
+The public receipt's **reportingOrigin** preserves the observed Reporting class, JAR name and SHA-256 from the JVM that produced this purchase. It repeats the module, selector, tested source, UUID and native journal digest so the [publication verifier](../../../atf-tests/tools/publication-evidence.ps1) can check them against the receipt.
+
+The publication step reads the sealed native journal and checks the JAR against provenance at the tested commit. The public projection retains the JAR name. The original journal retains the machine-local path and process.
+
+For this purchase, verify the expected selection with the command above and read **reportingOrigin** in the [same receipt](../../../release/test-evidence/autoex-purchase/receipt.json).
 
 <a id="autoex-reporting-origin"></a>
 

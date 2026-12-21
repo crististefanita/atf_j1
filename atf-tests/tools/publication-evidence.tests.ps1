@@ -35,6 +35,44 @@ $identity = @{ module = $shop.module; selector = $shop.selector
 Assert-SelectionIdentity $identity $shop
 Assert-Refusal 'other consumer receipt' 'identity differs' { Assert-SelectionIdentity $identity $autoex }
 
+$originReceipt = @{
+    module = $identity.module; selector = $identity.selector
+    runId = $identity.runId; source = $identity.source; launchLogSha256 = 'a' * 64
+    reportingOrigin = @{
+        module = $identity.module; selector = $identity.selector
+        runId = $identity.runId; source = $identity.source; launchLogSha256 = 'a' * 64
+        class = 'atf.reporting.extent.session.ExtentReportSession'
+        codeSource = 'atf-reporting-1.0.0-j35.jar'
+        coordinate = 'atf.api:atf-reporting:1.0.0-j35'
+        jarSha256 = 'b' * 64
+    }
+}
+$requiresOrigin = @{ requireReportingOrigin = $true }
+Assert-PublicReportingOrigin $originReceipt $requiresOrigin
+Assert-Refusal 'public AutoEx receipt missing Reporting origin' 'requires an observed Reporting origin' {
+    $absent = $originReceipt.Clone()
+    $absent.Remove('reportingOrigin')
+    Assert-PublicReportingOrigin $absent $requiresOrigin
+}
+Assert-Refusal 'same Reporting JAR from another launch' 'different runId' {
+    $foreignOrigin = $originReceipt.Clone()
+    $foreignOrigin.reportingOrigin = $originReceipt.reportingOrigin.Clone()
+    $foreignOrigin.reportingOrigin.runId = 'c360efe4-2e8c-4368-a3a1-cad5bd59a393'
+    Assert-PublicReportingOrigin $foreignOrigin $requiresOrigin
+}
+Assert-Refusal 'Reporting origin from another native journal' 'different launchLogSha256' {
+    $foreignJournal = $originReceipt.Clone()
+    $foreignJournal.reportingOrigin = $originReceipt.reportingOrigin.Clone()
+    $foreignJournal.reportingOrigin.launchLogSha256 = 'c' * 64
+    Assert-PublicReportingOrigin $foreignJournal $requiresOrigin
+}
+Assert-Refusal 'machine-local CodeSource in a public receipt' 'portable JAR name' {
+    $privatePath = $originReceipt.Clone()
+    $privatePath.reportingOrigin = $originReceipt.reportingOrigin.Clone()
+    $privatePath.reportingOrigin.codeSource = 'file:///local/atf-reporting-1.0.0-j35.jar'
+    Assert-PublicReportingOrigin $privatePath $requiresOrigin
+}
+
 $receipt = @{ runId = $identity.runId; source = $identity.source; extent = 'reviewed Shop capture and report' }
 $reviewed = $receipt | ConvertTo-Json
 $binding = @{ reviewedReceiptSha256 = Get-PublicReceiptDigest $reviewed }

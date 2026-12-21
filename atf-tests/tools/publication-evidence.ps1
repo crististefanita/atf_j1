@@ -4,6 +4,7 @@ param(
     [Parameter(ParameterSetName = 'Verify')][string]$Selection,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Dossier,
     [Parameter(Mandatory, ParameterSetName = 'Stage')][string]$Stage,
+    [Parameter(ParameterSetName = 'Stage')][switch]$RequireReportingOrigin,
     [Parameter(Mandatory, ParameterSetName = 'Verify')][string]$Verify,
     [Parameter(ParameterSetName = 'Verify')][switch]$PassThru
 )
@@ -72,6 +73,7 @@ for ($index = 0; $index -lt $files.Count; $index++) {
     $reportRecords += [ordered]@{ path = $view; sha256 = $hash; screenshots = $observed }
 }
 
+$includeOrigin = $RequireReportingOrigin -or $contract.requireReportingOrigin
 $receipt = [ordered]@{
     schema = 1
     selection = $Selection
@@ -82,13 +84,20 @@ $receipt = [ordered]@{
     scope = $contract.scope
     environment = $contract.environment
     browser = $contract.browser
-    reproduction = Get-EvidenceCommand $contract
+    reproduction = Get-EvidenceCommand $contract -WithReportingOrigin:$includeOrigin
     native = [ordered]@{
         path = 'junit.xml'; originalSha256 = $execution['junit.0.sha256']
         sha256 = Get-Sha256 $xml; cases = $observations.Count
     }
     extent = $reportRecords
     launchLogSha256 = $execution['log.sha256']
+}
+
+if ($includeOrigin) {
+    if ($execution['log.path'] -cne 'launch.log') { throw 'The native receipt must bind launch.log for Reporting origin.' }
+    . (Join-Path $PSScriptRoot 'reporting-origin.ps1')
+    $receipt.reportingOrigin = Assert-ReportingOrigin (Join-Path $PSScriptRoot '../..') (Join-Path $directory 'launch.log') `
+        $execution.source $execution.module $execution.selector $execution.runId -PublicProjection
 }
 
 # Only a fully verified staging directory becomes available for publication.
