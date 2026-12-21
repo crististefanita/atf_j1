@@ -10,6 +10,7 @@ ATF J1 is a Java/Maven project for testing API flows and browser behavior in Pra
 - **Application ownership:** Shop and AutoEx own configuration, pages, API contracts, journeys and expected results. Shared browser actions return observations; the application decides whether they meet its contract.
 - **Auditable results:** application suites with a report contract publish Extent HTML. Audited component checks appear in a collapsible **Component assertions** step; unit tests do not publish Extent reports.
 - **Independent inspection:** a read-only report viewer exposes generated HTML; governance checks the reactor, source boundaries, test conventions and documentation.
+- **Verify execution evidence:** [Reporting JAR loaded by the JVM](lib/README.Reporting.md#adopted-reporting-package) · [JUnit and Extent from the same run](docs/testing/ATF_Test_Evidence.md#selection-receipt).
 
 <a id="local-modules"></a>
 <a id="module-locale"></a>
