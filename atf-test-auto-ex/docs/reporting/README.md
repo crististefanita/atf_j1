@@ -28,6 +28,19 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Mod
 
 The [selection receipt](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) describes the native files and the [publication flow](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) shows how the reviewed receipt qualifies the published copies.
 
+<a id="autoex-reporting-origin"></a>
+
+### Reporting JAR from the same AutoEx JVM
+
+For a fresh AutoEx selection, collect with **-RequireReportingOrigin**. The [observer](../../../atf-tests/tools/ReportingOriginObserver.java) reads the CodeSource of the actual Reporting session class in the Surefire JVM that loaded the selected test class. The collector retains its origin, SHA-256, process and launch identity in the journal whose bytes are bound by the native receipt.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -Dossier $dossier
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
+~~~
+
+Use the selector and UUID from the AutoEx launch under review. The [collector](../../../atf-tests/tools/selection-evidence.ps1) checks the expected identity, the native receipt and the [JAR hash adopted at the tested revision](../../../lib/README.Reporting.md#adopted-reporting-package). A Shop dossier with an identical Reporting JAR is refused on the module. This scope applies to the recorded JVM and its native receipt.
+
 ## Overview and E2E narrative
 
 AutoEx and Shop publish the same operational vocabulary in Overview/System.

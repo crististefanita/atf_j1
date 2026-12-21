@@ -42,6 +42,8 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 
 To verify a specific launch, pass its expected `-Module`, `-Selector` and `-RunId` to `-Verify`. The [collector](../../atf-tests/tools/selection-evidence.ps1) checks each supplied value before it verifies the dossier bytes.
 
+For a selected run with an observed Reporting JAR, follow the [AutoEx origin proof](../../atf-test-auto-ex/docs/reporting/README.md#autoex-reporting-origin).
+
 <a id="consumer-publication"></a>
 ## Publish Shop and AutoEx evidence
 
