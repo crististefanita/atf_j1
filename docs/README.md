@@ -9,6 +9,9 @@ J1 verifies reusable Java test libraries through two applications, Practice Shop
 | Understand the modules and their dependencies | [Architecture](architecture/ATF_Architecture.md) · [Library catalog](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) |
 | Choose a test and find its owner | [Test strategy](testing/README.md) · [Module matrix](testing/ATF_TestingGuide.md) |
 | Run a local, API or browser check | [Execution routes](execution/README.md#overview) |
+| Identify the Reporting JAR loaded by the package check | [Reporting package and CodeSource](../lib/README.Reporting.md#adopted-reporting-package) |
+| Bind JUnit and Extent to the same run | [Selection receipt](testing/ATF_Test_Evidence.md#selection-receipt) |
+| Verify a published evidence dossier | [Publication receipt and refusal](testing/ATF_Test_Evidence.md#consumer-publication) |
 | Understand or inspect a report | [Reporting contracts](reporting/README.md) · [Report inspection](testing/ATF_Test_Evidence.md#inspect-drill-down) |
 | Edit documentation and verify the two editions | [Writing practices](practices/README_Atf_DocumentationBestPractices.md) · [Edition checks](#verification) |
 | Understand a rule or report a reproducible gap | [Governance](governance/README.md) · [Feedback](feedback/README.md) |

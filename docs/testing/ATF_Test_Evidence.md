@@ -18,6 +18,7 @@ Keep acceptance criteria in the project guides. Record run dates, tested revisio
 
 The [consumer reporting guide](../reporting/ATF_Reporting_Consumer.md) explains Extent and fallback acceptance. Keep the actual output type in the result. The [evidence capture contract](../reporting/ATF_Evidence_Capture_Contract.md) owns capture policy and provenance boundaries.
 
+<a id="selection-receipt"></a>
 ## Selection receipt
 
 | Artifact | Identity and verification | Collector |
@@ -39,28 +40,31 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 - The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction.
 - The raw launch log and original XML are execution inputs retained in the working dossier.
 
+To verify a specific launch, pass its expected `-Module`, `-Selector` and `-RunId` to `-Verify`. The [collector](../../atf-tests/tools/selection-evidence.ps1) checks each supplied value before it verifies the dossier bytes.
+
 <a id="consumer-publication"></a>
 ## Publish Shop and AutoEx evidence
 
 The [public index](../../release/test-evidence/README.md) groups qualified component and browser selections. The [reviewed catalog](../../atf-tests/tools/publication-selections.json) pins each public receipt and defines the case, phase and evidence the selection must show.
 
 ~~~mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    Run["Original dossier"] -->|supplies| Stage["Qualify and stage"]
-    Stage -->|prepares| Review["Review the staged report"]
-    Review -->|pins receipt| Catalog["Reviewed Git catalog"]
-    Review -->|links dossier| Index["Public index"]
-    Catalog -->|anchors| CI["Verify publication in CI"]
+    Run["Dossier"] -->|input| Stage["-Stage"]
+    Stage -->|prepares| Review["Human review"]
+    Review -->|pins SHA-256| Catalog["Git catalog"]
+    Review -->|links| Index["Public index"]
+    Catalog -->|binds receipt| CI["-Verify / CI"]
     Index -->|lists| CI
-    CI -->|retains| Verdict["Downloadable verdict"]
+    CI -->|records| Verdict["Verdict"]
 ~~~
 
 <details>
 <summary><strong>Legend — evidence publication</strong></summary>
 
 - The launch receipt binds the revision and run ID to the original Surefire XML and Extent report.
-- `TEST BODY` is the execution phase. The named step holds the evaluated comparisons and any required capture.
-- The [Actions verdict](../../.github/workflows/j1-publication-evidence.yml) lists the reviewed receipt, tested revision, run, exact native cases and evidence step. A refusal records where the check stopped and why.
+- In `TEST BODY`, review the evaluated comparisons and any required capture in the same step. [Browser inspection](#inspect-drill-down)
+- [Actions verdict artifact](../../.github/workflows/j1-publication-evidence.yml) records the reviewed receipt, tested revision, run, exact native cases and evidence step. A refusal records its phase and reason.
 
 </details>
 

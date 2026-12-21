@@ -23,7 +23,7 @@ Governance Kit provides one implementation of portable documentation and source 
 
 Local wrappers use the original profile and oracles with the selected pair. [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom)
 
-The producer qualifies the exact pair. [Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/governance-legend-markup/README.md).
+The [local provenance](library-provenance.json) records the producer revision and qualification for the selected pair.
 
 ## Verifiable contract
 
@@ -34,3 +34,7 @@ Local tests invoke shared rules and retain their negative fixtures. Add a projec
 ## Maintenance
 
 See the [distribution and acceptance contract](../docs/governance/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
+
+<a id="shared-library-source"></a>
+
+> **Library source:** [Governance · ATF J0](https://github.com/crististefanita/atf_j0/blob/main/lib/README.Governance.md).

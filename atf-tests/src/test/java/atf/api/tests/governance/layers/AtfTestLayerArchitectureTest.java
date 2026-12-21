@@ -40,7 +40,8 @@ public class AtfTestLayerArchitectureTest {
     private static final List<String> MATRIX_COLUMNS =
             List.of("@AtfUnitTest", "@AtfComponentTest", "@AtfIntegrationTest", "@AtfE2eTest");
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
-            "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
+            "ReportingStandaloneContractTest.java",
+            "ReportingStandaloneDependencyTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
             "ReportingStandaloneEnvironmentSnapshotTest.java",
             "ReportConfigurationLayoutTest.java",
@@ -54,8 +55,11 @@ public class AtfTestLayerArchitectureTest {
             "ReportingStandaloneJsonFidelityTest.java",
             "ReportingStandaloneResourceAutonomyTest.java",
             "ReportingStandaloneTagCompatibilityTest.java",
-            "StandaloneBoundaryRules.java", "StandaloneBoundaryRulesTest.java",
-            "ReportingModuleSource.java", "ReportingSourceArchitectureTest.java");
+            "StandaloneBoundaryRulesTest.java",
+            "ReportingSourceArchitectureTest.java",
+            "ReportingAdapterCapabilitiesTest.java",
+            "ReportingPublicApiContractTest.java",
+            "UiUnifiedFlowProjectionTest.java");
 
     @Test
     void testInventoryUsesConfiguredAndDefaultMavenRoots(@TempDir Path root) throws Exception {

@@ -12,11 +12,15 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 | Observed HTTP | `request.execution(ReportExecutionEvidence)`, with `ReportResponse` |
 | Screenshots | `UiExtentReportSession`; full PNG |
 
-The root POM selects the version and the [local manifest](library-provenance.json) binds its JAR and POM. The [producer dossier](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md) records the source, native verdicts and J1 acceptance.
+The root POM selects the version and the [local manifest](library-provenance.json) binds its JAR and POM. The [producer dossier](../release/reporting-j35/producer.json) records the source, native verdicts and J1 acceptance.
+
+<a id="adopted-reporting-package"></a>
 
 ## Reporting package adopted here
 
-[JAR](atf-reporting-1.0.0-j35.jar) and [POM](atf-reporting-1.0.0-j35.pom) ship together. The [producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md) binds the pair to source and native tests.
+- An Extent report rendered from the IDE does not identify the loaded Reporting JAR. The [package check](../atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java) compares the selected version, provenance and loaded class location (`CodeSource`) in the JVM executing that check.
+
+[JAR](atf-reporting-1.0.0-j35.jar) and [POM](atf-reporting-1.0.0-j35.pom) ship together. The [producer qualification](../release/reporting-j35/producer.json) binds the pair to source and native tests.
 
 The project build selects this version. See the [consumer verification](../release/reporting-j35/README.md).
 

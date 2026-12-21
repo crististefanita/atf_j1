@@ -528,8 +528,6 @@ navigation, one that is absent, and an ambiguous one using the real browser and
 recorder. Cart oracles remain independent; this local synchronization does not
 implement the [catalog BE policy](../api/README.md#catalog-be-policy), which does not replay checkout.
 
-</details>
-
 <a id="isolated-ui-execution"></a>
 ## Isolated UI execution
 

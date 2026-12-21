@@ -35,7 +35,7 @@ The versions above must match the root POM properties and the filenames in
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     POM["Root POM"] -->|pins| Pair["lib JAR/POM"]
-    Pair -->|installs| Repo["Maven cache"]
+    Pair -->|validate installs into| Repo["Maven cache"]
     Repo -->|resolves| Modules["J1 modules"]
     Modules -->|verify| Evidence["Acceptance"]
     Pair -. identifies .-> Provenance["Provenance"]
@@ -62,7 +62,7 @@ mvn -B -ntp -N validate
 mvn -B -ntp -DskipTests test-compile
 ~~~
 
-The root `validate` phase installs the six adjacent JAR/POM pairs. Reload the
+The root `validate` phase installs the JAR/POM pairs in the [catalog](#consumed-library-catalog). Reload the
 root POM in IntelliJ after selecting the same JDK, settings file, and local
 repository. Do not add library source modules to this reactor to satisfy
 imports.

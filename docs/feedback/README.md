@@ -44,6 +44,22 @@ testChanges:
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+  - id: J1-J35-STANDALONE-INVENTORY-EN
+    status: ACTIVE
+    base: 816d18d30d35f67820ec8022676e10acd39babfd
+    expires: 2027-01-16
+    reason: Match the explicit standalone test inventory to the adopted Reporting manifest while retaining exact equality.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest,ReportingGovernanceSurfaceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+  - id: J1-J35-STANDALONE-INVENTORY-RO
+    status: ACTIVE
+    base: 59e26a911fa68370f73bbd5c51f05ed50859f17e
+    expires: 2027-01-16
+    reason: Match the explicit standalone test inventory to the adopted Reporting manifest while retaining exact equality.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest,ReportingGovernanceSurfaceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
   - id: J1-REPORTING-J35-EN
     status: ACTIVE
     base: a055a58f1053588216cbd029ca05607af9bd4354
