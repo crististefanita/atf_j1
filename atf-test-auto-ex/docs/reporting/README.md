@@ -39,7 +39,10 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Modul
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
 ~~~
 
-Folosește selectorul și UUID-ul lansării AutoEx examinate. [Colectorul](../../../atf-tests/tools/selection-evidence.ps1) verifică identitatea așteptată, recipisa nativă și [amprenta JAR-ului adoptat la revizia testată](../../../lib/README.Reporting.md#adopted-reporting-package). Un dosar Shop cu același JAR Reporting este refuzat pe modul. Verdictul privește JVM-ul consemnat și recipisa lui nativă.
+- Folosește selectorul și UUID-ul lansării AutoEx examinate.
+- [Colectorul](../../../atf-tests/tools/selection-evidence.ps1) verifică identitatea așteptată, recipisa nativă și [amprenta JAR-ului adoptat la revizia testată](../../../lib/README.Reporting.md#adopted-reporting-package).
+- Un dosar Shop cu același JAR Reporting este refuzat pe modul.
+- Verdictul privește JVM-ul consemnat și recipisa lui nativă.
 
 ## Overview și narațiune E2E
 
