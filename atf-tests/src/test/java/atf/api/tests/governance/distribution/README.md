@@ -11,7 +11,7 @@ fișierele artifactelor și proveniența din acest checkout.
 | Bibliotecă | Coordonată | Pereche locală |
 |---|---|---|
 | Core | `atf.api:atf-core:1.0.0-c6` | `lib/atf-core-1.0.0-c6.jar` + POM |
-| Reporting | `atf.api:atf-reporting:1.0.0-j34` | `lib/atf-reporting-1.0.0-j34.jar` + POM |
+| Reporting | [Pachetul Reporting adoptat](../../../../../../../../../lib/README.Reporting.md#adopted-reporting-package) | JAR-ul și POM-ul din secțiunea pachetului adoptat |
 | Console | `atf.api:atf-console:1.0.0-c3` | `lib/atf-console-1.0.0-c3.jar` + POM |
 | Mock | `atf.api:atf-mock:1.0.0-m3` | `lib/atf-mock-1.0.0-m3.jar` + POM |
 | Test Kit | `atf.api:atf-test-kit:1.0.0-k6` | `lib/atf-test-kit-1.0.0-k6.jar` + POM |
@@ -19,6 +19,7 @@ fișierele artifactelor și proveniența din acest checkout.
 
 POM-ul rădăcină selectează versiunile. `lib/library-provenance.json` identifică
 hash-urile binar/POM și dovezile păstrate despre împachetare.
+[Recepția istorică j34](../../../../../../../../../release/reporting-j34/README.md) păstrează calificarea pachetului anterior.
 
 ## Suprafața verificărilor
 
