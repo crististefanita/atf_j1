@@ -39,7 +39,10 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Modul
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
 ~~~
 
-Use the selector and UUID from the AutoEx launch under review. The [collector](../../../atf-tests/tools/selection-evidence.ps1) checks the expected identity, the native receipt and the [JAR hash adopted at the tested revision](../../../lib/README.Reporting.md#adopted-reporting-package). A Shop dossier with an identical Reporting JAR is refused on the module. This scope applies to the recorded JVM and its native receipt.
+- Use the selector and UUID from the AutoEx launch under review.
+- The [collector](../../../atf-tests/tools/selection-evidence.ps1) checks the expected identity, the native receipt and the [JAR hash adopted at the tested revision](../../../lib/README.Reporting.md#adopted-reporting-package).
+- A Shop dossier with an identical Reporting JAR is refused on the module.
+- This scope applies to the recorded JVM and its native receipt.
 
 ## Overview and E2E narrative
 
