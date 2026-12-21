@@ -6,6 +6,28 @@ Extent ownership, expandable evidence, screenshots and output paths.
 
 [Module overview](../../README.md) · [Documentation index](../README.md)
 
+<a id="autoex-same-run-evidence"></a>
+
+## Evidence from the same AutoEx run
+
+For the published purchase with one final capture, open its [run receipt](../../../release/test-evidence/autoex-purchase/receipt.json), [JUnit projection](../../../release/test-evidence/autoex-purchase/junit.xml) and [Extent report](../../../release/test-evidence/autoex-purchase/extent-1.html). The receipt identifies the tested source, module, selector and launch UUID.
+
+From the repository root, verify the expected selection with the [publication verifier](../../../atf-tests/tools/publication-evidence.ps1).
+
+~~~powershell
+pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
+~~~
+
+Use the selection named by the review. The verifier rejects a Shop receipt offered for this AutoEx selection. The Git-reviewed receipt binds the launch to the JUnit and Extent bytes.
+
+For an original AutoEx dossier, take the expected selector and run UUID from the launch under review. Pass them to the [selection collector](../../../atf-tests/tools/selection-evidence.ps1) with the AutoEx module.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Module atf-test-auto-ex -Selector $selector -RunId $runId
+~~~
+
+The [selection receipt](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) describes the native files and the [publication flow](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) shows how the reviewed receipt qualifies the published copies.
+
 ## Overview and E2E narrative
 
 AutoEx and Shop publish the same operational vocabulary in Overview/System.

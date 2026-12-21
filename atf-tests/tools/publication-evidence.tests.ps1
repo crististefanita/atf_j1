@@ -10,6 +10,18 @@ function Assert-Refusal([string]$Label, [string]$Reason, [scriptblock]$Operation
     throw "Accepted $Label"
 }
 
+$verifier = Join-Path $PSScriptRoot 'publication-evidence.ps1'
+$published = Join-Path $PSScriptRoot '../../release/test-evidence'
+$shopPublication = Join-Path $published 'shop-component'
+$autoexPublication = Join-Path $published 'autoex-purchase'
+if ((& $verifier -Verify $shopPublication -PassThru).selection -cne 'shop-component' -or
+    (& $verifier -Verify $autoexPublication -Selection 'autoex-purchase' -PassThru).selection -cne 'autoex-purchase') {
+    throw 'The original published Shop and AutoEx selections must still verify.'
+}
+Assert-Refusal 'valid published Shop dossier offered for AutoEx' 'Expected publication selection' {
+    & $verifier -Verify $shopPublication -Selection 'autoex-purchase'
+}
+
 function Bytes([string]$Text) { ,([Text.Encoding]::UTF8.GetBytes($Text)) }
 
 $shop = @{ module = 'atf-test-practice-shop'; selector = 'atf.shop.CartTest#addsItem'
