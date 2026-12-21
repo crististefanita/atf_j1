@@ -42,6 +42,8 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 
 Pentru a verifica o lansare precisă, transmite la `-Verify` valorile așteptate pentru `-Module`, `-Selector` și `-RunId`. [Colectorul](../../atf-tests/tools/selection-evidence.ps1) verifică fiecare valoare furnizată înainte de a verifica octeții dosarului.
 
+Pentru o rulare selectată cu JAR-ul Reporting observat, urmează [proba originii în AutoEx](../../atf-test-auto-ex/docs/reporting/README.md#autoex-reporting-origin).
+
 <a id="consumer-publication"></a>
 ## Publicarea dovezilor Shop și AutoEx
 

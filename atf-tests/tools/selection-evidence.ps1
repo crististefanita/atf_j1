@@ -12,6 +12,7 @@ param(
     [Parameter(ParameterSetName = 'Verify')]
     [ValidatePattern('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$')][string]$RunId,
     [Parameter(Mandatory)][string]$Dossier,
+    [switch]$RequireReportingOrigin,
     [Parameter(ParameterSetName = 'Run')][string]$Maven = 'mvn',
     [Parameter(ParameterSetName = 'Run')][string[]]$MavenProperties = @(),
     [Parameter(ParameterSetName = 'Run')][string]$ReportDirectory,
@@ -28,13 +29,18 @@ if ([System.IO.Path]::GetRelativePath($root, $dossierPath) -notmatch '^\.\.(?:[\
     throw 'Keep the dossier outside the staged checkout.'
 }
 
+if ($RequireReportingOrigin) { . (Join-Path $PSScriptRoot 'reporting-origin.ps1') }
+
 function Invoke-Receipt([string]$Mode) {
     $entryPoint = Join-Path $PSScriptRoot 'SelectionEvidenceMain.java'
     & $Java -cp $kit $entryPoint $Mode $dossierPath
-    exit $LASTEXITCODE
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 if ($Verify) {
+    if ($RequireReportingOrigin -and (!$Module -or !$Selector -or !$RunId)) {
+        throw 'GOV-EVIDENCE-REPORTING-ORIGIN: Provide the expected module, selector and runId.'
+    }
     $expected = @{ module = $Module; selector = $Selector; runId = $RunId }
     if ($Module -or $Selector -or $RunId) {
         $claimed = Get-Content -LiteralPath (Join-Path $dossierPath 'selection.properties')
@@ -44,7 +50,19 @@ if ($Verify) {
             }
         }
     }
-    Invoke-Receipt 'verify'
+    if ($RequireReportingOrigin) {
+        $verdict = @(Invoke-Receipt 'verify')
+        $launchSource = @($claimed | Where-Object { $_ -clike 'source=*' })
+        $execution = Get-Content -LiteralPath (Join-Path $dossierPath 'execution.properties')
+        if ($launchSource.Count -ne 1 -or $execution -cnotcontains 'log.path=launch.log') {
+            throw 'GOV-EVIDENCE-REPORTING-ORIGIN: The native receipt must bind launch.log and the source.'
+        }
+        Assert-ReportingOrigin $root (Join-Path $dossierPath 'launch.log') ($launchSource[0].Substring(7)) $Module $Selector $RunId
+        $verdict
+    } else {
+        Invoke-Receipt 'verify'
+    }
+    exit 0
 }
 
 function Get-OwnedPath([string]$Candidate) {
@@ -90,14 +108,29 @@ $id = [Guid]::NewGuid().ToString()
     Set-Content -LiteralPath (Join-Path $dossierPath 'selection.properties') -Encoding utf8NoBOM
 $log = Join-Path $dossierPath 'launch.log'
 "ATF evidence launch $id" | Set-Content -LiteralPath $log -Encoding utf8NoBOM
+$originProperties = @()
+$previousJavaOptions = $env:JDK_JAVA_OPTIONS
+if ($RequireReportingOrigin) {
+    $originDirectory = Join-Path $dossierPath 'reporting-origin'
+    $observer = New-ReportingOriginObserver $originDirectory $Java
+    $originProperties = @("-Datf.evidence.reportingOrigin=$originDirectory",
+        "-Datf.evidence.module=$Module", "-Datf.evidence.selector=$Selector")
+}
 $started = [DateTime]::UtcNow
 
 Push-Location $root
 try {
+    if ($RequireReportingOrigin) {
+        $agentOption = '"-javaagent:' + $observer + '"'
+        $env:JDK_JAVA_OPTIONS = "$previousJavaOptions $agentOption".Trim()
+    }
     & $Maven -B -ntp -pl $Module -am '-Dstyle.color=never' "-Dtest=$Selector" '-Dsurefire.failIfNoSpecifiedTests=false' `
-        "-Datf.evidence.runId=$id" "-Datf.evidence.source=$source" @MavenProperties test *>> $log
+        "-Datf.evidence.runId=$id" "-Datf.evidence.source=$source" @MavenProperties @originProperties test *>> $log
     $result = $LASTEXITCODE
-} finally { Pop-Location }
+} finally {
+    if ($RequireReportingOrigin) { $env:JDK_JAVA_OPTIONS = $previousJavaOptions }
+    Pop-Location
+}
 
 $result | Set-Content -LiteralPath (Join-Path $dossierPath 'exit-code.txt') -Encoding utf8NoBOM
 $after = (& git -C $root rev-parse HEAD).Trim()
@@ -136,4 +169,11 @@ if ($explicitReports) {
         }
     }
 }
+if ($RequireReportingOrigin) {
+    foreach ($observation in Get-ChildItem -LiteralPath $originDirectory -File -Filter '*.tsv') {
+        Get-Content -LiteralPath $observation.FullName | Add-Content -LiteralPath $log
+    }
+    Assert-ReportingOrigin $root $log $source $Module $Selector $id
+}
 Invoke-Receipt 'record'
+exit 0

@@ -28,6 +28,19 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Mod
 
 [Fișa selecției](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) descrie fișierele native, iar [fluxul publicării](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) arată cum recipisa revizuită califică exemplarele publicate.
 
+<a id="autoex-reporting-origin"></a>
+
+### JAR-ul Reporting din același JVM AutoEx
+
+Pentru o selecție AutoEx nouă, colectează cu **-RequireReportingOrigin**. [Observatorul](../../../atf-tests/tools/ReportingOriginObserver.java) citește CodeSource al clasei Reporting în JVM-ul Surefire care a încărcat clasa testului selectat. Colectorul păstrează originea, SHA-256, procesul și identitatea lansării în jurnalul a cărui amprentă este fixată de recipisa nativă.
+
+~~~powershell
+pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -Dossier $dossier
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
+~~~
+
+Folosește selectorul și UUID-ul lansării AutoEx examinate. [Colectorul](../../../atf-tests/tools/selection-evidence.ps1) verifică identitatea așteptată, recipisa nativă și [amprenta JAR-ului adoptat la revizia testată](../../../lib/README.Reporting.md#adopted-reporting-package). Un dosar Shop cu același JAR Reporting este refuzat pe modul. Verdictul privește JVM-ul consemnat și recipisa lui nativă.
+
 ## Overview și narațiune E2E
 
 AutoEx și Shop publică același vocabular operațional în Overview/System.
