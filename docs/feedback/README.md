@@ -44,6 +44,22 @@ testChanges:
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+  - id: J1-REPORTING-DISTRIBUTION-README-EN
+    status: ACTIVE
+    base: 47c5454c29b127771ad49db3c051ad0491d0ce07
+    expires: 2027-01-16
+    reason: Route the distribution inventory to the adopted Reporting package and retain the historical j34 receipt.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+  - id: J1-REPORTING-DISTRIBUTION-README-RO
+    status: ACTIVE
+    base: 44aa9e89c2afcaf7292bb15fc4c1f30715cc30f1
+    expires: 2027-01-16
+    reason: Route the distribution inventory to the adopted Reporting package and retain the historical j34 receipt.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
   - id: J1-J35-STANDALONE-INVENTORY-EN
     status: ACTIVE
     base: 816d18d30d35f67820ec8022676e10acd39babfd
