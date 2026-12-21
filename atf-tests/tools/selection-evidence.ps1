@@ -1,12 +1,16 @@
 [CmdletBinding(DefaultParameterSetName = 'Run')]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Run')]
+    [Parameter(ParameterSetName = 'Verify')]
     [ValidateSet('atf-test-practice-shop', 'atf-test-auto-ex')][string]$Module,
 
     [Parameter(Mandatory, ParameterSetName = 'Run')]
+    [Parameter(ParameterSetName = 'Verify')]
     [ValidatePattern('^[A-Za-z_$][A-Za-z0-9_$.]*(#[A-Za-z_$][A-Za-z0-9_$]*)?$')][string]$Selector,
 
     [Parameter(Mandatory, ParameterSetName = 'Verify')][switch]$Verify,
+    [Parameter(ParameterSetName = 'Verify')]
+    [ValidatePattern('^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$')][string]$RunId,
     [Parameter(Mandatory)][string]$Dossier,
     [Parameter(ParameterSetName = 'Run')][string]$Maven = 'mvn',
     [Parameter(ParameterSetName = 'Run')][string[]]$MavenProperties = @(),
@@ -30,7 +34,18 @@ function Invoke-Receipt([string]$Mode) {
     exit $LASTEXITCODE
 }
 
-if ($Verify) { Invoke-Receipt 'verify' }
+if ($Verify) {
+    $expected = @{ module = $Module; selector = $Selector; runId = $RunId }
+    if ($Module -or $Selector -or $RunId) {
+        $claimed = Get-Content -LiteralPath (Join-Path $dossierPath 'selection.properties')
+        foreach ($field in 'module', 'selector', 'runId') {
+            if ($expected[$field] -and $claimed -cnotcontains "$field=$($expected[$field])") {
+                throw "GOV-EVIDENCE-EXPECTED: The dossier belongs to a different $field."
+            }
+        }
+    }
+    Invoke-Receipt 'verify'
+}
 
 function Get-OwnedPath([string]$Candidate) {
     $relative = [System.IO.Path]::GetRelativePath($root, $Candidate)

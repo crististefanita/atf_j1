@@ -12,11 +12,15 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 | HTTP observat | `request.execution(ReportExecutionEvidence)`, cu `ReportResponse` |
 | Capturi | `UiExtentReportSession`; PNG integral |
 
-POM-ul rădăcină selectează versiunea, iar [manifestul local](library-provenance.json) identifică perechea JAR/POM. [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) leagă sursa, verdictele native și acceptanța J1.
+POM-ul rădăcină selectează versiunea, iar [manifestul local](library-provenance.json) identifică perechea JAR/POM. [Dosarul producătorului](../release/reporting-j35/producer.json) leagă sursa, verdictele native și acceptanța J1.
+
+<a id="adopted-reporting-package"></a>
 
 ## Pachetul Reporting adoptat
 
-[JAR-ul](atf-reporting-1.0.0-j35.jar) și [POM-ul](atf-reporting-1.0.0-j35.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) le leagă de sursă și de testele native.
+- Un raport Extent afișat din IDE nu identifică JAR-ul Reporting încărcat. [Verificarea pachetului](../atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java) compară versiunea selectată, proveniența și locația clasei încărcate (`CodeSource`) în JVM-ul care execută verificarea.
+
+[JAR-ul](atf-reporting-1.0.0-j35.jar) și [POM-ul](atf-reporting-1.0.0-j35.pom) se distribuie împreună. [Calificarea producătorului](../release/reporting-j35/producer.json) le leagă de sursă și de testele native.
 
 Build-ul proiectului selectează această versiune. Vezi [verificarea consumatorului](../release/reporting-j35/README.md).
 

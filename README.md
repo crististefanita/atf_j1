@@ -40,7 +40,7 @@ ATF J1 este un proiect Java/Maven pentru testarea automată a aplicațiilor Prac
 | Transport API | [ATF Core](lib/atf-core-1.0.0-c6.pom) · `UrlConnectionTransport` | Execută cererile live Shop/AutoEx; fiecare aplicație deține rezultatele așteptate pentru API. |
 | Configurație și date | [Jackson · JSON/YAML](lib/atf-core-1.0.0-c6.pom) | Încarcă configurația și mapează datele cererilor, răspunsurilor și dovezilor. |
 | Aserțiuni auditate | [ATF Test Kit](lib/atf-test-kit-1.0.0-k6.pom) | Clasifică testele, capturează contextul lansării și înregistrează aserțiunile de componentă. |
-| Randarea rapoartelor | ExtentReports prin [ATF Reporting](lib/README.Reporting.md) | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
+| Randarea rapoartelor | [ExtentReports](lib/atf-reporting-1.0.0-j35.pom) prin ATF Reporting | Randează dovezile scenariului și aserțiunile auditabile în HTML Extent. |
 | Inspectarea rapoartelor | [ATF Debug UI](lib/atf-debug-ui-1.0.0-d2.pom) | Servește HTML-ul generat în mod read-only; verdictele și acceptanța randării rămân separate. |
 | Documentație | [Markdown · Mermaid](docs/practices/README_Atf_DocumentationBestPractices.md) | Menține ghidurile și diagramele de arhitectură. |
 | Întreținerea documentației | Node.js · [instrumentele edițiilor](atf-tests/tools/documentation-editions.mjs) | Rulează separat verificările parității EN/RO și [testele lor de regresie](atf-tests/tools/documentation-editions.test.mjs). |

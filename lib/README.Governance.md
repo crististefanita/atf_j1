@@ -23,7 +23,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 Testele locale folosesc profilul și oracolele originale cu perechea selectată. [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom)
 
-Producătorul califică perechea exactă. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/governance-legend-markup/README.md).
+[Proveniența locală](library-provenance.json) păstrează revizia producătorului și calificarea perechii selectate.
 
 ## Contract verificabil
 
@@ -34,3 +34,7 @@ Testele locale invocă regulile comune și își păstrează fixture-urile negat
 ## Mentenanță
 
 Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+
+<a id="shared-library-source"></a>
+
+> **Sursa bibliotecii:** [Governance · ATF J0](https://github.com/crististefanita/atf_j0/blob/main_RO/lib/README.Governance.md).

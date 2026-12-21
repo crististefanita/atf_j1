@@ -18,6 +18,7 @@ Păstrează criteriile de acceptare în ghidurile proiectului. Consemnează date
 
 [Ghidul de raportare în consumatori](../reporting/ATF_Reporting_Consumer.md) explică acceptanța Extent și a variantei de rezervă. Consemnează tipul de ieșire obținut. [Contractul de captură a dovezilor](../reporting/ATF_Evidence_Capture_Contract.md) definește politica de captură și granițele provenienței.
 
+<a id="selection-receipt"></a>
 ## Fișa selecției
 
 | Artefact | Identitate și verificare | Colector |
@@ -39,28 +40,31 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-s
 - Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser.
 - Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
 
+Pentru a verifica o lansare precisă, transmite la `-Verify` valorile așteptate pentru `-Module`, `-Selector` și `-RunId`. [Colectorul](../../atf-tests/tools/selection-evidence.ps1) verifică fiecare valoare furnizată înainte de a verifica octeții dosarului.
+
 <a id="consumer-publication"></a>
 ## Publicarea dovezilor Shop și AutoEx
 
 [Indexul public](../../release/test-evidence/README.md) grupează selecțiile calificate de componentă și browser. [Catalogul revizuit](../../atf-tests/tools/publication-selections.json) fixează fiecare confirmare publică și definește cazul, faza și dovezile cerute.
 
 ~~~mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":18,"rankSpacing":16,"padding":7}}}%%
 flowchart LR
-    Run["Dosar original"] -->|furnizează| Stage["Califică și pregătește"]
-    Stage -->|pregătește| Review["Inspectează raportul pregătit"]
-    Review -->|fixează confirmarea| Catalog["Catalog revizuit în Git"]
-    Review -->|leagă dosarul| Index["Index public"]
-    Catalog -->|fixează| CI["Verifică publicarea în CI"]
+    Run["Dosar"] -->|intrare| Stage["-Stage"]
+    Stage -->|pregătește| Review["Revizuire umană"]
+    Review -->|fixează SHA-256| Catalog["Catalog Git"]
+    Review -->|leagă| Index["Index public"]
+    Catalog -->|fixează recipisa| CI["-Verify / CI"]
     Index -->|enumeră| CI
-    CI -->|păstrează| Verdict["Verdict descărcabil"]
+    CI -->|consemnează| Verdict["Verdict"]
 ~~~
 
 <details>
 <summary><strong>Legendă — publicarea dovezilor</strong></summary>
 
 - Confirmarea lansării leagă revizia și ID-ul rulării de XML-ul Surefire original și de raportul Extent.
-- `TEST BODY` este faza execuției. Pasul indicat conține comparațiile evaluate și captura, unde este cerută.
-- [Verdictul Actions](../../.github/workflows/j1-publication-evidence.yml) enumeră confirmarea revizuită, revizia testată, rularea, cazurile native exacte și pasul dovezii. La refuz, indică unde s-a oprit verificarea și de ce.
+- În `TEST BODY`, verifică în același pas comparațiile evaluate și captura, unde este cerută. [Inspecție în browser](#inspecția-secțiunilor-expandabile)
+- [Artefactul verdictului Actions](../../.github/workflows/j1-publication-evidence.yml) consemnează recipisa revizuită, revizia testată, rularea, cazurile native exacte și pasul dovezii. Un refuz indică etapa și cauza.
 
 </details>
 

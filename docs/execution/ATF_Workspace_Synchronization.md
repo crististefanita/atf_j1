@@ -36,7 +36,7 @@ dependențelor sunt descrise în [indexul local al bibliotecilor](../../lib/READ
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     POM["POM root"] -->|fixează| Pair["JAR/POM lib"]
-    Pair -->|instalează| Repo["Cache Maven"]
+    Pair -->|validate instalează în| Repo["Cache Maven"]
     Repo -->|rezolvă| Modules["Module J1"]
     Modules -->|verifică| Evidence["Acceptanță"]
     Pair -. identifică .-> Provenance["Proveniență"]
@@ -63,8 +63,7 @@ mvn -B -ntp -N validate
 mvn -B -ntp -DskipTests test-compile
 ~~~
 
-Faza `validate` a POM-ului rădăcină instalează cele șase perechi JAR/POM
-alăturate. Reîncarcă POM-ul rădăcină în IntelliJ după selectarea aceluiași JDK,
+Faza `validate` a POM-ului rădăcină instalează perechile JAR/POM din [catalog](#consumed-library-catalog). Reîncarcă POM-ul rădăcină în IntelliJ după selectarea aceluiași JDK,
 fișier de setări și repository local. Nu adăuga modulele-sursă ale bibliotecilor
 în reactor pentru a satisface importurile.
 

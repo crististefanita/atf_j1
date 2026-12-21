@@ -9,6 +9,9 @@ J1 verifică biblioteci Java reutilizabile de testare prin două aplicații, Pra
 | Înțeleg modulele și dependențele lor | [Arhitectură](architecture/ATF_Architecture.md) · [Catalogul bibliotecilor](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) |
 | Aleg un test și găsesc modulul responsabil | [Strategia de testare](testing/README.md) · [Matricea modulelor](testing/ATF_TestingGuide.md) |
 | Rulez o verificare locală, API sau în browser | [Trasee de execuție](execution/README.md#pe-scurt) |
+| Identific JAR-ul Reporting încărcat în verificarea pachetului | [Pachetul Reporting și CodeSource](../lib/README.Reporting.md#adopted-reporting-package) |
+| Leg JUnit și Extent de aceeași rulare | [Fișa selecției](testing/ATF_Test_Evidence.md#selection-receipt) |
+| Verific un dosar de dovezi publicat | [Recipisa publicării și refuzul](testing/ATF_Test_Evidence.md#consumer-publication) |
 | Înțeleg sau inspectez un raport | [Contracte de raportare](reporting/README.md) · [Inspectarea raportului](testing/ATF_Test_Evidence.md#inspecția-secțiunilor-expandabile) |
 | Editez documentația și verific cele două ediții | [Practici de redactare](practices/README_Atf_DocumentationBestPractices.md) · [Verificarea edițiilor](#verificare) |
 | Înțeleg o regulă sau semnalez o problemă reproductibilă | [Guvernanță](governance/README.md) · [Feedback](feedback/README.md) |

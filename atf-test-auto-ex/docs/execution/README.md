@@ -530,8 +530,6 @@ navigare, unul absent și unul ambiguu, prin browser și recorder reale. Oracole
 coșului rămân independente; această sincronizare locală nu implementează
 [politica BE a catalogului](../api/README.md#politica-be-a-catalogului), care nu reexecută checkout-ul.
 
-</details>
-
 <a id="isolated-ui-execution"></a>
 ## Execuție UI izolată
 
