@@ -276,8 +276,9 @@ function Assert-ExtentEvidence([byte[]]$Bytes, $Contract, $Cases) {
     $captureLinks.Count
 }
 
-function Get-EvidenceCommand($Contract) {
-    "./atf-tests/tools/selection-evidence.ps1 -Module $($Contract.module) -Selector '$($Contract.selector)' -Dossier ../evidence-run -ReportDirectory '$($Contract.reportDirectory)' -MavenProperties '$($Contract.property)'"
+function Get-EvidenceCommand($Contract, [switch]$WithReportingOrigin) {
+    $origin = if ($WithReportingOrigin -or $Contract.requireReportingOrigin) { ' -RequireReportingOrigin' } else { '' }
+    "./atf-tests/tools/selection-evidence.ps1$origin -Module $($Contract.module) -Selector '$($Contract.selector)' -Dossier ../evidence-run -ReportDirectory '$($Contract.reportDirectory)' -MavenProperties '$($Contract.property)'"
 }
 
 function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories, [string[]]$Reviewed) {
@@ -299,11 +300,36 @@ function Assert-PublicEvidenceInventory([string]$Index, [string[]]$Directories, 
     }
 }
 
+function Assert-PublicReportingOrigin($Receipt, $Contract) {
+    if (!$Receipt.Contains('reportingOrigin')) {
+        if ($Contract.requireReportingOrigin) { throw 'The public receipt requires an observed Reporting origin.' }
+        return
+    }
+    $origin = $Receipt.reportingOrigin
+    $keys = @('class', 'codeSource', 'coordinate', 'jarSha256', 'module', 'selector', 'source', 'runId', 'launchLogSha256')
+    $coordinate = [regex]::Match([string]$origin.coordinate, '^atf\.api:atf-reporting:(?<version>[A-Za-z0-9][A-Za-z0-9._-]*)$')
+    $jarName = 'atf-reporting-' + $coordinate.Groups['version'].Value + '.jar'
+    if ($origin -isnot [System.Collections.IDictionary] -or
+        @(Compare-Object @($origin.Keys) $keys -CaseSensitive).Count -or
+        $origin.class -cne 'atf.reporting.extent.session.ExtentReportSession' -or
+        !$coordinate.Success -or
+        $origin.codeSource -cne $jarName -or
+        $origin.jarSha256 -cnotmatch '^[a-f0-9]{64}$') {
+        throw 'Public Reporting origin must identify the observed class and a portable JAR name and digest.'
+    }
+    foreach ($field in 'module', 'selector', 'source', 'runId', 'launchLogSha256') {
+        if ($origin[$field] -cne $Receipt[$field]) {
+            throw "Public Reporting origin belongs to a different $field."
+        }
+    }
+}
+
 function Assert-PublicEvidence([string]$Directory, $Receipt, $Contract) {
     Assert-SelectionIdentity $Receipt $Contract
+    Assert-PublicReportingOrigin $Receipt $Contract
     if ($Receipt.schema -ne 1 -or $Receipt.scope -cne $Contract.scope -or
         $Receipt.environment -cne $Contract.environment -or $Receipt.browser -cne $Contract.browser -or
-        $Receipt.reproduction -cne (Get-EvidenceCommand $Contract) -or
+        $Receipt.reproduction -cne (Get-EvidenceCommand $Contract -WithReportingOrigin:($Receipt.Contains('reportingOrigin'))) -or
         $Receipt.native.path -cne 'junit.xml' -or $Receipt.native.cases -ne $Contract.cases -or
         $Receipt.native.originalSha256 -cnotmatch '^[a-f0-9]{64}$' -or $Receipt.launchLogSha256 -cnotmatch '^[a-f0-9]{64}$' -or
         @($Receipt.extent).Count -ne $Contract.views) {

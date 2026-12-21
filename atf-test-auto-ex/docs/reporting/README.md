@@ -18,7 +18,7 @@ Din rădăcina repository-ului, verifică selecția așteptată cu [verificatoru
 pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
 ~~~
 
-Folosește selecția cerută pentru revizie. Verificatorul refuză o recipisă Shop oferită pentru această selecție AutoEx. Recipisa revizuită în Git leagă lansarea de octeții JUnit și Extent.
+Folosește selecția cerută pentru revizie. Verificatorul refuză o recipisă Shop oferită pentru această selecție AutoEx. Recipisa revizuită în Git leagă lansarea de octeții JUnit și Extent și include [CodeSource public](#autoex-public-reporting-origin).
 
 Pentru un dosar AutoEx original, preia selectorul și UUID-ul așteptate din lansarea examinată. Trimite-le [colectorului selecției](../../../atf-tests/tools/selection-evidence.ps1) împreună cu modulul AutoEx.
 
@@ -27,6 +27,16 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Mod
 ~~~
 
 [Fișa selecției](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) descrie fișierele native, iar [fluxul publicării](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) arată cum recipisa revizuită califică exemplarele publicate.
+
+<a id="autoex-public-reporting-origin"></a>
+
+### CodeSource public pentru aceeași cumpărare
+
+Câmpul **reportingOrigin** din recipisa publică păstrează clasa Reporting observată, numele JAR-ului și SHA-256 din JVM-ul care a produs această cumpărare. Repetă modulul, selectorul, sursa testată, UUID-ul și amprenta jurnalului nativ, pe care [verificatorul publicării](../../../atf-tests/tools/publication-evidence.ps1) le compară cu recipisa.
+
+Publicarea citește jurnalul nativ sigilat și verifică JAR-ul față de proveniența de la commitul testat. Proiecția publică păstrează numele JAR-ului. Jurnalul original păstrează calea locală și procesul.
+
+Pentru această cumpărare, verifică selecția așteptată cu comanda de mai sus și citește **reportingOrigin** în [aceeași recipisă](../../../release/test-evidence/autoex-purchase/receipt.json).
 
 <a id="autoex-reporting-origin"></a>
 

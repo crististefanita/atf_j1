@@ -176,6 +176,7 @@
     }
   },
   "autoex-purchase": {
+    "requireReportingOrigin": true,
     "module": "atf-test-auto-ex",
     "selector": "atf.autoex.tests.e2e.AutoExPurchaseUiFinalScreenshotE2eTest",
     "scope": "UI",
@@ -193,7 +194,7 @@
     ],
     "reportDirectory": "artifacts/reports/ui/auto-ex",
     "property": "-Datf.autoex.e2e.enabled=true",
-    "reviewedReceiptSha256": "de397a2aeed0fcd3110d05e2284aaa20f6459b8a383d3c7258cbafe97e9e732a",
+    "reviewedReceiptSha256": "7498b4bf8c98a60769a7036bf3e79c4e4cadd07f3d86b34e5d8c2734f758da6d",
     "journey": {
       "nativeCase": "completesPurchaseWithOneFinalScreenshot(AutoExE2eRun)",
       "scenario": "customer completes the same demo purchase with a single terminal screenshot",
