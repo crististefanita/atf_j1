@@ -14,6 +14,7 @@ the ATF infrastructure provides the browser and report publication.
 | I want to verify | Entry point | Boundary |
 |---|---|---|
 | application rules and offline adapters | [components](docs/execution/README.md#suites-and-evidence-variants) | controlled fixture; no public service |
+| a delayed response while adding an item to the basket | [Request and confirmation correlation](docs/execution/README.md#cart-request-evidence) | component proof for a stale request started before the click |
 | business outcome on the site | [E2E journey](docs/journeys/README.md#purchase-journey) | UI/UI_API and per-run owned account |
 | direct API contract | [API suite](docs/execution/README.md#the-three-main-suites) | separate opt-in for read-only access and a synthetic account |
 | failure, cleanup, and healthy neighbor | [explicit acceptance](docs/api/README.md#business-failure-acceptance) | negative E2E fixtures, outside canonical selection |
@@ -111,7 +112,7 @@ local consumer tests verify only the behavior exercised by their scenarios.
 | [Execution and ownership](docs/execution/README.md) | Source ownership, configuration, launch identity and test selection. |
 | [Journeys and synchronization](docs/journeys/README.md) | Page transitions, account lifecycle, causal observations and business gates. |
 | [API contracts](docs/api/README.md) | Requests, independent expected values, correlation and API acceptance. |
-| [Evidence and publication](docs/reporting/README.md) | Extent ownership, expandable evidence, screenshots and output paths. |
+| [Evidence from the same run](docs/reporting/README.md#autoex-same-run-evidence) | Match the purchase selection, JUnit, Extent and reviewed receipt. |
 
 ## Quick verification
 

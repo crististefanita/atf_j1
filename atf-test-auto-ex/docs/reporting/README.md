@@ -10,49 +10,108 @@ Extent ownership, expandable evidence, screenshots and output paths.
 
 ## Evidence from the same AutoEx run
 
-For the published purchase with one final capture, open its [run receipt](../../../release/test-evidence/autoex-purchase/receipt.json), [JUnit projection](../../../release/test-evidence/autoex-purchase/junit.xml) and [Extent report](../../../release/test-evidence/autoex-purchase/extent-1.html). The receipt identifies the tested source, module, selector and launch UUID.
+Choose the case in the [execution guide](../execution/README.md#autoex-browser-selection).
 
-From the repository root, verify the expected selection with the [publication verifier](../../../atf-tests/tools/publication-evidence.ps1).
+- AutoEx owns the business assertions.
+- The [selection collector](../../../atf-tests/tools/selection-evidence.ps1) binds the native case and artifacts.
+- The [publication verifier](../../../atf-tests/tools/publication-evidence.ps1) checks the reviewed receipt and its evidence.
+
+| Purchase selection | JUnit owner | Evidence from the recorded launch |
+| --- | --- | --- |
+| `autoex-purchase-standard` | [`AutoExPurchaseUiE2eTest`](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java) | [Receipt](../../../release/test-evidence/autoex-purchase-standard/receipt.json) · [JUnit](../../../release/test-evidence/autoex-purchase-standard/junit.xml) · [Extent](../../../release/test-evidence/autoex-purchase-standard/extent-1.html) |
+| `autoex-purchase` | [`AutoExPurchaseUiFinalScreenshotE2eTest`](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java) | [Receipt](../../../release/test-evidence/autoex-purchase/receipt.json) · [JUnit](../../../release/test-evidence/autoex-purchase/junit.xml) · [Extent](../../../release/test-evidence/autoex-purchase/extent-1.html) |
+
+The standard method is `completesPurchaseUsingUiEvidence`. In its Extent report, follow
+**TEST BODY → THEN the demo checkout confirms the order → UI validation**.
+
+The case establishes the purchase outcome. An activation count requires an observation that measures it.
+
+### Evidence review as a LangGraph decision model
+
+The graph models the review decision. The native tools in the legend implement the checks.
+
+~~~mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":8}}}%%
+flowchart LR
+    accTitle: AutoEx evidence admission
+    accDescr: A native or published check admits evidence for inspection or ends with the reason for refusal.
+    Request["Expected claim"] --> Form{"Evidence form?"}
+    Form -->|original dossier| Native["Native verification"]
+    Form -->|reviewed publication| Public["Publication verification"]
+    Native -->|verified| Inspect["Inspect the case"]
+    Public -->|verified| Inspect
+    Native -->|mismatch| Refuse["Record refusal"]
+    Public -->|mismatch| Refuse
+~~~
+
+<details>
+<summary><strong>Legend — inputs, checks and outcomes</strong></summary>
+
+- **Expected claim.** Take the requested selector and UUID from the review or original launch. The incoming report is an evidence candidate.
+- **Native verification.** The collector checks expected module, selector and UUID, then validates the native receipt and original JUnit and Extent bytes.
+- **Publication verification.** The verifier checks the expected publication selection, its Git-reviewed receipt and the case, step and files bound by that receipt.
+- **Inspect the case.** Cite the exact invocation and the relevant observation. The [inspection guide](../../../docs/testing/ATF_Test_Evidence.md#inspect-drill-down) owns the reading procedure.
+- **Record refusal.** Retain the verifier diagnostic. The [publication controls](../../../atf-tests/tools/publication-evidence.tests.ps1) exercise selection and artifact mismatches.
+
+</details>
+
+<a id="autoex-collect-standard"></a>
+
+<details>
+<summary><strong>Collect and verify the standard purchase dossier</strong></summary>
+
+Run from a clean staging checkout. Keep the UUID from the original `selection.properties` for the later check.
+
+~~~powershell
+$selector = 'atf.autoex.tests.e2e.AutoExPurchaseUiE2eTest#completesPurchaseUsingUiEvidence'
+$dossier = '../autoex-purchase-evidence'
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector $selector -Dossier $dossier -ReportDirectory artifacts/reports/ui/auto-ex -MavenProperties '-Datf.autoex.e2e.enabled=true'
+$runId = '<UUID recorded for the original launch>'
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
+~~~
+
+The [native receipt format](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) describes the retained originals.
+
+</details>
+
+<details>
+<summary><strong>Verify the reviewed standard publication</strong></summary>
+
+~~~powershell
+pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase-standard -Selection autoex-purchase-standard -PassThru
+~~~
+
+The command displays the UUID and native case from the reviewed receipt. For an expected UUID from a particular launch, verify its original dossier with the collector above.
+The [shared publication contract](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) owns the review and pinning procedure.
+
+</details>
+
+<a id="autoex-public-reporting-origin"></a>
+
+### Published CodeSource for the terminal capture
+
+In the [terminal-capture receipt](../../../release/test-evidence/autoex-purchase/receipt.json),
+`reportingOrigin` records the Reporting class, JAR name and SHA-256 observed by the JVM that produced this purchase.
+The fields bind the origin to the module, selector, source, UUID and native journal digest.
+
+The public projection retains the JAR name. The original journal retains the machine-local path and process.
 
 ~~~powershell
 pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
 ~~~
 
-Use the selection named by the review. The verifier rejects a Shop receipt offered for this AutoEx selection. The Git-reviewed receipt binds the launch to the JUnit and Extent bytes and includes the [published CodeSource](#autoex-public-reporting-origin).
-
-For an original AutoEx dossier, take the expected selector and run UUID from the launch under review. Pass them to the [selection collector](../../../atf-tests/tools/selection-evidence.ps1) with the AutoEx module.
-
-~~~powershell
-pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Module atf-test-auto-ex -Selector $selector -RunId $runId
-~~~
-
-The [selection receipt](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) describes the native files and the [publication flow](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) shows how the reviewed receipt qualifies the published copies.
-
-<a id="autoex-public-reporting-origin"></a>
-
-### Published CodeSource for the same purchase
-
-The public receipt's **reportingOrigin** preserves the observed Reporting class, JAR name and SHA-256 from the JVM that produced this purchase. It repeats the module, selector, tested source, UUID and native journal digest so the [publication verifier](../../../atf-tests/tools/publication-evidence.ps1) can check them against the receipt.
-
-The publication step reads the sealed native journal and checks the JAR against provenance at the tested commit. The public projection retains the JAR name. The original journal retains the machine-local path and process.
-
-For this purchase, verify the expected selection with the command above and read **reportingOrigin** in the [same receipt](../../../release/test-evidence/autoex-purchase/receipt.json).
-
 <a id="autoex-reporting-origin"></a>
 
 ### Reporting JAR from the same AutoEx JVM
 
-For a fresh AutoEx selection, collect with **-RequireReportingOrigin**. The [observer](../../../atf-tests/tools/ReportingOriginObserver.java) reads the CodeSource of the actual Reporting session class in the Surefire JVM that loaded the selected test class. The collector retains its origin, SHA-256, process and launch identity in the journal whose bytes are bound by the native receipt.
+For a fresh launch, the [CodeSource observer](../../../atf-tests/tools/ReportingOriginObserver.java) reads
+the loaded Reporting session class in the Surefire JVM. The collector binds its journal and checks
+the [JAR adopted at the tested revision](../../../lib/README.Reporting.md#adopted-reporting-package).
 
-~~~powershell
-pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -Dossier $dossier
-pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
-~~~
+Add `-RequireReportingOrigin` to both commands in [Collect and verify the standard purchase dossier](#autoex-collect-standard).
+Keep the report directory and the E2E opt-in on collection. Use the new launch UUID on verification.
 
-- Use the selector and UUID from the AutoEx launch under review.
-- The [collector](../../../atf-tests/tools/selection-evidence.ps1) checks the expected identity, the native receipt and the [JAR hash adopted at the tested revision](../../../lib/README.Reporting.md#adopted-reporting-package).
-- A Shop dossier with an identical Reporting JAR is refused on the module.
-- This scope applies to the recorded JVM and its native receipt.
+An identical Reporting JAR in a Shop dossier leaves the AutoEx module check unsatisfied.
 
 ## Overview and E2E narrative
 

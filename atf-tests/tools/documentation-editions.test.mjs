@@ -49,6 +49,8 @@ function pair(t) {
       '',
       '```mermaid',
       'flowchart LR',
+      language === 'en' ? '    accTitle: Report ownership' : '    accTitle: Proprietatea raportului',
+      language === 'en' ? '    accDescr: Owners verify the report.' : '    accDescr: Responsabilii verifică raportul.',
       language === 'en' ? 'A[Input] --> B[Result]' : 'A[Intrare] --> B[Rezultat]',
       language === 'en' ? 'A -. protects .-> B' : 'A -. protejează .-> B',
       '```',
@@ -63,6 +65,15 @@ test('accepts parallel editions with translated labels and matching Markdown str
   const result = compareDocumentationEditions(roots.english, roots.romanian);
   assert.deepEqual(result.problems, []);
   assert.equal(result.documents, 2);
+});
+
+test('requires diagram accessibility fields in parallel editions', t => {
+  const {english, romanian} = pair(t);
+  const roPath = join(romanian, 'docs/guide.md');
+  writeFileSync(roPath, readFileSync(roPath, 'utf8').replace(/^ +accDescr:.*\n/m, ''));
+
+  assert.ok(compareDocumentationEditions(english, romanian).problems
+    .includes('Markdown structure differs: docs/guide.md'));
 });
 
 test('ignores trailing blank lines while preserving internal Markdown structure', t => {

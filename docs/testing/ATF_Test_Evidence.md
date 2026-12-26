@@ -35,7 +35,7 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
 ~~~
 
-- When a selection has no native publication event, select its empty, project-relative output directory explicitly.
+- When a selection has no native publication event, pass its project-relative output path with `-ReportDirectory`. The directory must be absent before launch.
 - Keep the primary conclusion at the launch level.
 - The receipt qualifies the exact artifacts and outcomes at that scope, while the browser inspection below qualifies the interaction.
 - The raw launch log and original XML are execution inputs retained in the working dossier.
@@ -85,6 +85,7 @@ flowchart LR
 
 </details>
 
+<a id="inspect-drill-down"></a>
 ## Inspect drill-down
 
 1. Match the launch scope and selected identities to the JUnit result. Include the parameterized invocation when applicable.

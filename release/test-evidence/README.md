@@ -24,7 +24,8 @@ Find the original search controls and their evidence in the retained dossier. [H
 | [Purchase rules](autoex-component/extent-1.html) | Controlled inputs and a local cart fixture. In `[3] Quantity`, open `Purchase evidence` to see the expected quantity, the observed quantity and the verdict. | 18 passed |
 | [Cart confirmation in UI+API](autoex-cart-confirmation/extent-1.html) | Live guest cart. In each add step, expand `UI validation` and `API validation` to see the modal and GET response together. | 1 passed |
 | [Cart recalculation and removal](autoex-cart/extent-1.html) | Live store. Follow `Quantity` and `Line total` before and after the second addition, then open the `Empty cart` check and its capture. | 1 passed |
-| [Purchase and account cleanup](autoex-purchase/extent-1.html) | Live store. In `UI validation`, read `Order confirmation`, `Invoice amount` and `Account cleanup`. The capture shows the return to the store after cleanup. | 1 passed |
+| [Standard purchase and account cleanup](autoex-purchase-standard/extent-1.html) | Live store. In `TEST BODY`, follow the checkout confirmation and its UI validation. | 1 passed |
+| [Purchase with one final screenshot](autoex-purchase/extent-1.html) | Live store. In `UI validation`, read `Order confirmation`, `Invoice amount` and `Account cleanup`. The capture shows the return to the store after cleanup. | 1 passed |
 | [Catalog report inspection](autoex-report-inspection/extent-1.html) | Local report with controlled data. Open `GET /api/productsList — Exchange 2` and expand `API assertions` for the selected comparison. | 1 passed |
 
 The [cart finding](../../docs/feedback/ATF_Consumer_Business_Test_Focus_Feedback.md#autoex-ui-cart-confirmation-2026-11-19) links the request-start check to its regression and live comparison.
@@ -41,7 +42,8 @@ The [local cart probes](autoex-cart-local.md#local-cart-probes) cover both missi
 | Purchase rules | [XML](autoex-component/junit.xml) | [JSON](autoex-component/receipt.json) |
 | Cart confirmation in UI+API | [XML](autoex-cart-confirmation/junit.xml) | [JSON](autoex-cart-confirmation/receipt.json) |
 | Cart recalculation and removal | [XML](autoex-cart/junit.xml) | [JSON](autoex-cart/receipt.json) |
-| Purchase and account cleanup | [XML](autoex-purchase/junit.xml) | [JSON](autoex-purchase/receipt.json) |
+| Standard purchase and account cleanup | [XML](autoex-purchase-standard/junit.xml) | [JSON](autoex-purchase-standard/receipt.json) |
+| Purchase with one final screenshot | [XML](autoex-purchase/junit.xml) | [JSON](autoex-purchase/receipt.json) |
 | Catalog report inspection | [XML](autoex-report-inspection/junit.xml) | [JSON](autoex-report-inspection/receipt.json) |
 
 - Check out the `source` in the run receipt and execute its reproduction command in clean staging with a short path and a fresh external `-Dossier`.

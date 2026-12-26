@@ -288,8 +288,12 @@ indicates that the document is unavailable, not that locators have changed.
 
 - Typed `UiRetryPolicy` is separate from retries for ordinary actions; it does
   not repeat clicks, search, the test, account creation, or payment.
-- `Click → matching GET and visible confirmation → cart`. The GET must start after the click boundary. UI+API checks both in the same `CART_ADD` step. If the store times out, compare `Cart add response` and `Add-to-cart confirmation` in that step. [Live cart evidence](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
-- The local cart CI checks an earlier successful response followed by no current response, and HTTP 200 without a visible confirmation. Chromium runs the fixture with browser requests blocked. [Local probes and evidence](../../../release/test-evidence/autoex-cart-local.md)
+
+<a id="cart-request-evidence"></a>
+
+- **AutoEx cart confirmation.** A delayed HTTP 200 after the click can come from an old request. UI+API checks a GET started after activation and a visible confirmation in the same `CART_ADD` step. The [local check](../../src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java) covers both failure cases.
+- Compare `Cart add response` and `Add-to-cart confirmation` in the same step. [UI+API test](../../src/test/java/atf/autoex/tests/e2e/AutoExCartUiApiE2eTest.java) · [Run receipt](../../../release/test-evidence/autoex-cart-confirmation/receipt.json) · [Recorded site report](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html).
+- The [local Chromium receipt](../../../release/test-evidence/autoex-cart-local.md) records the fixture scope.
 - `AutoExStoreAvailabilityComponentTest` uses browser-intercepted documents:
   recovery, exhaustion, GET with side effects, POST, foreign origin, and absent
   element. Live proof remains in the E2E suite.
@@ -400,11 +404,13 @@ Prepare the [isolated browser runtime](#isolated-ui-execution). Maven requires t
 <details>
 <summary><strong>Commands and prerequisites</strong></summary>
 
-The live business E2E gate, with one purchase and one report:
+The live [AutoExPurchaseUiE2eTest](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java) gate runs one purchase and publishes one report.
 
 ```powershell
 mvn -pl atf-test-auto-ex -am "-Dtest=AutoExPurchaseUiE2eTest" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+For the standard launch receipt and its exact JUnit and Extent files, follow the [same-run evidence contract](../reporting/README.md#autoex-same-run-evidence).
 
 The full UI gate, with business journeys and retained evidence profiles:
 
