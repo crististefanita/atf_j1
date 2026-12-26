@@ -14,6 +14,7 @@ browserul și publicarea raportului sunt furnizate de infrastructura ATF.
 | Vreau să verific | Intrare | Limită |
 |---|---|---|
 | reguli și adaptoare offline | [componente](docs/execution/README.md#suite-și-variante-de-evidence) | fixture controlat; fără serviciul public |
+| un răspuns întârziat la adăugarea în coș | [Corelarea cererii și a confirmării](docs/execution/README.md#cart-request-evidence) | probă de componentă pentru o cerere veche, pornită înainte de clic |
 | rezultat business pe site | [journey E2E](docs/journeys/README.md#journey-ul-de-cumpărare) | UI/UI_API și cont deținut per execuție |
 | contract API direct | [suita API](docs/execution/README.md#cele-trei-suite-principale) | activare explicită separată, numai pentru citire și cu un cont sintetic |
 | failure, cleanup și vecin sănătos | [acceptanță explicită](docs/api/README.md#acceptanța-failure-urilor-business) | fixture-uri E2E negative, în afara selecției canonice |
@@ -111,7 +112,7 @@ testele locale verifică doar comportamentul folosit de scenariile lor.
 | [Execuție și responsabilități](docs/execution/README.md) | Responsabilitățile surselor, configurare, identitatea lansării și selecția testelor. |
 | [Parcursuri și sincronizare](docs/journeys/README.md) | Tranziții de pagină, ciclul contului, observații cauzale și condiții de business. |
 | [Contracte API](docs/api/README.md) | Cereri, valori așteptate independente, corelare și acceptanță API. |
-| [Dovezi și publicare](docs/reporting/README.md) | Responsabilitatea Extent, dovezi expandabile, capturi și căile de ieșire. |
+| [Dovezi din aceeași rulare](docs/reporting/README.md#autoex-same-run-evidence) | Corelează selecția de cumpărare, JUnit, Extent și recipisa revizuită. |
 
 ## Verificare rapidă
 

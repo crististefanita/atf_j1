@@ -290,8 +290,12 @@ indisponibilitatea documentului, nu schimbarea locatorilor.
 
 - Politica tipizată `UiRetryPolicy` este separată de retry-ul acțiunilor obișnuite;
   nu reexecută click-uri, căutarea, testul, crearea contului ori plata.
-- `Click → GET corespunzător și confirmare vizibilă → coș`. GET trebuie să pornească după începutul acțiunii de click. UI+API le verifică împreună în pasul `CART_ADD`. Dacă magazinul nu răspunde la timp, compară `Cart add response` și `Add-to-cart confirmation` în acel pas. [Dovada din magazin](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html)
-- CI verifică local două cazuri: un răspuns anterior reușit urmat de lipsa răspunsului curent și HTTP 200 fără confirmare vizibilă. Chromium rulează scenariul cu cererile browserului blocate. [Probe și dovezi locale](../../../release/test-evidence/autoex-cart-local.md)
+
+<a id="cart-request-evidence"></a>
+
+- **Confirmarea coșului AutoEx.** Un HTTP 200 întârziat poate aparține unei cereri vechi. UI+API verifică un GET pornit după activare și confirmarea vizibilă în același pas `CART_ADD`. [Proba locală](../../src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java) acoperă cele două cazuri de eșec.
+- Compară `Cart add response` și `Add-to-cart confirmation` în același pas. [Testul UI+API](../../src/test/java/atf/autoex/tests/e2e/AutoExCartUiApiE2eTest.java) · [Recipisa rulării](../../../release/test-evidence/autoex-cart-confirmation/receipt.json) · [Raportul din magazin](../../../release/test-evidence/autoex-cart-confirmation/extent-1.html).
+- [Recipisa locală Chromium](../../../release/test-evidence/autoex-cart-local.md) consemnează domeniul fixture-ului.
 - `AutoExStoreAvailabilityComponentTest` folosește documente interceptate în
   browser: recuperare, epuizare, GET cu efect lateral, POST, origin străin și
   element absent. Proba live rămâne în suita E2E.
@@ -402,11 +406,13 @@ Pregătește [mediul izolat pentru browser](#isolated-ui-execution). Maven cere 
 <details>
 <summary><strong>Comenzi și condiții de rulare</strong></summary>
 
-Gate-ul business E2E live, cu o singură cumpărare și un raport:
+Testul live [AutoExPurchaseUiE2eTest](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java) execută o cumpărare și publică un raport.
 
 ```powershell
 mvn -pl atf-test-auto-ex -am "-Dtest=AutoExPurchaseUiE2eTest" "-Datf.autoex.e2e.enabled=true" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
+
+Pentru recipisa lansării standard și fișierele ei JUnit și Extent, urmează [contractul dovezii din aceeași rulare](../reporting/README.md#autoex-same-run-evidence).
 
 Gate-ul UI complet, cu poveștile business și profilele de evidence păstrate:
 

@@ -216,6 +216,42 @@
       "captures": 1
     }
   },
+  "autoex-purchase-standard": {
+    "module": "atf-test-auto-ex",
+    "selector": "atf.autoex.tests.e2e.AutoExPurchaseUiE2eTest#completesPurchaseUsingUiEvidence",
+    "scope": "UI",
+    "environment": "https://automationexercise.com",
+    "browser": "Playwright Chrome headless",
+    "cases": 1,
+    "reportRoot": "AutoExPurchaseUiE2eTest",
+    "views": 1,
+    "minimumCaptures": 1,
+    "markers": [
+      "completesPurchaseUsingUiEvidence",
+      "https://automationexercise.com",
+      "EXPECTED",
+      "ACTUAL",
+      "Account cleanup"
+    ],
+    "reportDirectory": "artifacts/reports/ui/auto-ex",
+    "property": "-Datf.autoex.e2e.enabled=true",
+    "reviewedReceiptSha256": "06a76b3d1657a8f445167abdfa360b4796872e39675ad22a2ce0502a366b04b6",
+    "journey": {
+      "nativeCase": "completesPurchaseUsingUiEvidence(AutoExE2eRun)",
+      "scenario": "customer registers during checkout, completes a demo order and removes the account",
+      "launchMethod": "completesPurchaseUsingUiEvidence(atf.autoex.runtime.AutoExE2eRun)",
+      "step": "THEN the demo checkout confirms the order",
+      "assertionNode": "UI validation",
+      "checks": [
+        {
+          "name": "Order confirmation",
+          "expected": "Your order has been confirmed!",
+          "actualPattern": "^(?:Congratulations! )?Your order has been confirmed!$"
+        }
+      ],
+      "captures": 1
+    }
+  },
   "autoex-report-inspection": {
     "module": "atf-test-auto-ex",
     "selector": "atf.autoex.tests.e2e.reporting.AutoExCatalogReportPresentationE2eTest",

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "selection": "autoex-purchase-standard",
+  "source": "816d18d30d35f67820ec8022676e10acd39babfd",
+  "runId": "9a01cc49-fda9-48f9-bc67-7ec866b50c46",
+  "module": "atf-test-auto-ex",
+  "selector": "atf.autoex.tests.e2e.AutoExPurchaseUiE2eTest#completesPurchaseUsingUiEvidence",
+  "scope": "UI",
+  "environment": "https://automationexercise.com",
+  "browser": "Playwright Chrome headless",
+  "reproduction": "./atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector 'atf.autoex.tests.e2e.AutoExPurchaseUiE2eTest#completesPurchaseUsingUiEvidence' -Dossier ../evidence-run -ReportDirectory 'artifacts/reports/ui/auto-ex' -MavenProperties '-Datf.autoex.e2e.enabled=true'",
+  "native": {
+    "path": "junit.xml",
+    "originalSha256": "d3f9bef5e9fe428f59ad24c84a7838ef84e2ccc0f73eacd844e9bd7943c5adb0",
+    "sha256": "f1e63ac28b69d866475bddba234ae65368b7c4ee55afef19f970b94ad89e6d64",
+    "cases": 1
+  },
+  "extent": [
+    {
+      "path": "extent-1.html",
+      "sha256": "38690ca8200a8e3c9e6e6a147c962641b20e44f9ea2ed017d5e1d292add20b39",
+      "screenshots": 13
+    }
+  ],
+  "launchLogSha256": "2035d26d568febfca3ce23c5d4a32a29375496a9ada73d77484f17e75c8b301d"
+}

@@ -53,6 +53,7 @@ function stripFragment(destination) {
 function diagramStructure(line) {
   if (line.trimStart().startsWith('%%')) return line;
   return line
+    .replace(/^(\s*acc(?:Title|Descr):)[ \t]*\S.*$/, '$1 <label>')
     .replace(/\|[^|]+\|/g, '||')
     .replace(/(-\.\s*)[^.]+(\s*\.->)/g, '$1<label>$2')
     .replace(/\[[^\[\]]*\]/g, '[]')

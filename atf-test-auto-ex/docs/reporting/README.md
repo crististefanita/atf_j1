@@ -10,49 +10,106 @@ Responsabilitatea Extent, dovezi expandabile, capturi și căile de ieșire.
 
 ## Dovezi din aceeași rulare AutoEx
 
-Pentru cumpărarea publicată cu o singură captură finală, deschide [recipisa rulării](../../../release/test-evidence/autoex-purchase/receipt.json), [proiecția JUnit](../../../release/test-evidence/autoex-purchase/junit.xml) și [raportul Extent](../../../release/test-evidence/autoex-purchase/extent-1.html). Recipisa identifică sursa testată, modulul, selectorul și UUID-ul lansării.
+Alege cazul din [ghidul de execuție](../execution/README.md#autoex-browser-selection).
 
-Din rădăcina repository-ului, verifică selecția așteptată cu [verificatorul publicării](../../../atf-tests/tools/publication-evidence.ps1).
+- AutoEx deține aserțiunile de business.
+- [Colectorul selecției](../../../atf-tests/tools/selection-evidence.ps1) leagă cazul nativ de artefacte.
+- [Verificatorul publicării](../../../atf-tests/tools/publication-evidence.ps1) controlează recipisa revizuită și dovezile ei.
+
+| Selecție de cumpărare | Proprietarul JUnit | Dovezi din lansarea înregistrată |
+| --- | --- | --- |
+| `autoex-purchase-standard` | [`AutoExPurchaseUiE2eTest`](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiE2eTest.java) | [Recipisă](../../../release/test-evidence/autoex-purchase-standard/receipt.json) · [JUnit](../../../release/test-evidence/autoex-purchase-standard/junit.xml) · [Extent](../../../release/test-evidence/autoex-purchase-standard/extent-1.html) |
+| `autoex-purchase` | [`AutoExPurchaseUiFinalScreenshotE2eTest`](../../src/test/java/atf/autoex/tests/e2e/AutoExPurchaseUiFinalScreenshotE2eTest.java) | [Recipisă](../../../release/test-evidence/autoex-purchase/receipt.json) · [JUnit](../../../release/test-evidence/autoex-purchase/junit.xml) · [Extent](../../../release/test-evidence/autoex-purchase/extent-1.html) |
+
+Metoda standard este `completesPurchaseUsingUiEvidence`. În raportul Extent, urmează
+**TEST BODY → THEN the demo checkout confirms the order → UI validation**.
+
+Cazul dovedește rezultatul cumpărării. Pentru numărul de activări este necesară o observație care îl măsoară.
+
+### Revizuirea dovezii ca model decizional LangGraph
+
+Graful modelează decizia de revizuire. Instrumentele native din legendă execută verificările.
+
+~~~mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":18,"padding":8}}}%%
+flowchart LR
+    accTitle: Admiterea dovezii AutoEx
+    accDescr: Verificarea nativă sau publică admite dovada pentru inspecție ori consemnează motivul refuzului.
+    Request["Afirmația verificată"] --> Form{"Forma dovezii?"}
+    Form -->|dosar original| Native["Verificare nativă"]
+    Form -->|publicație revizuită| Public["Verificarea publicației"]
+    Native -->|verificată| Inspect["Inspectează cazul"]
+    Public -->|verificată| Inspect
+    Native -->|neconcordanță| Refuse["Consemnează refuzul"]
+    Public -->|neconcordanță| Refuse
+~~~
+
+<details>
+<summary><strong>Legendă — intrări, verificări și rezultate</strong></summary>
+
+- **Afirmația verificată.** Preia selectorul și UUID-ul cerute din revizuire sau din lansarea originală. Raportul primit este dovada propusă.
+- **Verificare nativă.** Colectorul verifică modulul, selectorul și UUID-ul așteptate, apoi validează recipisa nativă și octeții originali JUnit și Extent.
+- **Verificarea publicației.** Verificatorul controlează selecția așteptată, recipisa revizuită în Git și cazul, pasul și fișierele legate de recipisă.
+- **Inspectează cazul.** Citează invocarea exactă și observația relevantă. [Ghidul de inspecție](../../../docs/testing/ATF_Test_Evidence.md#inspect-drill-down) deține procedura de lectură.
+- **Consemnează refuzul.** Păstrează diagnosticul verificatorului. [Controalele publicării](../../../atf-tests/tools/publication-evidence.tests.ps1) verifică substituțiile de selecție și de artefact.
+
+</details>
+
+<a id="autoex-collect-standard"></a>
+
+<details>
+<summary><strong>Colectează și verifică dosarul cumpărării standard</strong></summary>
+
+Rulează dintr-un checkout de staging curat. Păstrează UUID-ul din `selection.properties` original pentru verificarea ulterioară.
+
+~~~powershell
+$selector = 'atf.autoex.tests.e2e.AutoExPurchaseUiE2eTest#completesPurchaseUsingUiEvidence'
+$dossier = '../autoex-purchase-evidence'
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-auto-ex -Selector $selector -Dossier $dossier -ReportDirectory artifacts/reports/ui/auto-ex -MavenProperties '-Datf.autoex.e2e.enabled=true'
+$runId = '<UUID recorded for the original launch>'
+pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
+~~~
+
+[Formatul recipisei native](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) descrie originalele păstrate.
+
+</details>
+
+<details>
+<summary><strong>Verifică publicația standard revizuită</strong></summary>
+
+~~~powershell
+pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase-standard -Selection autoex-purchase-standard -PassThru
+~~~
+
+Comanda afișează UUID-ul și cazul nativ din recipisa revizuită. Pentru UUID-ul așteptat al unei lansări concrete, verifică dosarul original cu colectorul de mai sus.
+[Contractul comun de publicare](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) deține procedura de revizuire și fixare a recipisei.
+
+</details>
+
+<a id="autoex-public-reporting-origin"></a>
+
+### CodeSource public pentru captura finală
+
+În [recipisa capturii finale](../../../release/test-evidence/autoex-purchase/receipt.json),
+`reportingOrigin` consemnează clasa Reporting, numele JAR-ului și amprenta SHA-256 observate de JVM-ul care a produs cumpărarea.
+Câmpurile leagă originea de modul, selector, sursă, UUID și amprenta jurnalului nativ.
+
+Proiecția publică păstrează numele JAR-ului. Jurnalul original păstrează calea locală și procesul.
 
 ~~~powershell
 pwsh -File atf-tests/tools/publication-evidence.ps1 -Verify release/test-evidence/autoex-purchase -Selection autoex-purchase -PassThru
 ~~~
 
-Folosește selecția cerută pentru revizie. Verificatorul refuză o recipisă Shop oferită pentru această selecție AutoEx. Recipisa revizuită în Git leagă lansarea de octeții JUnit și Extent și include [CodeSource public](#autoex-public-reporting-origin).
-
-Pentru un dosar AutoEx original, preia selectorul și UUID-ul așteptate din lansarea examinată. Trimite-le [colectorului selecției](../../../atf-tests/tools/selection-evidence.ps1) împreună cu modulul AutoEx.
-
-~~~powershell
-pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier $dossier -Module atf-test-auto-ex -Selector $selector -RunId $runId
-~~~
-
-[Fișa selecției](../../../docs/testing/ATF_Test_Evidence.md#selection-receipt) descrie fișierele native, iar [fluxul publicării](../../../docs/testing/ATF_Test_Evidence.md#consumer-publication) arată cum recipisa revizuită califică exemplarele publicate.
-
-<a id="autoex-public-reporting-origin"></a>
-
-### CodeSource public pentru aceeași cumpărare
-
-Câmpul **reportingOrigin** din recipisa publică păstrează clasa Reporting observată, numele JAR-ului și SHA-256 din JVM-ul care a produs această cumpărare. Repetă modulul, selectorul, sursa testată, UUID-ul și amprenta jurnalului nativ, pe care [verificatorul publicării](../../../atf-tests/tools/publication-evidence.ps1) le compară cu recipisa.
-
-Publicarea citește jurnalul nativ sigilat și verifică JAR-ul față de proveniența de la commitul testat. Proiecția publică păstrează numele JAR-ului. Jurnalul original păstrează calea locală și procesul.
-
-Pentru această cumpărare, verifică selecția așteptată cu comanda de mai sus și citește **reportingOrigin** în [aceeași recipisă](../../../release/test-evidence/autoex-purchase/receipt.json).
-
 <a id="autoex-reporting-origin"></a>
 
 ### JAR-ul Reporting din același JVM AutoEx
 
-Pentru o selecție AutoEx nouă, colectează cu **-RequireReportingOrigin**. [Observatorul](../../../atf-tests/tools/ReportingOriginObserver.java) citește CodeSource al clasei Reporting în JVM-ul Surefire care a încărcat clasa testului selectat. Colectorul păstrează originea, SHA-256, procesul și identitatea lansării în jurnalul a cărui amprentă este fixată de recipisa nativă.
+La o lansare nouă, [observatorul CodeSource](../../../atf-tests/tools/ReportingOriginObserver.java) citește clasa sesiunii Reporting încărcată în JVM-ul Surefire. Colectorul leagă jurnalul de recipisă și verifică [JAR-ul adoptat la revizia testată](../../../lib/README.Reporting.md#adopted-reporting-package).
 
-~~~powershell
-pwsh -File atf-tests/tools/selection-evidence.ps1 -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -Dossier $dossier
-pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -RequireReportingOrigin -Module atf-test-auto-ex -Selector $selector -RunId $runId -Dossier $dossier
-~~~
+Adaugă `-RequireReportingOrigin` la ambele comenzi din [Colectează și verifică dosarul cumpărării standard](#autoex-collect-standard).
+Păstrează directorul de rapoarte și activarea E2E la colectare. Folosește UUID-ul noii lansări la verificare.
 
-- Folosește selectorul și UUID-ul lansării AutoEx examinate.
-- [Colectorul](../../../atf-tests/tools/selection-evidence.ps1) verifică identitatea așteptată, recipisa nativă și [amprenta JAR-ului adoptat la revizia testată](../../../lib/README.Reporting.md#adopted-reporting-package).
-- Un dosar Shop cu același JAR Reporting este refuzat pe modul.
-- Verdictul privește JVM-ul consemnat și recipisa lui nativă.
+Un JAR Reporting identic dintr-un dosar Shop lasă neîndeplinită verificarea modulului AutoEx.
 
 ## Overview și narațiune E2E
 

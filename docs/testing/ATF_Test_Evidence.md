@@ -35,7 +35,7 @@ pwsh -File atf-tests/tools/selection-evidence.ps1 -Module atf-test-practice-shop
 pwsh -File atf-tests/tools/selection-evidence.ps1 -Verify -Dossier ../evidence-shop-api
 ~~~
 
-- Când selecția nu emite un eveniment nativ de publicare, indică explicit directorul gol al ieșirii, relativ la proiect.
+- Când selecția nu emite un eveniment nativ de publicare, transmite calea ieșirii relativă la proiect prin `-ReportDirectory`. Directorul trebuie să lipsească înaintea lansării.
 - Formulează concluzia principală la nivelul lansării.
 - Fișa califică artefactele și rezultatele exacte din acel scop, iar inspecția de mai jos califică interacțiunea în browser.
 - Jurnalul original al lansării și XML-ul se păstrează în dosarul de lucru.
@@ -85,6 +85,7 @@ flowchart LR
 
 </details>
 
+<a id="inspect-drill-down"></a>
 ## Inspecția secțiunilor expandabile
 
 1. Corelează scopul lansării și identitatea selecțiilor cu rezultatul JUnit. Include invocarea parametrizată când se aplică.
