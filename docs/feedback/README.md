@@ -35,6 +35,14 @@ Keep verified rules in the owner guide and retain the original proof in the [rel
 
 ```yaml
 testChanges:
+  - id: J1-RETIRE-TEST-GUIDE
+    status: ACTIVE
+    base: c35ddbb815595581a2ed5cca8374ff516c406eef
+    expires: 2027-01-16
+    reason: Retire the compatibility page and keep the testing strategy under documentation governance.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
   - id: J1-TEST-STRATEGY-MATRIX
     status: ACTIVE
     base: 5924682269e55dee318ebfeb3580e05e9da0c988
