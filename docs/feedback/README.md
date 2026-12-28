@@ -35,6 +35,14 @@ Păstrează regula verificată în ghidul responsabil și dovada originală în 
 
 ```yaml
 testChanges:
+  - id: J1-RETIRE-TEST-GUIDE
+    status: ACTIVE
+    base: 78eac890dda23269542b26e41dd3e43ac380d670
+    expires: 2027-01-16
+    reason: Retrage pagina de compatibilitate și păstrează strategia ca document guvernat.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
   - id: J1-TEST-STRATEGY-MATRIX
     status: ACTIVE
     base: 5e52d2121c391895d7c1b6ac096cdc21bad44705
