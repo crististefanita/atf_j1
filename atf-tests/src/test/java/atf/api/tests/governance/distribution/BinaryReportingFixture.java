@@ -12,6 +12,7 @@ import java.util.jar.JarOutputStream;
 
 /** A private packaged fixture: mutations affect no live JAR, cache or producer source. */
 final class BinaryReportingFixture {
+    static final String NATIVE_TEST = "src/test/java/atf/reporting/standalone/NativeTest.java";
     final Path root, jar, pom;
     private String extraDependency = "";
     private boolean hiddenReference;
@@ -51,7 +52,7 @@ final class BinaryReportingFixture {
         metadata.put("publishedPomSha256", ReportingGovernanceSurface.hash(pom));
         var inputs = metadata.putObject("producerInputs");
         inputs.put("files", 1); inputs.put("sha256", "a".repeat(64));
-        inputs.putArray("nativeTests").addObject().put("path", "src/test/java/fixture/NativeTest.java")
+        inputs.putArray("nativeTests").addObject().put("path", NATIVE_TEST)
                 .put("sha256", "b".repeat(64));
         metadata.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
         new ObjectMapper().writeValue(atf.libraries.PlatformLibrarySurface.provenance(root).toFile(), metadata);

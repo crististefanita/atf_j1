@@ -52,6 +52,28 @@ testChanges:
     paths:
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/lifecycle/AutoExRuntimeBoundaryComponentTest.java
       - atf-test-auto-ex/src/test/java/atf/autoex/tests/component/purchase/AutoExPurchaseUiAdapterComponentTest.java
+  - id: J1-REPORTING-EVIDENCE-OWNER-EN
+    status: ACTIVE
+    base: 61119a62a5219d6f581c731833866dd419008969
+    expires: 2027-01-16
+    reason: Folosește inventarul producătorului selectat, cu căile canonice ale testelor Reporting, și păstrează granița standalone.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=ReportingGovernanceSurfaceTest,AtfTestLayerArchitectureTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+  - id: J1-REPORTING-EVIDENCE-OWNER-RO
+    status: ACTIVE
+    base: 0d9dafb6f3cc2ec53f7b3e1caff6a4c48583ce6d
+    expires: 2027-01-16
+    reason: Folosește inventarul producătorului selectat, cu căile canonice ale testelor Reporting, și păstrează granița standalone.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=ReportingGovernanceSurfaceTest,AtfTestLayerArchitectureTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/BinaryReportingFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
   - id: J1-REPORTING-DISTRIBUTION-README-EN
     status: ACTIVE
     base: 47c5454c29b127771ad49db3c051ad0491d0ce07

@@ -58,7 +58,7 @@ public class ReportingGovernanceSurfaceTest {
                     files.map(path -> path.getFileName().toString()).sorted().toList());
         }
         ReportingGovernanceSurface.read(root).assertStandalonePom();
-        assertEquals(java.util.Set.of("NativeTest.java"), ReportingGovernanceSurface.read(root).nativeTestManifest());
+        assertEquals(java.util.Set.of(BinaryReportingFixture.NATIVE_TEST), ReportingGovernanceSurface.read(root).nativeTestManifest());
     }
 
     @Test void aRehashedButMissingNativeCatalogIsRejected() throws Exception {
@@ -70,6 +70,53 @@ public class ReportingGovernanceSurfaceTest {
         inputs.remove("nativeTests");
         provenance.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
         mapper.writeValue(file.toFile(), provenance);
+        assertEquals("GOV-BINARY-NATIVE-TESTS", assertThrows(IllegalStateException.class,
+                () -> ReportingGovernanceSurface.read(root)).getMessage());
+    }
+
+    @Test void theSelectedManifestOwnsTheFullNativeTestPaths() throws Exception {
+        new BinaryReportingFixture(root);
+        String projection = "src/test/java/atf/reporting/ui/NativeTest.java";
+        Path draft = root.resolve("producer-draft").resolve(projection);
+        Files.createDirectories(draft.getParent());
+        Files.writeString(draft, "class NativeTest {}");
+        assertEquals(java.util.Set.of(BinaryReportingFixture.NATIVE_TEST), ReportingGovernanceSurface.read(root).nativeTestManifest());
+
+        var mapper = new ObjectMapper();
+        Path file = atf.libraries.PlatformLibrarySurface.provenance(root);
+        var provenance = (ObjectNode) mapper.readTree(file.toFile());
+        var inputs = (ObjectNode) provenance.path("producerInputs");
+        inputs.put("files", 2);
+        var added = inputs.withArray("nativeTests").addObject();
+        added.put("path", projection).put("sha256", "c".repeat(64));
+        provenance.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
+        mapper.writeValue(file.toFile(), provenance);
+        assertEquals(java.util.Set.of(BinaryReportingFixture.NATIVE_TEST, projection),
+                ReportingGovernanceSurface.read(root).nativeTestManifest());
+
+        added.put("path", "src/test/java/atf/core/UnrelatedTest.java");
+        provenance.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
+        mapper.writeValue(file.toFile(), provenance);
+        assertEquals("GOV-BINARY-NATIVE-TESTS", assertThrows(IllegalStateException.class,
+                () -> ReportingGovernanceSurface.read(root)).getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "src/test/java/atf/reporting/standalone/./NativeTest.java",
+            "src/test/java/atf/reporting/standalone//NativeTest.java",
+            "src/test/java/atf/reporting/ui/NativeTest.java"
+    })
+    void nativeTestManifestRejectsAnAliasOrMissingStandalonePath(String path) throws Exception {
+        new BinaryReportingFixture(root);
+        var mapper = new ObjectMapper();
+        Path file = atf.libraries.PlatformLibrarySurface.provenance(root);
+        var provenance = (ObjectNode) mapper.readTree(file.toFile());
+        var inputs = (ObjectNode) provenance.path("producerInputs");
+        ((ObjectNode) inputs.path("nativeTests").path(0)).put("path", path);
+        provenance.put("producerInputsSha256", ReportingGovernanceSurface.hashJson(inputs));
+        mapper.writeValue(file.toFile(), provenance);
+
         assertEquals("GOV-BINARY-NATIVE-TESTS", assertThrows(IllegalStateException.class,
                 () -> ReportingGovernanceSurface.read(root)).getMessage());
     }
@@ -99,6 +146,6 @@ public class ReportingGovernanceSurfaceTest {
         assertTrue(surface.owns(root.resolve("atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java")));
         assertFalse(surface.owns(root.resolve("atf-reporting/src/main/java/atf/reporting/Absent.java")));
         assertEquals("GOV-BINARY-CODESOURCE", assertThrows(IllegalStateException.class, surface::assertBinaryLayout).getMessage());
-        assertEquals(java.util.Set.of("NativeTest.java"), surface.nativeTestManifest());
+        assertEquals(java.util.Set.of(BinaryReportingFixture.NATIVE_TEST), surface.nativeTestManifest());
     }
 }
