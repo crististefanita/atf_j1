@@ -35,6 +35,14 @@ Păstrează regula verificată în ghidul responsabil și dovada originală în 
 
 ```yaml
 testChanges:
+  - id: J1-TEST-STRATEGY-MATRIX
+    status: ACTIVE
+    base: 5e52d2121c391895d7c1b6ac096cdc21bad44705
+    expires: 2027-01-16
+    reason: Verifică matricea nivelurilor la noul ei loc în strategia de testare.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest#moduleLayerMatrixIsDerivedFromDeclaredAnnotations,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
   - id: J1-AUTOEX-CART-REQUEST-START
     status: ACTIVE
     base: a8fc9682fdf92c5c3b83fa2c38c512b225551e20

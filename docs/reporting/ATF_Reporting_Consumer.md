@@ -61,6 +61,15 @@ flowchart LR
 
 ## Acceptanța raportului component
 
+Alege dovada potrivită întrebării.
+
+| Întrebare | Contract sau responsabil | Probă locală |
+|---|---|---|
+| Ce pachet Reporting adoptă J1? | [Versiune și proveniență](../../lib/README.Reporting.md#adopted-reporting-package) | [`liveReportingUsesItsDeclaredSurface`](../../atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java) |
+| Cum verifică AutoEx suma facturii față de comandă? | [Validarea sumei facturii](../../atf-test-auto-ex/docs/journeys/README.md#validarea-completă-a-sumei-facturii) | [AutoExPurchaseBusinessComponentTest](../../atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java) |
+
+Pentru JAR-ul încărcat într-o anumită lansare AutoEx, consultă [CodeSource din aceeași rulare](../../atf-test-auto-ex/docs/reporting/README.md#autoex-reporting-origin).
+
 Pentru o verificare component de reporting, inspectează atât rezultatul testului,
 cât și HTML-ul generat. Acceptanța Extent locală trebuie să afișeze scenariul,
 pașii încheiați și dovezile aserțiunilor în secțiuni extensibile separat.

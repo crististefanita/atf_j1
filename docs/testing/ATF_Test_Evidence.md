@@ -95,4 +95,4 @@ flowchart LR
 
 Pentru probele existente de componentă și browser, urmează [ghidul de execuție a testelor](../execution/ATF_Testing_Guide.md). Păstrează rapoartele generate și fișierele intermediare în [staging izolat](../execution/ATF_Build_And_Execution_Safety.md).
 
-[Strategia de testare](README.md) · [Matricea modulelor și a selecțiilor](ATF_TestingGuide.md)
+[Strategia de testare](README.md) · [Matricea modulelor și a selecțiilor](ATF_TestingStrategy.md#detailed-module--test-level-matrix)

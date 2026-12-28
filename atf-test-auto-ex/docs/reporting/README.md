@@ -35,7 +35,7 @@ Graful modelează decizia de revizuire. Instrumentele native din legendă execut
 flowchart LR
     accTitle: Admiterea dovezii AutoEx
     accDescr: Verificarea nativă sau publică admite dovada pentru inspecție ori consemnează motivul refuzului.
-    Request["Afirmația verificată"] --> Form{"Forma dovezii?"}
+    Request["Afirmația verificată"] -->|ghidează| Form{"Forma dovezii?"}
     Form -->|dosar original| Native["Verificare nativă"]
     Form -->|publicație revizuită| Public["Verificarea publicației"]
     Native -->|verificată| Inspect["Inspectează cazul"]

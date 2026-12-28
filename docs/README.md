@@ -7,7 +7,7 @@ J1 verifică biblioteci Java reutilizabile de testare prin două aplicații, Pra
 | Vreau să | Deschid |
 |---|---|
 | Înțeleg modulele și dependențele lor | [Arhitectură](architecture/ATF_Architecture.md) · [Catalogul bibliotecilor](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) |
-| Aleg un test și găsesc modulul responsabil | [Strategia de testare](testing/README.md) · [Matricea modulelor](testing/ATF_TestingGuide.md) |
+| Aleg un test și găsesc modulul responsabil | [Strategia de testare](testing/README.md) · [Matricea modulelor](testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) |
 | Rulez o verificare locală, API sau în browser | [Trasee de execuție](execution/README.md#pe-scurt) |
 | Identific JAR-ul Reporting încărcat în verificarea pachetului | [Pachetul Reporting și CodeSource](../lib/README.Reporting.md#adopted-reporting-package) |
 | Leg JUnit și Extent de aceeași rulare | [Fișa selecției](testing/ATF_Test_Evidence.md#selection-receipt) |

@@ -112,7 +112,7 @@ testele locale verifică doar comportamentul folosit de scenariile lor.
 | [Execuție și responsabilități](docs/execution/README.md) | Responsabilitățile surselor, configurare, identitatea lansării și selecția testelor. |
 | [Parcursuri și sincronizare](docs/journeys/README.md) | Tranziții de pagină, ciclul contului, observații cauzale și condiții de business. |
 | [Contracte API](docs/api/README.md) | Cereri, valori așteptate independente, corelare și acceptanță API. |
-| [Dovezi din aceeași rulare](docs/reporting/README.md#autoex-same-run-evidence) | Corelează selecția de cumpărare, JUnit, Extent și recipisa revizuită. |
+| [Raportare și dovezi](docs/reporting/README.md) | Structura raportului, publicare și dovezi din aceeași rulare. |
 
 ## Verificare rapidă
 

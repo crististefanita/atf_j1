@@ -178,7 +178,7 @@ TAB rămân dovezi distincte. Matricea nu măsoară stabilitatea în multe repet
 
 ## Matricea detaliată module × nivel de testare
 
-[Matricea detaliată a modulelor](../testing/ATF_TestingGuide.md) prezintă nivelurile de testare existente și selectorii consumatorilor. [Strategia de testare](../testing/README.md) explică alegerea graniței de verificare.
+[Matricea detaliată a modulelor](../testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) prezintă nivelurile de testare existente și selectorii consumatorilor. [Strategia de testare](../testing/README.md) explică alegerea graniței de verificare.
 
 ### Owner-ul testului: business, adaptor sau infrastructură
 

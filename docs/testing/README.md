@@ -10,7 +10,7 @@ Alege nivelul, găsește modulul responsabil, rulează selecția și citește re
 
 ## Alegerea după risc
 
-Vrei să verifici o regulă locală, o colaborare sau un parcurs complet? Folosește [ghidul după risc](ATF_TestingStrategy.md#alegerea-după-risc), apoi găsește modulul în [matricea de teste](ATF_TestingGuide.md).
+Vrei să verifici o regulă locală, o colaborare sau un parcurs complet? Folosește [ghidul după risc](ATF_TestingStrategy.md#alegerea-după-risc), apoi găsește modulul în [matricea de teste](ATF_TestingStrategy.md#detailed-module--test-level-matrix).
 
 ## Predarea dovezilor
 

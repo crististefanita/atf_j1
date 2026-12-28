@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Alege cel mai mic test care poate distinge defectul. Consultă [matricea modul × nivel de testare](ATF_TestingGuide.md) pentru responsabil și [ghidul dovezilor](ATF_Test_Evidence.md) pentru ce poate demonstra rezultatul.
+Alege cel mai mic test care poate distinge defectul și găsește modulul responsabil în [matricea nivelurilor](#detailed-module--test-level-matrix). Pentru Shop și AutoEx, consultă [selecțiile consumatorilor](#consumer-test-selections). [Ghidul dovezilor](ATF_Test_Evidence.md) precizează ce poate demonstra rezultatul.
 
 ## De la schimbare la dovadă
 
@@ -37,15 +37,42 @@ flowchart LR
 
 O clasă declară un singur nivel executabil. UI, API și UI_API descriu canalul, iar locul execuției descrie mediul. [Contractul adnotărilor](../execution/ATF_Test_Infrastructure_Annotations.md) definește aceste opțiuni și ciclul lor de viață.
 
+<a id="detailed-module--test-level-matrix"></a>
+## Matrice detaliată modul × nivel de testare
+
+Bifa arată că sursele de test executabile din modulul Maven declară nivelul. Linia indică absența unei declarații la acel nivel. [POM-ul reactorului](../../pom.xml) stabilește lista modulelor.
+
+| Modul Maven | Unitar | Componentă | Integrare | E2E | Granița principală de verificare |
+|---|:---:|:---:|:---:|:---:|---|
+| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | Reguli de validare, rezultate tipizate și contracte locale de evaluare. |
+| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | Configurare Playwright, disponibilitate, recuperare și responsabilitatea workerului. |
+| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | Verificări de configurare și model, adaptoare, API direct și parcursuri în browser. |
+| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | Componente de consumator, API direct și parcursuri în browser pentru achiziție sau raport. |
+| [`atf-tests`](../../atf-tests/README.md) | ✅ | ✅ | ✅ | — | Guvernanța surselor și documentației, contracte de bibliotecă și granițele reactorului. |
+
+- CI compară nivelurile afișate cu declarațiile executabile prin [verificarea nivelurilor](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
+- Suitele selectează cazuri. Cazurile executabile, invocările parametrizate și utilitarele de fixture au roluri distincte.
+- [Indexul bibliotecilor binare](../../lib/README.md) enumeră artefactele consumate. J1 furnizează propriile dovezi de integrare pentru ele.
+
+<a id="consumer-test-selections"></a>
+## Selecții existente în consumatori
+
+| Scop | Practice Shop | Automation Exercise |
+|---|---|---|
+| Contracte locale și adaptoare | `ShopComponentSuite` selectează pachetele locale configurate, inclusiv testele unitare și de suport eligibile. | `AutoExComponentSuite` selectează pachetul de componente. |
+| Parcurs în browser sau acceptanță randată | `ShopE2eSuite` selectează cazurile declarate pentru browser. | `AutoExE2eSuite` selectează cazurile declarate pentru browser și profilurile de dovezi. |
+| API live direct | `ShopApiLiveSuite` selectează contractul autonom de raportare API. | `AutoExApiLiveSuite` selectează contractele de citire și ciclul de viață al contului sintetic, cu activări separate. |
+
+[Verificarea acoperirii suitelor](../../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) controlează apartenența la selectori și suprapunerile. Urmează [ghidul de execuție Shop](../../atf-test-practice-shop/docs/execution/README.md) și [ghidul de execuție AutoEx](../../atf-test-auto-ex/docs/execution/README.md) pentru lansări individuale, comenzi de suită și precondiții externe.
+
 ## Predarea dovezilor
 
-Pentru o selecție care produce raport, colectează [fișa selecției](ATF_Test_Evidence.md) din aceeași lansare. Limitează rezultatul la invocările înregistrate și verifică randarea când interacțiunea contează.
+Pentru o selecție care produce raport, colectează [fișa selecției](ATF_Test_Evidence.md#selection-receipt) din aceeași lansare. Limitează rezultatul la invocările înregistrate și verifică randarea când interacțiunea contează.
 
 ## Ghiduri de referință
 
 | Nevoie | Sursă |
 |---|---|
-| Niveluri, module și selectori | [Ghidul detaliat de testare](ATF_TestingGuide.md) |
 | Artefacte așteptate și concluzii | [Dovezi de testare și acceptanța raportului](ATF_Test_Evidence.md) |
 | Proiectarea testelor și procedurile de acceptanță | [Ghidul de execuție a testelor](../execution/ATF_Testing_Guide.md) |
 | Staging izolat, Maven și execuție din IDE | [Build și execuție sigură](../execution/ATF_Build_And_Execution_Safety.md) |

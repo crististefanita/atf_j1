@@ -202,8 +202,8 @@ public class AtfTestLayerArchitectureTest {
 
         Map<String, Set<String>> reactor = new TreeMap<>();
         modules.forEach(module -> reactor.put(module, matrix.getOrDefault(module, Set.of())));
-        assertEquals(reactor, documentedLevels(projectRoot.resolve("docs/testing/ATF_TestingGuide.md")),
-                "The testing guide must match executable layer declarations in the Maven reactor");
+        assertEquals(reactor, documentedLevels(projectRoot.resolve("docs/testing/ATF_TestingStrategy.md")),
+                "The testing strategy matrix must match the executable layers in the Maven reactor");
     }
 
     private static Map<String, Set<String>> documentedLevels(Path guide) throws Exception {

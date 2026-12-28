@@ -9,7 +9,7 @@ Alege traseul după ce vrei să verifici. Folosește o copie izolată când comp
 
 | Vreau să | Deschid | Ce verific |
 |---|---|---|
-| Găsesc modulul și nivelul de testare | [Matricea modulelor](../testing/ATF_TestingGuide.md) | Testul poate observa comportamentul care mă interesează. |
+| Găsesc modulul și nivelul de testare | [Matricea modulelor](../testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | Testul poate observa comportamentul care mă interesează. |
 | Rulez componente cu date locale de test | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-offline-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-offline-selection) | Încep aici cu regulile locale, adaptoarele și contractele de raportare. |
 | Verific API-ul live | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-live-api-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-live-api-selection) | Confirm serviciul, activarea explicită și efectele permise. |
 | Rulez un scenariu în browser | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-browser-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-browser-selection) | Pregătesc browserul și datele de cont când scenariul le cere. |
