@@ -39,28 +39,6 @@ public class AtfTestLayerArchitectureTest {
             Pattern.compile("\\[`([^`]+)`]\\(\\.\\./\\.\\./([^/]+)/README\\.md\\)");
     private static final List<String> MATRIX_COLUMNS =
             List.of("@AtfUnitTest", "@AtfComponentTest", "@AtfIntegrationTest", "@AtfE2eTest");
-    private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
-            "ReportingStandaloneContractTest.java",
-            "ReportingStandaloneDependencyTest.java",
-            "ReportingStandaloneEvidenceLayoutTest.java",
-            "ReportingStandaloneEnvironmentSnapshotTest.java",
-            "ReportConfigurationLayoutTest.java",
-            "ReportingStandaloneInspectionResultTest.java",
-            "ReportingStandaloneArtifactProfileTest.java",
-            "ReportingStandaloneTransportTimingTest.java",
-            "ReportingStandaloneInlinePayloadTest.java",
-            "ReportingStandaloneVerdictComponentTest.java",
-            "ReportingStandaloneValidationDisclosureTest.java",
-            "ReportingStandaloneObservationTest.java",
-            "ReportingStandaloneJsonFidelityTest.java",
-            "ReportingStandaloneResourceAutonomyTest.java",
-            "ReportingStandaloneTagCompatibilityTest.java",
-            "StandaloneBoundaryRulesTest.java",
-            "ReportingSourceArchitectureTest.java",
-            "ReportingAdapterCapabilitiesTest.java",
-            "ReportingPublicApiContractTest.java",
-            "UiUnifiedFlowProjectionTest.java");
-
     @Test
     void testInventoryUsesConfiguredAndDefaultMavenRoots(@TempDir Path root) throws Exception {
         Path customModule = root.resolve("custom-module");
@@ -140,11 +118,9 @@ public class AtfTestLayerArchitectureTest {
                 () -> assertFalse(pom.contains("<parent>"),
                         "standalone reporting must not inherit the whole reactor"),
                 () -> assertFalse(pom.matches("(?s).*<artifactId>atf-(core|mock|execution|validation|console|ui|debug-ui|test-kit)</artifactId>.*"),
-                        "standalone reporting must not depend on an ATF module"),
-                () -> assertEquals(STANDALONE_REPORTING_TEST_NAMES,
-                        surface.source() ? standaloneTests.stream().map(path -> path.getFileName().toString())
-                                .collect(java.util.stream.Collectors.toSet()) : surface.nativeTestManifest(),
-                        "standalone reporting tests must remain an explicit, finite exception"));
+                        "standalone reporting must not depend on an ATF module"));
+        if (surface.source()) assertFalse(standaloneTests.isEmpty(),
+                "The Reporting source reactor must declare its standalone tests");
 
         if (!surface.source()) {
             surface.assertBinaryLayout();

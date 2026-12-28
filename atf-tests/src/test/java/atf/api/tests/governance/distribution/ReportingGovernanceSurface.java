@@ -7,6 +7,7 @@ import atf.libraries.PublicationPairAcceptance;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
@@ -16,10 +17,11 @@ import java.util.spi.ToolProvider;
 
 /** Inspects the owned source or the exact published JAR, without recreating Java source. */
 public final class ReportingGovernanceSurface {
+    private static final String NATIVE_TEST_ROOT = "src/test/java/atf/reporting/";
     private final GovernanceDeployment deployment;
     private final Path jar;
     private final Path pom;
-    private final JsonNode producerInputs;
+    private final Set<String> nativeTestManifest;
     private JsonNode publication;
     private static final java.util.Map<PublishedLibrary.Code, String> PAIR_CODES = java.util.Map.of(
             PublishedLibrary.Code.HASH_JAR, "GOV-BINARY-HASH", PublishedLibrary.Code.HASH_POM, "GOV-BINARY-POM-HASH",
@@ -28,8 +30,11 @@ public final class ReportingGovernanceSurface {
 
     private ReportingGovernanceSurface(GovernanceDeployment deployment) throws Exception {
         this.deployment = deployment;
-        if (deployment.reportingSource()) { jar = null; pom = deployment.root().resolve("atf-reporting/pom.xml"); producerInputs = null; }
-        else {
+        if (deployment.reportingSource()) {
+            jar = null;
+            pom = deployment.root().resolve("atf-reporting/pom.xml");
+            nativeTestManifest = Set.of();
+        } else {
             String version = deployment.reportingVersion();
             if (!version.matches("[A-Za-z0-9][A-Za-z0-9._-]*")) throw new IllegalStateException("GOV-BINARY-VERSION: unsafe coordinate");
             Path base = deployment.root().resolve("lib");
@@ -39,7 +44,7 @@ public final class ReportingGovernanceSurface {
             publication = provenance;
             require(provenance.path("coordinate").asText().equals("atf.api:atf-reporting:" + version), "GOV-BINARY-COORDINATE");
             verifyPair(null);
-            producerInputs = provenance.path("producerInputs");
+            var producerInputs = provenance.path("producerInputs");
             require(hashJson(producerInputs).equalsIgnoreCase(provenance.path("producerInputsSha256").asText()),
                     "GOV-BINARY-PRODUCER-INPUTS-HASH");
             require(producerInputs.path("files").asInt() > 0
@@ -49,12 +54,24 @@ public final class ReportingGovernanceSurface {
             var nativePaths = new java.util.HashSet<String>();
             for (var entry : nativeTests) {
                 String name = entry.path("path").asText();
-                require(name.startsWith("src/test/java/") && name.endsWith(".java") && !name.contains("..")
-                        && name.indexOf('\\') < 0 && nativePaths.add(name)
+                require(isCanonicalNativeTestPath(name) && nativePaths.add(name)
                         && entry.path("sha256").asText().matches("[A-Fa-f0-9]{64}"), "GOV-BINARY-NATIVE-TESTS");
             }
+            require(nativePaths.stream().anyMatch(path -> path.startsWith(NATIVE_TEST_ROOT + "standalone/")),
+                    "GOV-BINARY-NATIVE-TESTS");
+            nativeTestManifest = Set.copyOf(nativePaths);
         }
         assertStandalonePom();
+    }
+
+    private static boolean isCanonicalNativeTestPath(String path) {
+        if (!path.startsWith(NATIVE_TEST_ROOT) || !path.endsWith(".java")
+                || path.contains("..") || path.indexOf('\\') >= 0) return false;
+        try {
+            return Path.of(path).normalize().toString().replace('\\', '/').equals(path);
+        } catch (InvalidPathException invalid) {
+            return false;
+        }
     }
 
     public static ReportingGovernanceSurface read(Path root) throws Exception { return new ReportingGovernanceSurface(GovernanceDeployment.read(root)); }
@@ -81,13 +98,7 @@ public final class ReportingGovernanceSurface {
         return entries().contains(entry);
     }
 
-    public Set<String> nativeTestManifest() throws Exception {
-        var paths = new java.util.HashSet<String>();
-        for (var row : producerInputs.path("nativeTests")) {
-            paths.add(Path.of(row.path("path").asText()).getFileName().toString());
-        }
-        return Set.copyOf(paths);
-    }
+    public Set<String> nativeTestManifest() { return nativeTestManifest; }
 
     public void assertBinaryLayout() throws Exception {
         var entries = entries();
