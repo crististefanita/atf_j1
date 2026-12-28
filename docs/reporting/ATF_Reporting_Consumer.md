@@ -61,6 +61,15 @@ flowchart LR
 
 ## Component report acceptance
 
+Choose the proof that matches the claim.
+
+| Question | Contract or owner | Local proof |
+|---|---|---|
+| Which Reporting package does J1 adopt? | [Version and provenance](../../lib/README.Reporting.md#adopted-reporting-package) | [`liveReportingUsesItsDeclaredSurface`](../../atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurfaceTest.java) |
+| How does AutoEx verify the invoice amount against the order? | [Invoice amount validation](../../atf-test-auto-ex/docs/journeys/README.md#complete-invoice-amount-validation) | [AutoExPurchaseBusinessComponentTest](../../atf-test-auto-ex/src/test/java/atf/autoex/tests/component/journey/AutoExPurchaseBusinessComponentTest.java) |
+
+For the JAR loaded by a particular AutoEx launch, use its [same-run CodeSource](../../atf-test-auto-ex/docs/reporting/README.md#autoex-reporting-origin).
+
 For a component reporting check, inspect both the test result and the generated
 HTML. The local Extent acceptance should show the scenario, its completed steps,
 and its assertion evidence as separately expandable sections.

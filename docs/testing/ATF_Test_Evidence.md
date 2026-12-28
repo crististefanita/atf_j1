@@ -95,4 +95,4 @@ flowchart LR
 
 For existing component and browser probes, follow the [execution testing guide](../execution/ATF_Testing_Guide.md). Keep generated reports and intermediate files in [isolated staging](../execution/ATF_Build_And_Execution_Safety.md).
 
-[Testing strategy](README.md) · [Module and selection matrix](ATF_TestingGuide.md)
+[Testing strategy](README.md) · [Module and selection matrix](ATF_TestingStrategy.md#detailed-module--test-level-matrix)

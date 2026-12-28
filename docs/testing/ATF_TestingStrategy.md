@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Choose the smallest test that can distinguish the failure. Start with the [module × test level matrix](ATF_TestingGuide.md) to find its owner and with the [evidence guide](ATF_Test_Evidence.md) to determine what the result can prove.
+Choose the smallest test that can distinguish the failure and find its owner in the [test level matrix](#detailed-module--test-level-matrix). For Shop and AutoEx, see the [consumer selections](#consumer-test-selections). The [evidence guide](ATF_Test_Evidence.md) sets out what the result can prove.
 
 ## From change to evidence
 
@@ -37,15 +37,42 @@ flowchart LR
 
 One class declares one executable level. UI, API and UI_API describe the channel, and execution location describes the environment. The [annotation contract](../execution/ATF_Test_Infrastructure_Annotations.md) defines these choices and their lifecycle.
 
+<a id="detailed-module--test-level-matrix"></a>
+## Detailed module × test level matrix
+
+A check mark means that executable test sources in the Maven module declare the level. A dash means that the module has no declaration at that level. The [reactor POM](../../pom.xml) owns module membership.
+
+| Maven module | Unit | Component | Integration | E2E | Main verification boundary |
+|---|:---:|:---:|:---:|:---:|---|
+| [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | Validation rules, typed results and local evaluation contracts. |
+| [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | Playwright configuration, readiness, recovery and worker ownership. |
+| [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | Configuration and model checks, adapters, direct API and browser journeys. |
+| [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | Consumer components, direct API and browser purchase or report journeys. |
+| [`atf-tests`](../../atf-tests/README.md) | ✅ | ✅ | ✅ | — | Source and documentation governance, library contracts and reactor boundaries. |
+
+- CI matches the displayed levels to executable declarations through the [layer check](../../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java).
+- Suites select cases. Executable cases, parameterized invocations, and fixture helpers have distinct roles.
+- The [binary library index](../../lib/README.md) lists consumed artifacts. J1 supplies its own integration evidence for them.
+
+<a id="consumer-test-selections"></a>
+## Existing consumer selections
+
+| Purpose | Practice Shop | Automation Exercise |
+|---|---|---|
+| Local contracts and adapters | `ShopComponentSuite` selects configured local packages, including eligible units and support tests. | `AutoExComponentSuite` selects the component package. |
+| Browser journey or rendered acceptance | `ShopE2eSuite` selects the declared browser cases. | `AutoExE2eSuite` selects the declared browser cases and evidence profiles. |
+| Direct live API | `ShopApiLiveSuite` selects the standalone API report contract. | `AutoExApiLiveSuite` selects the read-only and synthetic account lifecycle contracts with separate activation. |
+
+The [consumer suite coverage check](../../atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java) checks selector membership and overlap. Follow the [Shop execution guide](../../atf-test-practice-shop/docs/execution/README.md) and [AutoEx execution guide](../../atf-test-auto-ex/docs/execution/README.md) for individual runs, suite commands, and external prerequisites.
+
 ## Evidence handoff
 
-For a report-producing selection, capture the [selection receipt](ATF_Test_Evidence.md) from the same launch. Scope the result to the recorded invocation identities and use the rendered check when interaction matters.
+For a report-producing selection, capture the [selection receipt](ATF_Test_Evidence.md#selection-receipt) from the same launch. Scope the result to the recorded invocation identities and use the rendered check when interaction matters.
 
 ## Owning guides
 
 | Need | Source |
 |---|---|
-| Levels, modules, and selectors | [Detailed testing guide](ATF_TestingGuide.md) |
 | Expected artifacts and claims | [Test evidence and report acceptance](ATF_Test_Evidence.md) |
 | Test design and consumer acceptance procedures | [Execution testing guide](../execution/ATF_Testing_Guide.md) |
 | Isolated staging, Maven and IDE execution | [Safe builds and execution](../execution/ATF_Build_And_Execution_Safety.md) |

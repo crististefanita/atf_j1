@@ -10,7 +10,7 @@ Choose the level, find the owning module, run its selection and read the origina
 
 ## Choose by risk
 
-Need to check a local rule, a collaboration or a full journey? Use the [risk guide](ATF_TestingStrategy.md#choose-by-risk), then find the module in the [test matrix](ATF_TestingGuide.md).
+Need to check a local rule, a collaboration or a full journey? Use the [risk guide](ATF_TestingStrategy.md#choose-by-risk), then find the module in the [test matrix](ATF_TestingStrategy.md#detailed-module--test-level-matrix).
 
 ## Evidence handoff
 

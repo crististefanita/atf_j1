@@ -35,6 +35,14 @@ Keep verified rules in the owner guide and retain the original proof in the [rel
 
 ```yaml
 testChanges:
+  - id: J1-TEST-STRATEGY-MATRIX
+    status: ACTIVE
+    base: 5924682269e55dee318ebfeb3580e05e9da0c988
+    expires: 2027-01-16
+    reason: Verify the test-layer matrix in its new home in the testing strategy.
+    proof: mvn -B -ntp -pl atf-tests -am -Dtest=AtfTestLayerArchitectureTest#moduleLayerMatrixIsDerivedFromDeclaredAnnotations,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
   - id: J1-AUTOEX-CART-REQUEST-START
     status: ACTIVE
     base: d4f6bae5359d94e5829d6b11211af7442852780c

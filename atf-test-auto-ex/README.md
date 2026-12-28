@@ -112,7 +112,7 @@ local consumer tests verify only the behavior exercised by their scenarios.
 | [Execution and ownership](docs/execution/README.md) | Source ownership, configuration, launch identity and test selection. |
 | [Journeys and synchronization](docs/journeys/README.md) | Page transitions, account lifecycle, causal observations and business gates. |
 | [API contracts](docs/api/README.md) | Requests, independent expected values, correlation and API acceptance. |
-| [Evidence from the same run](docs/reporting/README.md#autoex-same-run-evidence) | Match the purchase selection, JUnit, Extent and reviewed receipt. |
+| [Reporting and evidence](docs/reporting/README.md) | Report structure, publication, and same-run evidence. |
 
 ## Quick verification
 

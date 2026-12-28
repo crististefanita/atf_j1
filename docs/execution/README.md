@@ -9,7 +9,7 @@ Choose a route by what you need to verify. Use an isolated copy for runs that bu
 
 | I want to | Open | What to check |
 |---|---|---|
-| Find the module and test level | [Module matrix](../testing/ATF_TestingGuide.md) | The check can observe the behavior in question. |
+| Find the module and test level | [Module matrix](../testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) | The check can observe the behavior in question. |
 | Run components with local fixtures | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-offline-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-offline-selection) | Start here for local rules, adapters and report contracts. |
 | Check the live API | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-live-api-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-live-api-selection) | Confirm the service, opt-in and permitted effects. |
 | Run a browser journey | [Shop](../../atf-test-practice-shop/docs/api/README.md#shop-browser-selection) · [AutoEx](../../atf-test-auto-ex/docs/execution/README.md#autoex-browser-selection) | Prepare the runtime and the scenario's account fixture when required. |

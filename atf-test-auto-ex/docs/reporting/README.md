@@ -35,7 +35,7 @@ The graph models the review decision. The native tools in the legend implement t
 flowchart LR
     accTitle: AutoEx evidence admission
     accDescr: A native or published check admits evidence for inspection or ends with the reason for refusal.
-    Request["Expected claim"] --> Form{"Evidence form?"}
+    Request["Expected claim"] -->|guides| Form{"Evidence form?"}
     Form -->|original dossier| Native["Native verification"]
     Form -->|reviewed publication| Public["Publication verification"]
     Native -->|verified| Inspect["Inspect the case"]

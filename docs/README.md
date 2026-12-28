@@ -7,7 +7,7 @@ J1 verifies reusable Java test libraries through two applications, Practice Shop
 | I want to | Open |
 |---|---|
 | Understand the modules and their dependencies | [Architecture](architecture/ATF_Architecture.md) · [Library catalog](execution/ATF_Workspace_Synchronization.md#consumed-library-catalog) |
-| Choose a test and find its owner | [Test strategy](testing/README.md) · [Module matrix](testing/ATF_TestingGuide.md) |
+| Choose a test and find its owner | [Test strategy](testing/README.md) · [Module matrix](testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) |
 | Run a local, API or browser check | [Execution routes](execution/README.md#overview) |
 | Identify the Reporting JAR loaded by the package check | [Reporting package and CodeSource](../lib/README.Reporting.md#adopted-reporting-package) |
 | Bind JUnit and Extent to the same run | [Selection receipt](testing/ATF_Test_Evidence.md#selection-receipt) |

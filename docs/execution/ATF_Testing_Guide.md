@@ -178,7 +178,7 @@ remain separate evidence. The matrix does not measure stability across many repe
 
 ## Detailed module × test level matrix
 
-The [detailed module matrix](../testing/ATF_TestingGuide.md) owns the live test levels and consumer selectors. The [testing strategy](../testing/README.md) explains how to choose the required scope.
+The [detailed module matrix](../testing/ATF_TestingStrategy.md#detailed-module--test-level-matrix) owns the live test levels and consumer selectors. The [testing strategy](../testing/README.md) explains how to choose the required scope.
 
 ### Test owner: business, adapter, or infrastructure
 
